@@ -559,12 +559,12 @@ const allServiceCategories: ServiceCategory[] = [
         blurb:
           "Contractor structuring and share-option taxation for tech workers and contractors.",
         overview:
-          "Tech pay comes in forms Revenue treats very differently: contract income, RSUs, share options. We structure it properly and plan around capital gains (33% CGT) so equity doesn’t catch you out.",
+          "Tech pay comes in forms Revenue treats very differently: contract income, RSUs, share options. We structure it properly and plan around capital gains (31% CGT) so equity doesn’t catch you out.",
         included: [
           "Contractor structuring: limited company set up properly",
           "PSC vs umbrella: the personal service company question answered",
           "Equity tax: RSUs and share options planned around",
-          "Capital gains: 33% CGT on share disposals planned for",
+          "Capital gains: 31% CGT on share disposals planned for",
           "Form 11: income tax returns and home-office claims",
           "Wealth: pension and investment planning",
         ],
@@ -574,7 +574,7 @@ const allServiceCategories: ServiceCategory[] = [
           "Consultants weighing limited vs umbrella",
         ],
         context:
-          "Tech pay arrives in forms Revenue treats very differently. Salary is taxed under PAYE; contract income depends on whether you trade as a sole trader, through your own limited company, or via an umbrella; and equity (RSUs, options, ESPP) has its own timing and its own traps. RSUs are generally taxed as pay when they vest, and a later sale can bring a separate capital gains charge on top.\n\nCapital gains run at 33%, with only the first €1,270 of gains each year exempt, so selling vested shares needs planning rather than a panic in October. We get the trading structure right, plan the equity around the tax, and keep the Form 11 and preliminary tax on track throughout the year.",
+          "Tech pay arrives in forms Revenue treats very differently. Salary is taxed under PAYE; contract income depends on whether you trade as a sole trader, through your own limited company, or via an umbrella; and equity (RSUs, options, ESPP) has its own timing and its own traps. RSUs are generally taxed as pay when they vest, and a later sale can bring a separate capital gains charge on top.\n\nCapital gains run at 31% (33% before 7 October 2026), with only the first €1,270 of gains each year exempt, so selling vested shares needs planning rather than a panic in October. We get the trading structure right, plan the equity around the tax, and keep the Form 11 and preliminary tax on track throughout the year.",
       },
       {
         slug: "independent-contractors",
@@ -620,7 +620,7 @@ const allServiceCategories: ServiceCategory[] = [
           "Anyone balancing personal and business tax",
         ],
         context:
-          "For a founder the business and your own finances are one system, and the tax works best when they’re planned together. How you pay yourself (salary versus dividends) affects both the company’s position and your personal bill, and a share scheme like KEEP lets you bring key people in on equity in a tax-efficient way rather than with cash you’d rather keep in the business.\n\nThe number that rewards planning most sits at exit. Revised Entrepreneur Relief charges 10% CGT on qualifying gains, and Budget 2026 raised the lifetime limit from €1 million to €1.5 million for disposals from January 2026, against a standard CGT rate of 33%. Getting the structure and the timing right ahead of a sale is worth real money, often more than a full year of trading profit.",
+          "For a founder the business and your own finances are one system, and the tax works best when they’re planned together. How you pay yourself (salary versus dividends) affects both the company’s position and your personal bill, and a share scheme like KEEP lets you bring key people in on equity in a tax-efficient way rather than with cash you’d rather keep in the business.\n\nThe number that rewards planning most sits at exit. Revised Entrepreneur Relief charges 10% CGT on qualifying gains, and Budget 2026 raised the lifetime limit from €1 million to €1.5 million for disposals from January 2026, against a standard CGT rate of 31% (33% before 7 October 2026). Getting the structure and the timing right ahead of a sale is worth real money, often more than a full year of trading profit.",
       },
     ],
   },
@@ -916,16 +916,16 @@ const allServiceCategories: ServiceCategory[] = [
     blurb:
       "Crypto gains, staking, mining and DeFi: calculated, reported and planned. Ahead of the CARF rules landing in 2026.",
     overview:
-      "Crypto tax is complex, fast-moving and easy to get wrong, and the days of it going unnoticed are over. In Ireland, disposals are subject to 33% Capital Gains Tax above the €1,270 annual exemption, while income from staking, mining or airdrops can be taxable at your marginal rate. Under the OECD Crypto-Asset Reporting Framework (CARF), exchanges begin collecting data in 2026 and reporting it to Revenue from 2027, so accurate records are no longer optional. We calculate, report and plan it properly.",
+      "Crypto tax is complex, fast-moving and easy to get wrong, and the days of it going unnoticed are over. In Ireland, disposals are subject to 31% Capital Gains Tax above the €1,270 annual exemption, while income from staking, mining or airdrops can be taxable at your marginal rate. Under the OECD Crypto-Asset Reporting Framework (CARF), exchanges begin collecting data in 2026 and reporting it to Revenue from 2027, so accurate records are no longer optional. We calculate, report and plan it properly.",
     kind: "services",
     items: [
       {
         slug: "crypto-cgt",
         title: "Crypto Capital Gains Tax",
         blurb:
-          "Gains across every wallet and exchange calculated and filed correctly: 33% CGT above the €1,270 exemption.",
+          "Gains across every wallet and exchange calculated and filed correctly: 31% CGT above the €1,270 exemption.",
         overview:
-          "Selling, swapping or spending crypto is a disposal for Irish CGT, taxed at 33% on the gain above the €1,270 annual exemption. We pull together every wallet and exchange, calculate the gains properly and file through ROS, so the number is right and defensible.",
+          "Selling, swapping or spending crypto is a disposal for Irish CGT, taxed at 31% on the gain above the €1,270 annual exemption. We pull together every wallet and exchange, calculate the gains properly and file through ROS, so the number is right and defensible.",
         included: [
           "Gains calculation: disposals across all wallets and exchanges",
           "CGT return: filed via ROS or Form CG1",
@@ -940,7 +940,7 @@ const allServiceCategories: ServiceCategory[] = [
           "People facing a Revenue query on crypto",
         ],
         context:
-          "Ireland taxes crypto under the ordinary CGT rules, which is what trips people up. A disposal is not just cashing out to euro: swapping one token for another, or spending crypto, is a disposal too, taxable at 33% on the gain above the €1,270 annual exemption. Every wallet and exchange has to be brought together, with the right acquisition cost against each disposal, to get the figure right.\n\nThe deadlines are their own trap: CGT on gains in the first eleven months of the year is due in December, with the return itself the following year. We calculate the gains across your full activity, apply the exemption and any losses, file through ROS and keep you to the payment dates, so the position is clean before Revenue ever asks.",
+          "Ireland taxes crypto under the ordinary CGT rules, which is what trips people up. A disposal is not just cashing out to euro: swapping one token for another, or spending crypto, is a disposal too, taxable at 31% on the gain above the €1,270 annual exemption. Every wallet and exchange has to be brought together, with the right acquisition cost against each disposal, to get the figure right.\n\nThe deadlines are their own trap: CGT on gains in the first eleven months of the year is due in December, with the return itself the following year. We calculate the gains across your full activity, apply the exemption and any losses, file through ROS and keep you to the payment dates, so the position is clean before Revenue ever asks.",
       },
       {
         slug: "crypto-income",
