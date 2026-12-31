@@ -39,8 +39,8 @@ export const TAX = {
   cgtExemption: 1270,
   /** Revised Entrepreneur Relief: lifetime limit raised to €1.5m in 2026. */
   entrepreneurRelief: 0.1,
-  /** Angel Investor Relief (18% via a partnership). */
-  angelRelief: 0.16,
+  /** Angel Investor Relief: the CGT rate less 17 points (TCA 1997 s.600M(3)); less 15, so 16%, via a partnership. */
+  angelRelief: 0.14,
   /** Dividend withholding tax, creditable against income tax. */
   dwt: 0.25,
   /** Pension Standard Fund Threshold for 2027 (€2.2m in 2026; Revenue Form 787S). */
@@ -798,7 +798,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     risk: 5,
     grossLow: -0.1,
     grossHigh: 0.2,
-    taxTreatment: "CGT 16% (Angel Investor Relief)",
+    taxTreatment: "CGT 14% (Angel Investor Relief)",
     effectiveTax: TAX.angelRelief,
     liquidity: "3 years minimum",
     lockYears: 3,
@@ -806,7 +806,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "€10m lifetime relieved gain",
     guarantee: "none",
     lumpSum: true,
-    note: "16% CGT instead of the standard 31% on certified innovative companies under seven years old. Minimum €20,000, or €10,000 if you take 5% or more, and the relieved gain is capped at twice your investment. The shares must be issued by 30 June 2027, moved from 31 December 2026 by the Finance (No. 2) Act 2026. The Minister for Finance can extend that by order, to 31 December 2027 at the latest, but only if new EU state aid rules allow it. Most start-ups fail, and you can lose the whole amount.",
+    note: "14% CGT instead of the standard 31% on certified innovative companies under seven years old. Minimum €20,000, or €10,000 if you take 5% or more, and the relieved gain is capped at twice your investment. The shares must be issued by 30 June 2027, moved from 31 December 2026 by the Finance (No. 2) Act 2026. The Minister for Finance can extend that by order, to 31 December 2027 at the latest, but only if new EU state aid rules allow it. Most start-ups fail, and you can lose the whole amount.",
     link: {
       label: "Revenue: CGT and reliefs",
       url: "https://www.revenue.ie/en/gains-gifts-and-inheritance/index.aspx",
@@ -1277,8 +1277,8 @@ export const SOURCES: { topic: string; source: string; url: string }[] = [
   },
   {
     topic: "Angel Investor Relief",
-    source: "Revenue: Tax and Duty Manual Part 19-06A-02, Angel Investor Relief",
-    url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-19/19-06A-02.pdf",
+    source: "Finance Act 2024, section 54: the CGT rate less 17 percentage points",
+    url: "https://www.irishstatutebook.ie/eli/2024/act/43/section/54/enacted/en/html",
   },
   {
     topic: "EIIS and Angel Investor Relief extended to 30 June 2027",
