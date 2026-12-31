@@ -142,8 +142,8 @@ const en = {
       },
       {
         title: "Investment Account",
-        note: "Now law, not open yet: it needs a ministerial order. The Government plans 1 July 2027. 1% a year on value above €50,000, and no deemed disposal.",
-        tags: ["1% a year", "€12,000 a year in", "Not open yet"],
+        note: "You can't open one yet: it is law, but needs a ministerial order. The Government plans 1 July 2027. 1% a year on value above €50,000, and no deemed disposal.",
+        tags: ["1% a year", "€12,000 a year in", "Planned: July 2027"],
       },
       {
         title: "{budget} hub",
@@ -361,8 +361,8 @@ const ga: HomeMessages = {
       },
       {
         title: "Cuntas Infheistíochta",
-        note: "Ina dhlí anois, gan oscailt fós: tá ordú ón Aire Airgeadais ag teastáil. Tá 1 Iúil 2027 beartaithe ag an Rialtas. 1% sa bhliain ar luach os cionn €50,000, agus gan diúscairt mheasta.",
-        tags: ["1% sa bhliain", "€12,000 isteach sa bhliain", "Gan oscailt fós"],
+        note: "Ní féidir leat ceann a oscailt fós: tá sé ina dhlí, ach tá ordú ón Aire Airgeadais ag teastáil. Tá 1 Iúil 2027 beartaithe ag an Rialtas. 1% sa bhliain ar luach os cionn €50,000, agus gan diúscairt mheasta.",
+        tags: ["1% sa bhliain", "€12,000 isteach sa bhliain", "Beartaithe: Iúil 2027"],
       },
       {
         title: "Mol {budget}",
@@ -576,8 +576,8 @@ const es: HomeMessages = {
       },
       {
         title: "Cuenta de Inversión",
-        note: "Ya es ley, pero aún no está abierta: falta una orden ministerial. El Gobierno prevé el 1 de julio de 2027. 1% al año sobre el valor que supere 50.000 €, sin transmisión ficticia.",
-        tags: ["1% al año", "12.000 € al año", "Aún no abierta"],
+        note: "Todavía no se puede abrir: ya es ley, pero falta una orden ministerial. El Gobierno prevé el 1 de julio de 2027. 1% al año sobre el valor que supere 50.000 €, sin transmisión ficticia.",
+        tags: ["1% al año", "12.000 € al año", "Prevista: julio de 2027"],
       },
       {
         title: "Centro del {budget}",
@@ -791,8 +791,8 @@ const pt: HomeMessages = {
       },
       {
         title: "Conta de Investimento",
-        note: "Já é lei, mas ainda não está aberta: falta uma ordem ministerial. O Governo planeja 1º de julho de 2027. 1% ao ano sobre o valor acima de € 50.000, sem alienação presumida.",
-        tags: ["1% ao ano", "€ 12.000 por ano", "Ainda não aberta"],
+        note: "Ainda não pode abrir uma: já é lei, mas falta uma ordem ministerial. O Governo planeja 1º de julho de 2027. 1% ao ano sobre o valor acima de € 50.000, sem alienação presumida.",
+        tags: ["1% ao ano", "€ 12.000 por ano", "Prevista: julho de 2027"],
       },
       {
         title: "Central do {budget}",
@@ -1006,8 +1006,8 @@ const ar: HomeMessages = {
       },
       {
         title: "حساب الاستثمار",
-        note: "أصبح قانونًا، ولم يُفتح بعد: يلزم أمر من وزير المالية. تخطط الحكومة لتاريخ 1 يوليو 2027. 1% سنويًا على القيمة التي تتجاوز € 50,000، ودون بيع افتراضي.",
-        tags: ["1% سنويًا", "€ 12,000 في السنة", "لم يُفتح بعد"],
+        note: "لا يمكنك فتح حساب بعد: أصبح قانونًا، لكن يلزم أمر من وزير المالية. تخطط الحكومة لتاريخ 1 يوليو 2027. 1% سنويًا على القيمة التي تتجاوز € 50,000، ودون بيع افتراضي.",
+        tags: ["1% سنويًا", "€ 12,000 في السنة", "مخطط: يوليو 2027"],
       },
       {
         title: "مركز {budget}",
@@ -1221,8 +1221,8 @@ const bn: HomeMessages = {
       },
       {
         title: "ইনভেস্টমেন্ট অ্যাকাউন্ট",
-        note: "এখন আইন, তবে এখনও চালু হয়নি: মন্ত্রীর আদেশ লাগবে। সরকারের পরিকল্পনা 1 জুলাই 2027। €50,000-এর বেশি মূল্যের ওপর বছরে 1%, এবং কোনো ডিমড ডিসপোজাল নেই।",
-        tags: ["বছরে 1%", "বছরে জমা €12,000", "এখনও চালু নয়"],
+        note: "এখনও এই অ্যাকাউন্ট খোলা যায় না: আইন হয়েছে, তবে মন্ত্রীর আদেশ লাগবে। সরকারের পরিকল্পনা 1 জুলাই 2027। €50,000-এর বেশি মূল্যের ওপর বছরে 1%, এবং কোনো ডিমড ডিসপোজাল নেই।",
+        tags: ["বছরে 1%", "বছরে জমা €12,000", "পরিকল্পনা: জুলাই 2027"],
       },
       {
         title: "{budget} হাব",
@@ -1436,8 +1436,8 @@ const hi: HomeMessages = {
       },
       {
         title: "इन्वेस्टमेंट अकाउंट",
-        note: "अब कानून है, पर अभी शुरू नहीं: मंत्री का आदेश बाकी है। सरकार की योजना 1 जुलाई 2027 की है। €50,000 से ऊपर की वैल्यू पर सालाना 1%, और कोई डीम्ड डिस्पोज़ल नहीं।",
-        tags: ["सालाना 1%", "साल में €12,000 तक जमा", "अभी शुरू नहीं"],
+        note: "आप अभी यह अकाउंट नहीं खोल सकते: कानून बन चुका है, पर मंत्री का आदेश बाकी है। सरकार की योजना 1 जुलाई 2027 की है। €50,000 से ऊपर की वैल्यू पर सालाना 1%, और कोई डीम्ड डिस्पोज़ल नहीं।",
+        tags: ["सालाना 1%", "साल में €12,000 तक जमा", "योजना: जुलाई 2027"],
       },
       {
         title: "{budget} हब",

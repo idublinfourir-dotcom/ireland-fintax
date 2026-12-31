@@ -1296,7 +1296,7 @@ export const SOURCES: { topic: string; source: string; url: string }[] = [
     url: "https://live.euronext.com/sites/default/files/documentation/index-fact-sheets/ISEQ_20_Index_Factsheet.pdf",
   },
   {
-    topic: "Investment Account (now law, not open yet)",
+    topic: "Investment Account (you can't open one yet)",
     source: "CCPC, New Investment Account",
     url: "https://www.ccpc.ie/manage-your-money/saving-and-investments/new-investment-account",
   },

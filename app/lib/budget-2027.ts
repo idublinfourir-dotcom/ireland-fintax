@@ -277,7 +277,8 @@ type Status =
   | "welfare-act"
   | "announced"
   | "already-law"
-  | "made-law";
+  | "made-law"
+  | "made-law-in-force";
 
 const STATUS_LABEL: Record<Status, string> = {
   "in-force": "Now law in the Finance (No. 2) Act 2026, already in effect",
@@ -285,10 +286,11 @@ const STATUS_LABEL: Record<Status, string> = {
   "finance-act": "Now law in the Finance (No. 2) Act 2026",
   // Act s.31(2) and s.83(24): nothing starts until the order is made.
   "awaiting-order": "Now law in the Finance (No. 2) Act 2026, starts when the Minister for Finance makes an order",
-  "welfare-act": "Now law in the Social Welfare Act 2026",
+  "welfare-act": "Now law in the Social Welfare Act 2026, already in effect",
   announced: "Announced",
   "already-law": "Already law before this Budget",
   "made-law": "Now law, set by ministerial order",
+  "made-law-in-force": "Now law, set by ministerial order, already in effect",
 };
 
 /** The areas, in the order they are shown everywhere. */
@@ -457,7 +459,7 @@ const MEASURES: MeasureDef[] = [
     group: "Tax and pay",
     title: "Income tax and USC",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     appliesTo: hasIncome,
     impact: (p, { rates, tax }) => {
@@ -515,7 +517,7 @@ const MEASURES: MeasureDef[] = [
     group: "Tax and pay",
     title: "Minimum wage",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "made-law",
+    status: "made-law-in-force",
     source: "minimumWageOrder",
     appliesTo: (p) => p.minimumWage && pos(p.minimumWageHours) > 0,
     impact: (p, { rates, tax }) => {
@@ -543,7 +545,7 @@ const MEASURES: MeasureDef[] = [
     group: "Home",
     title: "Rent Tax Credit",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "revenueRent",
     appliesTo: (p) => p.renting && pos(p.rentMonthly) > 0 && hasIncome(p),
     impact: (p, { rates, tax }) => {
@@ -616,7 +618,7 @@ const MEASURES: MeasureDef[] = [
     group: "Home",
     title: "Rent-a-room relief",
     starts: { date: "2027-01-01", label: "1 January 2027; garden units from 27 July 2026" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     appliesTo: (p) => p.lettingRoom,
     impact: () => ({
@@ -630,7 +632,7 @@ const MEASURES: MeasureDef[] = [
     group: "Home",
     title: "Selling solar power to the grid",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     appliesTo: (p) => p.solarExport,
     impact: () => ({
@@ -699,7 +701,7 @@ const MEASURES: MeasureDef[] = [
     group: "Family",
     title: "Home Carer Tax Credit",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     appliesTo: (p) => p.married && p.homeCarer,
     impact: () => ({
@@ -713,7 +715,7 @@ const MEASURES: MeasureDef[] = [
     group: "Family",
     title: "Childminding relief",
     starts: { date: "2027-01-01", label: "2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     appliesTo: (p) => p.childminder,
     impact: () => ({
@@ -899,7 +901,7 @@ const MEASURES: MeasureDef[] = [
     group: "Money",
     title: "Exit tax on funds, ETFs and life policies",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     calculator: { href: "/personal/investment", label: "Investment planner" },
     appliesTo: (p) => p.funds,
@@ -913,7 +915,7 @@ const MEASURES: MeasureDef[] = [
     summary: "A new account, planned for 1 July 2027: 1% a year on value above €50,000, up to €12,000 paid in a year, no deemed disposal.",
     group: "Money",
     title: "New Investment Account",
-    starts: { date: "2027-07-01", label: "Not open yet; planned for 1 July 2027" },
+    starts: { date: "2027-07-01", label: "You can't open one yet; planned for 1 July 2027" },
     status: "awaiting-order",
     source: "financeAct2026",
     calculator: { href: "/investment-account", label: "Investment Account guide" },
@@ -1037,7 +1039,7 @@ const MEASURES: MeasureDef[] = [
     group: "Spending",
     title: "Vapes",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     appliesTo: (p) => p.vaper,
     impact: () => ({
@@ -1053,7 +1055,7 @@ const MEASURES: MeasureDef[] = [
     group: "Spending",
     title: "Buying a new car",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     appliesTo: (p) => p.buyingCar,
     impact: () => ({
@@ -1086,7 +1088,7 @@ const MEASURES: MeasureDef[] = [
     group: "Business",
     title: "Farming",
     starts: { date: "2027-01-01", label: "2027" },
-    status: "finance-act",
+    status: "in-force",
     source: "financeAct2026",
     calculator: { href: "/tools/ireland-capital-allowances", label: "Capital allowances calculator" },
     appliesTo: (p) => p.farmer,

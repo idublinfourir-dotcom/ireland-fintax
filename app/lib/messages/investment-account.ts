@@ -12,13 +12,13 @@ const en = {
   meta: {
     title: "Irish Investment Account: how the 1% tax works",
     description:
-      "Now law, not open yet: who can open an Irish Investment Account, what can go in, how the 1% tax on value above {threshold} works, and a calculator that follows the Act day by day. The Government plans a start on 1 July 2027.",
+      "You can't open one yet; it is planned for 1 July 2027. Who can open an Irish Investment Account, what can go in, how the 1% tax on value above {threshold} works, and a calculator that follows the Act day by day.",
   },
   home: "Home",
   crumb: "Investment Account",
   title: "Irish Investment Account",
   lede: "A new account for shares, bonds and funds, planned for 1 July 2027. Instead of CGT or exit tax, you pay 1% a year on whatever it is worth above {threshold}, and the provider deals with Revenue.",
-  status: "Now law, not open yet.",
+  status: "You can't open one yet. Planned for 1 July 2027.",
   statusBody:
     "Now law in the Finance (No. 2) Act 2026, signed on 22 December 2026. It starts when the Minister for Finance makes an order; the Government plans 1 July 2027. Last checked {date}.",
   canOpen: "Can I open one?",
@@ -228,13 +228,13 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "Cuenta de inversión irlandesa: cómo funciona el impuesto del 1%",
       description:
-        "Ya es ley, pero aún no está abierta: quién puede abrir la cuenta de inversión irlandesa, qué puede contener, cómo funciona el impuesto del 1% sobre el valor que supera {threshold}, y una calculadora que sigue la ley día a día. El Gobierno prevé el inicio el 1 de julio de 2027.",
+        "Todavía no se puede abrir; está prevista para el 1 de julio de 2027. Quién puede abrir la cuenta de inversión irlandesa, qué puede contener, cómo funciona el impuesto del 1% sobre el valor que supera {threshold}, y una calculadora que sigue la ley día a día.",
     },
     home: "Inicio",
     crumb: "Cuenta de inversión",
     title: "Cuenta de inversión irlandesa",
     lede: "Una cuenta nueva para acciones, bonos y fondos, planeada para el 1 de julio de 2027. En lugar de CGT o impuesto de salida, pagas un 1% al año sobre lo que valga por encima de {threshold}, y el proveedor se ocupa de Revenue.",
-    status: "Ya es ley, pero aún no está abierta.",
+    status: "Todavía no se puede abrir. Prevista para el 1 de julio de 2027.",
     statusBody:
       "Ya es ley en la Ley de Finanzas (n.º 2) de 2026, firmada el 22 de diciembre de 2026. Empieza cuando el ministro de Finanzas dicte una orden; el Gobierno prevé el 1 de julio de 2027. Última comprobación: {date}.",
     canOpen: "¿Puedo abrir una?",
@@ -439,13 +439,13 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "Conta de investimento irlandesa: como funciona o imposto de 1%",
       description:
-        "Já é lei, mas ainda não está aberta: quem pode abrir a conta de investimento irlandesa, o que pode ter dentro, como funciona o imposto de 1% sobre o valor acima de {threshold}, e uma calculadora que segue a lei dia a dia. O Governo prevê o início em 1 de julho de 2027.",
+        "Ainda não pode abrir uma; está prevista para 1 de julho de 2027. Quem pode abrir a conta de investimento irlandesa, o que pode ter dentro, como funciona o imposto de 1% sobre o valor acima de {threshold}, e uma calculadora que segue a lei dia a dia.",
     },
     home: "Início",
     crumb: "Conta de investimento",
     title: "Conta de investimento irlandesa",
     lede: "Uma conta nova para ações, títulos e fundos, planejada para 1 de julho de 2027. Em vez de CGT ou imposto de saída, você paga 1% ao ano sobre o que ela valer acima de {threshold}, e o provedor trata com a Revenue.",
-    status: "Já é lei, mas ainda não está aberta.",
+    status: "Ainda não pode abrir uma. Prevista para 1 de julho de 2027.",
     statusBody:
       "Já é lei na Lei de Finanças (n.º 2) de 2026, assinada em 22 de dezembro de 2026. Começa quando o ministro das Finanças emitir uma ordem; o Governo prevê 1 de julho de 2027. Última verificação: {date}.",
     canOpen: "Posso abrir uma?",
@@ -650,13 +650,13 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "Cuntas Infheistíochta na hÉireann: conas a oibríonn an cháin 1%",
       description:
-        "Ina dhlí anois, ach gan a bheith oscailte fós: cé a fhéadfaidh Cuntas Infheistíochta Éireannach a oscailt, cad is féidir a chur ann, conas a oibríonn an cháin 1% ar luach os cionn {threshold}, agus áireamhán a leanann an tAcht lá ar lá. Tá an Rialtas ag beartú tosú ar 1 Iúil 2027.",
+        "Ní féidir leat ceann a oscailt fós; tá sé beartaithe don 1 Iúil 2027. Cé a fhéadfaidh Cuntas Infheistíochta Éireannach a oscailt, cad is féidir a chur ann, conas a oibríonn an cháin 1% ar luach os cionn {threshold}, agus áireamhán a leanann an tAcht lá ar lá.",
     },
     home: "Baile",
     crumb: "Cuntas Infheistíochta",
     title: "Cuntas Infheistíochta na hÉireann",
     lede: "Cuntas nua do scaireanna, bannaí agus cistí, beartaithe do 1 Iúil 2027. In ionad CGT nó cáin imeachta, íocann tú 1% sa bhliain ar a luach os cionn {threshold}, agus déileálann an soláthraí le Revenue.",
-    status: "Ina dhlí anois, ach gan a bheith oscailte fós.",
+    status: "Ní féidir leat ceann a oscailt fós. Beartaithe don 1 Iúil 2027.",
     statusBody:
       "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026, a síníodh ar 22 Nollaig 2026. Tosóidh sé nuair a dhéanfaidh an tAire Airgeadais ordú; tá 1 Iúil 2027 beartaithe ag an Rialtas. Seiceáilte go deireanach {date}.",
     canOpen: "An féidir liom ceann a oscailt?",
@@ -861,13 +861,13 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "حساب الاستثمار الأيرلندي: كيف تعمل ضريبة 1%",
       description:
-        "أصبح قانونًا الآن، لكنه لم يُفتح بعد: من يمكنه فتح حساب الاستثمار الأيرلندي، وما الذي يمكن وضعه فيه، وكيف تعمل ضريبة 1% على القيمة فوق {threshold}، مع حاسبة تتبع القانون يومًا بيوم. وتخطط الحكومة للبدء في 1 يوليو 2027.",
+        "لا يمكنك فتح حساب بعد؛ الموعد المخطط له 1 يوليو 2027. من يمكنه فتح حساب الاستثمار الأيرلندي، وما الذي يمكن وضعه فيه، وكيف تعمل ضريبة 1% على القيمة فوق {threshold}، مع حاسبة تتبع القانون يومًا بيوم.",
     },
     home: "الرئيسية",
     crumb: "حساب الاستثمار",
     title: "حساب الاستثمار الأيرلندي",
     lede: "حساب جديد للأسهم والسندات والصناديق، من المخطط أن يبدأ في 1 يوليو 2027. بدلًا من CGT أو ضريبة الخروج، تدفع 1% سنويًا على قيمته فوق {threshold}، ويتولى المزوّد التعامل مع Revenue.",
-    status: "أصبح قانونًا الآن، لكنه لم يُفتح بعد.",
+    status: "لا يمكنك فتح حساب بعد. الموعد المخطط له 1 يوليو 2027.",
     statusBody:
       "أصبح قانونًا الآن في قانون المالية (رقم 2) لعام 2026، الموقّع في 22 ديسمبر 2026. يبدأ العمل به عندما يصدر وزير المالية أمرًا بذلك؛ وتخطط الحكومة ليوم 1 يوليو 2027. آخر تحقق: {date}.",
     canOpen: "هل يمكنني فتح حساب؟",
@@ -1072,13 +1072,13 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "আয়ারল্যান্ডের Investment Account: 1% কর কীভাবে কাজ করে",
       description:
-        "এখন আইন, তবে এখনও চালু হয়নি: আয়ারল্যান্ডের Investment Account কে খুলতে পারবেন, কী রাখা যাবে, {threshold}-এর ওপর 1% কর কীভাবে কাজ করে, সাথে আইনের নিয়ম অনুযায়ী দিন ধরে হিসাব করা ক্যালকুলেটর। সরকারের পরিকল্পনা 1 জুলাই 2027 থেকে শুরু করা।",
+        "এখনও এই অ্যাকাউন্ট খোলা যায় না; শুরুর পরিকল্পনা 1 জুলাই 2027। আয়ারল্যান্ডের Investment Account কে খুলতে পারবেন, কী রাখা যাবে, {threshold}-এর ওপর 1% কর কীভাবে কাজ করে, সাথে আইনের নিয়ম অনুযায়ী দিন ধরে হিসাব করা ক্যালকুলেটর।",
     },
     home: "হোম",
     crumb: "Investment Account",
     title: "আয়ারল্যান্ডের Investment Account",
     lede: "শেয়ার, বন্ড ও ফান্ডের জন্য একটি নতুন অ্যাকাউন্ট, যা 1 জুলাই 2027 থেকে চালুর পরিকল্পনা রয়েছে। CGT বা এক্সিট ট্যাক্সের পরিবর্তে, {threshold}-এর বেশি অংশের ওপর আপনি বছরে 1% কর দেবেন, আর সেবাদাতা প্রতিষ্ঠান সরাসরি Revenue-র সাথে এটি নিষ্পত্তি করবে।",
-    status: "এখন আইন, তবে এখনও চালু হয়নি।",
+    status: "এখনও এই অ্যাকাউন্ট খোলা যায় না। শুরুর পরিকল্পনা 1 জুলাই 2027।",
     statusBody:
       "এটি এখন Finance (No. 2) Act 2026-এর অধীনে আইন, যা 22 ডিসেম্বর 2026-এ স্বাক্ষরিত হয়েছে। অর্থমন্ত্রী আদেশ জারি করলে এটি শুরু হবে; সরকারের পরিকল্পনা 1 জুলাই 2027। সর্বশেষ যাচাই {date}।",
     canOpen: "আমি কি অ্যাকাউন্ট খুলতে পারব?",
@@ -1283,13 +1283,13 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "आयरिश इन्वेस्टमेंट अकाउंट: 1% टैक्स कैसे काम करता है",
       description:
-        "अब क़ानून है, पर अभी खुला नहीं: आयरिश इन्वेस्टमेंट अकाउंट कौन खोल सकता है, इसमें क्या रखा जा सकता है, {threshold} से ऊपर के मूल्य पर 1% टैक्स कैसे काम करता है, और एक कैलकुलेटर जो दिन-ब-दिन क़ानून का पालन करता है। सरकार की योजना 1 जुलाई 2027 से शुरू करने की है।",
+        "आप अभी यह अकाउंट नहीं खोल सकते; शुरुआत की योजना 1 जुलाई 2027 की है। आयरिश इन्वेस्टमेंट अकाउंट कौन खोल सकता है, इसमें क्या रखा जा सकता है, {threshold} से ऊपर के मूल्य पर 1% टैक्स कैसे काम करता है, और एक कैलकुलेटर जो दिन-ब-दिन क़ानून का पालन करता है।",
     },
     home: "होम",
     crumb: "इन्वेस्टमेंट अकाउंट",
     title: "आयरिश इन्वेस्टमेंट अकाउंट",
     lede: "शेयर, बॉन्ड और फ़ंड के लिए एक नया अकाउंट, जिसकी योजना 1 जुलाई 2027 के लिए है। CGT या एग्ज़िट टैक्स की जगह आप इसके मूल्य के {threshold} से ऊपर के हिस्से पर साल में 1% देते हैं, और Revenue से जुड़ा काम प्रदाता सँभालता है।",
-    status: "अब क़ानून है, पर अभी खुला नहीं।",
+    status: "आप अभी यह अकाउंट नहीं खोल सकते। शुरुआत की योजना 1 जुलाई 2027 की है।",
     statusBody:
       "यह अब Finance (No. 2) Act 2026 में क़ानून है, जिस पर 22 दिसंबर 2026 को हस्ताक्षर हुए। यह तब शुरू होगा जब वित्त मंत्री आदेश जारी करेंगे; सरकार की योजना 1 जुलाई 2027 की है। पिछली जाँच: {date}।",
     canOpen: "क्या मैं खोल सकता हूँ?",
