@@ -64,13 +64,11 @@ async function siteOrigin(): Promise<string> {
 async function sendConfirmationEmail(
   userId: ObjectId,
   email: string,
-  fullName: string,
 ): Promise<void> {
   const token = await createVerificationToken(userId);
   const origin = await siteOrigin();
 
   const input = {
-    name: fullName,
     verifyUrl: `${origin}/auth/confirm?token=${token}`,
     firmName: site.name,
   };
@@ -95,13 +93,9 @@ async function sendConfirmationEmail(
  * either way, because a visible send failure would confirm the address exists
  * just as loudly as the old error message did.
  */
-async function sendExistingAccountEmail(
-  email: string,
-  name: string,
-): Promise<void> {
+async function sendExistingAccountEmail(email: string): Promise<void> {
   const origin = await siteOrigin();
   const input = {
-    name,
     loginUrl: `${origin}/login`,
     resetUrl: `${origin}/forgot-password`,
     firmName: site.name,
@@ -116,7 +110,7 @@ async function sendExistingAccountEmail(
   });
 }
 
-type ExistingAccount = Pick<UserDoc, "_id" | "name" | "emailVerified">;
+type ExistingAccount = Pick<UserDoc, "_id" | "emailVerified">;
 
 /**
  * The half of a signup that depends on whether the address is known. Runs
@@ -133,7 +127,7 @@ async function completeSignup(
        answered a stranger's question about who banks with this firm. The real
        owner is told the same thing by email, where only they can read it. */
     if (existing?.emailVerified) {
-      await sendExistingAccountEmail(email, existing.name ?? fullName);
+      await sendExistingAccountEmail(email);
       return;
     }
 
@@ -142,7 +136,7 @@ async function completeSignup(
        any password hash from before stay ALONE: whoever posts this form has
        not proved they own the address. */
     if (existing) {
-      await sendConfirmationEmail(existing._id, email, existing.name ?? fullName);
+      await sendConfirmationEmail(existing._id, email);
       return;
     }
 
@@ -164,7 +158,7 @@ async function completeSignup(
       createdAt: new Date(),
     });
 
-    await sendConfirmationEmail(userId, email, fullName);
+    await sendConfirmationEmail(userId, email);
   } catch (err) {
     // 11000 = duplicate key: two signups for the same address raced and the
     // unique index caught the loser. The winner's confirmation email is out.
@@ -230,7 +224,7 @@ export async function signup(
     const users = await usersCollection();
     existing = await users.findOne(
       { email: normalisedEmail },
-      { projection: { name: 1, emailVerified: 1 } },
+      { projection: { emailVerified: 1 } },
     );
   } catch (err) {
     console.error("[signup] could not read the accounts:", err);

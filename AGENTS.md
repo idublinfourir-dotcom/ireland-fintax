@@ -18,7 +18,7 @@ English, no jargon. Public pages are in English and Irish: see "Languages" below
 - **Next.js 16** (App Router)
 - **React 19**, **TypeScript**
 - **Tailwind CSS v4** (`app/globals.css` with `@theme` tokens)
-- **Framer Motion** (`motion` package, import from `motion/react`): scroll reveals, count-up, accordion
+- **Framer Motion** (`motion` package, import from `motion/react`): scroll reveals (its `inView`), count-up, home cards
 - **MongoDB** (official `mongodb` driver) + **Auth.js v5** (`next-auth@beta`, `@auth/mongodb-adapter`, JWT sessions)
 - **Fonts:** Fraunces (display), Geist (body): loaded in `app/layout.tsx`
 
@@ -43,6 +43,8 @@ app/
   lib/i18n.ts      # languages, URL prefix rules, number/plural/date helpers (pure)
   lib/messages/    # translated copy, one module per area, all languages side by side
   lib/images.ts    # curated Unsplash URLs (used as CSS background-image)
+  lib/roving-keys.ts # arrow keys for custom radio groups and tabs
+  lib/search-data.ts # the pure parts of the structured data (JSON-LD)
   lib/mongodb.ts   # lazy MongoClient singleton + getDb()
   lib/db-config.ts # connection-string env reads, driver-free (edge-safe)
   lib/collections.ts # every collection: document types + typed accessors
@@ -65,7 +67,13 @@ scripts/news-agent.ts  # the news agent (GitHub Actions); app/lib/news-*.ts
 
 - **Motion primitives** (client components, all reduced-motion safe):
   `reveal.tsx` (scroll fade-up), `count-up.tsx` (stats), `clip-reveal.tsx`
-  (image clip), `accordion.tsx` (FAQ), `back-to-top.tsx`.
+  (image clip), `accordion.tsx` (FAQ), `back-to-top.tsx`. For `reveal.tsx` and
+  `clip-reveal.tsx` the HTML is visible: the effect sets `data-reveal` to
+  `wait`, then `in`, and globals.css does the motion. `accordion.tsx` keeps the
+  answers in the HTML, `hidden` when closed, with no motion.
+- **Home hero.** `HeroMotion` (`hero-video.tsx`) wraps `Hero` in `app/page.tsx`
+  and shares the clips' state with the carousel. Using a card stops only the
+  cards; the pause button stops the cards and the video.
 
 - **Pages** compose section components; keep pages thin.
 - **Copy + structured data** live in `app/lib/content.ts`: edit there, don't hardcode in components.
@@ -100,6 +108,8 @@ Whenever anything else gets hidden rather than deleted, add a row here.
 
 - Functional React components; default exports for pages/layouts.
 - Tailwind utility classes only: use brand tokens (`canvas`, `surface`, `ink`, `ink-body`, `muted`, `primary-*`, `secondary-*`, `navy-*`), not arbitrary hex in components.
+  `--color-field` is the border of inputs, selects and textareas, set through
+  `--color-line` in globals.css.
 - Display headings: `font-display`; body: default `font-sans`.
 - Preserve accessibility: skip link, semantic HTML, focus states.
 - SEO: use `metadata` exports on pages; site URL + defaults in `app/layout.tsx`.
@@ -468,9 +478,15 @@ Whenever anything else gets hidden rather than deleted, add a row here.
 ### Contact form
 
 - Public signup and contact submissions use DB-backed fixed-window throttling
-  from `app/lib/rate-limit.ts` (per IP + per normalised email). Only SHA-256
-  identifiers are stored in `request_rate_limits`; never store raw IP/email
-  throttle keys or replace this with per-process memory on serverless.
+  from `app/lib/rate-limit.ts` (per IP + per normalised email). Only identifiers
+  hashed with `AUTH_SECRET` (HMAC-SHA-256) are stored in `request_rate_limits`;
+  never store raw IP/email throttle keys or replace this with per-process
+  memory on serverless.
+- Public forms call their server action through `useFormAction`
+  (`app/components/use-form-action.ts`) or `guardAction`: browser checks first,
+  typed text kept, a message when the server cannot be reached.
+  `/contact?topic=site-problem` picks the site-problem topic; any other value
+  is ignored.
 - `app/components/contact-form.tsx` is a 3-step wizard (topic → enquiry →
   details) but posts as **one native form**: every step's `<fieldset>` stays
   mounted and toggles via the `hidden` attribute, never conditional render:
@@ -529,7 +545,8 @@ Whenever anything else gets hidden rather than deleted, add a row here.
   page's `<BudgetNote>` (components/ui.tsx) follow that list. Inside the
   module, `YEARS` is the one place the compared tax years live.
 - A sticky action bar at the foot of the screen carries
-  `data-sticky-actions`; globals.css lifts the back-to-top button above it.
+  `data-sticky-actions`; globals.css lifts the back-to-top button above it
+  (from 768px; on a phone that button is a bar at the end of the page).
 - Page design (Oct 2026 redesign): a compact navy hero carrying the Budget's
   key dates instead of a photo; the planner in three numbered steps, each
   area a row (name left, square-tick tiles right); the result set like a
@@ -547,7 +564,10 @@ Whenever anything else gets hidden rather than deleted, add a row here.
   Carer Tax Credit** (the latter against the second-income band increase,
   keeping whichever leaves less tax). Their rates are in `YearRates` and the
   admin editor; stored rows that predate them fall back to the code value.
-  `IrelandIncomeTaxCalculator` takes `currentYear` / `priorYear`. The tool
+  `IrelandIncomeTaxCalculator` takes `currentYear` / `priorYear` and
+  `embedded`, which hides the two buttons that clear the form. Take-home takes
+  off the whole pension contribution, the part above the relief limit too
+  (Deloitte takes off only the part with relief). The tool
   page picks them with `comparisonYears`: the newest year with rates against
   the year before, so it leads with a Budget's year from the day its rates
   are added (2027 v 2026 since 18 Nov 2026, as Deloitte's does) and holds

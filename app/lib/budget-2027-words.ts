@@ -23,7 +23,7 @@ export interface BudgetWordsMessages {
   measures: Record<string, Record<string, string>>;
 }
 
-const EUR = ["it", "usc", "band", "credits", "homeCarer", "uscBand", "rise", "max", "now", "price", "before"];
+const EUR = ["it", "usc", "band", "credits", "homeCarer", "uscBand", "rise", "pay", "max", "now", "price", "before"];
 const EUR2 = ["from", "to", "perWeek", "carbon"];
 
 /** One line's explanation and, for per-unit lines, its change and estimate. */
@@ -74,6 +74,8 @@ export function budgetWords(
   const result: { body: string; change?: string; estimate?: string } = {
     body: bodyTemplate ? fill(bodyTemplate) : original,
   };
+  // Said after the body: the pay was worked out, not typed.
+  if (impact.variant === "payBlank" && m.payBlank) result.body += ` ${fill(m.payBlank)}`;
   if (impact.kind === "perUnit") {
     result.change = m.change ? fill(m.change) : impact.change;
     if (impact.estimate !== undefined) {

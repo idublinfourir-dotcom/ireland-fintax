@@ -502,7 +502,7 @@ export async function Topics() {
                   href={topicHrefs[i]}
                   className="group relative flex h-full flex-col rounded-lg border border-line bg-white p-[30px] shadow-[0_16px_32px_-12px_rgb(17_33_60/0.28),0_1px_2px_rgb(17_33_60/0.06)] transition-[border-color,box-shadow] duration-200 hover:border-primary-300 hover:shadow-[0_20px_40px_-12px_rgb(17_33_60/0.34),0_1px_2px_rgb(17_33_60/0.06)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
                 >
-                  <span className="text-[11px] text-primary-300">
+                  <span className="text-[11px] text-primary-500">
                     <Index n={i} />
                   </span>
                   <h3 className="mt-3.5 pe-10 font-display text-[21px] font-semibold tracking-[-0.02em] text-ink">

@@ -16,6 +16,7 @@ import {
   DEFAULT_INPUTS,
   HORIZONS,
   RISK_LEVELS,
+  TAX,
   grossEquivalent,
   planInvestments,
   type Exclusion,
@@ -30,8 +31,9 @@ import {
 import { useT } from "./locale-link";
 import { investmentMessages } from "../lib/messages/investment";
 import { investmentData } from "../lib/messages/investment-options";
-import { AdviceNote, useFormat } from "./calculator-fields";
+import { AdviceNote, SegmentedField, useFormat } from "./calculator-fields";
 import { localDate, numberFormat } from "../lib/i18n";
+import { rovingKeys } from "../lib/roving-keys";
 
 /* ---------- the page's language ---------- */
 
@@ -158,47 +160,6 @@ function AmountField({
   );
 }
 
-function Segmented<T extends string>({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: T;
-  onChange: (v: T) => void;
-  options: { value: T; label: string }[];
-}) {
-  return (
-    <div>
-      <span className="block text-sm font-medium text-ink">{label}</span>
-      <div
-        role="radiogroup"
-        aria-label={label}
-        className="mt-1.5 flex flex-wrap gap-1.5 rounded-none border border-line bg-surface-muted p-1"
-      >
-        {options.map((opt) => {
-          const active = opt.value === value;
-          return (
-            <button
-              key={opt.value}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => onChange(opt.value)}
-              className={`flex-1 cursor-pointer rounded-none px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
-                active ? "bg-primary-500 text-white" : "text-ink hover:bg-surface"
-              }`}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 /* ---------- one result row ---------- */
 
 function ResultRow({ result, rank, years }: { result: OptionResult; rank: number; years: number }) {
@@ -245,6 +206,7 @@ function ResultRow({ result, rank, years }: { result: OptionResult; rank: number
             {pct(result.netReturn)}
           </span>
           <span className="block text-[11px] text-muted">{t.afterTax}</span>
+          {option.lifePolicy && <span className="block text-[11px] text-muted">{t.beforeCharges}</span>}
         </div>
       </div>
 
@@ -255,6 +217,7 @@ function ResultRow({ result, rank, years }: { result: OptionResult; rank: number
             {option.grossLow === option.grossHigh
               ? pct(option.grossLow)
               : t.range.replace("{low}", pct(option.grossLow)).replace("{high}", pct(option.grossHigh))}
+            {option.lifePolicy && <span className="block text-xs text-muted">{t.beforeCharges}</span>}
           </dd>
         </div>
         <div>
@@ -291,6 +254,11 @@ function ResultRow({ result, rank, years }: { result: OptionResult; rank: number
               · {result.gain >= 0 ? "+" : ""}
               {euro(result.gain)}
             </span>
+            {option.lifePolicy && (
+              <span className="block text-xs text-muted">
+                {t.afterLevy.replace("{levy}", pct(TAX.lifeAssuranceLevy, 0))}
+              </span>
+            )}
           </dd>
         </div>
         <div className="sm:col-span-2 lg:col-span-2">
@@ -370,6 +338,7 @@ export function IrelandInvestmentPlanner() {
   );
 
   const plan = useMemo(() => planInvestments(inputs), [inputs]);
+  const first = plan.results.at(0);
   const guaranteedId = useId();
 
   return (
@@ -385,7 +354,7 @@ export function IrelandInvestmentPlanner() {
           {t.timeframe}
         </h2>
         <AmountField value={amount} onChange={setAmount} />
-        <div role="radiogroup" aria-label={t.horizonLabel} className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div role="radiogroup" aria-label={t.horizonLabel} onKeyDown={rovingKeys} className="mt-5 grid gap-3 sm:grid-cols-3">
           {HORIZONS.map((h) => {
             const active = h.value === horizon;
             return (
@@ -394,6 +363,7 @@ export function IrelandInvestmentPlanner() {
                 type="button"
                 role="radio"
                 aria-checked={active}
+                tabIndex={active ? 0 : -1}
                 onClick={() => setHorizon(h.value)}
                 className={`${cardBase} ${active ? cardOn : cardOff}`}
               >
@@ -417,7 +387,7 @@ export function IrelandInvestmentPlanner() {
         <h2 id="step-risk" className="sr-only">
           {t.riskHeading}
         </h2>
-        <div role="radiogroup" aria-label={t.riskLevel} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div role="radiogroup" aria-label={t.riskLevel} onKeyDown={rovingKeys} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {RISK_LEVELS.map((level) => {
             const active = level.value === risk;
             return (
@@ -426,6 +396,7 @@ export function IrelandInvestmentPlanner() {
                 type="button"
                 role="radio"
                 aria-checked={active}
+                tabIndex={active ? 0 : -1}
                 onClick={() => setRisk(level.value)}
                 className={`${cardBase} ${active ? cardOn : cardOff}`}
               >
@@ -460,17 +431,17 @@ export function IrelandInvestmentPlanner() {
           {t.refinements}
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <Segmented
+          <SegmentedField
             label={t.marginal}
             value={String(marginalRate)}
             onChange={(v) => setMarginalRate(Number(v))}
             options={[
               { value: "0.52", label: t.higher.replace("{rate}", pct0(0.52)) },
-              { value: "0.4", label: pct0(0.4) },
-              { value: "0.2", label: t.standard.replace("{rate}", pct0(0.2)) },
+              { value: "0.4", label: t.incomeTaxOnly.replace("{rate}", pct0(0.4)) },
+              { value: "0.2", label: t.incomeTaxOnly.replace("{rate}", pct0(0.2)) },
             ]}
           />
-          <Segmented
+          <SegmentedField
             label={t.provider}
             value={sector}
             onChange={setSector}
@@ -510,6 +481,16 @@ export function IrelandInvestmentPlanner() {
           {t.results}
         </h2>
 
+        {/* The list changes as you choose: announce it in one line, not the whole list. */}
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {first
+            ? t.announce
+                .replace("{fit}", String(plan.results.length))
+                .replace("{name}", data.options[first.option.id]?.name ?? first.option.name)
+                .replace("{value}", euro(first.projectedValue))
+                .replace("{years}", String(plan.years))
+            : t.notices.none}
+        </p>
         <p className="text-sm leading-6 text-muted">
           {t.summary
             .replace("{fit}", String(plan.results.length))

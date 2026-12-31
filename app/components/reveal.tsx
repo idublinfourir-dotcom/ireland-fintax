@@ -1,15 +1,34 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { inView } from "motion/react";
+import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 
-const EASE = [0.23, 1, 0.32, 1] as const;
+type Margin = NonNullable<Parameters<typeof inView>[2]>["margin"];
 
 /**
- * Reveals its children once, as they scroll into view: a short rise + fade.
- * Built on Framer Motion (`motion`). Honours prefers-reduced-motion (renders
- * in place, no movement).
+ * Marks the element `data-reveal="wait"` when it starts below the screen, then
+ * "in" once `amount` of it has scrolled into view; globals.css does the hiding
+ * and the motion. Set from the effect, never in the HTML: the page is readable
+ * when scripts are off or fail, and what is on screen at load does not flash.
+ * Reduced motion leaves everything in place.
  */
+export function useReveal(amount: number, margin: Margin = "0px"): RefObject<HTMLDivElement | null> {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.dataset.reveal = "wait";
+    const stop = inView(el, () => void (el.dataset.reveal = "in"), { amount, margin });
+    return () => {
+      stop();
+      delete el.dataset.reveal;
+    };
+  }, [amount, margin]);
+  return ref;
+}
+
+/** Reveals its children once, as they scroll into view: a short rise + fade. */
 export function Reveal({
   children,
   className = "",
@@ -19,16 +38,14 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const ref = useReveal(0.15, "0px 0px -8% 0px");
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 16 }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.6, ease: EASE, delay: delay / 1000 }}
+    <div
+      ref={ref}
+      className={`reveal ${className}`}
+      style={delay ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties) : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

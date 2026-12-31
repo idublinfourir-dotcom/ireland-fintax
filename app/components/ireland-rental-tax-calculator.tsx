@@ -86,7 +86,6 @@ export function IrelandRentalTaxCalculator({
           rprir,
           person: {
             maritalStatus: status,
-            hasChildOnChildBenefit: false,
             isPrincipalCarerOfDependentChild: false,
             age,
             employmentIncome: employment,
@@ -193,34 +192,37 @@ export function IrelandRentalTaxCalculator({
 
       {/* results */}
       <div className="flex flex-col gap-5">
-        {room ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Answer
-              heading={t.roomHeading}
-              value={room.qualifies ? money(0) : t.notAvailable}
-              sub={
-                room.qualifies
-                  ? t.under
-                      .replace("{amount}", eur0(room.headroom))
-                      .replace("{limit}", eur0(r.limit))
-                      .replace("{year}", String(year))
-                  : t.over
-                      .replace("{amount}", money(room.overBy))
-                      .replace("{limit}", eur0(r.limit))
-                      .replace("{rent}", money(r.grossRent))
-              }
-            />
-            <Answer heading={t.standardHeading} value={money(s.total)} sub={ofRent} />
-          </div>
-        ) : (
-          <Answer heading={t.propertyHeading} value={money(s.total)} sub={ofRent} />
-        )}
+        {/* The answers update as you type: announce them, not the breakdown. */}
+        <div className="flex flex-col gap-5" aria-live="polite" aria-atomic="true">
+          {room ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Answer
+                heading={t.roomHeading}
+                value={room.qualifies ? money(0) : t.notAvailable}
+                sub={
+                  room.qualifies
+                    ? t.under
+                        .replace("{amount}", eur0(room.headroom))
+                        .replace("{limit}", eur0(r.limit))
+                        .replace("{year}", String(year))
+                    : t.over
+                        .replace("{amount}", money(room.overBy))
+                        .replace("{limit}", eur0(r.limit))
+                        .replace("{rent}", money(r.grossRent))
+                }
+              />
+              <Answer heading={t.standardHeading} value={money(s.total)} sub={ofRent} />
+            </div>
+          ) : (
+            <Answer heading={t.propertyHeading} value={money(s.total)} sub={ofRent} />
+          )}
 
-        {verdict && (
-          <p className="border-s-[3px] border-primary-500 bg-primary-50 px-4 py-3 text-sm leading-6 text-ink" aria-live="polite">
-            {verdict}
-          </p>
-        )}
+          {verdict && (
+            <p className="border-s-[3px] border-primary-500 bg-primary-50 px-4 py-3 text-sm leading-6 text-ink">
+              {verdict}
+            </p>
+          )}
+        </div>
 
         <div className="border border-line bg-surface">
           <p className={`${eyebrow} border-b border-line px-5 py-3 sm:px-6`}>

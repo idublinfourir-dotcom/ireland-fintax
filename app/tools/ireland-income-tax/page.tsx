@@ -6,8 +6,9 @@ import { ContactCta } from "../../components/sections";
 import { CalculatorTabs } from "../../components/tool-tabs";
 import { IrelandIncomeTaxCalculator } from "../../components/ireland-income-tax-calculator";
 import { getTaxRates } from "../../lib/tax-data";
-import { comparisonYears } from "../../lib/ireland-income-tax";
+import { comparisonYears, PRSI_EXEMPT_AGE, workedExample } from "../../lib/ireland-income-tax";
 import { LATEST_BUDGET } from "../../lib/budgets";
+import { numberFormat, percent } from "../../lib/i18n";
 import { getLocale, getT } from "../../lib/messages";
 import { incomeTaxMessages } from "../../lib/messages/income-tax";
 import { calcMessages } from "../../lib/messages/calc";
@@ -28,6 +29,36 @@ export default async function IrelandIncomeTaxPage() {
   const c = await getT(calcMessages);
   const locale = await getLocale();
   const years = (s: string) => s.replace("{current}", String(current)).replace("{prior}", String(prior));
+  const eur = numberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const rate = (fraction: number) => percent(locale, fraction * 100);
+  const { incomeTax, usc, autoEnrolment } = ratesByYear[current];
+  const pay = 50_000;
+  const example = workedExample(pay, current, prior, ratesByYear);
+  // ponytail: the sentence has room for four USC bands; reword it if a Budget adds one.
+  const answer: Record<string, string | number> = {
+    current,
+    prior,
+    lowRate: rate(incomeTax.standardRate),
+    highRate: rate(incomeTax.higherRate),
+    band: eur.format(incomeTax.srcop.single),
+    credits: eur.format(incomeTax.credits.personalSingle + incomeTax.credits.employeePaye),
+    uscExempt: eur.format(usc.exemptionThreshold),
+    ...Object.fromEntries(
+      usc.bands.flatMap((b, i) => [
+        [`usc${i + 1}`, rate(b.rate)],
+        [`uscTo${i + 1}`, eur.format(b.upTo)],
+      ]),
+    ),
+    reducedIncome: eur.format(usc.reduced.incomeCeiling),
+    reducedAge: usc.reduced.ageThreshold,
+    prsiAge: PRSI_EXEMPT_AGE,
+    pay: eur.format(pay),
+    keep: eur.format(Math.round(example.keep / 10) * 10),
+    gain: eur.format(example.gain),
+    aeMin: autoEnrolment.minAge,
+    aeMax: autoEnrolment.maxAge,
+    ae: eur.format(example.autoEnrolment),
+  };
   const budgetLabel = toolNames[locale][LATEST_BUDGET.href]?.label ?? LATEST_BUDGET.label;
   return (
     <>
@@ -48,6 +79,10 @@ export default async function IrelandIncomeTaxPage() {
 
       <Container className="py-16 sm:py-20">
         <CalculatorTabs current="/tools/ireland-income-tax" />
+
+        <p className="mb-8 max-w-3xl text-base leading-7 text-ink-body">
+          {t.answer.replace(/\{(\w+)\}/g, (raw, key) => String(answer[key] ?? raw))}
+        </p>
 
         <div className="rounded-none border border-line bg-canvas p-5 sm:p-8 lg:p-10">
           <IrelandIncomeTaxCalculator

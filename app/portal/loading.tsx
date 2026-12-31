@@ -1,6 +1,11 @@
+"use client";
+
 import { Spinner } from "../components/spinner";
+import { useT } from "../components/locale-link";
+import { accountMessages } from "../lib/messages/account";
 
 export default function Loading() {
+  const t = useT(accountMessages);
   return (
     <div
       role="status"
@@ -9,7 +14,7 @@ export default function Loading() {
     >
       <span className="flex items-center gap-3 text-sm font-medium text-muted">
         <Spinner className="h-5 w-5 text-primary-500" />
-        Loading your portal…
+        {t.loading}
       </span>
     </div>
   );

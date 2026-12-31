@@ -17,6 +17,7 @@ import { addVat, getVatRate, removeVat, type VatConfig, type VatRateKey } from "
 import { heroCardMessages } from "../lib/messages/hero-cards";
 import { toolNames } from "../lib/messages/tool-names";
 import { useFormat } from "./calculator-fields";
+import { useHeroClips } from "./hero-video";
 import { LocaleLink, useLocale, useT } from "./locale-link";
 
 /* The home hero's coverflow: one live card per calculator page, each running
@@ -69,8 +70,13 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
   const pan = useRef<number | null>(null);
   const moved = useRef(false);
   const touchX = useRef(0);
+  // An arrow key pressed on a card's link: focus goes along to the next card's.
+  const follow = useRef(false);
   const [active, setActive] = useState(0);
+  // paused is the cards alone; the button also covers the background clips, where there are any.
   const [paused, setPaused] = useState(false);
+  const { playClips, clipsPaused, setClipsPaused } = useHeroClips();
+  const moving = !paused || (playClips && !clipsPaused);
   const N = CARDS.length;
   const rtl = RTL_LOCALES.includes(useLocale());
   const dir = () => (stage.current && getComputedStyle(stage.current).direction === "rtl" ? -1 : 1);
@@ -90,7 +96,7 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
     tr.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: "smooth" });
   };
   const step = (by: number) => go(Math.round(target.current) + by);
-  /** A turn the visitor makes: autoplay stops for good (the pause button shows it). */
+  /** A turn the visitor makes: autoplay stops for good (the background clips play on). */
   const turn = (by: number) => {
     setPaused(true);
     step(by);
@@ -139,6 +145,16 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pos, N]);
+
+  // The card left behind turns inert, which drops the focus it held.
+  useEffect(() => {
+    if (!follow.current) return;
+    const at = document.activeElement;
+    if (at === document.body || stage.current?.contains(at)) {
+      cards.current[active]?.querySelector<HTMLElement>(".hf-open")?.focus({ preventScroll: true });
+    }
+    if (active === ((Math.round(target.current) % N) + N) % N) follow.current = false;
+  }, [active, N]);
 
   // Autoplay: starts by itself, under prefers-reduced-motion too, at the
   // owner's ask. Waits while the pointer or focus is on the cards, arrows or
@@ -236,6 +252,7 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
           const by = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
           if (!by) return;
           ev.preventDefault();
+          follow.current = true;
           turn(by * dir());
         }}
       >
@@ -282,8 +299,16 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
         <button type="button" className="hf-btn hf-step" onClick={() => turn(-1)} aria-label={t.prev}>
           <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span>
         </button>
-        <button type="button" className="hf-btn" onClick={() => setPaused(!paused)} aria-label={paused ? t.play : t.pause}>
-          <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
+        <button
+          type="button"
+          className="hf-btn"
+          onClick={() => {
+            setPaused(moving);
+            setClipsPaused(moving);
+          }}
+          aria-label={moving ? t.pause : t.play}
+        >
+          <span aria-hidden="true">{moving ? "❚❚" : "▶"}</span>
         </button>
         <button type="button" className="hf-btn hf-step" onClick={() => turn(1)} aria-label={t.next}>
           <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
@@ -369,7 +394,7 @@ function Shell(props: {
           </h2>
         </div>
         <LocaleLink href={props.href} className="hf-open" aria-label={t.openLabel.replace("{name}", name)}>
-          {t.open} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">↗</span>
+          {t.open} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
         </LocaleLink>
       </header>
       <div className="hf-result" aria-live="polite">
@@ -562,7 +587,6 @@ function IncomeCard({ d, n }: CardProps) {
   const r = computeIrishTax(
     {
       maritalStatus: status,
-      hasChildOnChildBenefit: false,
       isPrincipalCarerOfDependentChild: false,
       age: 0,
       employmentIncome: gross,
@@ -716,6 +740,7 @@ function CaCard({ d, n }: CardProps) {
         options={[["plant-machinery", t.plant], ["energy-efficient", t.aca], ["motor-vehicle", t.car], ["industrial-building", t.building]]}
         onChange={setAsset}
       />
+      {asset === "motor-vehicle" && <p className="hf-note">{t.carNote}</p>}
     </Shell>
   );
 }
@@ -868,7 +893,6 @@ function RentalCard({ d, n }: CardProps) {
       rprir: false,
       person: {
         maritalStatus: "single",
-        hasChildOnChildBenefit: false,
         isPrincipalCarerOfDependentChild: false,
         age: 40,
         employmentIncome: salary,

@@ -18,7 +18,7 @@ const en = {
   notes: [
     { title: "Rent-a-Room Relief", body: "Rent from a room in your own home, up to {limit} a year ({nextLimit} from 2027), carries no income tax, USC or PRSI. Go over the limit, even slightly, and all of it is taxed." },
     { title: "Rent taxed as income", body: "Rent less allowable costs and wear and tear is added to your other income and taxed at your own rates: 20% or 40% income tax, plus USC and PRSI. The calculator shows the extra tax the rent causes." },
-    { title: "Landlord relief (RPRIR)", body: "Landlords of a residential let registered with the RTB can take up to {rprir} off their income tax for 2026 and 2027, or 20% of rental profit if that is lower. It is clawed back if, within four years, the property is sold or stops being let." },
+    { title: "Landlord relief (RPRIR)", body: "Landlords of a residential let registered with the RTB, or let to a public authority, can take up to {rprir} off their income tax for 2026 and 2027, or 20% of rental profit if that is lower. It is clawed back if, within four years, the property is sold or stops being let." },
   ],
   introTitle: "How it works.",
   introBody: "Enter one tax year's rent and costs, and your other income, so the rent is taxed at your own rates.",
@@ -37,7 +37,7 @@ const en = {
   furnishings: "Furniture and appliances bought for the let",
   furnishingsHint: "What they cost, for items bought in the last 8 years. Wear and tear allowance deducts 12.5% of the cost each year.",
   rprir: "This let qualifies for Residential Premises Rental Income Relief (RPRIR)",
-  rprirHint: "On 31 December you own it, it is let under a tenancy registered with the RTB (or actively marketed for rent), you hold tax clearance and your LPT is up to date. Not if it is let to a family member.",
+  rprirHint: "On 31 December you own it, it is let under a tenancy registered with the RTB or to a public authority (or actively marketed for rent), and your taxes are up to date, including LPT on every home you let. You need tax clearance by the time you file your return. No relief if any home you let has a family member as tenant.",
   youHeading: "Your other income",
   youHint: "Your rates depend on it: the rent is added on top.",
   marriedHint: "Jointly assessed. The rent is counted as yours.",
@@ -75,7 +75,7 @@ const en = {
   ],
   notIncluded: "Not included",
   notIncludedBody: "Non-resident landlords (20% is withheld from the rent), property held through a company, rental losses from earlier years, and tax credits other than the personal, employee, earned income and age credits.",
-  footnote: "The tax shown is the extra income tax, USC and PRSI that adding the rental profit to your other income causes. PRSI is charged when your rental profit and any self-employment income come to €5,000 or more (as in the income tax calculator), with a €650 minimum if you have no job, and not from age 66. RPRIR comes off income tax only. From age 65, the income tax allows for the age exemption (total income up to €18,000, or €36,000 for a married couple) and marginal relief above it, so rent that takes you over the limit can be taxed at up to 40% even on a low income. No credits, RPRIR included, are given with marginal relief. The limits are higher with dependent children, which is not counted here.",
+  footnote: "The tax shown is the extra income tax, USC and PRSI that adding the rental profit to your other income causes. PRSI is charged when your rental profit and any self-employment income come to €5,000 or more (as in the income tax calculator), with a €650 minimum if you have no job. No PRSI is charged from age 66, which assumes you get the State Pension (Contributory); if you defer it, PRSI continues until 70. RPRIR comes off income tax only. From age 65, the income tax allows for the age exemption (total income up to €18,000, or €36,000 for a married couple) and marginal relief above it, so rent that takes you over the limit can be taxed at up to 40% even on a low income. No credits, RPRIR included, are given with marginal relief. The limits are higher with dependent children, which is not counted here.",
 };
 
 export type RentalMessages = typeof en;
@@ -94,7 +94,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     notes: [
       { title: "Faoiseamh seomra ar cíos", body: "Níl cáin ioncaim, MSU ná ÁSPC ar chíos ó sheomra i do theach féin, suas le {limit} sa bhliain ({nextLimit} ó 2027). Téigh thar an teorainn, fiú beagán, agus cuirtear cáin ar an iomlán." },
       { title: "Cíos faoi cháin mar ioncam", body: "Cuirtear an cíos, lúide costais incheadaithe agus caitheamh agus cuimilt, le d’ioncam eile agus gearrtar cáin air de réir do rátaí féin: cáin ioncaim 20% nó 40%, chomh maith le MSU agus ÁSPC. Taispeánann an t-áireamhán an cháin bhreise a eascraíonn as an gcíos." },
-      { title: "Faoiseamh do thiarnaí talún (RPRIR)", body: "Is féidir le tiarnaí talún a bhfuil ligean cónaithe acu cláraithe leis an RTB suas le {rprir} a bhaint dá gcáin ioncaim do 2026 agus 2027, nó 20% den bhrabús cíosa más lú é sin. Aisghabhtar é más rud é, laistigh de cheithre bliana, go ndíoltar an réadmhaoin nó go stopann an ligean." },
+      { title: "Faoiseamh do thiarnaí talún (RPRIR)", body: "Is féidir le tiarnaí talún a bhfuil ligean cónaithe acu cláraithe leis an RTB, nó ligean d’údarás poiblí, suas le {rprir} a bhaint dá gcáin ioncaim do 2026 agus 2027, nó 20% den bhrabús cíosa más lú é sin. Aisghabhtar é más rud é, laistigh de cheithre bliana, go ndíoltar an réadmhaoin nó go stopann an ligean." },
     ],
     introTitle: "Conas a oibríonn sé.",
     introBody: "Cuir isteach cíos agus costais bliana cánach amháin, agus d’ioncam eile, ionas go ngearrtar cáin ar an gcíos de réir do rátaí féin.",
@@ -113,7 +113,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     furnishings: "Troscán agus fearais a ceannaíodh don ligean",
     furnishingsHint: "A gcostas, d’earraí a ceannaíodh sna 8 mbliana seo caite. Baineann liúntas caithimh agus cuimilte 12.5% den chostas gach bliain.",
     rprir: "Cáilíonn an ligean seo don Fhaoiseamh Ioncaim Cíosa ar Áitreabh Cónaithe (RPRIR)",
-    rprirHint: "Ar an 31 Nollaig is leatsa é, ligtear é faoi thionóntacht atá cláraithe leis an RTB (nó tá sé á fhógairt go gníomhach le ligean), tá imréiteach cánach agat agus tá do LPT cothrom le dáta. Ní bhaineann sé le ligean do bhall teaghlaigh.",
+    rprirHint: "Ar an 31 Nollaig is leatsa é, ligtear é faoi thionóntacht atá cláraithe leis an RTB nó d’údarás poiblí (nó tá sé á fhógairt go gníomhach le ligean), agus tá do chuid cánacha cothrom le dáta, LPT ar gach teach a ligeann tú san áireamh. Teastaíonn imréiteach cánach uait faoin am a chomhdaíonn tú do thuairisceán. Níl aon fhaoiseamh ann má tá ball teaghlaigh ina thionónta in aon teach a ligeann tú.",
     youHeading: "D’ioncam eile",
     youHint: "Braitheann do rátaí air: cuirtear an cíos leis.",
     marriedHint: "Measúnaithe i gcomhpháirt. Áirítear an cíos mar d’ioncam féin.",
@@ -151,7 +151,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     ],
     notIncluded: "Ní áirítear",
     notIncludedBody: "Tiarnaí talún neamhchónaitheacha (coinnítear 20% siar ón gcíos), réadmhaoin atá i seilbh trí chuideachta, caillteanais chíosa ó bhlianta roimhe seo, agus creidmheasanna cánach seachas na creidmheasanna pearsanta, fostaí, ioncaim thuillte agus aoise.",
-    footnote: "Is í an cháin a thaispeántar an cháin ioncaim, MSU agus ÁSPC bhreise a eascraíonn as an mbrabús cíosa a chur le d’ioncam eile. Gearrtar ÁSPC nuair is ionann do bhrabús cíosa agus aon ioncam féinfhostaíochta agus €5,000 nó níos mó (mar atá san áireamhán cánach ioncaim), le híosmhéid €650 mura bhfuil post agat, agus ní ó aois 66 ar aghaidh. Ní bhaineann RPRIR ach leis an gcáin ioncaim. Ó aois 65, cuireann an cháin ioncaim san áireamh an díolúine aoise (ioncam iomlán suas le €18,000, nó €36,000 do lánúin phósta) agus an faoiseamh imeallach os a cionn, mar sin is féidir cíos a thugann thar an teorainn thú a chur faoi cháin suas le 40% fiú ar ioncam íseal. Ní thugtar creidmheasanna, RPRIR san áireamh, leis an bhfaoiseamh imeallach. Tá na teorainneacha níos airde le leanaí cleithiúnacha, rud nach n-áirítear anseo.",
+    footnote: "Is í an cháin a thaispeántar an cháin ioncaim, MSU agus ÁSPC bhreise a eascraíonn as an mbrabús cíosa a chur le d’ioncam eile. Gearrtar ÁSPC nuair is ionann do bhrabús cíosa agus aon ioncam féinfhostaíochta agus €5,000 nó níos mó (mar atá san áireamhán cánach ioncaim), le híosmhéid €650 mura bhfuil post agat. Ní ghearrtar ÁSPC ó aois 66, ag glacadh leis go bhfaigheann tú an Pinsean Stáit (Ranníocach); má chuireann tú siar é, leanann ÁSPC go dtí 70. Ní bhaineann RPRIR ach leis an gcáin ioncaim. Ó aois 65, cuireann an cháin ioncaim san áireamh an díolúine aoise (ioncam iomlán suas le €18,000, nó €36,000 do lánúin phósta) agus an faoiseamh imeallach os a cionn, mar sin is féidir cíos a thugann thar an teorainn thú a chur faoi cháin suas le 40% fiú ar ioncam íseal. Ní thugtar creidmheasanna, RPRIR san áireamh, leis an bhfaoiseamh imeallach. Tá na teorainneacha níos airde le leanaí cleithiúnacha, rud nach n-áirítear anseo.",
   },
   es: {
     meta: {
@@ -165,7 +165,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     notes: [
       { title: "Exención por alquilar una habitación (Rent-a-Room Relief)", body: "El alquiler de una habitación de tu propia casa, hasta {limit} al año ({nextLimit} desde 2027), no paga impuesto sobre la renta, USC ni PRSI. Si pasas del límite, aunque sea poco, tributa todo." },
       { title: "Alquiler que tributa como ingreso", body: "El alquiler menos los gastos deducibles y la amortización se suma a tus demás ingresos y tributa a tus propios tipos: impuesto sobre la renta al 20% o al 40%, más USC y PRSI. La calculadora muestra el impuesto adicional que causa el alquiler." },
-      { title: "Deducción para caseros (RPRIR)", body: "Los caseros de una vivienda alquilada registrada en el RTB pueden restar hasta {rprir} de su impuesto sobre la renta en 2026 y 2027, o el 20% del beneficio del alquiler si es menor. Se devuelve si, en cuatro años, la vivienda se vende o deja de alquilarse." },
+      { title: "Deducción para caseros (RPRIR)", body: "Los caseros de una vivienda alquilada registrada en el RTB, o alquilada a un organismo público, pueden restar hasta {rprir} de su impuesto sobre la renta en 2026 y 2027, o el 20% del beneficio del alquiler si es menor. Se devuelve si, en cuatro años, la vivienda se vende o deja de alquilarse." },
     ],
     introTitle: "Cómo funciona.",
     introBody: "Introduce el alquiler y los gastos de un año fiscal, y tus demás ingresos, para que el alquiler tribute a tus propios tipos.",
@@ -184,7 +184,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     furnishings: "Muebles y electrodomésticos comprados para el alquiler",
     furnishingsHint: "Lo que costaron, si se compraron en los últimos 8 años. La amortización resta el 12,5% del coste cada año.",
     rprir: "Este alquiler cumple los requisitos de la Residential Premises Rental Income Relief (RPRIR)",
-    rprirHint: "El 31 de diciembre eres el dueño, está alquilada con un contrato registrado en el RTB (o se anuncia activamente para alquilar), tienes certificado de estar al corriente con Hacienda y el LPT pagado. No vale si se alquila a un familiar.",
+    rprirHint: "El 31 de diciembre eres el dueño, está alquilada con un contrato registrado en el RTB o a un organismo público (o se anuncia activamente para alquilar) y estás al día con tus impuestos, incluido el LPT de todas las viviendas que alquilas. Necesitas tener el certificado de estar al corriente (tax clearance) cuando presentes la declaración, a más tardar. No hay deducción si alguna de las viviendas que alquilas tiene a un familiar como inquilino.",
     youHeading: "Tus demás ingresos",
     youHint: "Tus tipos dependen de ellos: el alquiler se suma encima.",
     marriedHint: "Tributación conjunta. El alquiler cuenta como tuyo.",
@@ -222,7 +222,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     ],
     notIncluded: "No incluido",
     notIncludedBody: "Caseros no residentes (se retiene el 20% del alquiler), inmuebles a nombre de una sociedad, pérdidas por alquiler de años anteriores y créditos fiscales distintos de los créditos personal, de empleado, por rentas del trabajo y por edad.",
-    footnote: "El impuesto mostrado es el impuesto sobre la renta, USC y PRSI adicional que causa sumar el beneficio del alquiler a tus demás ingresos. El PRSI se cobra cuando el beneficio del alquiler y cualquier ingreso por cuenta propia suman 5.000 € o más (como en la calculadora del impuesto sobre la renta), con un mínimo de 650 € si no tienes empleo, y no desde los 66 años. La RPRIR solo reduce el impuesto sobre la renta. A partir de los 65 años, el impuesto sobre la renta tiene en cuenta la exención por edad (ingresos totales de hasta 18.000 €, o 36.000 € para un matrimonio) y la desgravación marginal por encima, así que un alquiler que te haga superar el límite puede tributar hasta al 40 % incluso con ingresos bajos. Con la desgravación marginal no se aplica ningún crédito, tampoco la RPRIR. Los límites son más altos con hijos a cargo, lo que aquí no se tiene en cuenta.",
+    footnote: "El impuesto mostrado es el impuesto sobre la renta, USC y PRSI adicional que causa sumar el beneficio del alquiler a tus demás ingresos. El PRSI se cobra cuando el beneficio del alquiler y cualquier ingreso por cuenta propia suman 5.000 € o más (como en la calculadora del impuesto sobre la renta), con un mínimo de 650 € si no tienes empleo. No se cobra PRSI a partir de los 66 años, suponiendo que cobras la pensión estatal contributiva; si la aplazas, el PRSI sigue hasta los 70. La RPRIR solo reduce el impuesto sobre la renta. A partir de los 65 años, el impuesto sobre la renta tiene en cuenta la exención por edad (ingresos totales de hasta 18.000 €, o 36.000 € para un matrimonio) y la desgravación marginal por encima, así que un alquiler que te haga superar el límite puede tributar hasta al 40 % incluso con ingresos bajos. Con la desgravación marginal no se aplica ningún crédito, tampoco la RPRIR. Los límites son más altos con hijos a cargo, lo que aquí no se tiene en cuenta.",
   },
   pt: {
     meta: {
@@ -236,7 +236,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     notes: [
       { title: "Isenção por alugar um quarto (Rent-a-Room Relief)", body: "O aluguel de um quarto da sua própria casa, até {limit} por ano ({nextLimit} a partir de 2027), não paga imposto de renda, USC nem PRSI. Passe do limite, mesmo que pouco, e tudo é tributado." },
       { title: "Aluguel tributado como renda", body: "O aluguel menos as despesas dedutíveis e a depreciação é somado à sua outra renda e tributado pelas suas próprias alíquotas: imposto de renda de 20% ou 40%, mais USC e PRSI. A calculadora mostra o imposto extra que o aluguel causa." },
-      { title: "Dedução para proprietários (RPRIR)", body: "Proprietários de um imóvel residencial alugado e registrado no RTB podem abater até {rprir} do imposto de renda em 2026 e 2027, ou 20% do lucro do aluguel se for menor. O valor é devolvido se, em quatro anos, o imóvel for vendido ou deixar de ser alugado." },
+      { title: "Dedução para proprietários (RPRIR)", body: "Proprietários de um imóvel residencial alugado e registrado no RTB, ou alugado a um órgão público, podem abater até {rprir} do imposto de renda em 2026 e 2027, ou 20% do lucro do aluguel se for menor. O valor é devolvido se, em quatro anos, o imóvel for vendido ou deixar de ser alugado." },
     ],
     introTitle: "Como funciona.",
     introBody: "Informe o aluguel e as despesas de um ano fiscal, e a sua outra renda, para que o aluguel seja tributado pelas suas próprias alíquotas.",
@@ -255,7 +255,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     furnishings: "Móveis e eletrodomésticos comprados para o aluguel",
     furnishingsHint: "Quanto custaram, para itens comprados nos últimos 8 anos. A depreciação abate 12,5% do custo por ano.",
     rprir: "Este aluguel cumpre as condições da Residential Premises Rental Income Relief (RPRIR)",
-    rprirHint: "Em 31 de dezembro o imóvel é seu, está alugado com contrato registrado no RTB (ou anunciado ativamente para aluguel), você tem certidão de regularidade fiscal e o LPT em dia. Não vale se for alugado a um familiar.",
+    rprirHint: "Em 31 de dezembro o imóvel é seu, está alugado com contrato registrado no RTB ou a um órgão público (ou anunciado ativamente para aluguel) e seus impostos estão em dia, incluindo o LPT de todos os imóveis residenciais que você aluga. Você precisa ter a certidão de regularidade fiscal (tax clearance) até o momento de entregar a declaração. Não há dedução se algum dos imóveis residenciais que você aluga tiver um familiar como inquilino.",
     youHeading: "Sua outra renda",
     youHint: "Suas alíquotas dependem dela: o aluguel é somado por cima.",
     marriedHint: "Declaração em conjunto. O aluguel conta como seu.",
@@ -293,7 +293,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     ],
     notIncluded: "Não incluído",
     notIncludedBody: "Proprietários não residentes (20% são retidos do aluguel), imóveis em nome de uma empresa, prejuízos de aluguel de anos anteriores e créditos fiscais além dos créditos pessoal, de empregado, de rendimentos do trabalho e por idade.",
-    footnote: "O imposto mostrado é o imposto de renda, USC e PRSI extra que somar o lucro do aluguel à sua outra renda causa. O PRSI é cobrado quando o lucro do aluguel e qualquer renda de trabalho autônomo somam € 5.000 ou mais (como na calculadora do imposto de renda), com mínimo de € 650 se você não tiver emprego, e não a partir dos 66 anos. A RPRIR só reduz o imposto de renda. A partir dos 65 anos, o imposto de renda considera a isenção por idade (renda total de até € 18.000, ou € 36.000 para um casal casado) e o alívio marginal acima dela, então um aluguel que faça você passar do limite pode ser tributado em até 40% mesmo com renda baixa. Com o alívio marginal não se aplica nenhum crédito, nem a RPRIR. Os limites são maiores com filhos dependentes, o que não é considerado aqui.",
+    footnote: "O imposto mostrado é o imposto de renda, USC e PRSI extra que somar o lucro do aluguel à sua outra renda causa. O PRSI é cobrado quando o lucro do aluguel e qualquer renda de trabalho autônomo somam € 5.000 ou mais (como na calculadora do imposto de renda), com mínimo de € 650 se você não tiver emprego. Não se cobra PRSI a partir dos 66 anos, supondo que recebe a pensão estatal contributiva; se a adiar, o PRSI continua até os 70. A RPRIR só reduz o imposto de renda. A partir dos 65 anos, o imposto de renda considera a isenção por idade (renda total de até € 18.000, ou € 36.000 para um casal casado) e o alívio marginal acima dela, então um aluguel que faça você passar do limite pode ser tributado em até 40% mesmo com renda baixa. Com o alívio marginal não se aplica nenhum crédito, nem a RPRIR. Os limites são maiores com filhos dependentes, o que não é considerado aqui.",
   },
   ar: {
     meta: {
@@ -307,7 +307,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     notes: [
       { title: "إعفاء تأجير غرفة (Rent-a-Room Relief)", body: "إيجار غرفة في بيتك، حتى {limit} سنويًا ({nextLimit} اعتبارًا من 2027)، لا تُفرض عليه ضريبة دخل ولا USC ولا PRSI. وإذا تجاوزت الحد ولو قليلًا، تُفرض الضريبة على المبلغ كله." },
       { title: "الإيجار كدخل خاضع للضريبة", body: "يُضاف الإيجار بعد خصم التكاليف المسموح بها وبدل الاستهلاك إلى دخلك الآخر، وتُفرض عليه الضريبة بمعدلاتك: ضريبة دخل 20% أو 40%، مع USC وPRSI. وتعرض الحاسبة الضريبة الإضافية التي يسببها الإيجار." },
-      { title: "إعفاء الملّاك (RPRIR)", body: "يمكن لملّاك العقارات السكنية المؤجرة والمسجلة لدى RTB خصم ما يصل إلى {rprir} من ضريبة الدخل لعامي 2026 و2027، أو 20% من ربح الإيجار إن كان أقل. ويُسترد الإعفاء إذا بيع العقار أو توقف تأجيره خلال أربع سنوات." },
+      { title: "إعفاء الملّاك (RPRIR)", body: "يمكن لملّاك العقارات السكنية المؤجرة والمسجلة لدى RTB، أو المؤجرة لجهة عامة، خصم ما يصل إلى {rprir} من ضريبة الدخل لعامي 2026 و2027، أو 20% من ربح الإيجار إن كان أقل. ويُسترد الإعفاء إذا بيع العقار أو توقف تأجيره خلال أربع سنوات." },
     ],
     introTitle: "كيف تعمل.",
     introBody: "أدخل إيجار سنة ضريبية واحدة وتكاليفها، ودخلك الآخر، حتى تُفرض الضريبة على الإيجار بمعدلاتك.",
@@ -326,7 +326,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     furnishings: "أثاث وأجهزة مشتراة للتأجير",
     furnishingsHint: "تكلفتها، للأشياء المشتراة في آخر 8 سنوات. يخصم بدل الاستهلاك 12.5% من التكلفة كل عام.",
     rprir: "هذا التأجير مؤهل لإعفاء دخل إيجار العقارات السكنية (RPRIR)",
-    rprirHint: "في 31 ديسمبر تملك العقار، وهو مؤجر بعقد مسجل لدى RTB (أو معروض للإيجار بنشاط)، ولديك شهادة براءة ذمة ضريبية، وLPT مسددة. ولا يسري إذا كان مؤجرًا لأحد أفراد العائلة.",
+    rprirHint: "في 31 ديسمبر تملك العقار، وهو مؤجر بعقد مسجل لدى RTB أو لجهة عامة (أو معروض للإيجار بنشاط)، وضرائبك مسددة، بما فيها LPT عن كل مسكن تؤجره. وتحتاج إلى الحصول على شهادة براءة ذمة ضريبية (tax clearance) بحلول وقت تقديم إقرارك. ولا إعفاء إذا كان المستأجر في أي مسكن تؤجره أحد أفراد العائلة.",
     youHeading: "دخلك الآخر",
     youHint: "معدلاتك تعتمد عليه: يُضاف الإيجار فوقه.",
     marriedHint: "تقدير مشترك. يُحسب الإيجار دخلًا لك.",
@@ -364,7 +364,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     ],
     notIncluded: "غير مشمول",
     notIncludedBody: "الملّاك غير المقيمين (تُقتطع 20% من الإيجار)، والعقارات المملوكة عبر شركة، وخسائر الإيجار من سنوات سابقة، والائتمانات الضريبية غير الائتمان الشخصي وائتمان الموظف وائتمان الدخل المكتسب وائتمان السن.",
-    footnote: "الضريبة المعروضة هي ضريبة الدخل وUSC وPRSI الإضافية الناتجة عن إضافة ربح الإيجار إلى دخلك الآخر. ويُفرض PRSI عندما يبلغ ربح الإيجار مع أي دخل من العمل الحر 5,000 يورو أو أكثر (كما في حاسبة ضريبة الدخل)، بحد أدنى 650 يورو إن لم تكن موظفًا، ولا يُفرض من سن 66. ولا يخفض RPRIR إلا ضريبة الدخل. من سن 65، تراعي ضريبة الدخل إعفاء السن (إجمالي دخل حتى 18,000 يورو، أو 36,000 يورو للزوجين) والتخفيف الحدّي فوقه، لذا قد يخضع الإيجار الذي يجعلك تتجاوز الحد لضريبة تصل إلى 40% حتى مع دخل منخفض. ولا تُمنح مع التخفيف الحدّي أي ائتمانات، بما فيها RPRIR. وترتفع الحدود مع وجود أولاد معالين، وهو ما لا يُحتسب هنا.",
+    footnote: "الضريبة المعروضة هي ضريبة الدخل وUSC وPRSI الإضافية الناتجة عن إضافة ربح الإيجار إلى دخلك الآخر. ويُفرض PRSI عندما يبلغ ربح الإيجار مع أي دخل من العمل الحر 5,000 يورو أو أكثر (كما في حاسبة ضريبة الدخل)، بحد أدنى 650 يورو إن لم تكن موظفًا. لا يُفرض PRSI من سن 66، وهذا يفترض أنك تحصل على معاش الدولة (القائم على الاشتراكات)؛ إذا أجّلته، يستمر PRSI حتى سن 70. ولا يخفض RPRIR إلا ضريبة الدخل. من سن 65، تراعي ضريبة الدخل إعفاء السن (إجمالي دخل حتى 18,000 يورو، أو 36,000 يورو للزوجين) والتخفيف الحدّي فوقه، لذا قد يخضع الإيجار الذي يجعلك تتجاوز الحد لضريبة تصل إلى 40% حتى مع دخل منخفض. ولا تُمنح مع التخفيف الحدّي أي ائتمانات، بما فيها RPRIR. وترتفع الحدود مع وجود أولاد معالين، وهو ما لا يُحتسب هنا.",
   },
   bn: {
     meta: {
@@ -378,7 +378,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     notes: [
       { title: "Rent-a-Room কর ছাড়", body: "নিজের বাড়ির একটা রুমের ভাড়া, বছরে {limit} পর্যন্ত (2027 থেকে {nextLimit}), এর ওপর আয়কর, USC বা PRSI লাগে না। সীমা একটু পার হলেও পুরো টাকার ওপর কর লাগে।" },
       { title: "আয় হিসেবে ভাড়ার ওপর কর", body: "ভাড়া থেকে অনুমোদিত খরচ আর ক্ষয়ক্ষতি ভাতা বাদ দিয়ে যা থাকে তা আপনার অন্য আয়ের সাথে যোগ হয়, আর আপনার নিজের হারে কর লাগে: 20% বা 40% আয়কর, সাথে USC ও PRSI। ক্যালকুলেটর দেখায় ভাড়ার কারণে কত বাড়তি কর লাগে।" },
-      { title: "বাড়িওয়ালাদের কর ছাড় (RPRIR)", body: "RTB-তে নিবন্ধিত আবাসিক ভাড়ার বাড়িওয়ালারা 2026 ও 2027 সালে আয়কর থেকে সর্বোচ্চ {rprir} কমাতে পারেন, বা ভাড়ার লাভের 20%, যেটা কম। চার বছরের মধ্যে সম্পত্তি বিক্রি করলে বা ভাড়া দেওয়া বন্ধ হলে এই ছাড় ফেরত দিতে হয়।" },
+      { title: "বাড়িওয়ালাদের কর ছাড় (RPRIR)", body: "যে বাড়িওয়ালারা RTB-তে নিবন্ধিত চুক্তিতে বা কোনো সরকারি কর্তৃপক্ষকে আবাসিক সম্পত্তি ভাড়া দেন, তাঁরা 2026 ও 2027 সালে আয়কর থেকে সর্বোচ্চ {rprir} কমাতে পারেন, বা ভাড়ার লাভের 20%, যেটা কম। চার বছরের মধ্যে সম্পত্তি বিক্রি করলে বা ভাড়া দেওয়া বন্ধ হলে এই ছাড় ফেরত দিতে হয়।" },
     ],
     introTitle: "কীভাবে কাজ করে।",
     introBody: "এক কর বছরের ভাড়া আর খরচ, সাথে আপনার অন্য আয় লিখুন, যাতে ভাড়ার ওপর আপনার নিজের হারে কর হিসাব হয়।",
@@ -397,7 +397,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     furnishings: "ভাড়ার জন্য কেনা আসবাব আর যন্ত্রপাতি",
     furnishingsHint: "গত 8 বছরে কেনা জিনিসের দাম। ক্ষয়ক্ষতি ভাতা হিসেবে প্রতি বছর দামের 12.5% বাদ যায়।",
     rprir: "এই ভাড়া Residential Premises Rental Income Relief (RPRIR)-এর শর্ত পূরণ করে",
-    rprirHint: "31 ডিসেম্বর সম্পত্তিটা আপনার, RTB-তে নিবন্ধিত চুক্তিতে ভাড়া দেওয়া (বা সক্রিয়ভাবে ভাড়ার বিজ্ঞাপন দেওয়া), আপনার tax clearance আছে আর LPT হালনাগাদ। পরিবারের কাউকে ভাড়া দিলে প্রযোজ্য নয়।",
+    rprirHint: "31 ডিসেম্বর সম্পত্তিটা আপনার, RTB-তে নিবন্ধিত চুক্তিতে বা কোনো সরকারি কর্তৃপক্ষকে ভাড়া দেওয়া (বা সক্রিয়ভাবে ভাড়ার বিজ্ঞাপন দেওয়া), আর আপনার কর হালনাগাদ, ভাড়া দেওয়া প্রতিটি বাড়ির LPT-সহ। রিটার্ন দাখিল করার সময়ের মধ্যে আপনার tax clearance থাকতে হবে। ভাড়া দেওয়া কোনো বাড়ির ভাড়াটে পরিবারের কেউ হলে এই ছাড় পাওয়া যায় না।",
     youHeading: "আপনার অন্য আয়",
     youHint: "আপনার করহার এর ওপর নির্ভর করে: ভাড়া এর ওপরে যোগ হয়।",
     marriedHint: "যৌথ কর হিসাব। ভাড়া আপনার আয় হিসেবে ধরা হয়।",
@@ -435,7 +435,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     ],
     notIncluded: "যা ধরা হয়নি",
     notIncludedBody: "অনাবাসী বাড়িওয়ালা (ভাড়া থেকে 20% কেটে রাখা হয়), কোম্পানির নামে থাকা সম্পত্তি, আগের বছরগুলোর ভাড়ার লোকসান, আর ব্যক্তিগত, চাকরিজীবী, উপার্জিত আয় ও বয়সের কর ক্রেডিট ছাড়া অন্য কর ক্রেডিট।",
-    footnote: "দেখানো কর হলো আপনার অন্য আয়ের সাথে ভাড়ার লাভ যোগ করলে যে বাড়তি আয়কর, USC ও PRSI লাগে। ভাড়ার লাভ আর স্বনিয়োজিত আয় মিলে €5,000 বা তার বেশি হলে PRSI লাগে (আয়কর ক্যালকুলেটরের মতোই), চাকরি না থাকলে সর্বনিম্ন €650, আর 66 বছর বয়স থেকে লাগে না। RPRIR শুধু আয়কর কমায়। 65 বছর বয়স থেকে আয়করে বয়সভিত্তিক কর অব্যাহতি (মোট আয় €18,000 পর্যন্ত, বিবাহিত দম্পতির ক্ষেত্রে €36,000) এবং তার ওপরে প্রান্তিক কর ছাড় ধরা হয়, তাই ভাড়ার কারণে সীমা পেরোলে কম আয়েও ভাড়ার ওপর 40% পর্যন্ত কর লাগতে পারে। প্রান্তিক কর ছাড়ের সাথে RPRIR-সহ কোনো ক্রেডিট পাওয়া যায় না। নির্ভরশীল সন্তান থাকলে সীমা আরও বেশি, যা এখানে ধরা হয়নি।",
+    footnote: "দেখানো কর হলো আপনার অন্য আয়ের সাথে ভাড়ার লাভ যোগ করলে যে বাড়তি আয়কর, USC ও PRSI লাগে। ভাড়ার লাভ আর স্বনিয়োজিত আয় মিলে €5,000 বা তার বেশি হলে PRSI লাগে (আয়কর ক্যালকুলেটরের মতোই), চাকরি না থাকলে সর্বনিম্ন €650। 66 বছর বয়স থেকে কোনো PRSI লাগে না, ধরে নেওয়া হয় আপনি State Pension (Contributory) পাচ্ছেন; তবে পেনশন পিছিয়ে দিলে 70 বছর পর্যন্ত PRSI চলতে থাকে। RPRIR শুধু আয়কর কমায়। 65 বছর বয়স থেকে আয়করে বয়সভিত্তিক কর অব্যাহতি (মোট আয় €18,000 পর্যন্ত, বিবাহিত দম্পতির ক্ষেত্রে €36,000) এবং তার ওপরে প্রান্তিক কর ছাড় ধরা হয়, তাই ভাড়ার কারণে সীমা পেরোলে কম আয়েও ভাড়ার ওপর 40% পর্যন্ত কর লাগতে পারে। প্রান্তিক কর ছাড়ের সাথে RPRIR-সহ কোনো ক্রেডিট পাওয়া যায় না। নির্ভরশীল সন্তান থাকলে সীমা আরও বেশি, যা এখানে ধরা হয়নি।",
   },
   hi: {
     meta: {
@@ -449,7 +449,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     notes: [
       { title: "Rent-a-Room राहत", body: "अपने घर के एक कमरे का किराया, साल में {limit} तक (2027 से {nextLimit}), पर आयकर, USC या PRSI नहीं लगता। सीमा ज़रा भी पार हुई तो पूरी रकम पर टैक्स लगता है।" },
       { title: "आय के रूप में किराये पर टैक्स", body: "किराये में से कटौती योग्य खर्च और टूट-फूट भत्ता घटाकर जो बचता है, वह आपकी बाकी आय में जुड़ता है और आपकी अपनी दरों पर टैक्स लगता है: 20% या 40% आयकर, साथ में USC और PRSI। कैलकुलेटर दिखाता है कि किराये की वजह से कितना अतिरिक्त टैक्स लगता है।" },
-      { title: "मकान मालिक राहत (RPRIR)", body: "RTB में पंजीकृत आवासीय किराये के मकान मालिक 2026 और 2027 में आयकर से {rprir} तक घटा सकते हैं, या किराये के मुनाफे का 20%, जो भी कम हो। चार साल के भीतर प्रॉपर्टी बेचने या किराये पर देना बंद करने पर यह राहत वापस ली जाती है।" },
+      { title: "मकान मालिक राहत (RPRIR)", body: "RTB में पंजीकृत किरायेदारी पर या किसी सरकारी संस्था को किराये पर दिए गए घरों के मालिक 2026 और 2027 में आयकर से {rprir} तक घटा सकते हैं, या किराये के मुनाफे का 20%, जो भी कम हो। चार साल के भीतर प्रॉपर्टी बेचने या किराये पर देना बंद करने पर यह राहत वापस ली जाती है।" },
     ],
     introTitle: "यह कैसे काम करता है।",
     introBody: "एक टैक्स वर्ष का किराया और खर्च, और अपनी बाकी आय भरें, ताकि किराये पर आपकी अपनी दरों से टैक्स निकले।",
@@ -468,7 +468,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     furnishings: "किराये के लिए खरीदा फर्नीचर और उपकरण",
     furnishingsHint: "पिछले 8 साल में खरीदी चीज़ों की कीमत। टूट-फूट भत्ता हर साल कीमत का 12.5% घटाता है।",
     rprir: "यह किराया Residential Premises Rental Income Relief (RPRIR) की शर्तें पूरी करता है",
-    rprirHint: "31 दिसंबर को प्रॉपर्टी आपकी है, RTB में पंजीकृत किरायेदारी पर दी गई है (या सक्रिय रूप से किराये के लिए विज्ञापित है), आपके पास tax clearance है और आपका LPT अपडेट है। परिवार के किसी सदस्य को किराये पर देने पर लागू नहीं।",
+    rprirHint: "31 दिसंबर को प्रॉपर्टी आपकी है, RTB में पंजीकृत किरायेदारी पर या किसी सरकारी संस्था को किराये पर दी गई है (या सक्रिय रूप से किराये के लिए विज्ञापित है), और आपके टैक्स अपडेट हैं, किराये पर दिए हर घर का LPT भी। रिटर्न भरने के समय तक आपके पास tax clearance होना चाहिए। अगर किराये पर दिए आपके किसी भी घर में परिवार का कोई सदस्य किरायेदार है, तो राहत नहीं मिलती।",
     youHeading: "आपकी बाकी आय",
     youHint: "आपकी दरें इसी पर निर्भर हैं: किराया इसके ऊपर जुड़ता है।",
     marriedHint: "संयुक्त टैक्स आकलन। किराया आपकी आय माना जाता है।",
@@ -506,6 +506,6 @@ export const rentalMessages: Translations<RentalMessages> = {
     ],
     notIncluded: "शामिल नहीं",
     notIncludedBody: "अनिवासी मकान मालिक (किराये से 20% काटा जाता है), कंपनी के नाम वाली प्रॉपर्टी, पिछले सालों के किराये के नुकसान, और व्यक्तिगत, कर्मचारी, अर्जित आय और उम्र के क्रेडिट के अलावा दूसरे टैक्स क्रेडिट।",
-    footnote: "दिखाया गया टैक्स वह अतिरिक्त आयकर, USC और PRSI है जो किराये का मुनाफा आपकी बाकी आय में जोड़ने से लगता है। PRSI तब लगता है जब किराये का मुनाफा और कोई स्वरोज़गार आय मिलकर €5,000 या उससे ज़्यादा हो (आयकर कैलकुलेटर की तरह), नौकरी न हो तो न्यूनतम €650, और 66 साल की उम्र से नहीं लगता। RPRIR सिर्फ आयकर घटाता है। 65 साल की उम्र से आयकर में उम्र वाली छूट (कुल आय €18,000 तक, या विवाहित जोड़े के लिए €36,000) और उसके ऊपर सीमांत राहत गिनी जाती है, इसलिए जो किराया आपको सीमा के पार ले जाए उस पर कम आय में भी 40% तक टैक्स लग सकता है। सीमांत राहत के साथ RPRIR समेत कोई क्रेडिट नहीं मिलता। आश्रित बच्चे हों तो सीमाएँ ज़्यादा होती हैं, जो यहाँ नहीं गिना गया है।",
+    footnote: "दिखाया गया टैक्स वह अतिरिक्त आयकर, USC और PRSI है जो किराये का मुनाफा आपकी बाकी आय में जोड़ने से लगता है। PRSI तब लगता है जब किराये का मुनाफा और कोई स्वरोज़गार आय मिलकर €5,000 या उससे ज़्यादा हो (आयकर कैलकुलेटर की तरह), नौकरी न हो तो न्यूनतम €650। 66 साल की उम्र से कोई PRSI नहीं लिया जाता, यह मानते हुए कि आपको State Pension (Contributory) मिलती है; अगर आप उसे टालते हैं, तो PRSI 70 तक चलता रहता है। RPRIR सिर्फ आयकर घटाता है। 65 साल की उम्र से आयकर में उम्र वाली छूट (कुल आय €18,000 तक, या विवाहित जोड़े के लिए €36,000) और उसके ऊपर सीमांत राहत गिनी जाती है, इसलिए जो किराया आपको सीमा के पार ले जाए उस पर कम आय में भी 40% तक टैक्स लग सकता है। सीमांत राहत के साथ RPRIR समेत कोई क्रेडिट नहीं मिलता। आश्रित बच्चे हों तो सीमाएँ ज़्यादा होती हैं, जो यहाँ नहीं गिना गया है।",
   },
 };

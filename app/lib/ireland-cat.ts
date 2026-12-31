@@ -42,6 +42,10 @@
        .../cat-exemptions/dwelling-house/qualifying-conditions-inheritance-on-after-251216
        .../cat-exemptions/dwelling-house/withdrawal-or-clawback-exemption
    - Pay & file (31 Oct rule): .../important-dates-for-cat
+   - When a return is due (80% of the threshold, or farm or business relief;
+     read 31 December 2026): .../completing-gift-or-inheritance-tax-return-it38/filing-obligations
+   - The dwelling house exemption is claimed by filing an IT38, tax or no tax
+     (read 31 December 2026): .../cat-exemptions/dwelling-house/claim
 
    Figures are ESTIMATES for guidance only: not tax advice.
 
@@ -62,6 +66,10 @@
 
 /** When the rates below were last checked against Revenue. */
 export const CAT_LAST_REVIEWED = "December 2026";
+/** The current thresholds apply from here. */
+export const CAT_THRESHOLDS_FROM = "7 October 2026";
+/** Benefits in the same group are added up from here. */
+export const CAT_AGGREGATION_FROM = "5 December 1991";
 export const CAT_SOURCE_URL =
   "https://www.revenue.ie/en/gains-gifts-and-inheritance/gift-and-inheritance-tax-cat/how-do-you-calculate-cat.aspx";
 
@@ -103,6 +111,9 @@ const pct = (v: unknown): number | null =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 100 ? v : null;
 const euro = (v: unknown): number | null =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
+
+/* A return is due above this share of the group threshold, tax or no tax. */
+const RETURN_SHARE_PERCENT = 80;
 
 /** Validate a stored config blob; null on any bad/missing/out-of-range field.
     Pure, so both cat-data.ts and the tests use it without the DB layer. */
@@ -265,6 +276,8 @@ export interface CatResult {
   /** Tax over the current taxable value (0 when nothing is taxable). */
   effectiveRatePercent: number;
   paymentDue: string | null;
+  /** Revenue wants a return, even when there is no tax to pay. */
+  returnDue: boolean;
 }
 
 /**
@@ -305,6 +318,11 @@ export function computeCat(input: CatInput, config: CatConfig): CatResult {
   const effectiveRatePercent =
     currentTaxableValue > 0 ? round2((catDue / currentTaxableValue) * 100) : 0;
 
+  const returnDue =
+    (relief !== "none" && incumbranceFreeValue > 0) ||
+    (currentTaxableValue > 0 &&
+      round2(priorBenefits + currentTaxableValue) > round2((groupThreshold * RETURN_SHARE_PERCENT) / 100));
+
   // Pay & file: valuation date Jan to Aug → 31 Oct same year; Sep to Dec → 31 Oct next.
   const m =
     input.valuationMonth && input.valuationMonth >= 1 && input.valuationMonth <= 12
@@ -338,5 +356,6 @@ export function computeCat(input: CatInput, config: CatConfig): CatResult {
     catDue,
     effectiveRatePercent,
     paymentDue,
+    returnDue,
   };
 }

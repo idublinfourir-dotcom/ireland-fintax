@@ -12,7 +12,7 @@ const en = {
   crumb: "Ireland corporation tax",
   title: "Ireland corporation tax calculator",
   lede: "Estimate the total corporation tax on trading income and passive income, with the blended effective rate, figures current as of {date}.",
-  budgetNote: "Budget 2027 extends start-up relief to the end of 2030 and raises the preliminary tax small company limit from €200,000 to €350,000.",
+  budgetNote: "Budget 2027 extends start-up relief to the end of 2030. It also raises the preliminary tax small company limit from €200,000 to €350,000, for accounting periods starting on or after 1 January 2027.",
   notes: [
     { title: "Two rates, your split", body: "12.5% on active trading profit and 25% on passive income (rent, interest and other non-trading income). Foreign dividends can fall under either rate: the box hints say which. You classify each figure; the tool never guesses." },
     { title: "Total tax & blended rate", body: "See the total corporation tax due and the blended effective rate across both streams, so a company with mixed income knows its real overall cost." },
@@ -52,7 +52,7 @@ export const ctMessages: Translations<CtMessages> = {
     crumb: "Impuesto de sociedades de Irlanda",
     title: "Calculadora del impuesto de sociedades de Irlanda",
     lede: "Calcula el impuesto de sociedades total sobre los ingresos comerciales y pasivos, con el tipo efectivo combinado. Cifras vigentes a {date}.",
-    budgetNote: "El Presupuesto 2027 amplía la deducción para empresas de nueva creación hasta finales de 2030 y sube el límite de pequeña empresa para el pago a cuenta de 200.000 € a 350.000 €.",
+    budgetNote: "El Presupuesto 2027 amplía la deducción para empresas de nueva creación hasta finales de 2030. También sube el límite de pequeña empresa para el pago a cuenta de 200.000 € a 350.000 €, para ejercicios que empiecen el 1 de enero de 2027 o después.",
     notes: [
       { title: "Dos tipos, tu reparto", body: "12,5 % sobre el beneficio comercial activo y 25 % sobre los ingresos pasivos (alquileres, intereses y otros ingresos no comerciales). Los dividendos extranjeros pueden tributar a uno u otro tipo: cada casilla lo indica. Tú clasificas cada cifra; la herramienta nunca lo adivina." },
       { title: "Impuesto total y tipo combinado", body: "Mira el impuesto de sociedades total y el tipo efectivo combinado de ambas fuentes, para que una sociedad con ingresos mixtos conozca su coste real." },
@@ -87,7 +87,7 @@ export const ctMessages: Translations<CtMessages> = {
     crumb: "Imposto sobre empresas da Irlanda",
     title: "Calculadora do imposto sobre empresas da Irlanda",
     lede: "Estime o imposto sobre empresas total sobre a renda comercial e a passiva, com a alíquota efetiva combinada. Números vigentes em {date}.",
-    budgetNote: "O Orçamento 2027 estende o alívio para empresas novas até o fim de 2030 e eleva o limite de pequena empresa para o imposto antecipado de € 200.000 para € 350.000.",
+    budgetNote: "O Orçamento 2027 estende o alívio para empresas novas até o fim de 2030. Também eleva o limite de pequena empresa para o imposto antecipado de € 200.000 para € 350.000, para exercícios que comecem em 1º de janeiro de 2027 ou depois.",
     notes: [
       { title: "Duas alíquotas, a sua divisão", body: "12,5% sobre o lucro comercial ativo e 25% sobre a renda passiva (aluguéis, juros e outras rendas não comerciais). Dividendos estrangeiros podem cair em qualquer das duas alíquotas: cada campo diz qual. Você classifica cada valor; a ferramenta nunca adivinha." },
       { title: "Imposto total e alíquota combinada", body: "Veja o imposto sobre empresas total e a alíquota efetiva combinada das duas fontes, para que uma empresa com renda mista saiba seu custo real." },
@@ -122,7 +122,7 @@ export const ctMessages: Translations<CtMessages> = {
     crumb: "Cáin chorparáide na hÉireann",
     title: "Áireamhán cánach corparáide na hÉireann",
     lede: "Meas an cháin chorparáide iomlán ar ioncam trádála agus ar ioncam éighníomhach, leis an ráta éifeachtach cumaisc. Figiúirí reatha amhail {date}.",
-    budgetNote: "Leathnaíonn Buiséad 2027 faoiseamh nuathionscanta go deireadh 2030 agus ardaíonn sé teorainn chomhlachta bhig na réamhcánach ó €200,000 go €350,000.",
+    budgetNote: "Leathnaíonn Buiséad 2027 faoiseamh nuathionscanta go deireadh 2030. Ardaíonn sé freisin teorainn chomhlachta bhig na réamhcánach ó €200,000 go €350,000, do thréimhsí cuntasaíochta a thosaíonn ar 1 Eanáir 2027 nó ina dhiaidh.",
     notes: [
       { title: "Dhá ráta, do roinnt féin", body: "12.5% ar bhrabús trádála gníomhach agus 25% ar ioncam éighníomhach (cíos, ús agus ioncam neamhthrádála eile). Is féidir le díbhinní coigríche teacht faoi cheachtar ráta: deir gach bosca cé acu. Rangaíonn tusa gach figiúr; ní dhéanann an uirlis buille faoi thuairim choíche." },
       { title: "Cáin iomlán agus ráta cumaisc", body: "Feic an cháin chorparáide iomlán dlite agus an ráta éifeachtach cumaisc thar an dá shruth, ionas go mbeidh a fhios ag comhlacht le hioncam measctha cad é a fhíorchostas." },
@@ -157,7 +157,7 @@ export const ctMessages: Translations<CtMessages> = {
     crumb: "ضريبة الشركات في أيرلندا",
     title: "حاسبة ضريبة الشركات في أيرلندا",
     lede: "قدّر إجمالي ضريبة الشركات على الدخل التجاري والدخل السلبي، مع المعدل الفعلي المختلط، والأرقام محدّثة حتى {date}.",
-    budgetNote: "تمدد ميزانية 2027 إعفاء الشركات الناشئة حتى نهاية 2030 وترفع حد الشركات الصغيرة للضريبة المبدئية من 200,000 يورو إلى 350,000 يورو.",
+    budgetNote: "تمدد ميزانية 2027 إعفاء الشركات الناشئة حتى نهاية 2030. كما ترفع حد الشركات الصغيرة للضريبة المبدئية من 200,000 يورو إلى 350,000 يورو، للفترات المحاسبية التي تبدأ في 1 يناير 2027 أو بعده.",
     notes: [
       { title: "معدلان، والتقسيم لك", body: "12.5% على الأرباح التجارية النشطة و25% على الدخل السلبي (الإيجار والفوائد وغيرها من الدخل غير التجاري). قد تخضع الأرباح الموزعة الأجنبية لأي من المعدلين: تلميح كل خانة يحدد ذلك. أنت تصنّف كل رقم؛ الأداة لا تخمّن أبدًا." },
       { title: "إجمالي الضريبة والمعدل المختلط", body: "اطّلع على إجمالي ضريبة الشركات المستحقة والمعدل الفعلي المختلط عبر المصدرين، لتعرف الشركة ذات الدخل المختلط تكلفتها الإجمالية الحقيقية." },
@@ -192,7 +192,7 @@ export const ctMessages: Translations<CtMessages> = {
     crumb: "আইরিশ করপোরেট কর",
     title: "আয়ারল্যান্ড করপোরেট কর ক্যালকুলেটর",
     lede: "ব্যবসায়িক আয় ও নিষ্ক্রিয় আয়ের ওপর মোট করপোরেট কর হিসাব করুন, সমন্বিত গড় করহারসহ। {date} তারিখ অনুযায়ী পরিসংখ্যান প্রযোজ্য।",
-    budgetNote: "বাজেট 2027 স্টার্টআপ কর ছাড় 2030 সালের শেষ পর্যন্ত বর্ধিত করেছে এবং ছোট কোম্পানির অগ্রিম করের সীমা €200,000 থেকে বাড়িয়ে €350,000 করেছে।",
+    budgetNote: "বাজেট 2027 স্টার্টআপ কর ছাড় 2030 সালের শেষ পর্যন্ত বর্ধিত করেছে। এছাড়া 1 জানুয়ারি 2027 বা তার পরে শুরু হওয়া হিসাবকালের জন্য অগ্রিম করে ছোট কোম্পানির সীমা €200,000 থেকে বাড়িয়ে €350,000 করেছে।",
     notes: [
       { title: "দুটি করহার, আপনার ভাগ", body: "সক্রিয় ব্যবসায়িক পরিচালন মুনাফায় 12.5% এবং নিষ্ক্রিয় আয়ে (ভাড়া, সুদ ও অন্যান্য অ-ব্যবসায়িক আয়) 25%। বিদেশি লভ্যাংশে দুই হারের যেকোনোটি প্রযোজ্য হতে পারে: কোনটি, তা প্রতিটি ঘরের নির্দেশনায় বলা আছে। আপনি নিজেই প্রতিটি সংখ্যা শ্রেণিভুক্ত করবেন; ক্যালকুলেটর নিজে থেকে কোনো অনুমান করে না।" },
       { title: "মোট কর ও সমন্বিত গড় করহার", body: "উভয় আয়ের উৎসের বিপরীতে মোট প্রদেয় করপোরেট কর এবং সমন্বিত গড় করহার দেখুন, যাতে মিশ্র আয়ের একটি কোম্পানি তার প্রকৃত সামগ্রিক করের পরিমাণ জানতে পারে।" },
@@ -227,7 +227,7 @@ export const ctMessages: Translations<CtMessages> = {
     crumb: "आयरलैंड कॉर्पोरेशन टैक्स",
     title: "आयरलैंड कॉर्पोरेशन टैक्स कैलकुलेटर",
     lede: "व्यापारिक आय और निष्क्रिय आय पर कुल कॉर्पोरेशन टैक्स और मिश्रित प्रभावी दर का अनुमान लगाएँ, आँकड़े {date} तक के हैं।",
-    budgetNote: "बजट 2027 स्टार्ट-अप राहत को 2030 के अंत तक बढ़ाता है और प्रिलिमिनरी टैक्स के लिए छोटी कंपनी की सीमा €200,000 से बढ़ाकर €350,000 करता है।",
+    budgetNote: "बजट 2027 स्टार्ट-अप राहत को 2030 के अंत तक बढ़ाता है। साथ ही, यह 1 जनवरी 2027 या उसके बाद शुरू होने वाली लेखा अवधियों के लिए प्रिलिमिनरी टैक्स में छोटी कंपनी की सीमा €200,000 से बढ़ाकर €350,000 करता है।",
     notes: [
       { title: "दो दरें, बँटवारा आपका", body: "सक्रिय व्यापारिक लाभ पर 12.5% और निष्क्रिय आय (किराया, ब्याज और अन्य गैर-व्यापारिक आय) पर 25%। विदेशी लाभांश पर दोनों में से कोई भी दर लग सकती है: हर खाने का संकेत बताता है कि कौन सी। हर आँकड़ा किस हिस्से में जाएगा, यह आप तय करते हैं; टूल कभी अंदाज़ा नहीं लगाता।" },
       { title: "कुल टैक्स और मिश्रित दर", body: "दोनों तरह की आय पर कुल देय कॉर्पोरेशन टैक्स और मिश्रित प्रभावी दर देखें, ताकि मिली-जुली आय वाली कंपनी अपनी असली कुल लागत जाने।" },

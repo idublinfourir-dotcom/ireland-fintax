@@ -94,17 +94,18 @@ export function AccountProjection() {
 
         <div className="mt-6 overflow-x-auto border border-line">
           <table className="w-full border-collapse text-xs sm:min-w-[40rem] sm:text-sm">
+            <caption className="sr-only">{t.tableCaption}</caption>
             <thead>
               <tr className="text-start text-muted">
                 {COLUMNS.map((c) => (
-                  <th key={c} className={`border-b border-line p-2 font-semibold sm:p-2.5 ${WIDE_ONLY.has(c) ? "hidden sm:table-cell" : ""}`}>{t.cols[c]}</th>
+                  <th key={c} scope="col" className={`border-b border-line p-2 font-semibold sm:p-2.5 ${WIDE_ONLY.has(c) ? "hidden sm:table-cell" : ""}`}>{t.cols[c]}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="tabular-nums">
               {r.rows.map((row) => (
                 <tr key={row.year}>
-                  <td className={cell}>{row.year}</td>
+                  <th scope="row" className={`${cell} text-start font-normal`}>{row.year}</th>
                   <td className={`${cell} hidden sm:table-cell`}>{row.days}</td>
                   <td className={cell}>{f.eur0(row.paidIn)}</td>
                   <td className={`${cell} hidden sm:table-cell`}>{f.eur0(row.growth)}</td>

@@ -9,7 +9,7 @@
    server page reads them from MongoDB (editable at /admin/cgt-rates) and falls
    back to the code defaults. All maths live in ../lib/ireland-cgt. */
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
   computeCgt,
   standardRateFor,
@@ -111,7 +111,7 @@ function Row({
 
 function ResultCard({ r, other }: { r: CgtResult; other?: { rate: number; before: boolean; total: number } }) {
   const t = useT(cgtMessages);
-  const { money, rate } = useFormat();
+  const { money, limit, rate } = useFormat();
   const computed = (s: string) => t.computed[s] ?? s;
   const view = r.isLoss
     ? { tag: { text: t.verdict.loss.tag, cls: "bg-navy-900 text-white" }, hero: r.disposalLoss, sub: t.verdict.loss.sub }
@@ -121,6 +121,10 @@ function ResultCard({ r, other }: { r: CgtResult; other?: { rate: number; before
 
   return (
     <div className="border border-line bg-surface">
+      {/* The figure updates as you type: announce it alone, not the panel. */}
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {view.hero > 0 ? `${view.tag.text}: ${money(view.hero)}` : view.tag.text}
+      </p>
       <div className="border-b border-line px-5 py-5 sm:px-6">
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
@@ -169,7 +173,7 @@ function ResultCard({ r, other }: { r: CgtResult; other?: { rate: number; before
         )}
         {r.lossesApplied > 0 && <Row label={t.lessLosses} value={`− ${money(r.lossesApplied)}`} />}
         {r.exemptionApplied > 0 && (
-          <Row label={t.lessExemption} value={`− ${money(r.exemptionApplied)}`} />
+          <Row label={t.lessExemption} value={`− ${limit(r.exemptionApplied)}`} />
         )}
         <Row label={t.taxable} value={money(r.taxableGain)} strong />
         {r.bands.map((b) => (
@@ -201,8 +205,9 @@ export function IrelandCgtCalculator({
   multipliers: CgtMultiplier[];
 }) {
   const t = useT(cgtMessages);
-  const { money, rate } = useFormat();
+  const { money, limit, rate } = useFormat();
   const mult = useMultiplier();
+  const saleHintId = useId();
   const [proceeds, setProceeds] = useState(0);
   const [disposalCosts, setDisposalCosts] = useState(0);
   const [acquisitionCost, setAcquisitionCost] = useState(0);
@@ -355,7 +360,7 @@ export function IrelandCgtCalculator({
 
         <div>
           <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,8rem)] sm:items-end">
-            <SelectField label={t.saleMonth} value={saleMonth} onChange={setSaleMonth}>
+            <SelectField label={t.saleMonth} value={saleMonth} onChange={setSaleMonth} describedBy={saleHintId}>
               <option value="">{t.selectMonth}</option>
               {t.months.map((m, i) => (
                 <option key={m} value={String(i + 1)}>
@@ -363,7 +368,7 @@ export function IrelandCgtCalculator({
                 </option>
               ))}
             </SelectField>
-            <SelectField label={t.saleYear} value={saleYear} onChange={setSaleYear}>
+            <SelectField label={t.saleYear} value={saleYear} onChange={setSaleYear} describedBy={saleHintId}>
               {CGT_SALE_YEARS.map((y) => (
                 <option key={y} value={String(y)}>
                   {y}
@@ -371,7 +376,7 @@ export function IrelandCgtCalculator({
               ))}
             </SelectField>
           </div>
-          <p className="mt-1 text-xs leading-5 text-muted">{t.saleMonthHint}</p>
+          <p id={saleHintId} className="mt-1 text-xs leading-5 text-muted">{t.saleMonthHint}</p>
           <p className="mt-2 text-xs leading-5 text-ink">{t.devLand}</p>
         </div>
 
@@ -433,7 +438,7 @@ export function IrelandCgtCalculator({
                   onChange={setEntrepreneurUsed}
                   hint={t.entrepreneurUsedHint
                     .replace("{relief}", rate(config.entrepreneurRatePercent))
-                    .replace("{cap}", money(config.entrepreneurLifetimeCapEur))
+                    .replace("{cap}", limit(config.entrepreneurLifetimeCapEur))
                     .replace("{standard}", rate(standardRate))}
                 />
               )}

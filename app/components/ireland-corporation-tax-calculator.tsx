@@ -106,6 +106,10 @@ export function IrelandCorporationTaxCalculator({ config }: { config: CtConfig }
       {/* results */}
       <div className="flex flex-col">
         <div className="border border-line bg-surface">
+          {/* The figure updates as you type: announce it alone, not the panel. */}
+          <p className="sr-only" aria-live="polite" aria-atomic="true">
+            {t.heading}: {money(result.totalTax)}
+          </p>
           {/* hero: total tax + blended rate + split bar */}
           <div className="border-b border-line px-5 py-5 sm:px-6">
             <div className="flex items-baseline justify-between gap-4">

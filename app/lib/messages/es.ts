@@ -53,13 +53,8 @@ export const es: Messages = {
     resources: "Recursos",
     company: "Empresa",
     links: {
-      mortgage: "Hipoteca y préstamo",
-      stampDuty: "Impuesto de timbre",
-      investment: "Inversión y transmisión ficticia",
-      budget: "Centro del {budget}",
       calendar: "Calendario fiscal",
       about: "Quiénes somos",
-      news: "Noticias y novedades",
       contact: "Contacto",
       method: "Método y estándares",
       report: "Informar de un error",

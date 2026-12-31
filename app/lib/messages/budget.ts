@@ -19,6 +19,7 @@ const en = {
   crumb: "Budget",
   title: "Budget 2027",
   lede: "Announced on 6 October 2026. Pick what applies to you and see only the changes that touch your money, worked out from the official figures.",
+  shortAnswer: "From {start} the {standard} income tax band for a single person rises to {band}, the personal and employee tax credits rise to {credit} each, and the Rent Tax Credit rises to {rent} a person. The standard CGT rate fell to {cgt} on {cut}. These changes are in the Finance (No. 2) Act 2026, signed on {signed}.",
   keyDates: [
     { date: "7 October 2026", what: "Capital gains tax, gift and inheritance tax, Help to Buy, cigarettes" },
     { date: "1 January 2027", what: "Tax bands and credits, USC, welfare rates, exit tax" },
@@ -72,6 +73,7 @@ const en = {
       summary: "Rises 79c to €14.94 an hour.",
       starts: "1 January 2027",
       body: "{from} to {to} an hour: {rise} more gross pay at {hours} hours a week, shown after tax and before any auto-enrolment pension.",
+      payBlank: "You left your pay blank, so this assumes {pay} a year: {hours} hours a week at {from} an hour.",
     },
     "rent-credit": {
       title: "Rent Tax Credit",
@@ -341,7 +343,7 @@ const en = {
     workItOut: "Work it out",
     eachYear: "Each year",
     oneOff: "Single payments",
-    nothing: "Nothing you picked is changed by Budget 2027. Go back and add more, or read the full list further down this page.",
+    nothing: "These answers alone give nothing to show. Some changes only appear once you add your pay, your rent or a payment you get. Children, for example, count here if you also get a weekly welfare payment. Go back and add more, or read the full list further down this page.",
     moneyTitle: "Your money, {after} against {before}",
     moneyNote: "Worked out from the published rules and your figures. Open a line to see why.",
     hideBreakdown: "Hide the full income tax calculator",
@@ -377,6 +379,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
     crumb: "Presupuesto",
     title: "Presupuesto 2027",
     lede: "Anunciado el 6 de octubre de 2026. Elige lo que se aplica a tu caso y ve solo los cambios que tocan tu dinero, calculados con las cifras oficiales.",
+    shortAnswer: "Desde el {start}, el tramo del {standard} del impuesto sobre la renta para una persona sola sube a {band}, los créditos fiscales personal y de empleado suben a {credit} cada uno y el crédito fiscal por alquiler sube a {rent} por persona. El tipo general del CGT bajó al {cgt} el {cut}. Estos cambios están en la Ley de Finanzas (n.º 2) de 2026, firmada el {signed}.",
     keyDates: [
       { date: "7 de octubre de 2026", what: "Impuesto sobre ganancias de capital, impuesto sobre donaciones y herencias, Help to Buy, cigarrillos" },
       { date: "1 de enero de 2027", what: "Tramos y créditos fiscales, USC, prestaciones sociales, impuesto de salida" },
@@ -428,6 +431,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         summary: "Sube 79 céntimos hasta 14,94 € la hora.",
         starts: "1 de enero de 2027",
         body: "De {from} a {to} la hora: {rise} más de sueldo bruto con {hours} horas a la semana, mostrado después de impuestos y antes de la pensión de inscripción automática, si te corresponde.",
+        payBlank: "Dejaste el sueldo en blanco, así que esto supone {pay} al año: {hours} horas a la semana a {from} la hora.",
       },
       "rent-credit": {
         title: "Crédito fiscal por alquiler",
@@ -696,7 +700,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       workItOut: "Calcúlalo",
       eachYear: "Cada año",
       oneOff: "Pagos únicos",
-      nothing: "El Presupuesto 2027 no cambia nada de lo que has elegido. Vuelve atrás y añade más, o lee la lista completa más abajo en esta página.",
+      nothing: "Con estas respuestas solas no hay nada que mostrar. Algunos cambios solo aparecen cuando añades tu sueldo, tu alquiler o una prestación que recibes. Los hijos, por ejemplo, cuentan aquí si además recibes una prestación social semanal. Vuelve atrás y añade más, o lee la lista completa más abajo en esta página.",
       moneyTitle: "Tu dinero, {after} frente a {before}",
       moneyNote: "Calculado con las normas publicadas y tus cifras. Abre una línea para ver el porqué.",
       hideBreakdown: "Ocultar la calculadora completa del impuesto sobre la renta",
@@ -727,6 +731,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
     crumb: "Orçamento",
     title: "Orçamento 2027",
     lede: "Anunciado em 6 de outubro de 2026. Escolha o que se aplica a você e veja só as mudanças que mexem no seu dinheiro, calculadas com os números oficiais.",
+    shortAnswer: "A partir de {start}, a faixa de {standard} do imposto de renda para uma pessoa sozinha sobe para {band}, os créditos fiscais pessoal e de empregado sobem para {credit} cada, e o crédito fiscal de aluguel sobe para {rent} por pessoa. A alíquota padrão do CGT caiu para {cgt} em {cut}. Essas mudanças estão na Lei de Finanças (n.º 2) de 2026, assinada em {signed}.",
     keyDates: [
       { date: "7 de outubro de 2026", what: "Imposto sobre ganho de capital, imposto sobre doações e heranças, Help to Buy, cigarros" },
       { date: "1º de janeiro de 2027", what: "Faixas e créditos fiscais, USC, benefícios sociais, imposto de saída" },
@@ -778,6 +783,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         summary: "Sobe 79 centavos, para € 14,94 por hora.",
         starts: "1º de janeiro de 2027",
         body: "De {from} para {to} por hora: {rise} a mais de salário bruto com {hours} horas por semana, mostrado depois dos impostos e antes da pensão de adesão automática, se houver.",
+        payBlank: "Você deixou o salário em branco, então isto supõe {pay} por ano: {hours} horas por semana a {from} por hora.",
       },
       "rent-credit": {
         title: "Crédito fiscal de aluguel",
@@ -1046,7 +1052,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       workItOut: "Calcule",
       eachYear: "Por ano",
       oneOff: "Pagamentos únicos",
-      nothing: "Nada do que você escolheu muda com o Orçamento 2027. Volte e acrescente mais, ou leia a lista completa mais abaixo nesta página.",
+      nothing: "Só com estas respostas não há nada a mostrar. Algumas mudanças só aparecem quando você informa seu salário, seu aluguel ou um benefício que recebe. Filhos, por exemplo, contam aqui se você também recebe um benefício social semanal. Volte e acrescente mais, ou leia a lista completa mais abaixo nesta página.",
       moneyTitle: "Seu dinheiro, {after} x {before}",
       moneyNote: "Calculado com as regras publicadas e os seus números. Abra uma linha para ver o motivo.",
       hideBreakdown: "Ocultar a calculadora completa do imposto de renda",
@@ -1072,14 +1078,15 @@ export const budgetMessages: Translations<BudgetMessages> = {
     meta: {
       title: "Buiséad 2027: cad a athraíonn duitse",
       description:
-        "Roghnaigh an méid a bhaineann leat agus ná feic ach na hathruithe i mBuiséad 2027 a théann i bhfeidhm ort: cáin ioncaim, MSU, creidmheas cíosa, Cabhair le Ceannach, leas sóisialach, CGC, CFC, cáin imeachta, breosla agus tuilleadh, ó na figiúirí oifigiúla. Poblacht na hÉireann.",
+        "Roghnaigh an méid a bhaineann leat agus ná feic ach na hathruithe i mBuiséad 2027 a théann i bhfeidhm ort: cáin ioncaim, MSU, creidmheas cíosa, Cabhair le Ceannach, leas sóisialach, CGC, CFC, cáin scoir, breosla agus tuilleadh, ó na figiúirí oifigiúla. Poblacht na hÉireann.",
     },
     crumb: "Buiséad",
     title: "Buiséad 2027",
     lede: "Fógraíodh é ar 6 Deireadh Fómhair 2026. Roghnaigh an méid a bhaineann leat agus ná feic ach na hathruithe a bhaineann le d’airgead, oibrithe amach ó na figiúirí oifigiúla.",
+    shortAnswer: "Ón {start} ardaíonn banda {standard} na cánach ioncaim do dhuine singil go {band}, ardaíonn an creidmheas cánach pearsanta agus an creidmheas cánach fostaí go {credit} an ceann, agus ardaíonn an Creidmheas Cánach Cíosa go {rent} an duine. Thit ráta caighdeánach CGC go {cgt} ar {cut}. Tá na hathruithe seo san Acht Airgeadais (Uimh. 2) 2026, a síníodh ar {signed}.",
     keyDates: [
       { date: "7 Deireadh Fómhair 2026", what: "Cáin ghnóchan caipitiúil, cáin bhronntanais agus oidhreachta, Cabhair le Ceannach, toitíní" },
-      { date: "1 Eanáir 2027", what: "Bandaí agus creidmheasanna cánach, MSU, rátaí leasa shóisialaigh, cáin imeachta" },
+      { date: "1 Eanáir 2027", what: "Bandaí agus creidmheasanna cánach, MSU, rátaí leasa shóisialaigh, cáin scoir" },
       { date: "1 Iúil 2027", what: "Beartaithe: osclóidh an Cuntas Infheistíochta nua, nuair a dhéanfaidh an tAire Airgeadais ordú" },
     ],
     everything: "Gach rud i mBuiséad 2027",
@@ -1128,6 +1135,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         summary: "Ardaíonn sé 79c go €14.94 san uair.",
         starts: "1 Eanáir 2027",
         body: "{from} go {to} san uair: {rise} níos mó pá comhláin ag {hours} uair an chloig sa tseachtain, taispeánta tar éis cánach agus roimh aon phinsean uathrollaithe.",
+        payBlank: "D’fhág tú do phá bán, mar sin glactar anseo le {pay} sa bhliain: {hours} uair an chloig sa tseachtain ar {from} san uair.",
       },
       "rent-credit": {
         title: "Creidmheas Cánach Cíosa",
@@ -1263,7 +1271,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         body: "Ardaíonn tairseacha saor ó cháin: Grúpa A (ó thuismitheoir) €420,000, Grúpa B (gaolta gaire eile) €44,000, Grúpa C €22,000. Níl an ráta 33% athraithe.",
       },
       "exit-tax": {
-        title: "Cáin imeachta ar chistí, ETFanna agus polasaithe saoil",
+        title: "Cáin scoir ar chistí, ETFanna agus polasaithe saoil",
         summary: "Titeann sí ó 38% go 35% ó 1 Eanáir 2027.",
         starts: "1 Eanáir 2027",
         body: "Titeann sí ó 38% go 35%. Tá an diúscairt mheasta ocht mbliana i bhfeidhm fós.",
@@ -1396,7 +1404,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       workItOut: "Oibrigh amach é",
       eachYear: "Gach bliain",
       oneOff: "Íocaíochtaí in aon suim amháin",
-      nothing: "Níl aon rud a roghnaigh tú athraithe ag Buiséad 2027. Téigh siar agus cuir tuilleadh leis, nó léigh an liosta iomlán níos faide síos an leathanach seo.",
+      nothing: "Níl aon rud le taispeáint ó na freagraí seo amháin. Ní thagann roinnt athruithe chun cinn go dtí go gcuireann tú isteach do phá, do chíos nó íocaíocht a fhaigheann tú. Áirítear leanaí anseo, mar shampla, má fhaigheann tú íocaíocht leasa shóisialaigh sheachtainiúil freisin. Téigh siar agus cuir tuilleadh leis, nó léigh an liosta iomlán níos faide síos an leathanach seo.",
       moneyTitle: "D’airgead, {after} i gcomparáid le {before}",
       moneyNote: "Oibrithe amach ó na rialacha foilsithe agus d’fhigiúirí. Oscail líne chun an fáth a fheiceáil.",
       hideBreakdown: "Folaigh áireamhán iomlán na cánach ioncaim",
@@ -1427,6 +1435,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
     crumb: "الميزانية",
     title: "ميزانية 2027",
     lede: "أُعلنت في 6 أكتوبر 2026. اختر ما ينطبق عليك وشاهد التغييرات التي تمس أموالك فقط، محسوبة من الأرقام الرسمية.",
+    shortAnswer: "اعتبارًا من {start} ترتفع شريحة ضريبة الدخل بنسبة {standard} للشخص الأعزب إلى {band}، ويرتفع كل من الائتمان الشخصي وائتمان الموظف إلى {credit}، ويرتفع ائتمان ضريبة الإيجار إلى {rent} للشخص. وانخفض المعدل العادي لضريبة الأرباح الرأسمالية (CGT) إلى {cgt} في {cut}. هذه التغييرات واردة في قانون المالية (رقم 2) لعام 2026، الموقّع في {signed}.",
     keyDates: [
       { date: "7 أكتوبر 2026", what: "ضريبة الأرباح الرأسمالية، ضريبة الهبات والمواريث، Help to Buy، السجائر" },
       { date: "1 يناير 2027", what: "الشرائح والائتمانات الضريبية، USC، معدلات الإعانات الاجتماعية، ضريبة الخروج" },
@@ -1480,6 +1489,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         summary: "يرتفع 79 سنتًا إلى 14.94 يورو للساعة.",
         starts: "1 يناير 2027",
         body: "من {from} إلى {to} للساعة: أجر إجمالي أعلى بمقدار {rise} عند {hours} ساعة أسبوعيًا، معروض بعد الضريبة وقبل أي معاش للتسجيل التلقائي.",
+        payBlank: "تركت خانة الأجر فارغة، لذلك يفترض هذا الحساب {pay} سنويًا: {hours} ساعة أسبوعيًا بأجر {from} للساعة.",
       },
       "rent-credit": {
         title: "ائتمان ضريبة الإيجار",
@@ -1749,7 +1759,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       workItOut: "احسبها",
       eachYear: "كل سنة",
       oneOff: "دفعات منفردة",
-      nothing: "لا شيء مما اخترته تغيّره ميزانية 2027. ارجع وأضف المزيد، أو اقرأ القائمة الكاملة أسفل هذه الصفحة.",
+      nothing: "لا يوجد ما نعرضه من هذه الإجابات وحدها. بعض التغييرات لا تظهر إلا بعد إدخال أجرك أو إيجارك أو إعانة تتلقاها. الأطفال مثلًا يُحتسبون هنا إذا كنت تتلقى أيضًا إعانة اجتماعية أسبوعية. ارجع وأضف المزيد، أو اقرأ القائمة الكاملة أسفل هذه الصفحة.",
       moneyTitle: "أموالك، {after} مقارنة بـ{before}",
       moneyNote: "محسوبة من القواعد المنشورة وأرقامك. افتح أي سطر لترى السبب.",
       hideBreakdown: "إخفاء حاسبة ضريبة الدخل الكاملة",
@@ -1780,6 +1790,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
     crumb: "বাজেট",
     title: "বাজেট 2027",
     lede: "6 অক্টোবর 2026-এ ঘোষিত। আপনার ক্ষেত্রে যা প্রযোজ্য তা বেছে নিন এবং অফিশিয়াল পরিসংখ্যানের ভিত্তিতে কেবলমাত্র আপনার অর্থের সাথে সম্পর্কিত পরিবর্তনগুলো দেখুন।",
+    shortAnswer: "{start} থেকে একক ব্যক্তির {standard} আয়করের ধাপ বেড়ে {band} হচ্ছে, ব্যক্তিগত ও চাকরিজীবী কর ক্রেডিট বেড়ে প্রতিটি {credit} হচ্ছে, আর Rent Tax Credit বেড়ে ব্যক্তি প্রতি {rent} হচ্ছে। CGT-এর সাধারণ হার {cut} তারিখে কমে {cgt} হয়েছে। এই পরিবর্তনগুলো Finance (No. 2) Act 2026-এ আছে, যা {signed} তারিখে স্বাক্ষরিত।",
     keyDates: [
       { date: "7 অক্টোবর 2026", what: "মূলধনি লাভ কর, উপহার ও উত্তরাধিকার কর, Help to Buy, সিগারেট" },
       { date: "1 জানুয়ারি 2027", what: "করের ধাপ ও ক্রেডিট, USC, সমাজকল্যাণ ভাতার হার, এক্সিট ট্যাক্স" },
@@ -1833,6 +1844,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         summary: "ঘণ্টায় 79c বৃদ্ধি পেয়ে €14.94 হয়েছে।",
         starts: "1 জানুয়ারি 2027",
         body: "ঘণ্টায় {from} থেকে {to}: সপ্তাহে {hours} ঘণ্টা কাজে {rise} বেশি মোট বেতন, কর কাটার পর এবং স্বয়ংক্রিয় পেনশন অন্তর্ভুক্তি কাটার আগে প্রদর্শিত।",
+        payBlank: "আপনি বেতনের ঘর খালি রেখেছেন, তাই এখানে বছরে {pay} ধরা হয়েছে: ঘণ্টায় {from} হারে সপ্তাহে {hours} ঘণ্টা।",
       },
       "rent-credit": {
         title: "Rent Tax Credit",
@@ -2102,7 +2114,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       workItOut: "হিসাব করুন",
       eachYear: "প্রতি বছর",
       oneOff: "একবারে দেওয়া অর্থ",
-      nothing: "আপনার নির্বাচিত কোনো বিষয়ের ওপর বাজেট 2027-এ পরিবর্তন আসেনি। পেছনে গিয়ে আরও বিষয় নির্বাচন করুন, অথবা এই পাতার নিচে সম্পূর্ণ তালিকাটি পড়ুন।",
+      nothing: "শুধু এই উত্তরগুলো থেকে দেখানোর মতো কিছু পাওয়া যায়নি। কিছু পরিবর্তন কেবল তখনই দেখা যায়, যখন আপনি আপনার বেতন, ভাড়া বা আপনি পান এমন কোনো ভাতা যোগ করেন। যেমন, সন্তানের বিষয়টি এখানে ধরা হয় যদি আপনি সাপ্তাহিক সমাজকল্যাণ ভাতাও পান। পেছনে গিয়ে আরও বিষয় যোগ করুন, অথবা এই পাতার নিচে সম্পূর্ণ তালিকাটি পড়ুন।",
       moneyTitle: "আপনার অর্থ, {before}-এর বিপরীতে {after}",
       moneyNote: "প্রকাশিত নিয়ম ও আপনার তথ্যের ভিত্তিতে হিসাব করা হয়েছে। কারণ দেখতে যেকোনো লাইন খুলুন।",
       hideBreakdown: "সম্পূর্ণ আয়কর ক্যালকুলেটর লুকান",
@@ -2133,6 +2145,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
     crumb: "बजट",
     title: "बजट 2027",
     lede: "6 अक्टूबर 2026 को घोषित। जो आप पर लागू हो वह चुनें और केवल वे बदलाव देखें जो आपके पैसे पर असर डालते हैं, आधिकारिक आँकड़ों से निकाले गए।",
+    shortAnswer: "{start} से अकेले व्यक्ति के लिए आयकर का {standard} बैंड बढ़कर {band} हो जाता है, निजी और कर्मचारी टैक्स क्रेडिट बढ़कर {credit} प्रत्येक हो जाते हैं, और Rent Tax Credit बढ़कर प्रति व्यक्ति {rent} हो जाता है। CGT की मानक दर {cut} को घटकर {cgt} हो गई। ये बदलाव Finance (No. 2) Act 2026 में हैं, जिस पर {signed} को हस्ताक्षर हुए।",
     keyDates: [
       { date: "7 अक्टूबर 2026", what: "पूंजीगत लाभ कर, उपहार और विरासत कर, Help to Buy, सिगरेट" },
       { date: "1 जनवरी 2027", what: "टैक्स बैंड और क्रेडिट, USC, कल्याण दरें, एग्ज़िट टैक्स" },
@@ -2186,6 +2199,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         summary: "79 सेंट बढ़कर €14.94 प्रति घंटा।",
         starts: "1 जनवरी 2027",
         body: "{from} से {to} प्रति घंटा: हफ़्ते में {hours} घंटे पर {rise} ज़्यादा सकल वेतन, टैक्स के बाद और किसी भी ऑटो-एनरोलमेंट पेंशन से पहले दिखाया गया।",
+        payBlank: "आपने वेतन ख़ाली छोड़ा, इसलिए यहाँ सालाना {pay} माना गया है: हफ़्ते में {hours} घंटे, {from} प्रति घंटा।",
       },
       "rent-credit": {
         title: "Rent Tax Credit",
@@ -2455,7 +2469,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       workItOut: "गणना करें",
       eachYear: "हर साल",
       oneOff: "एक बार में मिलने वाले भुगतान",
-      nothing: "आपने जो चुना उसमें बजट 2027 से कुछ नहीं बदलता। वापस जाकर और जोड़ें, या इस पेज पर नीचे पूरी सूची पढ़ें।",
+      nothing: "सिर्फ़ इन जवाबों से दिखाने को कुछ नहीं है। कुछ बदलाव तभी दिखते हैं जब आप अपना वेतन, किराया या मिलने वाला कोई भुगतान जोड़ते हैं। जैसे, बच्चे यहाँ तब गिने जाते हैं जब आपको साप्ताहिक कल्याण भुगतान भी मिलता हो। वापस जाकर और जोड़ें, या इस पेज पर नीचे पूरी सूची पढ़ें।",
       moneyTitle: "आपका पैसा, {before} की तुलना में {after}",
       moneyNote: "प्रकाशित नियमों और आपके आँकड़ों से निकाला गया। कारण देखने के लिए कोई पंक्ति खोलें।",
       hideBreakdown: "पूरा आयकर कैलकुलेटर छिपाएँ",

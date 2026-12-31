@@ -49,6 +49,7 @@ test("every FAQ has q, a, href and at least one keyword", () => {
 /* Each language carries its own FAQ copy and keywords (messages/contact.ts),
    paired by index with the hrefs above, as the contact form pairs them. */
 const { contactMessages } = await import("./messages/contact.ts");
+const { VAT_CONFIG_DEFAULT } = await import("./ireland-vat.ts");
 const { LOCALES } = await import("./i18n.ts");
 const localFaqs = (locale: (typeof LOCALES)[number]): typeof CONTACT_FAQS =>
   contactMessages[locale].faqs.map((f, i) => ({ ...f, href: CONTACT_FAQS[i].href }));
@@ -63,6 +64,19 @@ test("in every language, each FAQ's own keywords surface that FAQ", () => {
       }
     }
   }
+});
+
+test("the English shown on the page is the one in this module", () => {
+  assert.deepEqual(localFaqs("en"), CONTACT_FAQS);
+});
+
+test("in every language, the VAT answer gives the limits the VAT tool uses", () => {
+  const { goods, services } = VAT_CONFIG_DEFAULT.thresholds;
+  for (const locale of LOCALES) {
+    const digits = contactMessages[locale].faqs[0].a.replace(/(\d)[.,](?=\d{3})/g, "$1");
+    for (const limit of [goods, services]) assert.ok(digits.includes(String(limit)), `${locale}: ${limit}`);
+  }
+  assert.match(contactMessages.en.faqs[0].a, /in a calendar year/);
 });
 
 test("Bangla and Hindi questions surface the right calculator", () => {

@@ -16,7 +16,7 @@
     "@auth/mongodb-adapter": "^3.11.3",
     "@vercel/analytics": "^2.0.1",
     "bcryptjs": "^3.0.3",
-    "mongodb": "^6.21.0",
+    "mongodb": "^6.22.0",
     "motion": "^12.40.0",
     "next": "16.4.6",
     "next-auth": "^5.0.0-beta.32",

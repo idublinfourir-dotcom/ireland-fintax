@@ -4,7 +4,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { validatePostInput, type RawPostInput } from "./post-validation.ts";
-import { imageSize, imageUrl, normaliseImageUrl, parseImageRef } from "./post-types.ts";
+import { imageSize, imageUrl, normaliseImageUrl, parseImageRef, photoSrcSet, shareImage } from "./post-types.ts";
+import { breadcrumbList, jsonLdText } from "./search-data.ts";
 
 const BODY = JSON.stringify([
   { id: "a", type: "heading", level: 2, text: "The headline" },
@@ -149,4 +150,60 @@ test("parseImageRef rounds an upload's size and refuses junk", () => {
   });
   assert.equal(parseImageRef("curated"), null);
   assert.equal(parseImageRef({ kind: "upload", id: "6AC8BEC794B4D24F0671F0A1" }), null);
+});
+
+test("a photo is offered at each width up to the one asked for, an upload at none", () => {
+  const src = "https://images.unsplash.com/photo-1?w=1600&q=70";
+  assert.equal(
+    photoSrcSet(src),
+    [640, 960, 1280, 1600].map((w) => `https://images.unsplash.com/photo-1?w=${w}&q=70 ${w}w`).join(", "),
+  );
+  assert.deepEqual(photoSrcSet(src, 900)?.match(/ \d+w/g), [" 640w", " 900w"]);
+  assert.deepEqual(photoSrcSet(src, 1920)?.match(/ \d+w/g), [" 640w", " 960w", " 1280w", " 1600w"]);
+  // A fixed crop keeps its shape at every width.
+  assert.match(photoSrcSet("https://images.unsplash.com/photo-1?w=1280&h=480") ?? "", /w=640&h=240 640w/);
+  assert.equal(photoSrcSet("/media/0123456789abcdef01234567"), undefined);
+  assert.equal(photoSrcSet("https://images.unsplash.com.evil.example/photo-1"), undefined);
+});
+
+test("the share picture is 1200x630, or an upload's own size", () => {
+  const photo = shareImage({ kind: "unsplash", url: "https://images.unsplash.com/photo-1?fit=max&w=300" });
+  const url = new URL(photo.url);
+  assert.deepEqual(
+    [url.searchParams.get("w"), url.searchParams.get("h"), url.searchParams.get("fit"), photo.width, photo.height],
+    ["1200", "630", "crop", 1200, 630],
+  );
+  assert.deepEqual(shareImage({ kind: "upload", id: "0123456789abcdef01234567", width: 1800, height: 1200 }), {
+    url: "/media/0123456789abcdef01234567",
+    width: 1800,
+    height: 1200,
+  });
+});
+
+const SITE = "https://www.irishfintax.ie";
+
+test("the trail for search engines is absolute, in the page's language, without unlinked steps", () => {
+  const items = [{ label: "Inicio", href: "/" }, { label: "Herramientas" }, { label: "IVA" }];
+  assert.deepEqual(breadcrumbList(items, "es", SITE)?.itemListElement, [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE}/es` },
+    // The page itself: no address of its own, so the search engine takes the page's.
+    { "@type": "ListItem", position: 2, name: "IVA" },
+  ]);
+  // The blog's one indexed address is the English one.
+  assert.deepEqual(
+    breadcrumbList(
+      [{ label: "Inicio", href: "/" }, { label: "Artículos", href: "/blog" }, { label: "Tax", href: "/blog?category=tax" }],
+      "es",
+      SITE,
+    )?.itemListElement.map((e) => e.item),
+    [`${SITE}/es`, `${SITE}/blog`, `${SITE}/blog?category=tax`],
+  );
+  // One step is not a trail.
+  assert.equal(breadcrumbList([{ label: "Home", href: "/" }], "en", SITE), null);
+});
+
+test("structured data cannot close its own script tag", () => {
+  const text = jsonLdText({ name: "</script><script>alert(1)</script>" });
+  assert.ok(!text.includes("<"));
+  assert.equal(JSON.parse(text).name, "</script><script>alert(1)</script>");
 });

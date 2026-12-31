@@ -54,13 +54,8 @@ export const hi: Messages = {
     resources: "संसाधन",
     company: "संस्था",
     links: {
-      mortgage: "मॉर्गेज और उधार",
-      stampDuty: "स्टांप ड्यूटी",
-      investment: "निवेश और डीम्ड डिस्पोज़ल",
-      budget: "{budget} हब",
       calendar: "टैक्स कैलेंडर",
       about: "हमारे बारे में",
-      news: "ख़बरें और अपडेट",
       contact: "संपर्क",
       method: "तरीक़ा और मानक",
       report: "समस्या बताएँ",

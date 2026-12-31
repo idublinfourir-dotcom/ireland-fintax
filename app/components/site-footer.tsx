@@ -9,7 +9,8 @@ import { CALCULATOR_TOOLS } from "./calculator-tabs";
 
 /* Three columns of links as the ui-ux-reviews design has them (28 Oct 2026).
    The calculators column is CALCULATOR_TOOLS with the header menu's names,
-   so a new calculator shows up here on its own. The other labels are
+   so a new calculator shows up here on its own. The other pages the header
+   lists take their name from it too, so a page has one name; the rest are
    t.footer.links. Pricing and Services stay hidden (app/_pricing,
    app/_services): this is a learning site, not a firm. The design's "Our
    partners", "Rates at a glance" and "Disclaimer" links are left out: there
@@ -27,18 +28,18 @@ const columns = {
     news: "/blog",
     contact: "/contact",
     method: "/about#how-we-check",
-    report: "/contact",
+    report: "/contact?topic=site-problem",
   },
 } as const;
 
 export async function SiteFooter() {
   const { locale, t: all } = await getMessages();
   const t = all.footer;
-  const budget = all.header.tools[LATEST_BUDGET.href]?.label ?? LATEST_BUDGET.label;
+  const own: Record<string, string> = { ...t.links, news: all.header.blog, budget: LATEST_BUDGET.label };
   const linksOf = (column: keyof typeof columns) =>
     Object.entries(columns[column]).map(([key, href]) => ({
       href,
-      label: t.links[key as keyof typeof t.links].replace("{budget}", budget),
+      label: all.header.tools[href]?.label ?? own[key],
     }));
   const lists: Record<"suite" | keyof typeof columns, { href: string; label: string }[]> = {
     suite: CALCULATOR_TOOLS.map(({ href, label }) => ({
@@ -86,7 +87,7 @@ export async function SiteFooter() {
               {t.blurb}
             </p>
 
-            <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-primary-300">
+            <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
               {t.getInTouch}
             </h2>
             <a
@@ -97,7 +98,7 @@ export async function SiteFooter() {
             </a>
 
             {/* The same page in each language: see language-menu.tsx. */}
-            <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-primary-300">
+            <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
               {t.language}
             </h2>
             <LanguageList />
@@ -105,7 +106,7 @@ export async function SiteFooter() {
 
           {(Object.keys(lists) as (keyof typeof lists)[]).map((column) => (
             <nav key={column} aria-label={t[column]}>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-300">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-200">
                 {t[column]}
               </h2>
               <ul className="mt-4 flex flex-col gap-2.5 text-sm text-white/70">

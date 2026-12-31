@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "../../../components/locale-link";
 import { Breadcrumbs, Container, PageHero } from "../../../components/ui";
 import { ResourceRequestForm } from "../../../components/resource-request-form";
 import { findRequestableResourceBySlug } from "../../../lib/toolkit-content";
@@ -67,7 +68,11 @@ export default async function RequestResourcePage({
           </div>
 
           <p className="mt-8 text-xs leading-5 text-muted">
-            {t.request.privacy}
+            {t.request.privacy}{" "}
+            {/* A new tab, so that what is typed in the form stays. */}
+            <Link href="/privacy" target="_blank" className="underline underline-offset-2 hover:text-ink">
+              {t.request.privacyLink}
+            </Link>
           </p>
         </div>
       </Container>

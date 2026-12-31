@@ -6,11 +6,12 @@
    automatically: on success we show a confirmation dialog telling the visitor a
    team member will send the file, which is what actually happens. */
 
-import { useActionState, useEffect, useRef } from "react";
-import { useFormStatus } from "react-dom";
+import { useEffect, useRef } from "react";
 import Link from "./locale-link";
 import { submitResourceRequestAction, type RequestState } from "../toolkits/actions";
 import { useT } from "./locale-link";
+import { useFormAction } from "./use-form-action";
+import { validateToolkitRequest, type RequestFields } from "../lib/toolkit-request-validation";
 import { toolkitMessages } from "../lib/messages/toolkits";
 
 const IDLE: RequestState = { status: "idle" };
@@ -47,8 +48,7 @@ function Field({
   );
 }
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
+function SubmitButton({ pending }: { pending: boolean }) {
   const t = useT(toolkitMessages).request;
   return (
     <button
@@ -120,14 +120,25 @@ function ThankYouDialog() {
 }
 
 export function ResourceRequestForm({ slug }: { slug: string }) {
-  const t = useT(toolkitMessages).request;
-  const [state, action] = useActionState(submitResourceRequestAction, IDLE);
+  const { request: t, errors: said } = useT(toolkitMessages);
+  const [state, formProps, isPending] = useFormAction<RequestState>(submitResourceRequestAction, IDLE, {
+    check: (form) => {
+      const failed = Object.entries(validateToolkitRequest(Object.fromEntries(form) as RequestFields).errors);
+      if (failed.length === 0) return null;
+      return {
+        status: "error",
+        message: said.checkFields,
+        errors: Object.fromEntries(failed.map(([key, code]) => [key, said[code]])),
+      };
+    },
+    offline: () => ({ status: "error", message: said.offline }),
+  });
   const errors = state.errors ?? {};
 
   if (state.status === "sent") return <ThankYouDialog />;
 
   return (
-    <form action={action} className="flex flex-col gap-5">
+    <form {...formProps} noValidate className="flex flex-col gap-5">
       <input type="hidden" name="slug" value={slug} />
 
       {state.status === "error" && state.message && (
@@ -216,7 +227,7 @@ export function ResourceRequestForm({ slug }: { slug: string }) {
       </Field>
 
       <div className="flex flex-wrap items-center gap-4 pt-1">
-        <SubmitButton />
+        <SubmitButton pending={isPending} />
         <Link
           href="/toolkits"
           className="text-sm font-semibold text-muted transition-colors duration-200 hover:text-ink"

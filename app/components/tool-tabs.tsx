@@ -60,8 +60,10 @@ export function ToolTabs({
   current: string;
 }) {
   const names = useT(toolNames);
+  // The footer has a "Tax calculators" nav too: the open tool's name tells them apart.
+  const open = names[current]?.label;
   return (
-    <nav aria-label={heading} className="mb-8">
+    <nav aria-label={open ? `${heading}: ${open}` : heading} className="mb-8">
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
         {heading}
       </p>

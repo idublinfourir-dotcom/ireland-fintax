@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
 import { confirmEmailAction, type ConfirmState } from "./actions";
+import { useFormAction } from "../../components/use-form-action";
+import { validatePassword } from "../../lib/account-validation";
 import { PasswordInput } from "../../components/password-input";
 import { useT } from "../../components/locale-link";
 import { accountMessages } from "../../lib/messages/account";
@@ -10,10 +11,17 @@ const initialState: ConfirmState = {};
 
 export function ConfirmForm({ token, next }: { token: string; next?: string }) {
   const t = useT(accountMessages);
-  const [state, formAction, isPending] = useActionState(confirmEmailAction, initialState);
+  const [state, formProps, isPending] = useFormAction(confirmEmailAction, initialState, {
+    check: (form) => {
+      const password = String(form.get("password"));
+      const error = validatePassword(password, password, t.errors);
+      return error ? { error } : null;
+    },
+    offline: () => ({ error: t.errors.offline }),
+  });
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-5">
+    <form {...formProps} noValidate className="flex flex-col gap-5">
       {state.error && (
         <p
           role="alert"

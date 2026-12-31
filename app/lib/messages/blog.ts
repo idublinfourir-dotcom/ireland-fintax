@@ -37,6 +37,7 @@ const en = {
   newer: "Newer posts",
   older: "Older posts",
   pageOf: "Page {page} of {pages}",
+  pageSuffix: "(page {page})",
   latest: "Latest",
   minRead: "{n} min read",
   readPost: "Read the post",
@@ -59,7 +60,7 @@ const en = {
   reviewed:
     "Reviewed by {reviewer}, and a group of Ireland-based finance professionals who want to make financial literacy easier for people in Ireland.",
   keepReading: "Keep reading",
-  moreFromBlog: "More from the blog",
+  moreFromBlog: "More insights",
 };
 
 export type BlogMessages = typeof en;
@@ -69,12 +70,12 @@ export const blogMessages: Translations<BlogMessages> = {
 
   es: {
     meta: {
-      title: "Artículos: impuestos y finanzas personales en Irlanda, explicados",
+      title: "Análisis: impuestos y finanzas personales en Irlanda, explicados",
       description:
         "Guías, explicaciones y noticias sobre impuestos y finanzas personales en Irlanda: impuesto sobre la renta, CGT, IVA, hipotecas, inversión y creación de empresas. Los artículos están en inglés.",
     },
     home: "Inicio",
-    insights: "Artículos",
+    insights: "Análisis",
     lede: "Guías, explicaciones y noticias sobre impuestos y finanzas personales en Irlanda, en palabras sencillas.",
     inEnglish: "Los artículos están escritos en inglés.",
     postInEnglish: "Este artículo está escrito en inglés.",
@@ -98,6 +99,7 @@ export const blogMessages: Translations<BlogMessages> = {
     newer: "Artículos más recientes",
     older: "Artículos anteriores",
     pageOf: "Página {page} de {pages}",
+    pageSuffix: "(página {page})",
     latest: "Lo último",
     minRead: "{n} min de lectura",
     readPost: "Leer el artículo",
@@ -120,17 +122,17 @@ export const blogMessages: Translations<BlogMessages> = {
     reviewed:
       "Revisado por {reviewer} y un grupo de profesionales de las finanzas con sede en Irlanda que quieren hacer más fácil la educación financiera para las personas en Irlanda.",
     keepReading: "Sigue leyendo",
-    moreFromBlog: "Más del blog",
+    moreFromBlog: "Más análisis",
   },
 
   pt: {
     meta: {
-      title: "Artigos: impostos e finanças pessoais na Irlanda, explicados",
+      title: "Análises: impostos e finanças pessoais na Irlanda, explicados",
       description:
         "Guias, explicações e notícias sobre impostos e finanças pessoais na Irlanda: imposto de renda, CGT, IVA, hipotecas, investimentos e abertura de empresa. Os artigos estão em inglês.",
     },
     home: "Início",
-    insights: "Artigos",
+    insights: "Análises",
     lede: "Guias, explicações e notícias sobre impostos e finanças pessoais na Irlanda, em linguagem simples.",
     inEnglish: "Os artigos estão escritos em inglês.",
     postInEnglish: "Este artigo está escrito em inglês.",
@@ -154,6 +156,7 @@ export const blogMessages: Translations<BlogMessages> = {
     newer: "Artigos mais recentes",
     older: "Artigos anteriores",
     pageOf: "Página {page} de {pages}",
+    pageSuffix: "(página {page})",
     latest: "Mais recente",
     minRead: "{n} min de leitura",
     readPost: "Ler o artigo",
@@ -176,7 +179,7 @@ export const blogMessages: Translations<BlogMessages> = {
     reviewed:
       "Revisado por {reviewer} e por um grupo de profissionais de finanças baseados na Irlanda que querem tornar a educação financeira mais fácil para as pessoas na Irlanda.",
     keepReading: "Continue lendo",
-    moreFromBlog: "Mais do blog",
+    moreFromBlog: "Mais análises",
   },
 
   ga: {
@@ -210,6 +213,7 @@ export const blogMessages: Translations<BlogMessages> = {
     newer: "Ailt níos nuaí",
     older: "Ailt níos sine",
     pageOf: "Leathanach {page} de {pages}",
+    pageSuffix: "(leathanach {page})",
     latest: "Is déanaí",
     minRead: "{n} nóim. léitheoireachta",
     readPost: "Léigh an t-alt",
@@ -232,7 +236,7 @@ export const blogMessages: Translations<BlogMessages> = {
     reviewed:
       "Athbhreithnithe ag {reviewer} agus ag grúpa gairmithe airgeadais in Éirinn ar mian leo litearthacht airgeadais a dhéanamh níos éasca do dhaoine in Éirinn.",
     keepReading: "Léigh tuilleadh",
-    moreFromBlog: "Tuilleadh ón mblag",
+    moreFromBlog: "Tuilleadh léargais",
   },
 
   ar: {
@@ -266,6 +270,7 @@ export const blogMessages: Translations<BlogMessages> = {
     newer: "مقالات أحدث",
     older: "مقالات أقدم",
     pageOf: "الصفحة {page} من {pages}",
+    pageSuffix: "(الصفحة {page})",
     latest: "الأحدث",
     minRead: "وقت القراءة: {n} د",
     readPost: "اقرأ المقال",
@@ -288,7 +293,7 @@ export const blogMessages: Translations<BlogMessages> = {
     reviewed:
       "راجعه {reviewer} ومجموعة من المتخصصين الماليين المقيمين في أيرلندا الذين يريدون تسهيل الثقافة المالية للناس في أيرلندا.",
     keepReading: "تابع القراءة",
-    moreFromBlog: "المزيد من المدونة",
+    moreFromBlog: "المزيد من المقالات",
   },
 
   bn: {
@@ -322,6 +327,7 @@ export const blogMessages: Translations<BlogMessages> = {
     newer: "নতুন পোস্ট",
     older: "পুরোনো পোস্ট",
     pageOf: "পৃষ্ঠা {page} / {pages}",
+    pageSuffix: "(পৃষ্ঠা {page})",
     latest: "সর্বশেষ",
     minRead: "{n} মিনিটের পাঠ",
     readPost: "পোস্টটি পড়ুন",
@@ -344,7 +350,7 @@ export const blogMessages: Translations<BlogMessages> = {
     reviewed:
       "{reviewer} এবং আয়ারল্যান্ডভিত্তিক একদল অর্থব্যবস্থা পেশাজীবী দ্বারা পর্যালোচিত, যাঁরা আয়ারল্যান্ডের মানুষের আর্থিক শিক্ষাকে সহজ করতে চান।",
     keepReading: "পড়া চালিয়ে যান",
-    moreFromBlog: "ব্লগ থেকে আরও",
+    moreFromBlog: "আরও ইনসাইটস",
   },
 
   hi: {
@@ -378,6 +384,7 @@ export const blogMessages: Translations<BlogMessages> = {
     newer: "नए लेख",
     older: "पुराने लेख",
     pageOf: "पेज {page} / {pages}",
+    pageSuffix: "(पेज {page})",
     latest: "सबसे नया",
     minRead: "{n} मिनट में पढ़ें",
     readPost: "लेख पढ़ें",
@@ -400,6 +407,6 @@ export const blogMessages: Translations<BlogMessages> = {
     reviewed:
       "समीक्षा {reviewer} और आयरलैंड में रहने वाले वित्त पेशेवरों के एक समूह ने की है, जो आयरलैंड के लोगों के लिए वित्तीय साक्षरता को आसान बनाना चाहते हैं।",
     keepReading: "और पढ़ें",
-    moreFromBlog: "ब्लॉग से और",
+    moreFromBlog: "और लेख",
   },
 };

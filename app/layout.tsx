@@ -57,9 +57,10 @@ const notoDevanagari = Noto_Sans_Devanagari({
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getMessages();
+  const alternates = await languageAlternates();
   return {
     metadataBase: new URL(site.url),
-    alternates: await languageAlternates(),
+    alternates,
     title: {
       default: t.meta.title,
       template: "%s | Irish Fintax",
@@ -67,6 +68,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t.meta.description,
     openGraph: {
       siteName: "Irish Fintax",
+      // Each page's own canonical address (the blog sets its own where it differs).
+      url: alternates.canonical,
       type: "website",
       locale: { en: "en_GB", ga: "ga_IE", es: "es_ES", pt: "pt_BR", ar: "ar_AR", bn: "bn_BD", hi: "hi_IN" }[locale],
     },

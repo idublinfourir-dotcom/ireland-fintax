@@ -54,13 +54,8 @@ export const ga: Messages = {
     resources: "Acmhainní",
     company: "Eagraíocht",
     links: {
-      mortgage: "Morgáiste agus iasachtaí",
-      stampDuty: "Dleacht stampála",
-      investment: "Infheistíocht agus diúscairt mheasta",
-      budget: "Mol {budget}",
       calendar: "Féilire cánach",
       about: "Fúinn",
-      news: "Nuacht agus nuashonruithe",
       contact: "Teagmháil",
       method: "Modheolaíocht agus caighdeáin",
       report: "Tuairiscigh fadhb",

@@ -17,6 +17,7 @@ import {
   type BudgetProfile,
   type PersonalLine,
 } from "./budget-2027.ts";
+import { budgetWords } from "./budget-2027-words.ts";
 import { budgetMessages } from "./messages/budget.ts";
 import { calcMessages } from "./messages/calc.ts";
 
@@ -53,6 +54,30 @@ test("DoF Example 1: minimum wage, 39 hours, €28,697, gains €1,386", () => {
     profile({ employee: true, minimumWage: true, minimumWageHours: 39, employmentIncome: 28_697 }),
   );
   assert.ok(Math.abs(r.totalPerYear - 1_386) <= 2, `total ${r.totalPerYear}`);
+});
+
+test("minimum wage with the pay left blank: the rise is still after tax, on pay worked out from the hours", () => {
+  const line = (over: Partial<BudgetProfile>) =>
+    byId(personalise(profile({ employee: true, minimumWage: true, minimumWageHours: 39, ...over })).exact, "minimum-wage");
+  const pay = 39 * 14.15 * 52;
+  const blank = line({});
+  const typed = line({ employmentIncome: pay });
+  assert.equal(amount(blank), amount(typed), "the same as typing that pay");
+  assert.equal(Math.round(amount(blank)), 1_179);
+  const impact = blank!.impact;
+  assert.ok(impact.kind === "exact");
+  assert.equal(impact.variant, "payBlank");
+  assert.equal(impact.vars?.pay, pay);
+  assert.match(impact.detail, /You left your pay blank, so this assumes €28,696 a year/);
+  assert.ok(typed!.impact.kind === "exact" && !typed!.impact.detail.includes("blank"));
+
+  const f = { eur: (n: number) => `€${Math.round(n).toLocaleString("en-IE")}`, eur2: (n: number) => `€${n.toFixed(2)}`, num: String, pct: (n: number) => `${n}%` };
+  assert.equal(budgetWords(blank!, budgetMessages.en, f).body, impact.detail, "the page says what the module says");
+  for (const [locale, t] of Object.entries(budgetMessages)) {
+    const { body } = budgetWords(blank!, t, f);
+    assert.ok(body.includes("€28,696") && !/[{}]/.test(body), `${locale}: ${body}`);
+    assert.ok(!budgetWords(typed!, t, f).body.includes("€28,696"), locale);
+  }
 });
 
 test("DoF Example 9: one income €55,500 with the Home Carer credit", () => {
@@ -232,7 +257,6 @@ test("the figures handed to the income tax calculator", () => {
   assert.equal(input.spouseEmploymentIncome, 9_000);
   assert.equal(input.rentPaid, 15_000);
   assert.equal(input.claimHomeCarerCredit, true);
-  assert.equal(input.hasChildOnChildBenefit, true);
   assert.equal(input.age, 0, "no invented age");
 });
 

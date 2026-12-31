@@ -9,8 +9,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return (await getT(contactMessages)).meta;
 }
 
-export default async function ContactPage() {
-  const t = await getT(contactMessages);
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ topic?: string | string[] }>;
+}) {
+  const [t, { topic }] = await Promise.all([getT(contactMessages), searchParams]);
+  // The one value a link may set ("Report an issue"); any other is ignored.
+  const siteProblem = topic === "site-problem";
   return (
     <>
       <PageHero
@@ -22,7 +28,7 @@ export default async function ContactPage() {
 
       <Container className="grid items-start gap-14 py-16 sm:py-20 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="rounded-none border border-line bg-surface p-6 sm:p-8">
-          <ContactForm />
+          <ContactForm siteProblem={siteProblem} />
         </div>
 
         <aside className="flex flex-col gap-8 lg:sticky lg:top-28">

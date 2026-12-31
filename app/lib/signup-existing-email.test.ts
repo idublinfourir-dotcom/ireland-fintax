@@ -7,7 +7,6 @@ import {
 } from "./signup-existing-email.ts";
 
 const base = {
-  name: "Cian Murphy",
   loginUrl: "https://www.irishfintax.ie/login",
   resetUrl: "https://www.irishfintax.ie/forgot-password",
   firmName: "Irish Fintax",
@@ -41,19 +40,17 @@ test("someone who did not sign up is told nothing changed", () => {
   }
 });
 
-test("the name is HTML-escaped", () => {
-  const html = existingAccountHtml({ ...base, name: `<script>alert("x")` });
-  assert.doesNotMatch(html, /<script>/);
-  assert.match(html, /&lt;script&gt;/);
-});
-
 test("there is a plain-text alternative and it is not the HTML", () => {
   const text = existingAccountText(base);
   assert.doesNotMatch(text, /<[a-z]/i);
-  assert.match(text, /^Hi Cian,/);
+  assert.match(text, /^Hi there,/);
   assert.match(text, /Irish Fintax$/);
 });
 
-test("the greeting falls back when the account has no usable name", () => {
-  assert.match(existingAccountText({ ...base, name: "  " }), /^Hi there,/);
+test("nothing the account holder typed can reach the mail: it greets nobody by name", () => {
+  // A caller that still passes a name must not bring it back.
+  const input = { ...base, name: "CallNow+353-1-5550100_to_claim_your_refund" };
+  assert.match(existingAccountText(input), /^Hi there,\n/);
+  assert.match(existingAccountHtml(input), />Hi there,</);
+  for (const part of [existingAccountText(input), existingAccountHtml(input)]) assert.doesNotMatch(part, /CallNow/);
 });

@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { resetHtml, resetSubject, resetText } from "./reset-email.ts";
 
 const base = {
-  name: "Cian Murphy",
   code: "04871523",
   firmName: "Irish Fintax",
 };
@@ -69,25 +68,23 @@ test("someone who did not ask is told ignoring it changes nothing", () => {
   }
 });
 
-test("the name and the code are HTML-escaped", () => {
-  const html = resetHtml({
-    ...base,
-    name: `<script>alert("x")`,
-    code: "<b>99</b>",
-  });
-  assert.doesNotMatch(html, /<script>/);
+test("the code is HTML-escaped", () => {
+  const html = resetHtml({ ...base, code: "<b>99</b>" });
   assert.doesNotMatch(html, /<b>99<\/b>/);
-  assert.match(html, /&lt;script&gt;/);
   assert.match(html, /&lt;b&gt;99&lt;\/b&gt;/);
 });
 
 test("there is a plain-text alternative and it is not the HTML", () => {
   const text = resetText(base);
   assert.doesNotMatch(text, /<[a-z]/i);
-  assert.match(text, /^Hi Cian,/);
+  assert.match(text, /^Hi there,/);
   assert.match(text, /Irish Fintax$/);
 });
 
-test("the greeting falls back when the account has no usable name", () => {
-  assert.match(resetText({ ...base, name: "   " }), /^Hi there,/);
+test("nothing the account holder typed can reach the mail: it greets nobody by name", () => {
+  // A caller that still passes a name must not bring it back.
+  const input = { ...base, name: "CallNow+353-1-5550100_to_claim_your_refund" };
+  assert.match(resetText(input), /^Hi there,\n/);
+  assert.match(resetHtml(input), />Hi there,</);
+  for (const part of [resetText(input), resetHtml(input)]) assert.doesNotMatch(part, /CallNow/);
 });

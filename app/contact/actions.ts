@@ -123,7 +123,7 @@ export async function submitEnquiry(
     });
   } catch (err) {
     console.error("[enquiry] failed to save:", err);
-    return { status: "error", values };
+    return { status: "error", formError: t.offline, values };
   }
 
   // Acknowledge AFTER the response is returned, so the form submission is

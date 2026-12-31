@@ -2,7 +2,7 @@ import Link from "./locale-link";
 import type { ReactNode } from "react";
 import { parseLines, type Inline } from "../lib/inline-format";
 import type { Block } from "../lib/post-blocks";
-import { imageSize, imageUrl, type PostImage } from "../lib/post-types";
+import { imageSize, imageUrl, photoSrcSet, type PostImage } from "../lib/post-types";
 
 /* A blog post's blocks as React elements. Shared by the public post page
    (server) and the editor's preview (client): no hooks, no server-only
@@ -23,6 +23,7 @@ import { imageSize, imageUrl, type PostImage } from "../lib/post-types";
 export function PostImg({
   image,
   width,
+  sizes = "100vw",
   alt,
   className = "",
   eager = false,
@@ -30,15 +31,21 @@ export function PostImg({
   image: PostImage;
   /** Roughly how wide it is drawn, to pick the file size. */
   width: number;
+  /** The `sizes` attribute: how much of the screen it takes. */
+  sizes?: string;
   alt: string;
   className?: string;
   eager?: boolean;
 }) {
   const size = imageSize(image) ?? {};
+  const src = imageUrl(image, width);
+  const srcSet = photoSrcSet(src, width);
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={imageUrl(image, width)}
+      src={src}
+      srcSet={srcSet}
+      sizes={srcSet && sizes}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
@@ -144,6 +151,7 @@ function BlockView({ block, anchor }: { block: Block; anchor?: string }): ReactN
           <PostImg
             image={block.image}
             width={block.size === "wide" ? 1600 : 1200}
+            sizes={block.size === "wide" ? "(min-width: 936px) 896px, 100vw" : "(min-width: 712px) 672px, 100vw"}
             alt={block.alt}
             className="h-auto w-full bg-surface-muted"
           />
@@ -169,6 +177,7 @@ function BlockView({ block, anchor }: { block: Block; anchor?: string }): ReactN
                 key={i}
                 image={item.image}
                 width={900}
+                sizes="(min-width: 936px) 448px, (min-width: 640px) 50vw, 100vw"
                 alt={item.alt}
                 className="aspect-[4/3] h-full w-full bg-surface-muted object-cover"
               />

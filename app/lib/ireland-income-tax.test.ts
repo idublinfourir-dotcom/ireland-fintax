@@ -4,7 +4,8 @@
    Two known-good cases:
    (a) simple PAYE employee sanity check,
    (b) the VERIFIED REFERENCE CASE captured from the live Deloitte calculator:
-       every line must reproduce exactly. It was chosen to exercise the pension
+       every line must reproduce exactly, except take-home, where we take off
+       the whole pension contribution and Deloitte only the part with relief. It was chosen to exercise the pension
        cap, the combined employment-credit cap, and the self-employed USC
        surcharge all at once. If any line is off, there is a bug. */
 
@@ -17,7 +18,9 @@ import {
   RATES_2025,
   RATES_2026,
   RATES_2027,
+  workedExample,
   type IncomeTaxInput,
+  type IncomeTaxResult,
 } from "./ireland-income-tax.ts";
 
 /** Displayed figures are whole euros: compare rounded, like the UI shows them. */
@@ -26,7 +29,6 @@ const round = (n: number) => Math.round(n);
 test("(a) simple: single PAYE employee, €50,000, age 30, no children", () => {
   const input: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 30,
     employmentIncome: 50_000,
@@ -44,7 +46,6 @@ test("(a) simple: single PAYE employee, €50,000, age 30, no children", () => {
 test("(b) VERIFIED REFERENCE CASE: €4M employment + €1M self-emp + €2M pension, age 30", () => {
   const input: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 30,
     employmentIncome: 4_000_000,
@@ -60,11 +61,13 @@ test("(b) VERIFIED REFERENCE CASE: €4M employment + €1M self-emp + €2M pen
   assert.equal(round(r.incomeTax.totalCredits), 4_000, "Tax Credits");
   assert.equal(round(r.incomeTax.netTax), 1_978_000, "Net Tax");
   assert.equal(round(r.usc.total), 423_031, "USC");
-  assert.equal(round(r.netIncomeBeforePrsi), 2_575_969, "Net income before PRSI");
+  // Deloitte takes off only the €23,000 that gets relief (2,575,969 here and
+  // 2,364,094 below); the other €1,977,000 has left your pocket too.
+  assert.equal(round(r.netIncomeBeforePrsi), 598_969, "Net income before PRSI");
   // Deloitte now blends the 1 October PRSI rise (4.2375% for 2026); the
   // original capture used the flat 4.2% (210,000 and 2,365,969).
   assert.equal(round(r.prsi.total), 211_875, "PRSI");
-  assert.equal(round(r.netIncome), 2_364_094, "Annual Net Income");
+  assert.equal(round(r.netIncome), 387_094, "Annual Net Income");
 
   // Combined employment credit must NOT stack (2,000, not 4,000): both income types.
   const employmentCredit = r.incomeTax.credits.find((c) =>
@@ -79,7 +82,6 @@ test("(b) VERIFIED REFERENCE CASE: €4M employment + €1M self-emp + €2M pen
 test("(c) married, two incomes: €80,000 + €30,000 spouse, age 40, 2026", () => {
   const input: IncomeTaxInput = {
     maritalStatus: "married",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 40,
     employmentIncome: 80_000,
@@ -121,7 +123,6 @@ test("(c) married, two incomes: €80,000 + €30,000 spouse, age 40, 2026", () 
 test("(d) married, one income: spouse fields empty keep the €53,000 band", () => {
   const input: IncomeTaxInput = {
     maritalStatus: "married",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 40,
     employmentIncome: 60_000,
@@ -140,7 +141,6 @@ test("(d) married, one income: spouse fields empty keep the €53,000 band", () 
 test("(e) spouse income ignored unless married", () => {
   const input: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 30,
     employmentIncome: 50_000,
@@ -163,7 +163,6 @@ test("(e) spouse income ignored unless married", () => {
 
 const person = (over: Partial<IncomeTaxInput>): IncomeTaxInput => ({
   maritalStatus: "single",
-  hasChildOnChildBenefit: false,
   isPrincipalCarerOfDependentChild: false,
   age: 40,
   employmentIncome: 0,
@@ -196,7 +195,7 @@ test("2027: DoF Table 2, single PAYE, yearly gain at every income", () => {
 test("2027: DoF Examples 2 and 4, Table 4: income tax and USC", () => {
   // Example 2: single parent, principal carer, €70,000.
   assert.deepEqual(
-    taxBothYears(person({ employmentIncome: 70_000, hasChildOnChildBenefit: true, isPrincipalCarerOfDependentChild: true })),
+    taxBothYears(person({ employmentIncome: 70_000, isPrincipalCarerOfDependentChild: true })),
     { it: [12_500, 11_750], usc: [1_633, 1_617] },
   );
   // Example 4: single, €52,000.
@@ -227,7 +226,7 @@ test("2027: DoF Example 3, single €75,000 renting at €1,700 a month", () => 
 
 test("2027: DoF Table 3 and Examples 6 and 9, one income with the Home Carer credit", () => {
   const homeCarer = (gross: number) =>
-    taxBothYears(person({ maritalStatus: "married", hasChildOnChildBenefit: true, employmentIncome: gross, claimHomeCarerCredit: true })).it;
+    taxBothYears(person({ maritalStatus: "married", employmentIncome: gross, claimHomeCarerCredit: true })).it;
   assert.deepEqual(homeCarer(45_000), [1_050, 575], "Table 3, €45,000");
   assert.deepEqual(homeCarer(65_000), [7_450, 6_475], "Table 3, €65,000");
   assert.deepEqual(homeCarer(42_125), [475, 0], "Example 6");
@@ -318,7 +317,6 @@ test("comparisonYears: the newest year with rates against the year before", () =
 test("Deloitte 2027: widowed, no children, €45,000, age 55 gets the widowed credit", () => {
   const input: IncomeTaxInput = {
     maritalStatus: "widowed",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 55,
     employmentIncome: 45_000,
@@ -336,7 +334,6 @@ test("Deloitte 2027: widowed, no children, €45,000, age 55 gets the widowed cr
 test("Deloitte 2027: no PRSI from age 66, for you or your spouse", () => {
   const single: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 67,
     employmentIncome: 40_000,
@@ -355,7 +352,6 @@ test("Deloitte 2027: no PRSI from age 66, for you or your spouse", () => {
 test("Deloitte 2027: blended PRSI and MyFutureFund give the same take-home", () => {
   const base: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 35,
     employmentIncome: 50_000,
@@ -381,7 +377,6 @@ test("Deloitte 2027: blended PRSI and MyFutureFund give the same take-home", () 
 test("Deloitte 2027: credits capped at 20% of income, and PRSI on small or side income", () => {
   const base: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 40,
     employmentIncome: 0,
@@ -406,7 +401,6 @@ test("Deloitte 2027: credits capped at 20% of income, and PRSI on small or side 
 test("MyFutureFund boundaries follow the 2024 Act", () => {
   const base: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 40,
     employmentIncome: 30_000,
@@ -428,7 +422,6 @@ test("MyFutureFund boundaries follow the 2024 Act", () => {
 test("Deloitte 2027 vs 2026: twelve households, every line", () => {
   const base: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 35,
     employmentIncome: 0,
@@ -443,7 +436,7 @@ test("Deloitte 2027 vs 2026: twelve households, every line", () => {
     ["married €60k + €30k", { maritalStatus: "married", age: 40, employmentIncome: 60_000, spouseEmploymentIncome: 30_000 }, [10_400, 1_737, 3_949, 1_350, 72_565], [11_400, 1_766, 3_814, 1_350, 71_671]],
     ["self-employed €55k", { age: 30, selfEmploymentOrOtherIncome: 55_000 }, [8_450, 1_167, 2_413, 0, 42_970], [9_200, 1_183, 2_331, 0, 42_287]],
     ["age 68, €40k", { age: 68, employmentIncome: 40_000 }, [3_505, 717, 0, 0, 35_778], [3_755, 733, 0, 0, 35_512]],
-    ["single parent €45k", { hasChildOnChildBenefit: true, isPrincipalCarerOfDependentChild: true, employmentIncome: 45_000 }, [2_850, 867, 1_974, 675, 38_634], [3_100, 883, 1_907, 675, 38_435]],
+    ["single parent €45k", { isPrincipalCarerOfDependentChild: true, employmentIncome: 45_000 }, [2_850, 867, 1_974, 675, 38_634], [3_100, 883, 1_907, 675, 38_435]],
     ["€120k PAYE + €10k other", { employmentIncome: 120_000, selfEmploymentOrOtherIncome: 10_000 }, [38_450, 6_415, 5_704, 1_200, 78_232], [39_200, 6_431, 5_509, 1_200, 77_661]],
     ["renter €32k", { age: 28, employmentIncome: 32_000, rentPaid: 50_000 }, [1_000, 477, 1_404, 480, 28_639], [1_400, 493, 1_356, 480, 28_271]],
     ["widowed €40k", { maritalStatus: "widowed", age: 50, employmentIncome: 40_000 }, [3_210, 717, 1_755, 600, 33_718], [3_460, 733, 1_695, 600, 33_512]],
@@ -468,7 +461,6 @@ test("Deloitte 2027 vs 2026: twelve households, every line", () => {
 test("full medical card: reduced USC bands at €60,000 or less, you only, both years", () => {
   const base: IncomeTaxInput = {
     maritalStatus: "single",
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 30,
     employmentIncome: 50_000,
@@ -508,7 +500,6 @@ test("full medical card: reduced USC bands at €60,000 or less, you only, both 
 
 const aged = (over: Partial<IncomeTaxInput> = {}): IncomeTaxInput => ({
   maritalStatus: "single",
-  hasChildOnChildBenefit: false,
   isPrincipalCarerOfDependentChild: false,
   age: 66,
   employmentIncome: 0,
@@ -592,4 +583,56 @@ test("s.188: the lines on the page add up to the net tax", () => {
       const r = computeIrishTax(input, 2027).incomeTax;
       near(Math.max(0, r.grossTax - r.totalCredits) - (r.ageRelief?.amount ?? 0), r.netTax, `€${income}`);
     }
+});
+
+/* ---------- carer credit, pension above the limit, worked example ---------- */
+
+const creditOf = (r: IncomeTaxResult, name: string) =>
+  r.incomeTax.credits.find((c) => c.name === name)?.amount;
+
+test("the carer answer gives the carer credit and band", () => {
+  const { incomeTax } = computeIrishTax(
+    person({ employmentIncome: 60_000, isPrincipalCarerOfDependentChild: true }),
+    2027,
+  );
+  assert.deepEqual([incomeTax.totalCredits, incomeTax.netTax], [6_150, 7_750]);
+  const notCarer = computeIrishTax(person({ employmentIncome: 60_000 }), 2027).incomeTax;
+  assert.deepEqual([notCarer.totalCredits, notCarer.netTax], [4_250, 10_450]);
+  // Married couples never get it.
+  const married = computeIrishTax(
+    person({ maritalStatus: "married", employmentIncome: 60_000, isPrincipalCarerOfDependentChild: true }),
+    2027,
+  );
+  assert.equal(creditOf(married, "Single Person Child Carer Credit"), undefined);
+});
+
+// s.461A: the higher widowed credit is for anyone widowed who is not entitled to the carer credit.
+test("widowed: the higher credit without the carer credit, the single one with it", () => {
+  for (const [year, higher, single, carer] of [[2026, 2_540, 2_000, 1_900], [2027, 2_665, 2_125, 1_900]]) {
+    const credits = (isPrincipalCarerOfDependentChild: boolean) => {
+      const r = computeIrishTax(
+        person({ maritalStatus: "widowed", employmentIncome: 60_000, isPrincipalCarerOfDependentChild }),
+        year,
+      );
+      const personal = r.incomeTax.credits.find((c) => c.name === "Personal Tax Credit");
+      return [personal?.amount, personal?.reason, creditOf(r, "Single Person Child Carer Credit")];
+    };
+    assert.deepEqual(credits(false), [higher, "Widowed, without the Single Person Child Carer Credit", undefined]);
+    assert.deepEqual(credits(true), [single, "Widowed, with the Single Person Child Carer Credit", carer]);
+  }
+});
+
+test("take-home takes off the whole pension contribution, the tax only the part with relief", () => {
+  const at = (pensionContribution: number) =>
+    computeIrishTax(person({ age: 35, employmentIncome: 100_000, pensionContribution }), 2027);
+  const [limit, over] = [at(20_000), at(30_000)];
+  assert.equal(over.pension.nonQualifyingExcess, 10_000);
+  assert.equal(over.netIncome.toFixed(2), "43147.88");
+  assert.equal((limit.netIncome - over.netIncome).toFixed(2), "10000.00");
+  for (const part of ["incomeTax", "usc", "prsi"] as const) assert.deepEqual(over[part], limit[part]);
+});
+
+test("the worked example above the form: a €50,000 salary, before MyFutureFund", () => {
+  const e = workedExample(50_000, 2027, 2026);
+  assert.deepEqual([round(e.keep), round(e.gain), e.autoEnrolment], [40_339, 691, 750]);
 });

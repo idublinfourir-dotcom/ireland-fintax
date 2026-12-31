@@ -13,6 +13,7 @@ const en = {
   crumb: "Stamp duty",
   title: "Stamp duty calculator",
   lede: "Work out the stamp duty on buying a home, land or commercial property in Ireland, band by band, with the VAT on a new home taken out first.",
+  answer: "Stamp duty on a home is {r1} of the price up to €{m1} million, {r2} on the next {next} and {r3} above €{m2} million. For a new home, VAT is taken out of the price first. Land and commercial property usually pay {other} of the whole price, with reliefs for some farm and family transfers. Different rates apply if you buy 10 or more houses in 12 months ({bulk}) or three or more apartments in one block ({r1} and {r2} only). These rates apply in 2027. On a {price} second-hand home the stamp duty is {duty}.",
   budgetNote: "Budget 2027 did not change stamp duty on property, so these rates apply in 2026 and 2027.",
   notes: [
     { title: "Homes: 1%, 2% and 6%", body: "1% on the first {b1} of the price, 2% on the part between {b1} and {b2}, and 6% on anything above {b2}. Each rate applies only to its own slice. There is no first-time buyer exemption: every buyer pays the same rates." },
@@ -70,6 +71,7 @@ export const stampDutyMessages: Translations<StampDutyMessages> = {
     crumb: "Dleacht stampála",
     title: "Áireamhán dleachta stampála",
     lede: "Oibrigh amach an dleacht stampála ar theach, talamh nó réadmhaoin tráchtála a cheannach in Éirinn, banda ar bhanda, agus an CBL bainte as praghas tí nua ar dtús.",
+    answer: "Is é an dleacht stampála ar theach ná {r1} den phraghas suas go €{m1} mhilliún, {r2} ar an gcéad {next} eile agus {r3} os cionn €{m2} milliún. I gcás tí nua, baintear an CBL as an bpraghas ar dtús. De ghnáth, íoctar {other} den phraghas iomlán ar thalamh agus ar réadmhaoin tráchtála, le faoisimh do roinnt aistrithe feirme agus teaghlaigh. Tá rátaí eile i bhfeidhm má cheannaíonn tú 10 dteach nó níos mó in 12 mhí ({bulk}) nó trí árasán nó níos mó in aon bhloc amháin ({r1} agus {r2} amháin). Tá na rátaí seo i bhfeidhm in 2027. Ar theach athláimhe {price}, is é {duty} an dleacht stampála.",
     budgetNote: "Níor athraigh Buiséad 2027 an dleacht stampála ar réadmhaoin, mar sin baineann na rátaí seo le 2026 agus 2027.",
     notes: [
       { title: "Tithe: 1%, 2% agus 6%", body: "1% ar an gcéad {b1} den phraghas, 2% ar an gcuid idir {b1} agus {b2}, agus 6% ar aon chuid os cionn {b2}. Ní bhaineann gach ráta ach lena shlis féin. Níl díolúine ann do cheannaitheoirí céaduaire: íocann gach ceannaitheoir na rátaí céanna." },
@@ -122,6 +124,7 @@ export const stampDutyMessages: Translations<StampDutyMessages> = {
     crumb: "Impuesto de timbre",
     title: "Calculadora del impuesto de timbre",
     lede: "Calcula el impuesto de timbre (Stamp Duty) al comprar una vivienda, un terreno o un local en Irlanda, tramo a tramo, quitando primero el IVA de una vivienda nueva.",
+    answer: "El impuesto de timbre sobre una vivienda es el {r1} del precio hasta {m1} millón de €, el {r2} sobre los siguientes {next} y el {r3} por encima de {m2} millones de €. En una vivienda nueva, primero se quita el IVA del precio. Los terrenos y los inmuebles comerciales suelen pagar el {other} del precio total, con deducciones para algunas transmisiones agrarias y familiares. Se aplican otros tipos si compras 10 o más casas en 12 meses ({bulk}) o tres o más pisos en un mismo bloque (solo {r1} y {r2}). Estos tipos se aplican en 2027. Por una vivienda de segunda mano de {price}, el impuesto de timbre es de {duty}.",
     budgetNote: "El Presupuesto 2027 no cambió el impuesto de timbre sobre inmuebles, así que estos tipos se aplican en 2026 y 2027.",
     notes: [
       { title: "Viviendas: 1 %, 2 % y 6 %", body: "1 % sobre los primeros {b1} del precio, 2 % sobre la parte entre {b1} y {b2}, y 6 % sobre lo que supere {b2}. Cada tipo se aplica solo a su propio tramo. No hay exención para quien compra su primera vivienda: todos pagan los mismos tipos." },
@@ -174,6 +177,7 @@ export const stampDutyMessages: Translations<StampDutyMessages> = {
     crumb: "Imposto do selo",
     title: "Calculadora do imposto do selo",
     lede: "Calcule o imposto do selo (Stamp Duty) na compra de uma casa, terreno ou imóvel comercial na Irlanda, faixa por faixa, tirando primeiro o IVA de uma casa nova.",
+    answer: "O imposto do selo sobre uma casa é de {r1} do preço até € {m1} milhão, {r2} sobre os {next} seguintes e {r3} acima de € {m2} milhão. Numa casa nova, o IVA é tirado do preço primeiro. Terrenos e imóveis comerciais costumam pagar {other} do preço inteiro, com reduções ou isenções para algumas transferências rurais e familiares. Outras alíquotas valem se você comprar 10 ou mais casas em 12 meses ({bulk}) ou três ou mais apartamentos no mesmo prédio (só {r1} e {r2}). Estas alíquotas valem em 2027. Numa casa usada de {price}, o imposto do selo é de {duty}.",
     budgetNote: "O Orçamento 2027 não mudou o imposto do selo sobre imóveis, então estas alíquotas valem em 2026 e 2027.",
     notes: [
       { title: "Casas: 1%, 2% e 6%", body: "1% sobre os primeiros {b1} do preço, 2% sobre a parte entre {b1} e {b2}, e 6% sobre o que passar de {b2}. Cada alíquota vale só para a sua faixa. Não há isenção para quem compra o primeiro imóvel: todos pagam as mesmas alíquotas." },
@@ -226,6 +230,7 @@ export const stampDutyMessages: Translations<StampDutyMessages> = {
     crumb: "رسم الدمغة",
     title: "حاسبة رسم الدمغة",
     lede: "احسب رسم الدمغة (Stamp Duty) عند شراء منزل أو أرض أو عقار تجاري في أيرلندا، شريحة بعد شريحة، بعد خصم ضريبة القيمة المضافة من سعر المنزل الجديد أولًا.",
+    answer: "رسم الدمغة على المنزل هو {r1} من السعر حتى {m1} مليون يورو، و{r2} على {next} التالية، و{r3} فوق {m2} مليون يورو. في المنزل الجديد، تُخصم ضريبة القيمة المضافة من السعر أولًا. تدفع الأراضي والعقارات التجارية عادةً {other} من السعر كله، مع إعفاءات لبعض عمليات نقل المزارع والنقل بين أفراد العائلة. تنطبق معدلات مختلفة إذا اشتريت 10 منازل أو أكثر خلال 12 شهرًا ({bulk}) أو ثلاث شقق أو أكثر في المبنى نفسه ({r1} و{r2} فقط). تنطبق هذه المعدلات في 2027. على منزل مستعمل بسعر {price}، يكون رسم الدمغة {duty}.",
     budgetNote: "لم تغيّر ميزانية 2027 رسم الدمغة على العقارات، لذا تنطبق هذه المعدلات في 2026 و2027.",
     notes: [
       { title: "المنازل: 1% و2% و6%", body: "1% على أول {b1} من السعر، و2% على الجزء بين {b1} و{b2}، و6% على ما يزيد عن {b2}. كل معدل ينطبق على شريحته فقط. لا يوجد إعفاء لمن يشتري منزله الأول: يدفع كل المشترين المعدلات نفسها." },
@@ -278,6 +283,7 @@ export const stampDutyMessages: Translations<StampDutyMessages> = {
     crumb: "স্ট্যাম্প ডিউটি",
     title: "স্ট্যাম্প ডিউটি ক্যালকুলেটর",
     lede: "আয়ারল্যান্ডে বাড়ি, জমি বা বাণিজ্যিক সম্পত্তি কেনার স্ট্যাম্প ডিউটি ধাপে ধাপে হিসাব করুন, নতুন বাড়ির দাম থেকে আগে ভ্যাট বাদ দিয়ে।",
+    answer: "বাড়ি কেনায় স্ট্যাম্প ডিউটি হলো €{m1} মিলিয়ন পর্যন্ত দামের {r1}, পরের {next}-এর ওপর {r2} এবং €{m2} মিলিয়নের বেশি অংশের ওপর {r3}। নতুন বাড়ির দাম থেকে আগে ভ্যাট বাদ দেওয়া হয়। জমি ও বাণিজ্যিক সম্পত্তিতে সাধারণত পুরো দামের {other} দিতে হয়, তবে কিছু কৃষিজমি ও পারিবারিক হস্তান্তরে ছাড় আছে। 12 মাসে 10 বা তার বেশি বাড়ি কিনলে ({bulk}) অথবা একই ভবনে তিন বা তার বেশি অ্যাপার্টমেন্ট কিনলে (শুধু {r1} ও {r2}) আলাদা হার প্রযোজ্য। এই হারগুলো 2027 সালে প্রযোজ্য। {price} দামের পুরোনো বাড়িতে স্ট্যাম্প ডিউটি {duty}।",
     budgetNote: "বাজেট 2027 সম্পত্তির স্ট্যাম্প ডিউটিতে কোনো পরিবর্তন আনেনি, তাই 2026 ও 2027 দুই বছরেই এই হারগুলো প্রযোজ্য।",
     notes: [
       { title: "বাড়ি: 1%, 2% ও 6%", body: "দামের প্রথম {b1}-এর ওপর 1%, {b1} থেকে {b2} পর্যন্ত অংশের ওপর 2%, এবং {b2}-এর বেশি যেকোনো অংশের ওপর 6%। প্রতিটি হার শুধু নিজের ধাপের অংশে প্রযোজ্য। প্রথমবার বাড়ি ক্রেতাদের জন্য কোনো ছাড় নেই: সব ক্রেতা একই হার দেন।" },
@@ -330,6 +336,7 @@ export const stampDutyMessages: Translations<StampDutyMessages> = {
     crumb: "स्टांप ड्यूटी",
     title: "स्टांप ड्यूटी कैलकुलेटर",
     lede: "आयरलैंड में घर, ज़मीन या व्यावसायिक संपत्ति ख़रीदने पर स्टांप ड्यूटी हर स्लैब के हिसाब से निकालें, नए घर की कीमत से पहले वैट घटाकर।",
+    answer: "घर पर स्टांप ड्यूटी कीमत के €{m1} मिलियन तक {r1}, अगले {next} पर {r2} और €{m2} मिलियन से ऊपर {r3} है। नए घर की कीमत से पहले वैट घटाया जाता है। ज़मीन और व्यावसायिक संपत्ति पर आम तौर पर पूरी कीमत का {other} लगता है, और खेती व परिवार के कुछ हस्तांतरणों पर छूट है। अगर आप 12 महीनों में 10 या ज़्यादा मकान ({bulk}) या एक ही इमारत में तीन या ज़्यादा अपार्टमेंट (सिर्फ़ {r1} और {r2}) ख़रीदते हैं, तो अलग दरें लगती हैं। ये दरें 2027 में लागू हैं। {price} के पुराने घर पर स्टांप ड्यूटी {duty} है।",
     budgetNote: "बजट 2027 ने संपत्ति पर स्टांप ड्यूटी नहीं बदली, इसलिए ये दरें 2026 और 2027 दोनों में लागू हैं।",
     notes: [
       { title: "घर: 1%, 2% और 6%", body: "कीमत के पहले {b1} पर 1%, {b1} से {b2} के बीच के हिस्से पर 2%, और {b2} से ऊपर के हिस्से पर 6%। हर दर सिर्फ़ अपने स्लैब पर लगती है। पहली बार घर ख़रीदने वालों को कोई छूट नहीं: हर ख़रीदार एक जैसी दरें देता है।" },

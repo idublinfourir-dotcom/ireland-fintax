@@ -12,7 +12,7 @@ const en = {
   meta: {
     title: "Ireland Capital Allowances & Working Capital Calculator",
     description:
-      "Two tools in one: Irish capital allowances (tax), plant & machinery 12.5% over 8 years, cars capped at €24,000 with CO2 limits, industrial buildings 4%, and 100% accelerated allowances for energy-efficient equipment, plus working capital (finance): current assets minus current liabilities with the current and quick ratios. Republic of Ireland.",
+      "Work out Irish capital allowances on machinery (12.5% a year), cars, industrial buildings and energy-efficient equipment, plus working capital ratios.",
   },
   crumb: "Capital allowances & working capital",
   title: "Capital allowances & working capital",
@@ -130,7 +130,7 @@ export const caMessages: Translations<CaMessages> = {
     meta: {
       title: "Calculadora de amortizaciones fiscales y capital circulante de Irlanda",
       description:
-        "Dos herramientas en una: amortizaciones fiscales irlandesas (capital allowances), maquinaria e instalaciones al 12,5 % en 8 años, coches con un máximo de 24.000 € y límites de CO2, edificios industriales al 4 % y amortización acelerada del 100 % para equipos de eficiencia energética, más el capital circulante (finanzas): activo corriente menos pasivo corriente, con las ratios de liquidez y de prueba ácida. República de Irlanda.",
+        "Calcula en Irlanda la amortización fiscal de maquinaria (12,5 % al año), coches, edificios industriales y equipos eficientes, y tu capital circulante.",
     },
     crumb: "Amortizaciones fiscales y capital circulante",
     title: "Amortizaciones fiscales y capital circulante",
@@ -243,7 +243,7 @@ export const caMessages: Translations<CaMessages> = {
     meta: {
       title: "Calculadora de depreciação fiscal e capital de giro da Irlanda",
       description:
-        "Duas ferramentas em uma: depreciação fiscal irlandesa (capital allowances), máquinas e equipamentos a 12,5% em 8 anos, carros limitados a € 24.000 com limites de CO2, edifícios industriais a 4% e depreciação acelerada de 100% para equipamentos de eficiência energética, mais o capital de giro (finanças): ativo circulante menos passivo circulante, com os índices de liquidez corrente e seca. República da Irlanda.",
+        "Calcule na Irlanda a depreciação fiscal de máquinas (12,5% ao ano), carros, edifícios industriais e equipamentos eficientes, e o seu capital de giro.",
     },
     crumb: "Depreciação fiscal e capital de giro",
     title: "Depreciação fiscal e capital de giro",
@@ -356,7 +356,7 @@ export const caMessages: Translations<CaMessages> = {
     meta: {
       title: "Áireamhán Liúntas Caipitiúil agus Caipitil Oibre na hÉireann",
       description:
-        "Dhá uirlis in aon cheann amháin: liúntais chaipitiúla na hÉireann (cáin), gléasra agus innealra 12.5% thar 8 mbliana, carranna le huasteorainn €24,000 agus teorainneacha CO2, foirgnimh thionsclaíocha 4%, agus liúntais luathaithe 100% do threalamh atá éifeachtach ó thaobh fuinnimh, móide caipiteal oibre (airgeadas): sócmhainní reatha lúide dliteanais reatha leis an gcóimheas reatha agus an cóimheas tapa. Poblacht na hÉireann.",
+        "Oibrigh amach liúntais chaipitiúla na hÉireann ar innealra (12.5% sa bhliain), carranna, foirgnimh agus trealamh éifeachtach, agus caipiteal oibre.",
     },
     crumb: "Liúntais chaipitiúla agus caipiteal oibre",
     title: "Liúntais chaipitiúla agus caipiteal oibre",
@@ -469,7 +469,7 @@ export const caMessages: Translations<CaMessages> = {
     meta: {
       title: "حاسبة الخصومات الرأسمالية ورأس المال العامل في أيرلندا",
       description:
-        "أداتان في أداة واحدة: الخصومات الرأسمالية الأيرلندية (ضريبية)، المعدات والآلات 12.5% على 8 سنوات، والسيارات بسقف 24,000 يورو مع حدود CO2، والمباني الصناعية 4%، وخصومات معجّلة بنسبة 100% للمعدات الموفرة للطاقة، إضافة إلى رأس المال العامل (مالي): الأصول المتداولة ناقص الالتزامات المتداولة مع نسبتي التداول والسيولة السريعة. جمهورية أيرلندا.",
+        "احسب الخصومات الرأسمالية في أيرلندا على الآلات (12.5% سنويًا) والسيارات والمباني الصناعية والمعدات الموفرة للطاقة، إضافة إلى رأس المال العامل ونسبه.",
     },
     crumb: "الخصومات الرأسمالية ورأس المال العامل",
     title: "الخصومات الرأسمالية ورأس المال العامل",
@@ -582,7 +582,7 @@ export const caMessages: Translations<CaMessages> = {
     meta: {
       title: "আয়ারল্যান্ড মূলধনি ভাতা ও ওয়ার্কিং ক্যাপিটাল ক্যালকুলেটর",
       description:
-        "একত্রে দুটি টুল: আইরিশ মূলধনি ভাতা (কর), 8 বছরে যন্ত্রপাতি ও সরঞ্জামে 12.5%, CO2 নির্গমন সীমা অনুযায়ী €24,000 পর্যন্ত গাড়িতে কর ছাড়, শিল্প ভবনে 4%, এবং জ্বালানি-সাশ্রয়ী সরঞ্জামে 100% ত্বরান্বিত ভাতা (ACA); সাথে ওয়ার্কিং ক্যাপিটাল (ফাইন্যান্স): চলতি সম্পদ থেকে চলতি দায় বাদ দিয়ে চলতি ও দ্রুত অনুপাতের হিসাব। আয়ারল্যান্ড প্রজাতন্ত্র।",
+        "যন্ত্রপাতি (বছরে 12.5%), গাড়ি, শিল্প ভবন ও জ্বালানি-সাশ্রয়ী সরঞ্জামে আইরিশ মূলধনি ভাতা এবং ওয়ার্কিং ক্যাপিটালের অনুপাত হিসাব করুন।",
     },
     crumb: "মূলধনি ভাতা ও ওয়ার্কিং ক্যাপিটাল",
     title: "মূলধনি ভাতা ও ওয়ার্কিং ক্যাপিটাল",
@@ -695,7 +695,7 @@ export const caMessages: Translations<CaMessages> = {
     meta: {
       title: "आयरलैंड पूंजीगत भत्ते और कार्यशील पूंजी कैलकुलेटर",
       description:
-        "एक में दो टूल: आयरिश पूंजीगत भत्ते (टैक्स), प्लांट और मशीनरी 8 साल में 12.5%, कारों पर €24,000 की सीमा और CO2 की पाबंदियाँ, औद्योगिक इमारतें 4%, और ऊर्जा-कुशल उपकरणों पर 100% त्वरित भत्ते, साथ में कार्यशील पूंजी (वित्त): चालू संपत्तियाँ घटा चालू देनदारियाँ, करंट रेशियो और क्विक रेशियो के साथ। आयरलैंड गणराज्य।",
+        "आयरलैंड में मशीनरी (हर साल 12.5%), कारों, औद्योगिक इमारतों और ऊर्जा-कुशल उपकरणों पर पूंजीगत भत्ते निकालें, साथ में कार्यशील पूंजी और उसके अनुपात।",
     },
     crumb: "पूंजीगत भत्ते और कार्यशील पूंजी",
     title: "पूंजीगत भत्ते और कार्यशील पूंजी",

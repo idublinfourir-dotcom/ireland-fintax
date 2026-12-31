@@ -25,14 +25,11 @@
 import {
   codeBlock,
   emailShell,
-  greetingName,
   paragraph,
   signOff,
 } from "./email-layout.ts";
 
 export interface ResetEmailInput {
-  /** The name on the account, for the greeting. */
-  name: string;
   /** The one-time code, as digits. Never logged, never put in a URL. */
   code: string;
   firmName: string;
@@ -52,9 +49,12 @@ const EXPIRY_LINE = "The code is good for 15 minutes and can be used once.";
 const IGNORE_LINE =
   "If you didn't ask to reset your password, ignore this email. Your password stays as it is.";
 
+/** Never the account's name: a stranger may have typed it at sign-up. */
+const GREETING = "Hi there,";
+
 export function resetText(input: ResetEmailInput): string {
   return [
-    `Hi ${greetingName(input.name)},`,
+    GREETING,
     "",
     "Enter this code to set a new password:",
     "",
@@ -74,7 +74,7 @@ export function resetHtml(input: ResetEmailInput): string {
   return emailShell({
     firmName: input.firmName,
     bodyHtml: [
-      paragraph(`Hi ${greetingName(input.name)},`),
+      paragraph(GREETING),
       paragraph("Enter this code to set a new password."),
       codeBlock(input.code),
       paragraph(`${EXPIRY_LINE} ${IGNORE_LINE}`),

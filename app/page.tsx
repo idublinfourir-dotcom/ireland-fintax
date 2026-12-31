@@ -11,6 +11,7 @@ import {
   TrustStrip,
   HomeCta,
 } from "./components/sections";
+import { HeroMotion } from "./components/hero-video";
 import { JsonLd } from "./components/json-ld";
 import { getMessages } from "./lib/messages";
 import { site } from "./lib/content";
@@ -33,7 +34,9 @@ export default async function Home() {
           ],
         }}
       />
-      <Hero />
+      <HeroMotion>
+        <Hero />
+      </HeroMotion>
       <Finder />
       <WhoWeAre />
       <TaxCalendar />

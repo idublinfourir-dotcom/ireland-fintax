@@ -28,7 +28,7 @@ const en = {
   },
   calculators: {
     title: "The calculators",
-    body: "The calculators work in your browser. The figures you type are not sent to us or stored, and you do not need an account to use them. One exception: to fill in a price, the crypto tax calculator sends a coin's ticker and a date (never your amounts) to our server, which asks Coinbase or Bitstamp for that day's price. Your address is not passed on, and only the price is kept.",
+    body: "The calculators work in your browser. The figures you type are not sent to us or stored, and you do not need an account to use them. One exception: to fill in a price, the crypto tax calculator sends a coin's ticker and a date (never your amounts) to our server, which asks Coinbase or Bitstamp for that day's price. Your address is not passed on. We keep the price, and count the look-up to stop abuse.",
   },
   collect: {
     title: "What we collect, and why",
@@ -51,7 +51,7 @@ const en = {
       },
       {
         label: "To stop abuse:",
-        body: "the site counts sign-in and form attempts. It keeps only a scrambled form of your IP address and email address, never the addresses themselves.",
+        body: "the site counts sign-in, form and price look-up attempts. It keeps only a scrambled form of your IP address and email address, never the addresses themselves.",
       },
       {
         label: "Emails we send:",
@@ -68,14 +68,14 @@ const en = {
       "{name} stores the database, on Amazon Web Services in Dublin.",
       "{name} delivers the emails we send.",
       "{name}, only if you choose to sign in with Google.",
-      "{name} serves some of the photos, so your browser fetches them from Unsplash's servers, as it does for any image hosted elsewhere.",
+      "{name} serves a photo on almost every page, so your browser fetches it from Unsplash's servers, as it does for any image hosted elsewhere.",
     ],
     outside:
-      "Some of these companies are based outside the EU and may handle data there under the safeguards in their own terms. We do not sell your data or use it for advertising.",
+      "Some of these companies are based outside the EU and may handle data there. The safeguards are: for Vercel, standard contract clauses approved by the European Commission; for MongoDB and Google, the EU-US Data Privacy Framework, with the same clauses where it does not apply; for Zoho, an agreement between its own companies based on those clauses. Unsplash's privacy policy says it meets the GDPR's rules when data leaves the EU. We do not sell your data or use it for advertising.",
   },
   cookies: {
     title: "Cookies",
-    body: "Only the cookies needed to sign in: one keeps you signed in, one protects the sign-in form, and one remembers which page to return to. Visits are counted without cookies, and there are no advertising cookies, so there is nothing to accept or decline.",
+    body: "Only the cookies needed to sign in: one keeps you signed in, one protects the sign-in form, and one remembers which page to return to. Two of these are set on your first visit, even if you do not sign in. Signing in with Google sets one more for up to 15 minutes. Visits are counted without cookies, and there are no advertising cookies, so there is nothing to accept or decline.",
   },
   keep: {
     title: "How long we keep it",
@@ -93,7 +93,7 @@ const en = {
   years: { one: "{n} year", other: "{n} years" } as PluralForms,
   rights: {
     title: "Your rights",
-    body: "You can ask to see the data we hold about you, have it corrected or deleted, or object to how we use it. Send a message through {ask} saying what you need, and we will reply within one month.",
+    body: "You can ask to see the data we hold about you, have it corrected or deleted, limit how we use it, get a copy to keep or pass to another service, or object to how we use it. Send a message through {ask} saying what you need, and we will reply within one month.",
     complain:
       "If you are not happy with our answer, you can complain to the Data Protection Commission at {dpc}.",
   },
@@ -128,7 +128,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     },
     calculators: {
       title: "Las calculadoras",
-      body: "Las calculadoras funcionan en tu navegador. Las cifras que escribes no se nos envían ni se guardan, y no necesitas una cuenta para usarlas. Una excepción: para rellenar un precio, la calculadora de impuestos sobre cripto envía el símbolo de una moneda y una fecha (nunca tus importes) a nuestro servidor, que pide a Coinbase o Bitstamp el precio de ese día. Tu dirección no se transmite y solo se guarda el precio.",
+      body: "Las calculadoras funcionan en tu navegador. Las cifras que escribes no se nos envían ni se guardan, y no necesitas una cuenta para usarlas. Una excepción: para rellenar un precio, la calculadora de impuestos sobre cripto envía el símbolo de una moneda y una fecha (nunca tus importes) a nuestro servidor, que pide a Coinbase o Bitstamp el precio de ese día. Tu dirección no se transmite. Guardamos el precio y contamos la consulta para evitar abusos.",
     },
     collect: {
       title: "Qué recogemos y por qué",
@@ -151,7 +151,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         },
         {
           label: "Para evitar abusos:",
-          body: "el sitio cuenta los intentos de inicio de sesión y de envío de formularios. Solo guarda una forma cifrada de tu dirección IP y de tu correo electrónico, nunca las direcciones en sí.",
+          body: "el sitio cuenta los intentos de inicio de sesión, de envío de formularios y de consulta de precios. Solo guarda una forma cifrada de tu dirección IP y de tu correo electrónico, nunca las direcciones en sí.",
         },
         {
           label: "Correos que enviamos:",
@@ -168,14 +168,14 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         "{name} guarda la base de datos, en Amazon Web Services en Dublín.",
         "{name} entrega los correos que enviamos.",
         "{name}, solo si eliges iniciar sesión con Google.",
-        "{name} sirve algunas de las fotos, así que tu navegador las descarga de los servidores de Unsplash, como hace con cualquier imagen alojada en otro sitio.",
+        "{name} sirve una foto en casi todas las páginas, así que tu navegador la descarga de los servidores de Unsplash, como hace con cualquier imagen alojada en otro sitio.",
       ],
       outside:
-        "Algunas de estas empresas tienen su sede fuera de la UE y pueden tratar datos allí con las garantías de sus propias condiciones. No vendemos tus datos ni los usamos para publicidad.",
+        "Algunas de estas empresas tienen su sede fuera de la UE y pueden tratar datos allí. Las garantías son: en Vercel, cláusulas contractuales tipo aprobadas por la Comisión Europea; en MongoDB y Google, el Marco de Privacidad de Datos UE-EE. UU., con esas mismas cláusulas cuando no se aplica; en Zoho, un acuerdo entre sus propias empresas basado en esas cláusulas. La política de privacidad de Unsplash dice que cumple las normas del RGPD cuando los datos salen de la UE. No vendemos tus datos ni los usamos para publicidad.",
     },
     cookies: {
       title: "Cookies",
-      body: "Solo las cookies necesarias para iniciar sesión: una mantiene tu sesión abierta, otra protege el formulario de inicio de sesión y otra recuerda a qué página volver. Las visitas se cuentan sin cookies y no hay cookies publicitarias, así que no hay nada que aceptar ni rechazar.",
+      body: "Solo las cookies necesarias para iniciar sesión: una mantiene tu sesión abierta, otra protege el formulario de inicio de sesión y otra recuerda a qué página volver. Dos de ellas se instalan en tu primera visita, aunque no inicies sesión. Iniciar sesión con Google instala una más durante un máximo de 15 minutos. Las visitas se cuentan sin cookies y no hay cookies publicitarias, así que no hay nada que aceptar ni rechazar.",
     },
     keep: {
       title: "Cuánto tiempo los conservamos",
@@ -194,7 +194,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     years: { one: "{n} año", other: "{n} años" },
     rights: {
       title: "Tus derechos",
-      body: "Puedes pedir ver los datos que tenemos sobre ti, que se corrijan o se borren, u oponerte a cómo los usamos. Envía un mensaje a través de {ask} diciendo lo que necesitas y te responderemos en el plazo de un mes.",
+      body: "Puedes pedir ver los datos que tenemos sobre ti, que se corrijan o se borren, que limitemos su uso o que te demos una copia para guardarla o llevarla a otro servicio, u oponerte a cómo los usamos. Envía un mensaje a través de {ask} diciendo lo que necesitas y te responderemos en el plazo de un mes.",
       complain:
         "Si no estás conforme con nuestra respuesta, puedes presentar una reclamación ante la Data Protection Commission (la autoridad irlandesa de protección de datos) en {dpc}.",
     },
@@ -207,12 +207,12 @@ export const privacyMessages: Translations<PrivacyMessages> = {
   pt: {
     meta: {
       title: "Privacidade",
-      description: "O que a Irish Fintax recolhe, por quê, quem trata os dados e por quanto tempo são guardados.",
+      description: "O que a Irish Fintax coleta, por quê, quem trata os dados e por quanto tempo são guardados.",
     },
     hero: {
       eyebrow: "Privacidade",
       title: "Os seus dados na Irish Fintax.",
-      lede: "O que o site recolhe, por quê, quem trata os dados e por quanto tempo são guardados.",
+      lede: "O que o site coleta, por quê, quem trata os dados e por quanto tempo são guardados.",
     },
     updated: "Última atualização: {date}.",
     translation: "Esta é uma tradução. Se divergir do {english}, vale a versão em inglês.",
@@ -224,18 +224,18 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     },
     calculators: {
       title: "As calculadoras",
-      body: "As calculadoras funcionam no seu navegador. Os números que você digita não são enviados para nós nem guardados, e você não precisa de uma conta para usá-las. Uma exceção: para preencher um preço, a calculadora de impostos sobre cripto envia o símbolo de uma moeda e uma data (nunca os seus valores) para o nosso servidor, que pede à Coinbase ou à Bitstamp o preço desse dia. O seu endereço não é transmitido e só o preço é guardado.",
+      body: "As calculadoras funcionam no seu navegador. Os números que você digita não são enviados para nós nem guardados, e você não precisa de uma conta para usá-las. Uma exceção: para preencher um preço, a calculadora de impostos sobre cripto envia o símbolo de uma moeda e uma data (nunca os seus valores) para o nosso servidor, que pede à Coinbase ou à Bitstamp o preço desse dia. O seu endereço não é transmitido. Guardamos o preço e contamos a consulta para impedir abusos.",
     },
     collect: {
-      title: "O que recolhemos e por quê",
+      title: "O que coletamos e por quê",
       items: [
         {
           label: "Quando você faz uma pergunta:",
-          body: "o seu nome, e-mail, empresa se a indicar, o tema escolhido, a sua mensagem e as nossas respostas. Usamos esses dados para lhe responder. Se tiver uma conta com o mesmo e-mail confirmado, a pergunta aparece também na sua conta.",
+          body: "o seu nome, e-mail, empresa, se você a informar, o tema escolhido, a sua mensagem e as nossas respostas. Usamos esses dados para lhe responder. Se tiver uma conta com o mesmo e-mail confirmado, a pergunta aparece também na sua conta.",
         },
         {
           label: "Quando você cria uma conta:",
-          body: "o seu nome, e-mail e senha. A senha é guardada apenas numa forma embaralhada (um hash de sentido único) que não pode ser convertida de volta na senha. Se entrar com o Google, o Google nos dá em vez disso o seu nome, e-mail e o endereço da sua foto de perfil.",
+          body: "o seu nome, e-mail e senha. A senha é guardada apenas em uma forma embaralhada (um hash de sentido único) que não pode ser convertida de volta na senha. Se entrar com o Google, o Google nos dá em vez disso o seu nome, e-mail e o endereço da sua foto de perfil.",
         },
         {
           label: "Quando você pede um recurso do Accounting Hub:",
@@ -243,35 +243,35 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         },
         {
           label: "Quando você visita uma página:",
-          body: "o Vercel Web Analytics conta a visita. Ele registra o endereço da página (sem nada do que vem depois de um “?”), o site de onde você veio, o seu país e cidade, e o seu dispositivo, navegador e sistema operacional. Não define cookies nem identifica você: as visitas são distinguidas por um valor embaralhado calculado a partir do pedido, que é descartado após 24 horas. As páginas de login, de conta e de administração não são contadas. Usamos os totais para ver que páginas são úteis.",
+          body: "o Vercel Web Analytics conta a visita. Ele registra o endereço da página (sem nada do que vem depois de um “?”), o site de onde você veio, o seu país e cidade, e o seu dispositivo, navegador e sistema operacional. Não define cookies nem identifica você: as visitas são distinguidas por um valor embaralhado calculado a partir da solicitação, que é descartado após 24 horas. As páginas de login, de conta e de administração não são contadas. Usamos os totais para ver quais páginas são úteis.",
         },
         {
           label: "Para impedir abusos:",
-          body: "o site conta as tentativas de login e de envio de formulários. Guarda apenas uma forma embaralhada do seu endereço IP e do seu e-mail, nunca os endereços em si.",
+          body: "o site conta as tentativas de login, de envio de formulários e de consulta de preços. Guarda apenas uma forma embaralhada do seu endereço IP e do seu e-mail, nunca os endereços em si.",
         },
         {
           label: "E-mails que enviamos:",
-          body: "um link para confirmar o seu endereço, códigos para redefinir a senha, uma confirmação de receção quando faz uma pergunta e as nossas respostas.",
+          body: "um link para confirmar o seu endereço, códigos para redefinir a senha, uma confirmação de recebimento quando você faz uma pergunta e as nossas respostas.",
         },
       ],
       basis:
-        "Usamos estes dados para fazer o que você pediu (responder à sua pergunta, manter a sua conta, enviar um recurso) e para manter o site seguro e ver que páginas são usadas, o que é do nosso interesse legítimo.",
+        "Usamos estes dados para fazer o que você pediu (responder à sua pergunta, manter a sua conta, enviar um recurso) e para manter o site seguro e ver quais páginas são usadas, o que é do nosso interesse legítimo.",
     },
     processors: {
       title: "Quem trata os dados por nós",
       items: [
-        "A {name} hospeda o site, em servidores em Dublin, e conta as visitas (Web Analytics, acima). Como qualquer serviço de hospedagem, guarda registos de pedidos de curta duração (hora, página e endereço IP).",
-        "O {name} guarda a base de dados, na Amazon Web Services em Dublin.",
+        "A {name} hospeda o site, em servidores em Dublin, e conta as visitas (Web Analytics, acima). Como qualquer serviço de hospedagem, guarda registros de solicitações de curta duração (hora, página e endereço IP).",
+        "O {name} guarda o banco de dados, na Amazon Web Services em Dublin.",
         "A {name} entrega os e-mails que enviamos.",
-        "O {name}, apenas se escolher entrar com o Google.",
-        "O {name} fornece algumas das fotos, por isso o seu navegador as busca nos servidores do Unsplash, como faz com qualquer imagem hospedada noutro lugar.",
+        "O {name}, apenas se você escolher entrar com o Google.",
+        "O {name} fornece uma foto em quase todas as páginas, por isso o seu navegador a busca nos servidores do Unsplash, como faz com qualquer imagem hospedada em outro lugar.",
       ],
       outside:
-        "Algumas destas empresas têm sede fora da UE e podem tratar dados lá, com as garantias dos seus próprios termos. Não vendemos os seus dados nem os usamos para publicidade.",
+        "Algumas destas empresas têm sede fora da UE e podem tratar dados lá. As garantias são: na Vercel, cláusulas contratuais padrão aprovadas pela Comissão Europeia; no MongoDB e no Google, o Marco de Privacidade de Dados UE-EUA, com essas mesmas cláusulas quando ele não se aplica; na Zoho, um acordo entre as suas próprias empresas baseado nessas cláusulas. A política de privacidade do Unsplash diz que cumpre as regras do GDPR quando os dados saem da UE. Não vendemos os seus dados nem os usamos para publicidade.",
     },
     cookies: {
       title: "Cookies",
-      body: "Apenas os cookies necessários para entrar: um mantém a sua sessão iniciada, um protege o formulário de login e um lembra para que página voltar. As visitas são contadas sem cookies, e não há cookies de publicidade, por isso não há nada para aceitar ou recusar.",
+      body: "Apenas os cookies necessários para entrar: um mantém você conectado, um protege o formulário de login e um lembra para qual página voltar. Dois deles são definidos na sua primeira visita, mesmo que você não entre. Entrar com o Google define mais um, por até 15 minutos. As visitas são contadas sem cookies, e não há cookies de publicidade, por isso não há nada para aceitar ou recusar.",
     },
     keep: {
       title: "Por quanto tempo guardamos",
@@ -290,7 +290,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     years: { one: "{n} ano", other: "{n} anos" },
     rights: {
       title: "Os seus direitos",
-      body: "Você pode pedir para ver os dados que temos sobre você, corrigi-los ou apagá-los, ou opor-se à forma como os usamos. Envie uma mensagem por {ask} dizendo o que precisa, e responderemos no prazo de um mês.",
+      body: "Você pode pedir para ver os dados que temos sobre você, corrigi-los ou apagá-los, limitar o uso que fazemos deles, receber uma cópia para guardar ou levar a outro serviço, ou opor-se à forma como os usamos. Envie uma mensagem por {ask} dizendo o que precisa, e responderemos no prazo de um mês.",
       complain:
         "Se não ficar satisfeito com a nossa resposta, pode apresentar uma reclamação à Data Protection Commission (a autoridade irlandesa de proteção de dados) em {dpc}.",
     },
@@ -320,7 +320,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     },
     calculators: {
       title: "Na háireamháin",
-      body: "Oibríonn na háireamháin i do bhrabhsálaí. Ní sheoltar chugainn na figiúirí a chlóscríobhann tú agus ní stóráiltear iad, agus níl cuntas de dhíth ort chun iad a úsáid. Eisceacht amháin: chun praghas a líonadh isteach, seolann áireamhán cánach crypto siombail boinn agus dáta (ní do mhéideanna riamh) chuig ár bhfreastalaí, a iarrann praghas an lae sin ar Coinbase nó Bitstamp. Ní chuirtear do sheoladh ar aghaidh, agus ní choinnítear ach an praghas.",
+      body: "Oibríonn na háireamháin i do bhrabhsálaí. Ní sheoltar chugainn na figiúirí a chlóscríobhann tú agus ní stóráiltear iad, agus níl cuntas de dhíth ort chun iad a úsáid. Eisceacht amháin: chun praghas a líonadh isteach, seolann áireamhán cánach crypto siombail boinn agus dáta (ní do mhéideanna riamh) chuig ár bhfreastalaí, a iarrann praghas an lae sin ar Coinbase nó Bitstamp. Ní chuirtear do sheoladh ar aghaidh. Coinnímid an praghas, agus comhairimid an cuardach chun mí-úsáid a stopadh.",
     },
     collect: {
       title: "Cad a bhailímid, agus cén fáth",
@@ -343,7 +343,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         },
         {
           label: "Chun mí-úsáid a stopadh:",
-          body: "comhaireann an suíomh iarrachtaí síniú isteach agus foirmeacha. Ní choinníonn sé ach foirm scrofa de do sheoladh IP agus de do sheoladh ríomhphoist, riamh na seoltaí féin.",
+          body: "comhaireann an suíomh iarrachtaí síniú isteach, iarrachtaí foirme agus cuardaigh praghais. Ní choinníonn sé ach foirm scrofa de do sheoladh IP agus de do sheoladh ríomhphoist, riamh na seoltaí féin.",
         },
         {
           label: "Ríomhphoist a sheolaimid:",
@@ -360,14 +360,14 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         "Stórálann {name} an bunachar sonraí, ar Amazon Web Services i mBaile Átha Cliath.",
         "Seachadann {name} na ríomhphoist a sheolaimid.",
         "{name}, ach amháin má roghnaíonn tú síniú isteach le Google.",
-        "Soláthraíonn {name} cuid de na grianghraif, mar sin faigheann do bhrabhsálaí iad ó fhreastalaithe Unsplash, mar a dhéanann sé le haon íomhá a óstáiltear in áit eile.",
+        "Soláthraíonn {name} grianghraf ar beagnach gach leathanach, mar sin faigheann do bhrabhsálaí é ó fhreastalaithe Unsplash, mar a dhéanann sé le haon íomhá a óstáiltear in áit eile.",
       ],
       outside:
-        "Tá cuid de na comhlachtaí seo lonnaithe lasmuigh den AE agus féadfaidh siad sonraí a láimhseáil ansin faoi na cosaintí ina dtéarmaí féin. Ní dhíolaimid do shonraí agus ní úsáidimid iad le haghaidh fógraíochta.",
+        "Tá cuid de na comhlachtaí seo lonnaithe lasmuigh den AE agus féadfaidh siad sonraí a láimhseáil ansin. Is iad na cosaintí: do Vercel, clásail chaighdeánacha chonarthacha atá faofa ag an gCoimisiún Eorpach; do MongoDB agus Google, Creat Príobháideachta Sonraí AE-SAM, agus na clásail chéanna nuair nach bhfuil sé i bhfeidhm; do Zoho, comhaontú idir a chuid comhlachtaí féin atá bunaithe ar na clásail sin. Deir polasaí príobháideachta Unsplash go gcomhlíonann sé rialacha an GDPR nuair a fhágann sonraí an AE. Ní dhíolaimid do shonraí agus ní úsáidimid iad le haghaidh fógraíochta.",
     },
     cookies: {
       title: "Fianáin",
-      body: "Na fianáin atá riachtanach chun síniú isteach amháin: coinníonn ceann amháin sínithe isteach thú, cosnaíonn ceann eile an fhoirm síniú isteach, agus cuimhníonn ceann eile ar an leathanach le filleadh air. Comhairtear cuairteanna gan fianáin, agus níl aon fhianáin fógraíochta ann, mar sin níl aon rud le glacadh leis ná le diúltú dó.",
+      body: "Na fianáin atá riachtanach chun síniú isteach amháin: coinníonn ceann amháin sínithe isteach thú, cosnaíonn ceann eile an fhoirm síniú isteach, agus cuimhníonn ceann eile ar an leathanach le filleadh air. Socraítear dhá cheann díobh ar do chéad chuairt, fiú mura síníonn tú isteach. Má shíníonn tú isteach le Google, socraítear ceann amháin eile ar feadh suas le 15 nóiméad. Comhairtear cuairteanna gan fianáin, agus níl aon fhianáin fógraíochta ann, mar sin níl aon rud le glacadh leis ná le diúltú dó.",
     },
     keep: {
       title: "Cá fhad a choinnímid é",
@@ -386,7 +386,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     years: { one: "{n} bhliain", two: "{n} bhliain", few: "{n} bliana", many: "{n} mbliana", other: "{n} bliain" },
     rights: {
       title: "Do chearta",
-      body: "Is féidir leat iarraidh na sonraí atá againn fút a fheiceáil, iad a cheartú nó a scriosadh, nó agóid a dhéanamh i gcoinne an chaoi a n-úsáidimid iad. Seol teachtaireacht trí {ask} ag rá cad atá uait, agus tabharfaimid freagra laistigh de mhí.",
+      body: "Is féidir leat iarraidh na sonraí atá againn fút a fheiceáil, iad a cheartú nó a scriosadh, teorainn a chur lena n-úsáid, cóip a fháil le coinneáil nó le tabhairt do sheirbhís eile, nó agóid a dhéanamh i gcoinne an chaoi a n-úsáidimid iad. Seol teachtaireacht trí {ask} ag rá cad atá uait, agus tabharfaimid freagra laistigh de mhí.",
       complain:
         "Mura bhfuil tú sásta lenár bhfreagra, is féidir leat gearán a dhéanamh leis an gCoimisiún um Chosaint Sonraí ag {dpc}.",
     },
@@ -416,7 +416,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     },
     calculators: {
       title: "الحاسبات",
-      body: "تعمل الحاسبات في متصفحك. الأرقام التي تكتبها لا تُرسل إلينا ولا تُخزَّن، ولا تحتاج إلى حساب لاستخدامها. استثناء واحد: لملء السعر، ترسل حاسبة ضريبة العملات المشفرة رمز العملة وتاريخًا (وليس مبالغك أبدًا) إلى خادمنا، الذي يطلب سعر ذلك اليوم من Coinbase أو Bitstamp. لا يُمرَّر عنوانك، ولا يُحفظ إلا السعر.",
+      body: "تعمل الحاسبات في متصفحك. الأرقام التي تكتبها لا تُرسل إلينا ولا تُخزَّن، ولا تحتاج إلى حساب لاستخدامها. استثناء واحد: لملء السعر، ترسل حاسبة ضريبة العملات المشفرة رمز العملة وتاريخًا (وليس مبالغك أبدًا) إلى خادمنا، الذي يطلب سعر ذلك اليوم من Coinbase أو Bitstamp. لا يُمرَّر عنوانك. نحتفظ بالسعر، ونحسب عملية البحث لمنع إساءة الاستخدام.",
     },
     collect: {
       title: "ما الذي نجمعه ولماذا",
@@ -439,7 +439,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         },
         {
           label: "لمنع إساءة الاستخدام:",
-          body: "يحسب الموقع محاولات تسجيل الدخول وإرسال النماذج. ولا يحتفظ إلا بصيغة مشفّرة من عنوان IP الخاص بك وبريدك الإلكتروني، وليس العناوين نفسها أبدًا.",
+          body: "يحسب الموقع محاولات تسجيل الدخول وإرسال النماذج والبحث عن الأسعار. ولا يحتفظ إلا بصيغة مشفّرة من عنوان IP الخاص بك وبريدك الإلكتروني، وليس العناوين نفسها أبدًا.",
         },
         {
           label: "الرسائل التي نرسلها:",
@@ -456,14 +456,14 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         "يخزّن {name} قاعدة البيانات على Amazon Web Services في دبلن.",
         "تتولى {name} توصيل الرسائل التي نرسلها.",
         "{name}، فقط إذا اخترت تسجيل الدخول عبر Google.",
-        "يقدّم {name} بعض الصور، لذا يجلبها متصفحك من خوادم Unsplash، كما يفعل مع أي صورة مستضافة في مكان آخر.",
+        "يقدّم {name} صورة في كل صفحة تقريبًا، لذا يجلبها متصفحك من خوادم Unsplash، كما يفعل مع أي صورة مستضافة في مكان آخر.",
       ],
       outside:
-        "بعض هذه الشركات مقرها خارج الاتحاد الأوروبي وقد تتعامل مع البيانات هناك وفق الضمانات الواردة في شروطها. نحن لا نبيع بياناتك ولا نستخدمها للإعلانات.",
+        "بعض هذه الشركات مقرها خارج الاتحاد الأوروبي وقد تتعامل مع البيانات هناك. والضمانات هي: لدى Vercel، بنود تعاقدية قياسية اعتمدتها المفوضية الأوروبية؛ ولدى MongoDB وGoogle، إطار خصوصية البيانات بين الاتحاد الأوروبي والولايات المتحدة، مع البنود نفسها حيث لا ينطبق؛ ولدى Zoho، اتفاق بين شركاتها يستند إلى تلك البنود. وتقول سياسة خصوصية Unsplash إنها تلتزم بقواعد اللائحة العامة لحماية البيانات (GDPR) عند خروج البيانات من الاتحاد الأوروبي. نحن لا نبيع بياناتك ولا نستخدمها للإعلانات.",
     },
     cookies: {
       title: "ملفات تعريف الارتباط",
-      body: "فقط ملفات تعريف الارتباط اللازمة لتسجيل الدخول: واحد يبقيك مسجّل الدخول، وواحد يحمي نموذج تسجيل الدخول، وواحد يتذكر الصفحة التي تعود إليها. تُحسب الزيارات دون ملفات تعريف ارتباط، ولا توجد ملفات تعريف ارتباط إعلانية، لذا لا يوجد ما تقبله أو ترفضه.",
+      body: "فقط ملفات تعريف الارتباط اللازمة لتسجيل الدخول: واحد يبقيك مسجّل الدخول، وواحد يحمي نموذج تسجيل الدخول، وواحد يتذكر الصفحة التي تعود إليها. يُضبط اثنان منها في زيارتك الأولى، حتى إن لم تسجّل الدخول. تسجيل الدخول عبر Google يضبط ملفًا واحدًا إضافيًا لمدة تصل إلى 15 دقيقة. تُحسب الزيارات دون ملفات تعريف ارتباط، ولا توجد ملفات تعريف ارتباط إعلانية، لذا لا يوجد ما تقبله أو ترفضه.",
     },
     keep: {
       title: "كم من الوقت نحتفظ بها",
@@ -481,7 +481,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     years: { zero: "{n} سنة", one: "سنة واحدة", two: "سنتين", few: "{n} سنوات", many: "{n} سنة", other: "{n} سنة" },
     rights: {
       title: "حقوقك",
-      body: "يمكنك أن تطلب الاطلاع على البيانات التي نحتفظ بها عنك، أو تصحيحها أو حذفها، أو الاعتراض على طريقة استخدامنا لها. أرسل رسالة عبر {ask} تذكر فيها ما تحتاجه، وسنرد في غضون شهر واحد.",
+      body: "يمكنك أن تطلب الاطلاع على البيانات التي نحتفظ بها عنك، أو تصحيحها أو حذفها، أو تقييد استخدامنا لها، أو الحصول على نسخة تحتفظ بها أو تنقلها إلى خدمة أخرى، أو الاعتراض على طريقة استخدامنا لها. أرسل رسالة عبر {ask} تذكر فيها ما تحتاجه، وسنرد في غضون شهر واحد.",
       complain:
         "إذا لم تكن راضيًا عن ردنا، يمكنك تقديم شكوى إلى Data Protection Commission (هيئة حماية البيانات في أيرلندا) على {dpc}.",
     },
@@ -511,7 +511,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     },
     calculators: {
       title: "ক্যালকুলেটরসমূহ",
-      body: "ক্যালকুলেটরগুলো আপনার ব্রাউজারেই চলে। আপনি যেসব সংখ্যা টাইপ করেন তা আমাদের কাছে পাঠানো হয় না বা সংরক্ষণ করা হয় না, এবং এগুলো ব্যবহার করার জন্য কোনো অ্যাকাউন্টের প্রয়োজন নেই। একটা ব্যতিক্রম: দাম বসাতে, ক্রিপ্টো কর ক্যালকুলেটর একটা কয়েনের টিকার আর একটা তারিখ (আপনার অঙ্ক কখনো না) আমাদের সার্ভারে পাঠায়, যা Coinbase বা Bitstamp থেকে সেদিনের দাম আনে। আপনার ঠিকানা পাঠানো হয় না, আর শুধু দামটা রাখা হয়।",
+      body: "ক্যালকুলেটরগুলো আপনার ব্রাউজারেই চলে। আপনি যেসব সংখ্যা টাইপ করেন তা আমাদের কাছে পাঠানো হয় না বা সংরক্ষণ করা হয় না, এবং এগুলো ব্যবহার করার জন্য কোনো অ্যাকাউন্টের প্রয়োজন নেই। একটা ব্যতিক্রম: দাম বসাতে, ক্রিপ্টো কর ক্যালকুলেটর একটা কয়েনের টিকার আর একটা তারিখ (আপনার অঙ্ক কখনো না) আমাদের সার্ভারে পাঠায়, যা Coinbase বা Bitstamp থেকে সেদিনের দাম আনে। আপনার ঠিকানা পাঠানো হয় না। আমরা দামটা রাখি, আর অপব্যবহার রোধ করতে এই খোঁজটি গণনা করি।",
     },
     collect: {
       title: "আমরা কী সংগ্রহ করি, আর কেন করি",
@@ -534,7 +534,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         },
         {
           label: "অপব্যবহার রোধ করতে:",
-          body: "সাইটটি সাইন-ইন এবং ফরম জমা দেওয়ার চেষ্টার সংখ্যা গণনা করে। এটি কেবল আপনার আইপি ঠিকানা ও ইমেইল ঠিকানার একটি এনক্রিপ্ট করা রূপ সংরক্ষণ করে, কখনই মূল ঠিকানাগুলো নয়।",
+          body: "সাইটটি সাইন-ইন, ফরম জমা দেওয়া এবং দাম খোঁজার চেষ্টার সংখ্যা গণনা করে। এটি কেবল আপনার আইপি ঠিকানা ও ইমেইল ঠিকানার একটি এনক্রিপ্ট করা রূপ সংরক্ষণ করে, কখনই মূল ঠিকানাগুলো নয়।",
         },
         {
           label: "আমাদের পাঠানো ইমেইলসমূহ:",
@@ -551,14 +551,14 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         "{name} ডাবলিনে Amazon Web Services-এ ডাটাবেস সংরক্ষণ করে।",
         "{name} আমাদের পাঠানো ইমেইলগুলো পৌঁছে দেয়।",
         "{name}, কেবলমাত্র আপনি যদি Google দিয়ে সাইন ইন করতে চান।",
-        "{name} কিছু ছবি সরবরাহ করে, ফলে অন্য কোথাও হোস্ট করা ছবির মতো আপনার ব্রাউজার Unsplash-এর সার্ভার থেকে সেগুলো সংগ্রহ করে।",
+        "{name} প্রায় প্রতিটি পেজে একটি ছবি সরবরাহ করে, ফলে অন্য কোথাও হোস্ট করা ছবির মতো আপনার ব্রাউজার Unsplash-এর সার্ভার থেকে সেটি সংগ্রহ করে।",
       ],
       outside:
-        "এই কোম্পানিগুলোর কয়েকটি ইইউ-এর বাইরে অবস্থিত এবং তাদের নিজস্ব শর্তাবলীর সুরক্ষার অধীনে সেখানে তথ্য প্রক্রিয়া করতে পারে। আমরা আপনার তথ্য বিক্রি করি না বা বিজ্ঞাপনের জন্য ব্যবহার করি না।",
+        "এই কোম্পানিগুলোর কয়েকটি ইইউ-এর বাইরে অবস্থিত এবং সেখানে তথ্য প্রক্রিয়া করতে পারে। সুরক্ষাব্যবস্থাগুলো হলো: Vercel-এর ক্ষেত্রে ইউরোপীয় কমিশন অনুমোদিত আদর্শ চুক্তির ধারা (standard contract clauses); MongoDB ও Google-এর ক্ষেত্রে EU-US Data Privacy Framework, আর যেখানে সেটি প্রযোজ্য নয় সেখানে একই ধারাগুলো; Zoho-এর ক্ষেত্রে ওই ধারাগুলোর ভিত্তিতে তাদের নিজস্ব কোম্পানিগুলোর মধ্যে করা একটি চুক্তি। Unsplash-এর গোপনীয়তা নীতিতে বলা হয়েছে, তথ্য ইইউ-এর বাইরে গেলে তারা GDPR-এর নিয়ম মেনে চলে। আমরা আপনার তথ্য বিক্রি করি না বা বিজ্ঞাপনের জন্য ব্যবহার করি না।",
     },
     cookies: {
       title: "কুকিজ",
-      body: "লগইন করার জন্য কেবলমাত্র প্রয়োজনীয় কুকিজ: একটি আপনাকে সাইন-ইন রাখে, একটি সাইন-ইন ফরম সুরক্ষিত রাখে এবং অন্যটি মনে রাখে কোন পৃষ্ঠায় ফিরে যেতে হবে। ভিজিট গণনায় কোনো কুকি ব্যবহৃত হয় না এবং কোনো বিজ্ঞাপন কুকিজ নেই, তাই গ্রহণ বা প্রত্যাখ্যান করার মতো কিছু নেই।",
+      body: "লগইন করার জন্য কেবলমাত্র প্রয়োজনীয় কুকিজ: একটি আপনাকে সাইন-ইন রাখে, একটি সাইন-ইন ফরম সুরক্ষিত রাখে এবং অন্যটি মনে রাখে কোন পৃষ্ঠায় ফিরে যেতে হবে। আপনি লগইন না করলেও এর দুটি আপনার প্রথম ভিজিটেই সেট হয়। Google দিয়ে সাইন ইন করলে সর্বোচ্চ 15 মিনিটের জন্য আরও একটি কুকি সেট হয়। ভিজিট গণনায় কোনো কুকি ব্যবহৃত হয় না এবং কোনো বিজ্ঞাপন কুকিজ নেই, তাই গ্রহণ বা প্রত্যাখ্যান করার মতো কিছু নেই।",
     },
     keep: {
       title: "আমরা কতদিন তথ্য সংরক্ষণ করি",
@@ -577,7 +577,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     years: { one: "{n} বছর", other: "{n} বছর" },
     rights: {
       title: "আপনার অধিকারসমূহ",
-      body: "আপনার সম্পর্কে আমাদের কাছে থাকা তথ্য দেখতে চাওয়া, তা সংশোধন বা মুছে ফেলার অনুরোধ করা, অথবা আমরা কীভাবে এটি ব্যবহার করছি সে বিষয়ে আপত্তি জানানোর অধিকার আপনার রয়েছে। আপনার কী প্রয়োজন তা জানিয়ে {ask}-এর মাধ্যমে বার্তা পাঠান, আমরা এক মাসের মধ্যে উত্তর দেব।",
+      body: "আপনার সম্পর্কে আমাদের কাছে থাকা তথ্য দেখতে চাওয়া, তা সংশোধন বা মুছে ফেলার অনুরোধ করা, আমাদের ব্যবহার সীমিত করতে বলা, নিজের কাছে রাখা বা অন্য কোনো সেবায় দেওয়ার জন্য একটি কপি নেওয়া, অথবা আমরা কীভাবে এটি ব্যবহার করছি সে বিষয়ে আপত্তি জানানোর অধিকার আপনার রয়েছে। আপনার কী প্রয়োজন তা জানিয়ে {ask}-এর মাধ্যমে বার্তা পাঠান, আমরা এক মাসের মধ্যে উত্তর দেব।",
       complain:
         "আমাদের উত্তরে সন্তুষ্ট না হলে আপনি Data Protection Commission-এ {dpc} অভিযোগ করতে পারেন।",
     },
@@ -607,7 +607,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     },
     calculators: {
       title: "कैलकुलेटर",
-      body: "कैलकुलेटर आपके ब्राउज़र में चलते हैं। आप जो आँकड़े लिखते हैं, वे न हमें भेजे जाते हैं न सहेजे जाते हैं, और इन्हें इस्तेमाल करने के लिए अकाउंट की ज़रूरत नहीं है। एक अपवाद: कीमत भरने के लिए, क्रिप्टो टैक्स कैलकुलेटर किसी कॉइन का टिकर और एक तारीख़ (आपकी रकम कभी नहीं) हमारे सर्वर को भेजता है, जो Coinbase या Bitstamp से उस दिन की कीमत मँगाता है। आपका पता आगे नहीं भेजा जाता, और सिर्फ़ कीमत रखी जाती है।",
+      body: "कैलकुलेटर आपके ब्राउज़र में चलते हैं। आप जो आँकड़े लिखते हैं, वे न हमें भेजे जाते हैं न सहेजे जाते हैं, और इन्हें इस्तेमाल करने के लिए अकाउंट की ज़रूरत नहीं है। एक अपवाद: कीमत भरने के लिए, क्रिप्टो टैक्स कैलकुलेटर किसी कॉइन का टिकर और एक तारीख़ (आपकी रकम कभी नहीं) हमारे सर्वर को भेजता है, जो Coinbase या Bitstamp से उस दिन की कीमत मँगाता है। आपका पता आगे नहीं भेजा जाता। हम कीमत रखते हैं, और दुरुपयोग रोकने के लिए इस खोज को गिनते हैं।",
     },
     collect: {
       title: "हम क्या इकट्ठा करते हैं, और क्यों",
@@ -630,7 +630,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         },
         {
           label: "दुरुपयोग रोकने के लिए:",
-          body: "साइट साइन-इन और फ़ॉर्म भेजने की कोशिशें गिनती है। यह आपके IP पते और ईमेल पते का सिर्फ़ एक बदला हुआ रूप रखती है, पते ख़ुद कभी नहीं।",
+          body: "साइट साइन-इन, फ़ॉर्म भेजने और कीमत खोजने की कोशिशें गिनती है। यह आपके IP पते और ईमेल पते का सिर्फ़ एक बदला हुआ रूप रखती है, पते ख़ुद कभी नहीं।",
         },
         {
           label: "हम जो ईमेल भेजते हैं:",
@@ -647,14 +647,14 @@ export const privacyMessages: Translations<PrivacyMessages> = {
         "{name} डबलिन में Amazon Web Services पर डेटाबेस रखता है।",
         "{name} हमारे भेजे ईमेल पहुँचाता है।",
         "{name}, सिर्फ़ तब जब आप Google से साइन इन करना चुनें।",
-        "{name} कुछ तस्वीरें देता है, इसलिए आपका ब्राउज़र उन्हें Unsplash के सर्वरों से लाता है, जैसे कहीं और रखी किसी भी तस्वीर के साथ होता है।",
+        "{name} लगभग हर पेज पर एक तस्वीर देता है, इसलिए आपका ब्राउज़र उसे Unsplash के सर्वरों से लाता है, जैसे कहीं और रखी किसी भी तस्वीर के साथ होता है।",
       ],
       outside:
-        "इनमें से कुछ कंपनियाँ EU के बाहर स्थित हैं और अपनी शर्तों में दी गई सुरक्षा के तहत वहाँ डेटा सँभाल सकती हैं। हम आपका डेटा न बेचते हैं, न विज्ञापन के लिए इस्तेमाल करते हैं।",
+        "इनमें से कुछ कंपनियाँ EU के बाहर स्थित हैं और वहाँ डेटा सँभाल सकती हैं। सुरक्षा के उपाय ये हैं: Vercel के लिए, यूरोपीय आयोग से मंज़ूर मानक अनुबंध शर्तें; MongoDB और Google के लिए, EU-US Data Privacy Framework, और जहाँ वह लागू न हो वहाँ वही शर्तें; Zoho के लिए, उसकी अपनी कंपनियों के बीच इन्हीं शर्तों पर आधारित समझौता। Unsplash की गोपनीयता नीति कहती है कि डेटा EU से बाहर जाने पर वह GDPR के नियमों का पालन करता है। हम आपका डेटा न बेचते हैं, न विज्ञापन के लिए इस्तेमाल करते हैं।",
     },
     cookies: {
       title: "कुकी",
-      body: "सिर्फ़ साइन इन के लिए ज़रूरी कुकी: एक आपको साइन इन रखती है, एक साइन-इन फ़ॉर्म की सुरक्षा करती है, और एक याद रखती है कि किस पेज पर लौटना है। विज़िट बिना कुकी के गिनी जाती हैं, और कोई विज्ञापन कुकी नहीं है, इसलिए स्वीकार या अस्वीकार करने को कुछ नहीं है।",
+      body: "सिर्फ़ साइन इन के लिए ज़रूरी कुकी: एक आपको साइन इन रखती है, एक साइन-इन फ़ॉर्म की सुरक्षा करती है, और एक याद रखती है कि किस पेज पर लौटना है। इनमें से दो आपकी पहली विज़िट पर ही सेट हो जाती हैं, भले ही आप साइन इन न करें। Google से साइन इन करने पर एक और कुकी सेट होती है, ज़्यादा से ज़्यादा 15 मिनट के लिए। विज़िट बिना कुकी के गिनी जाती हैं, और कोई विज्ञापन कुकी नहीं है, इसलिए स्वीकार या अस्वीकार करने को कुछ नहीं है।",
     },
     keep: {
       title: "हम इसे कितने समय तक रखते हैं",
@@ -673,7 +673,7 @@ export const privacyMessages: Translations<PrivacyMessages> = {
     years: { one: "{n} साल", other: "{n} साल" },
     rights: {
       title: "आपके अधिकार",
-      body: "आप हमसे अपने बारे में रखा गया डेटा देखने, उसे सुधारने या हटाने, या हमारे इस्तेमाल पर आपत्ति करने के लिए कह सकते हैं। आपको क्या चाहिए, यह बताते हुए {ask} के ज़रिए संदेश भेजें, और हम एक महीने के भीतर जवाब देंगे।",
+      body: "आप हमसे अपने बारे में रखा गया डेटा देखने, उसे सुधारने या हटाने, हमारे इस्तेमाल को सीमित करने, अपने पास रखने या किसी दूसरी सेवा को देने के लिए उसकी कॉपी पाने, या हमारे इस्तेमाल पर आपत्ति करने के लिए कह सकते हैं। आपको क्या चाहिए, यह बताते हुए {ask} के ज़रिए संदेश भेजें, और हम एक महीने के भीतर जवाब देंगे।",
       complain:
         "अगर आप हमारे जवाब से संतुष्ट नहीं हैं, तो आप {dpc} पर Data Protection Commission (आयरलैंड का डेटा सुरक्षा प्राधिकरण) से शिकायत कर सकते हैं।",
     },

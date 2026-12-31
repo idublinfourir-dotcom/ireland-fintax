@@ -55,13 +55,8 @@ export const ar: Messages = {
     resources: "موارد",
     company: "المنصّة",
     links: {
-      mortgage: "الرهن العقاري والاقتراض",
-      stampDuty: "رسم الدمغة",
-      investment: "الاستثمار والبيع الافتراضي",
-      budget: "مركز {budget}",
       calendar: "التقويم الضريبي",
       about: "من نحن",
-      news: "الأخبار والمستجدات",
       contact: "اتصل بنا",
       method: "المنهجية والمعايير",
       report: "أبلغ عن مشكلة",

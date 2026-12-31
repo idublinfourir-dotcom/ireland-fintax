@@ -19,7 +19,8 @@ import { submitEnquiry, type EnquiryState } from "../contact/actions";
 import { CALCULATOR_TOOLS } from "./calculator-tabs";
 import { PERSONAL_TOOLS } from "./personal-tabs";
 import { CONTACT_FAQS, getRelatedFaqs } from "../lib/contact-faqs";
-import { useLocale, useT } from "./locale-link";
+import { guardAction } from "../lib/guard-action";
+import Link, { useLocale, useT } from "./locale-link";
 import { contactMessages, type ContactMessages } from "../lib/messages/contact";
 import { toolNames } from "../lib/messages/tool-names";
 
@@ -29,10 +30,12 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /* The value is the English label (the admin inbox reads it); what a chip
    shows comes from the page's language. */
 const NOT_SURE = "Not sure yet";
+const SITE_PROBLEM = "Something looks wrong on the site";
 const TOPICS: { value: string; href?: string }[] = [
   { value: NOT_SURE },
   ...[...CALCULATOR_TOOLS, ...PERSONAL_TOOLS].map((t) => ({ value: t.label, href: t.href })),
   { value: "Starting a company" },
+  { value: SITE_PROBLEM },
 ];
 
 const STEP_COUNT = 3;
@@ -77,7 +80,7 @@ function Stepper({ step, t }: { step: number; t: ContactMessages["form"] }) {
       role="group"
       aria-label={t.stepOf.replace("{n}", String(step)).replace("{total}", String(STEP_COUNT))}
     >
-      <ol className="grid grid-cols-3 gap-3">
+      <ol className="flex gap-3 sm:grid sm:grid-cols-3">
         {t.steps.map((s, i) => {
           const n = i + 1;
           const active = n === step;
@@ -97,8 +100,8 @@ function Stepper({ step, t }: { step: number; t: ContactMessages["form"] }) {
                 {done ? <Check className="h-3.5 w-3.5" /> : n}
               </span>
               <span
-                className={`truncate text-xs font-semibold uppercase tracking-[0.14em] ${
-                  active ? "text-ink" : "text-muted"
+                className={`text-xs font-semibold uppercase tracking-[0.14em] sm:truncate ${
+                  active ? "text-ink" : "text-muted max-sm:sr-only"
                 }`}
               >
                 {s.title}
@@ -151,7 +154,7 @@ function SuccessCard({ t }: { t: ContactMessages["form"] }) {
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ siteProblem = false }: { siteProblem?: boolean }) {
   const locale = useLocale();
   const all = useT(contactMessages);
   const t = all.form;
@@ -159,15 +162,20 @@ export function ContactForm() {
   const topicLabel = (topic: (typeof TOPICS)[number]) =>
     topic.value === NOT_SURE
       ? t.notSure
-      : topic.href
-        ? (names[topic.href]?.label ?? topic.value)
-        : t.startingCompany;
+      : topic.value === SITE_PROBLEM
+        ? t.siteProblem
+        : topic.href
+          ? (names[topic.href]?.label ?? topic.value)
+          : t.startingCompany;
   // The FAQs in this language, with the hrefs from CONTACT_FAQS.
   const faqs = CONTACT_FAQS.map((f, i) => ({ ...f, ...all.faqs[i] }));
   const [step, setStep] = useState(1);
   const [state, formAction, isPending] = useActionState(
     async (prev: EnquiryState, formData: FormData) => {
-      const next = await submitEnquiry(prev, formData);
+      // Every field is controlled, so the typed text survives a failed call.
+      const next = await guardAction<EnquiryState>(submitEnquiry, {
+        offline: () => ({ status: "error", formError: all.errors.offline }),
+      })(prev, formData);
       // If the server rejects, jump to the step holding the errored field.
       if (next.status === "error" && next.errors) {
         if (next.errors.message) setStep(2);
@@ -177,13 +185,29 @@ export function ContactForm() {
     },
     initialState,
   );
-  const [service, setService] = useState(NOT_SURE);
+  const [service, setService] = useState(siteProblem ? SITE_PROBLEM : NOT_SURE);
   const [message, setMessage] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [error, setError] = useState<FieldIssue | null>(null);
   const promptRef = useRef<HTMLHeadingElement>(null);
+
+  /* "Report an issue" can be clicked with a question half written: it changes
+     the topic and shows it, and keeps the text. After a sent question it opens
+     an empty form in place of the thank-you card. */
+  const [linked, setLinked] = useState(siteProblem);
+  const [seen, setSeen] = useState<EnquiryState | null>(null);
+  if (linked !== siteProblem) {
+    setLinked(siteProblem);
+    setService((s) => (siteProblem ? SITE_PROBLEM : s === SITE_PROBLEM ? NOT_SURE : s));
+    if (siteProblem) setStep(1);
+    if (state.status === "success" && state !== seen) {
+      setSeen(state);
+      setStep(1);
+      setMessage("");
+    }
+  }
 
   // Move focus to the step prompt when the step changes (a11y), but not on
   // first load: that would skip the header and the skip link.
@@ -199,7 +223,7 @@ export function ContactForm() {
     if (error) document.getElementById(error.field)?.focus();
   }, [error]);
 
-  if (state.status === "success") return <SuccessCard t={t} />;
+  if (state.status === "success" && state !== seen) return <SuccessCard t={t} />;
 
   const related = getRelatedFaqs(message, faqs);
   // One marking path: a client error replaces whatever the server last said.
@@ -421,7 +445,11 @@ export function ContactForm() {
           )}
         </div>
         <p className="text-xs text-muted">
-          {t.footnote}
+          {t.footnote}{" "}
+          {/* A new tab, so that what is typed here stays. */}
+          <Link href="/privacy" target="_blank" className="underline underline-offset-2 hover:text-ink">
+            {t.privacyLink}
+          </Link>
         </p>
       </div>
     </form>

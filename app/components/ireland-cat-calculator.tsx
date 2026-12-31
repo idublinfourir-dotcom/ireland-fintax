@@ -47,9 +47,9 @@ function Line({ label, value, strong = false, muted = false }: {
 
 export function IrelandCatCalculator({ config }: { config: CatConfig }) {
   const t = useT(catMessages);
-  const { money, eur0, rate } = useFormat();
+  const { money, limit, rate } = useFormat();
   const computed = (s: string) => t.computed[s] ?? s;
-  const smallGift = eur0(config.smallGiftExemptionEur);
+  const smallGift = limit(config.smallGiftExemptionEur);
   const [benefitType, setBenefitType] = useState<BenefitType>("gift");
   const [relationship, setRelationship] = useState<Relationship>("child");
   const [marketValue, setMarketValue] = useState(0);
@@ -109,7 +109,7 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
               {fill(t.groupLine, {
                 note: t.groupNotes[relationship],
                 group: <span className="font-semibold text-ink">{r.group}</span>,
-                threshold: <span className="font-semibold text-ink">{money(r.groupThreshold)}</span>,
+                threshold: <span className="font-semibold text-ink">{limit(r.groupThreshold)}</span>,
               })}
             </>
           }
@@ -205,7 +205,7 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
           label={t.valuationMonth}
           value={String(valuationMonth)}
           onChange={(v) => setValuationMonth(Number(v))}
-          hint={r.paymentDue ? t.payBy.replace("{date}", computed(r.paymentDue)) : undefined}
+          hint={r.paymentDue && r.catDue > 0 ? t.payBy.replace("{date}", computed(r.paymentDue)) : undefined}
         >
           {t.months.map((name, i) => (
             <option key={name} value={i + 1}>{name}</option>
@@ -216,6 +216,10 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
       {/* result */}
       <div className="flex flex-col">
         <div className="border border-line bg-surface">
+          {/* The figure updates as you type: announce it alone, not the panel. */}
+          <p className="sr-only" aria-live="polite" aria-atomic="true">
+            {t.catDue}: {money(r.catDue)}
+          </p>
           <div className="border-b border-line px-5 py-5 sm:px-6">
             <div className="flex items-baseline justify-between gap-4">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
@@ -232,9 +236,9 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
               {r.taxableExcess > 0
                 ? t.above
                     .replace("{excess}", money(r.taxableExcess))
-                    .replace("{threshold}", money(r.groupThreshold))
+                    .replace("{threshold}", limit(r.groupThreshold))
                     .replace("{group}", r.group)
-                : t.within.replace("{threshold}", money(r.groupThreshold)).replace("{group}", r.group)}
+                : t.within.replace("{threshold}", limit(r.groupThreshold)).replace("{group}", r.group)}
             </p>
             {relief === "dwelling-house" && !dwellingConditionsMet && (
               <p className="mt-2 text-sm font-medium text-ink">{t.dwellingNotApplied}</p>
@@ -255,13 +259,13 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
               />
             )}
             {r.smallGiftExemptionApplied > 0 && (
-              <Line label={t.lessSmallGift} value={`− ${money(r.smallGiftExemptionApplied)}`} muted />
+              <Line label={t.lessSmallGift} value={`− ${limit(r.smallGiftExemptionApplied)}`} muted />
             )}
             <Line label={t.taxableValue} value={money(r.currentTaxableValue)} />
             {r.priorBenefits > 0 && (
               <Line label={t.priorInGroup} value={money(r.priorBenefits)} muted />
             )}
-            <Line label={t.remaining} value={money(r.thresholdRemaining)} muted />
+            <Line label={t.remaining} value={limit(r.thresholdRemaining)} muted />
             <Line label={t.excess} value={money(r.taxableExcess)} />
             <Line label={t.catAt.replace("{rate}", rate(r.ratePercent))} value={money(r.catDue)} strong />
             {other.catDue !== r.catDue && (
@@ -272,13 +276,15 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
               />
             )}
           </dl>
-          <p className="border-t border-line px-5 py-3 text-xs leading-5 text-muted sm:px-6">
-            {r.paymentDue
-              ? t.basedOn
-                  .replace("{month}", t.months[valuationMonth - 1])
-                  .replace("{date}", computed(r.paymentDue))
-              : t.setMonth}
-          </p>
+          {r.returnDue && (
+            <p className="border-t border-line px-5 py-3 text-xs leading-5 text-muted sm:px-6">
+              {r.paymentDue
+                ? (r.catDue > 0 ? t.basedOn : t.returnOnly)
+                    .replace("{month}", t.months[valuationMonth - 1])
+                    .replace("{date}", computed(r.paymentDue))
+                : t.setMonth}
+            </p>
+          )}
         </div>
         <ResultDisclaimer asOf={CAT_LAST_REVIEWED} sourceUrl={CAT_SOURCE_URL} />
       </div>

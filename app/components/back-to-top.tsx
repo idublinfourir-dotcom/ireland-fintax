@@ -23,6 +23,8 @@ export function BackToTop() {
     window.scrollTo({ top: 0 });
   }
 
+  /* On a phone the page has no spare edge, and a floating button sat on the
+     figures: there it is a bar at the very end of the page instead. */
   return (
     <button
       type="button"
@@ -30,10 +32,10 @@ export function BackToTop() {
       aria-label={useT(calcMessages).backToTop}
       data-back-to-top
       tabIndex={visible ? 0 : -1}
-      className={`fixed bottom-6 inset-e-6 z-40 grid h-11 w-11 cursor-pointer place-items-center rounded-none bg-navy-900 text-primary-300 shadow-lg shadow-navy-900/25 transition-all duration-300 hover:bg-navy-700 hover:text-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
+      className={`grid h-12 w-full cursor-pointer place-items-center rounded-none bg-navy-900 text-primary-300 transition-all duration-300 hover:bg-navy-700 hover:text-primary-400 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white md:fixed md:bottom-6 md:inset-e-6 md:z-40 md:h-11 md:w-11 md:shadow-lg md:shadow-navy-900/25 md:focus-visible:outline-offset-2 md:focus-visible:outline-primary-500 ${
         visible
           ? "translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-3 opacity-0"
+          : "pointer-events-none translate-y-3 opacity-0 max-md:hidden"
       }`}
     >
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

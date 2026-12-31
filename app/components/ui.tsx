@@ -1,6 +1,8 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "./locale-link";
 import { images, type ImageKey } from "../lib/images";
+import { photoSrcSet } from "../lib/post-types";
+import { BreadcrumbData } from "./breadcrumb-data";
 import { LocaleLink } from "./locale-link";
 import type { Locale } from "../lib/i18n";
 import { BreadcrumbNav, BudgetNoteLink, BudgetNoteStatus } from "./calculator-fields";
@@ -21,7 +23,7 @@ export function Container({
 
 const eyebrowTones = {
   light: "text-primary-500",
-  dark: "text-primary-300",
+  dark: "text-primary-200",
   midnight: "text-primary-200",
 };
 
@@ -173,6 +175,8 @@ export function PageHero({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={images[image]}
+        srcSet={photoSrcSet(images[image])}
+        sizes="100vw"
         alt=""
         fetchPriority="high"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
@@ -218,6 +222,7 @@ export function Breadcrumbs({
   const sepCls = tone === "dark" ? "text-white/30" : "text-line";
   return (
     <BreadcrumbNav>
+      <BreadcrumbData items={items} />
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em]">
         {items.map((item, index) => {
           const last = index === items.length - 1;

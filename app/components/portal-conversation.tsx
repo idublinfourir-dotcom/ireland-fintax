@@ -7,12 +7,14 @@
      - only auto-opens on load when there's a genuinely new reply from the team
        (defaultOpen = unread), not for every thread. */
 
-import { useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { unstable_rethrow } from "next/navigation";
 import { Icon } from "./dashboard-icons";
 import { ChatPanel } from "./chat-panel";
 import type { EnquiryMessage } from "../lib/enquiry-messages";
 import { useT } from "./locale-link";
 import { portalMessages } from "../lib/messages/portal";
+import { accountMessages } from "../lib/messages/account";
 
 export function PortalConversation({
   enquiryId,
@@ -39,6 +41,32 @@ export function PortalConversation({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const t = useT(portalMessages).chat;
+  const offline = useT(accountMessages).errors.offline;
+
+  /* ChatPanel empties its box as it sends. When the connection is lost, the
+     reply goes back in the box instead of Next's error page. The update is a
+     transition so that it lands after React's own reset of the form. */
+  const panel = useRef<HTMLDivElement>(null);
+  const [unsent, setUnsent] = useState<{ body: string } | null>(null);
+  async function send(form: FormData) {
+    try {
+      await action(form);
+      startTransition(() => setUnsent(null));
+    } catch (err) {
+      unstable_rethrow(err);
+      startTransition(() => setUnsent({ body: String(form.get("body")) }));
+    }
+  }
+  useEffect(() => {
+    const box = panel.current?.querySelector("textarea");
+    if (unsent && box) box.value = unsent.body;
+  }, [unsent, open]);
+  function toggle() {
+    // Closing removes the box: keep the unsent reply as it was last edited.
+    const box = panel.current?.querySelector("textarea");
+    if (unsent && box) setUnsent({ body: box.value });
+    setOpen(!open);
+  }
 
   return (
     <div
@@ -54,7 +82,7 @@ export function PortalConversation({
       />
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
         aria-expanded={open}
         className="flex w-full cursor-pointer items-start gap-4 p-5 text-start"
       >
@@ -104,18 +132,26 @@ export function PortalConversation({
       </button>
 
       {open && (
-        <div className="border-t border-line px-5 pb-5 pt-4">
+        <div ref={panel} className="border-t border-line px-5 pb-5 pt-4">
           <ChatPanel
             viewer="client"
             openingMessage={openingMessage}
             openingAt={openingAt}
             messages={messages}
             enquiryId={enquiryId}
-            action={action}
+            action={send}
             clientName={t.client}
             placeholder={t.reply}
             submitLabel={t.send}
           />
+          {unsent && (
+            <p
+              role="alert"
+              className="mt-3 rounded-none border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            >
+              {offline}
+            </p>
+          )}
         </div>
       )}
     </div>

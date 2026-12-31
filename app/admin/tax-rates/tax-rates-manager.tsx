@@ -130,7 +130,7 @@ function YearForm({ rates }: { rates: YearRates }) {
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Euro name="credit_personal_single" value={it.credits.personalSingle} label="Personal: single" />
         <Euro name="credit_personal_married" value={it.credits.personalMarried} label="Personal: married" />
-        <Euro name="credit_personal_widowed" value={it.credits.personalWidowed} label="Personal: widowed, no children" />
+        <Euro name="credit_personal_widowed" value={it.credits.personalWidowed} label="Personal: widowed, without the carer credit" />
         <Euro name="credit_employee_paye" value={it.credits.employeePaye} label="Employee PAYE" />
         <Euro name="credit_earned_income" value={it.credits.earnedIncome} label="Earned income" />
         <Euro name="credit_employment_cap" value={it.credits.employmentCombinedCap} label="PAYE + earned cap" />

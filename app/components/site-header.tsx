@@ -226,6 +226,7 @@ export function SiteHeader({
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = splitLocale(usePathname()).path;
   const toolsActive = isActive(pathname, "/tools");
   const personalActive = isActive(pathname, "/personal");
@@ -253,6 +254,18 @@ export function SiteHeader({
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
+
+  // Escape closes the phone menu and puts focus back on its button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
   function closeMobile() {
@@ -546,6 +559,7 @@ export function SiteHeader({
               {t.ask}
             </LocaleLink>
             <button
+              ref={menuButton}
               type="button"
               className="grid h-10 w-10 cursor-pointer place-items-center rounded-none border border-line text-ink transition-colors duration-200 hover:bg-secondary-50 xl:hidden"
               aria-expanded={menuOpen}

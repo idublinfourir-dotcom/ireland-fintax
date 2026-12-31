@@ -5,7 +5,7 @@ import { ContactCta } from "../../components/sections";
 import { PersonalTabs } from "../../components/tool-tabs";
 import { BudgetNoteLink } from "../../components/calculator-fields";
 import { IrelandStampDutyCalculator } from "../../components/ireland-stamp-duty-calculator";
-import { RESIDENTIAL_BANDS } from "../../lib/ireland-stamp-duty";
+import { RESIDENTIAL_BANDS, stampDutyShortAnswer } from "../../lib/ireland-stamp-duty";
 import { numberFormat } from "../../lib/i18n";
 import { getLocale, getT } from "../../lib/messages";
 import { stampDutyMessages } from "../../lib/messages/stamp-duty";
@@ -46,6 +46,7 @@ export default async function IrelandStampDutyPage() {
 
       <Container className="py-16 sm:py-20">
         <PersonalTabs current="/personal/stamp-duty" />
+        <p className="mb-8 max-w-3xl text-base leading-7 text-ink-body">{stampDutyShortAnswer(t.answer, await getLocale())}</p>
 
         <div className="rounded-none border border-line bg-canvas p-6 sm:p-8 lg:p-10">
           <IrelandStampDutyCalculator />

@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { Button, Container } from "./components/ui";
 import { getT } from "./lib/messages";
 import { aboutMessages } from "./lib/messages/about";
+
+export async function generateMetadata(): Promise<Metadata> {
+  // The heading's own words, without its full stop.
+  return { title: (await getT(aboutMessages)).notFound.title.replace(/[.।。]$/, "") };
+}
 
 export default async function NotFound() {
   const t = (await getT(aboutMessages)).notFound;

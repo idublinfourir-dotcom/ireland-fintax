@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { ReviewedBy } from "../../components/reviewed-by";
-import { Breadcrumbs, Chevron, Container, GroupRow } from "../../components/ui";
+import { GuideLink } from "../../components/guide-link";
+import { Breadcrumbs, Chevron, Container, GroupRow, fill } from "../../components/ui";
 import { ContactCta } from "../../components/sections";
 import { Budget2027Planner } from "../../components/budget-2027-planner";
-import { BUDGET_DATA_AS_OF, BUDGET_SOURCES, GROUPS, YEARS, allMeasures } from "../../lib/budget-2027";
+import { BUDGET_DATA_AS_OF, BUDGET_SOURCES, FINANCE_ACT_SIGNED, GROUPS, YEARS, allMeasures } from "../../lib/budget-2027";
+import { CGT_CONFIG_DEFAULT, RATE_CUT_DATE } from "../../lib/ireland-cgt";
 import { getTaxRates } from "../../lib/tax-data";
 import { getMessages, getT } from "../../lib/messages";
 import { budgetMessages } from "../../lib/messages/budget";
 import { calcMessages } from "../../lib/messages/calc";
-import { localDate } from "../../lib/i18n";
+import { MONTHS, localDate, numberFormat } from "../../lib/i18n";
 
 /* Budget 2027 for you. Thin on purpose: every figure, rule and source lives in
    app/lib/budget-2027.ts (pure, tested), and the tax maths is the income tax
@@ -40,6 +42,21 @@ export default async function Budget2027Page() {
   const { locale } = await getMessages();
   const t = await getT(budgetMessages);
   const c = await getT(calcMessages);
+  const eur = (n: number) =>
+    numberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+  const pct = (rate: number) => numberFormat(locale, { style: "percent" }).format(rate);
+  const { incomeTax } = rates[YEARS.after];
+  const shortAnswer = fill(t.shortAnswer, {
+    start: localDate(locale, `1 January ${YEARS.after}`),
+    standard: pct(incomeTax.standardRate),
+    band: eur(incomeTax.srcop.single),
+    credit: eur(incomeTax.credits.personalSingle),
+    rent: eur(incomeTax.rentCredit.maxSingle),
+    // The rate the cut brought in, not the admin-edited one: this is history.
+    cgt: pct(CGT_CONFIG_DEFAULT.standardRatePercent / 100),
+    cut: localDate(locale, `${RATE_CUT_DATE.day} ${MONTHS[RATE_CUT_DATE.month - 1]} ${RATE_CUT_DATE.year}`),
+    signed: localDate(locale, FINANCE_ACT_SIGNED),
+  });
 
   return (
     <>
@@ -75,6 +92,7 @@ export default async function Budget2027Page() {
       </section>
 
       <Container className="py-14 sm:py-20">
+        <p className="mb-8 max-w-3xl text-base leading-7 text-ink-body">{shortAnswer}</p>
         <Budget2027Planner ratesByYear={ratesByYear} />
       </Container>
 
@@ -139,6 +157,7 @@ export default async function Budget2027Page() {
             {t.pageDisclaimer}
           </p>
           <ReviewedBy className="mt-2 max-w-2xl" />
+          <GuideLink slug="capital-gains-tax-standard-rate-reduced-to-31-from-7-october-2026" />
         </Container>
       </section>
 

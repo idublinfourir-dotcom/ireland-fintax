@@ -34,6 +34,7 @@ const en = {
     stepOf: "Step {n} of {total}",
     notSure: "Not sure yet",
     startingCompany: "Starting a company",
+    siteProblem: "Something looks wrong on the site",
     chooseTopic: "Choose a topic",
     askLegend: "Ask your question",
     questionLabel: "Your question",
@@ -52,6 +53,7 @@ const en = {
     sending: "Sending…",
     send: "Send question",
     footnote: "We reply by email: no newsletters, no spam.",
+    privacyLink: "How we handle your data",
     successTitle: "Thank you, we’ve got it.",
     successBody: "Your question is in. A real person, not an autoresponder, will reply by email.",
     successSpam: "We’ve emailed you a confirmation. If it isn’t in your inbox, check your spam or junk folder.",
@@ -62,12 +64,13 @@ const en = {
     email: "Please enter a valid email address.",
     message: "Tell us a little more: a sentence or two is plenty.",
     rateLimited: "Too many questions have been sent recently. Please wait an hour or email us.",
+    offline: "We couldn't reach the server. Check your connection and try again. What you typed is still here. If it keeps happening, copy what you typed and reload the page.",
   },
 
   faqs: [
     {
       q: "Do I have to register for VAT?",
-      a: "The thresholds are €85,000 for goods and €42,500 for services in any 12 months. Our VAT tool shows your net position.",
+      a: "You register once your turnover in a calendar year passes €85,000 for goods or €42,500 for services. Our VAT tool shows your net position.",
       keywords: ["vat", "register for vat", "vat3", "threshold"],
     },
     {
@@ -120,6 +123,7 @@ export const contactMessages: Translations<ContactMessages> = {
       stepOf: "Paso {n} de {total}",
       notSure: "Aún no lo sé",
       startingCompany: "Crear una empresa",
+      siteProblem: "Algo no va bien en el sitio",
       chooseTopic: "Elige un tema",
       askLegend: "Haz tu pregunta",
       questionLabel: "Tu pregunta",
@@ -138,6 +142,7 @@ export const contactMessages: Translations<ContactMessages> = {
       sending: "Enviando…",
       send: "Enviar pregunta",
       footnote: "Respondemos por correo: sin boletines ni spam.",
+      privacyLink: "Cómo tratamos tus datos",
       successTitle: "Gracias, la hemos recibido.",
       successBody: "Tu pregunta ha llegado. Te responderá por correo una persona real, no una respuesta automática.",
       successSpam: "Te hemos enviado una confirmación por correo. Si no está en tu bandeja de entrada, revisa la carpeta de spam o correo no deseado.",
@@ -147,11 +152,12 @@ export const contactMessages: Translations<ContactMessages> = {
       email: "Introduce una dirección de correo válida.",
       message: "Cuéntanos un poco más: con una o dos frases basta.",
       rateLimited: "Se han enviado demasiadas preguntas recientemente. Espera una hora o escríbenos por correo.",
+      offline: "No hemos podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo. Lo que has escrito sigue aquí. Si sigue pasando, copia lo que has escrito y recarga la página.",
     },
     faqs: [
       {
         q: "¿Tengo que darme de alta en el IVA?",
-        a: "Los umbrales son 85.000 € para bienes y 42.500 € para servicios en cualquier periodo de 12 meses. Nuestra herramienta de IVA muestra tu saldo.",
+        a: "Te das de alta en cuanto tu facturación en un año natural supera 85.000 € en bienes o 42.500 € en servicios. Nuestra herramienta de IVA muestra tu saldo.",
         keywords: ["iva", "alta", "umbral", "vat"],
       },
       {
@@ -199,6 +205,7 @@ export const contactMessages: Translations<ContactMessages> = {
       stepOf: "Etapa {n} de {total}",
       notSure: "Ainda não sei",
       startingCompany: "Abrir uma empresa",
+      siteProblem: "Algo parece errado no site",
       chooseTopic: "Escolha um tema",
       askLegend: "Faça sua pergunta",
       questionLabel: "Sua pergunta",
@@ -217,6 +224,7 @@ export const contactMessages: Translations<ContactMessages> = {
       sending: "Enviando…",
       send: "Enviar pergunta",
       footnote: "Respondemos por e-mail: sem newsletters, sem spam.",
+      privacyLink: "Como tratamos seus dados",
       successTitle: "Obrigado, recebemos.",
       successBody: "Sua pergunta chegou. Uma pessoa de verdade, não uma resposta automática, vai responder por e-mail.",
       successSpam: "Enviamos uma confirmação por e-mail. Se não estiver na sua caixa de entrada, confira a pasta de spam ou lixo eletrônico.",
@@ -226,11 +234,12 @@ export const contactMessages: Translations<ContactMessages> = {
       email: "Informe um endereço de e-mail válido.",
       message: "Conte um pouco mais: uma ou duas frases bastam.",
       rateLimited: "Muitas perguntas foram enviadas recentemente. Aguarde uma hora ou envie um e-mail.",
+      offline: "Não conseguimos acessar o servidor. Verifique sua conexão e tente de novo. O que você digitou continua aqui. Se continuar acontecendo, copie o que você digitou e recarregue a página.",
     },
     faqs: [
       {
         q: "Preciso me registrar no IVA?",
-        a: "Os limites são € 85.000 para mercadorias e € 42.500 para serviços em qualquer período de 12 meses. Nossa ferramenta de IVA mostra seu saldo.",
+        a: "Você se registra assim que o seu faturamento em um ano civil passa de € 85.000 em mercadorias ou € 42.500 em serviços. Nossa ferramenta de IVA mostra seu saldo.",
         keywords: ["iva", "registrar", "registro", "limite", "vat"],
       },
       {
@@ -278,6 +287,7 @@ export const contactMessages: Translations<ContactMessages> = {
       stepOf: "Céim {n} de {total}",
       notSure: "Níl a fhios agam fós",
       startingCompany: "Comhlacht a bhunú",
+      siteProblem: "Tá cuma mhícheart ar rud éigin ar an suíomh",
       chooseTopic: "Roghnaigh ábhar",
       askLegend: "Cuir do cheist",
       questionLabel: "Do cheist",
@@ -296,6 +306,7 @@ export const contactMessages: Translations<ContactMessages> = {
       sending: "Á sheoladh…",
       send: "Seol an cheist",
       footnote: "Freagraímid ar ríomhphost: gan nuachtlitreacha, gan turscar.",
+      privacyLink: "Conas a láimhseálaimid do shonraí",
       successTitle: "Go raibh maith agat, fuaireamar í.",
       successBody: "Tá do cheist faighte againn. Freagróidh duine ar ríomhphost, ní freagróir uathoibríoch.",
       successSpam: "Sheolamar dearbhú chugat ar ríomhphost. Mura bhfuil sé i do bhosca isteach, féach i d’fhillteán turscair.",
@@ -305,11 +316,12 @@ export const contactMessages: Translations<ContactMessages> = {
       email: "Cuir isteach seoladh ríomhphoist bailí.",
       message: "Inis beagán eile dúinn: is leor abairt nó dhó.",
       rateLimited: "Seoladh an iomarca ceisteanna le déanaí. Fan uair an chloig nó seol ríomhphost chugainn.",
+      offline: "Níorbh fhéidir linn teacht ar an bhfreastalaí. Seiceáil do nasc agus bain triail eile as. Tá an méid a chlóscríobh tú anseo fós. Má leanann sé ar aghaidh, cóipeáil an méid a chlóscríobh tú agus athlódáil an leathanach.",
     },
     faqs: [
       {
         q: "An gá dom clárú le haghaidh CBL?",
-        a: "Is iad na tairseacha €85,000 d’earraí agus €42,500 do sheirbhísí in aon 12 mhí. Taispeánann ár n-uirlis CBL do ghlanstaid.",
+        a: "Cláraíonn tú a luaithe a sháraíonn do láimhdeachas i mbliain féilire €85,000 d’earraí nó €42,500 do sheirbhísí. Taispeánann ár n-uirlis CBL do ghlanstaid.",
         keywords: ["cbl", "cáin bhreisluacha", "clárú", "tairseach", "vat"],
       },
       {
@@ -358,6 +370,7 @@ export const contactMessages: Translations<ContactMessages> = {
       stepOf: "الخطوة {n} من {total}",
       notSure: "لست متأكدًا بعد",
       startingCompany: "تأسيس شركة",
+      siteProblem: "شيء ما يبدو غير صحيح في الموقع",
       chooseTopic: "اختر موضوعًا",
       askLegend: "اطرح سؤالك",
       questionLabel: "سؤالك",
@@ -376,6 +389,7 @@ export const contactMessages: Translations<ContactMessages> = {
       sending: "جارٍ الإرسال…",
       send: "أرسل السؤال",
       footnote: "نرد بالبريد الإلكتروني: لا نشرات إخبارية ولا رسائل مزعجة.",
+      privacyLink: "كيف نتعامل مع بياناتك",
       successTitle: "شكرًا لك، وصلنا سؤالك.",
       successBody: "تم استلام سؤالك. سيرد عليك شخص حقيقي، لا رد آلي، بالبريد الإلكتروني.",
       successSpam: "أرسلنا إليك تأكيدًا بالبريد الإلكتروني. إن لم تجده في صندوق الوارد، فتحقق من مجلد الرسائل المزعجة.",
@@ -386,12 +400,13 @@ export const contactMessages: Translations<ContactMessages> = {
       email: "يُرجى إدخال عنوان بريد إلكتروني صالح.",
       message: "أخبرنا بالمزيد قليلًا: جملة أو جملتان تكفيان.",
       rateLimited: "أُرسل عدد كبير جدًا من الأسئلة مؤخرًا. يُرجى الانتظار ساعة أو مراسلتنا بالبريد الإلكتروني.",
+      offline: "تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى. ما كتبته لا يزال هنا. إذا تكرر ذلك، فانسخ ما كتبته وأعد تحميل الصفحة.",
     },
 
     faqs: [
       {
         q: "هل يجب أن أسجل في ضريبة القيمة المضافة؟",
-        a: "الحدود هي 85,000 يورو للسلع و42,500 يورو للخدمات خلال أي 12 شهرًا. تعرض أداة ضريبة القيمة المضافة وضعك الصافي.",
+        a: "تسجّل بمجرد أن يتجاوز رقم أعمالك في السنة التقويمية 85,000 يورو للسلع أو 42,500 يورو للخدمات. تعرض أداة ضريبة القيمة المضافة وضعك الصافي.",
         keywords: ["ضريبة القيمة المضافة", "القيمة المضافة", "تسجيل", "vat", "vat3", "الحد"],
       },
       {
@@ -440,6 +455,7 @@ export const contactMessages: Translations<ContactMessages> = {
       stepOf: "ধাপ {n} / {total}",
       notSure: "এখনও নিশ্চিত নন",
       startingCompany: "কোম্পানি শুরু করা",
+      siteProblem: "সাইটে কিছু ভুল মনে হচ্ছে",
       chooseTopic: "একটি বিষয় বেছে নিন",
       askLegend: "আপনার প্রশ্ন লিখুন",
       questionLabel: "আপনার প্রশ্ন",
@@ -458,6 +474,7 @@ export const contactMessages: Translations<ContactMessages> = {
       sending: "পাঠানো হচ্ছে...",
       send: "প্রশ্ন পাঠান",
       footnote: "আমরা ইমেইলে উত্তর দিই: কোনো নিউজলেটার নেই, কোনো স্প্যাম নেই।",
+      privacyLink: "আমরা আপনার তথ্য কীভাবে পরিচালনা করি",
       successTitle: "ধন্যবাদ, আমরা প্রশ্নটি পেয়েছি।",
       successBody: "আপনার প্রশ্নটি জমা হয়েছে। কোনো স্বয়ংক্রিয় রোবট নয়, একজন ব্যক্তি সরাসরি ইমেইলে উত্তর দেবেন।",
       successSpam: "আমরা আপনাকে একটি নিশ্চিতকরণ ইমেইল পাঠিয়েছি। ইনবক্সে না পেলে স্প্যাম বা জাঙ্ক ফোল্ডার চেক করুন।",
@@ -468,12 +485,13 @@ export const contactMessages: Translations<ContactMessages> = {
       email: "একটি সঠিক ইমেইল ঠিকানা দিন।",
       message: "আমাদের বিস্তারিত বলুন: এক বা দুটি বাক্যই যথেষ্ট।",
       rateLimited: "সম্প্রতি অনেকগুলো প্রশ্ন পাঠানো হয়েছে। এক ঘণ্টা পর আবার চেষ্টা করুন অথবা আমাদের ইমেইল করুন।",
+      offline: "সার্ভারের সাথে যোগাযোগ করা যায়নি। আপনার ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। আপনি যা লিখেছেন তা এখনো এখানেই আছে। বারবার এমন হলে, আপনার লেখাটি কপি করে পেজটি আবার লোড করুন।",
     },
 
     faqs: [
       {
         q: "আমাকে কি ভ্যাটের জন্য নিবন্ধন করতে হবে?",
-        a: "যেকোনো 12 মাসের মধ্যে পণ্যের জন্য €85,000 এবং সেবার জন্য €42,500 হলো সীমা। আমাদের ভ্যাট টুল আপনার নিট অবস্থান দেখিয়ে দেবে।",
+        a: "এক ক্যালেন্ডার বছরে আপনার টার্নওভার পণ্যের ক্ষেত্রে €85,000 বা সেবার ক্ষেত্রে €42,500 পার হলে নিবন্ধন করতে হয়। আমাদের ভ্যাট টুল আপনার নিট অবস্থান দেখিয়ে দেবে।",
         keywords: ["ভ্যাট", "মূসক", "নিবন্ধন", "রেজিস্ট্রেশন", "রেজিস্টার", "vat", "vat3", "সীমা"],
       },
       {
@@ -522,6 +540,7 @@ export const contactMessages: Translations<ContactMessages> = {
       stepOf: "क़दम {n} / {total}",
       notSure: "अभी पक्का नहीं",
       startingCompany: "कंपनी शुरू करना",
+      siteProblem: "साइट पर कुछ गलत लग रहा है",
       chooseTopic: "विषय चुनें",
       askLegend: "अपना सवाल पूछें",
       questionLabel: "आपका सवाल",
@@ -540,6 +559,7 @@ export const contactMessages: Translations<ContactMessages> = {
       sending: "भेजा जा रहा है…",
       send: "सवाल भेजें",
       footnote: "हम ईमेल पर जवाब देते हैं: कोई न्यूज़लेटर नहीं, कोई स्पैम नहीं।",
+      privacyLink: "हम आपका डेटा कैसे सँभालते हैं",
       successTitle: "धन्यवाद, हमें मिल गया।",
       successBody: "आपका सवाल पहुँच गया है। कोई ऑटो-रिप्लाई नहीं, एक असली इंसान ईमेल पर जवाब देगा।",
       successSpam: "हमने आपको पुष्टि का ईमेल भेजा है। अगर वह इनबॉक्स में नहीं है, तो स्पैम या जंक फ़ोल्डर देखें।",
@@ -550,12 +570,13 @@ export const contactMessages: Translations<ContactMessages> = {
       email: "कृपया एक सही ईमेल पता डालें।",
       message: "थोड़ा और बताएँ: एक-दो वाक्य काफ़ी हैं।",
       rateLimited: "हाल ही में बहुत ज़्यादा सवाल भेजे गए हैं। कृपया एक घंटा रुकें या हमें ईमेल करें।",
+      offline: "हम सर्वर तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें। आपने जो लिखा है, वह यहीं है। अगर ऐसा बार-बार हो, तो आपने जो लिखा है उसे कॉपी करें और पेज फिर से लोड करें।",
     },
 
     faqs: [
       {
         q: "क्या मुझे वैट के लिए पंजीकरण कराना होगा?",
-        a: "किसी भी 12 महीने में सामान के लिए सीमा €85,000 और सेवाओं के लिए €42,500 है। हमारा वैट टूल आपकी शुद्ध स्थिति दिखाता है।",
+        a: "जैसे ही एक कैलेंडर वर्ष में आपका टर्नओवर सामान पर €85,000 या सेवाओं पर €42,500 पार करता है, आप पंजीकरण कराते हैं। हमारा वैट टूल आपकी शुद्ध स्थिति दिखाता है।",
         keywords: ["वैट", "पंजीकरण", "रजिस्ट्रेशन", "vat", "vat3", "सीमा"],
       },
       {

@@ -11,6 +11,7 @@ import { calcMessages } from "../lib/messages/calc";
 import { toolNames } from "../lib/messages/tool-names";
 import { localDate, numberFormat, percent } from "../lib/i18n";
 import { LATEST_BUDGET } from "../lib/budgets";
+import { rovingKeys } from "../lib/roving-keys";
 
 /* ---------- buttons (match ui.tsx Button) ---------- */
 
@@ -32,15 +33,17 @@ export function SegmentedField<T extends string>({
   onChange: (v: T) => void;
   options: { value: T; label: string }[];
 }) {
+  const chosen = options.some((opt) => opt.value === value);
   return (
     <div>
       <span className="block text-sm font-medium text-ink">{label}</span>
       <div
         role="radiogroup"
         aria-label={label}
+        onKeyDown={rovingKeys}
         className="mt-1.5 flex flex-wrap gap-1.5 rounded-none border border-line bg-surface-muted p-1"
       >
-        {options.map((opt) => {
+        {options.map((opt, i) => {
           const active = opt.value === value;
           return (
             <button
@@ -48,6 +51,7 @@ export function SegmentedField<T extends string>({
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={active || (!chosen && i === 0) ? 0 : -1}
               onClick={() => onChange(opt.value)}
               className={`flex-1 cursor-pointer rounded-none px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
                 active ? "bg-primary-500 text-white" : "text-ink hover:bg-surface"
@@ -69,12 +73,15 @@ export function SelectField({
   value,
   onChange,
   hint,
+  describedBy,
   children,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   hint?: React.ReactNode;
+  /** Id of a hint that sits outside the field, shared with another one. */
+  describedBy?: string;
   children: React.ReactNode;
 }) {
   const id = useId();
@@ -86,6 +93,7 @@ export function SelectField({
       <div className="relative mt-1.5">
         <select
           id={id}
+          aria-describedby={hint ? `${id}-hint` : describedBy}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="h-11 w-full cursor-pointer appearance-none rounded-none border border-line bg-surface ps-3 pe-9 text-sm text-ink transition-colors duration-200 focus:border-primary-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/40"
@@ -109,7 +117,7 @@ export function SelectField({
           />
         </svg>
       </div>
-      {hint && <p className="mt-1 text-xs leading-5 text-muted">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-1 text-xs leading-5 text-muted">{hint}</p>}
     </div>
   );
 }
@@ -119,7 +127,8 @@ export function SelectField({
    decimal entry: "5." sanitises to "" mid-keystroke and "5.50" snaps to "5.5".
    The buffer holds exactly what was typed; the parent gets only the parsed
    number, and the buffer re-syncs only when the parent value changes
-   externally (e.g. a Clear/Reset). */
+   externally (e.g. a Clear/Reset). A leading minus is dropped, typed or
+   pasted: no field here takes a value below 0. */
 export function useNumericText(value: number, onChange: (n: number) => void) {
   const [text, setText] = useState(value ? String(value) : "");
   const [prevValue, setPrevValue] = useState(value);
@@ -128,7 +137,8 @@ export function useNumericText(value: number, onChange: (n: number) => void) {
     const parsed = text === "" ? 0 : Number(text);
     if (parsed !== value) setText(value ? String(value) : "");
   }
-  const handleChange = (raw: string) => {
+  const handleChange = (typed: string) => {
+    const raw = typed.replace(/^-/, "");
     setText(raw);
     const n = raw === "" ? 0 : Number(raw);
     onChange(Number.isFinite(n) ? n : 0);
@@ -160,6 +170,7 @@ export function CurrencyField({
         </span>
         <input
           id={id}
+          aria-describedby={hint ? `${id}-hint` : undefined}
           type="number"
           inputMode="decimal"
           min={0}
@@ -170,7 +181,7 @@ export function CurrencyField({
           className="h-11 w-full rounded-none border border-line bg-surface ps-7 pe-3 text-sm text-ink tabular-nums transition-colors duration-200 focus:border-primary-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/40"
         />
       </div>
-      {hint && <p className="mt-1 text-xs leading-5 text-muted">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-1 text-xs leading-5 text-muted">{hint}</p>}
     </div>
   );
 }
@@ -196,6 +207,7 @@ export function NumericField({
       <div className="relative mt-1.5">
         <input
           id={id}
+          aria-describedby={hint ? `${id}-hint` : undefined}
           type="number"
           inputMode="numeric"
           min={0}
@@ -206,7 +218,7 @@ export function NumericField({
           className="h-11 w-full rounded-none border border-line bg-surface px-3 text-sm text-ink tabular-nums transition-colors duration-200 focus:border-primary-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/40"
         />
       </div>
-      {hint && <p className="mt-1 text-xs leading-5 text-muted">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-1 text-xs leading-5 text-muted">{hint}</p>}
     </div>
   );
 }
@@ -275,6 +287,8 @@ export function useFormat() {
     locale,
     money: (n: number) => money2.format(n),
     eur0: (n: number) => money0.format(n),
+    /** A limit or exemption: €420,000, with cents only when it has some. */
+    limit: (n: number) => (Number.isInteger(n) ? money0 : money2).format(n),
     pct2: (fraction: number) => pct2.format(fraction),
     pct1: (fraction: number) => pct1.format(fraction),
     num: (n: number) => num.format(n),

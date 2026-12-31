@@ -88,7 +88,6 @@ test("a year with no coded config can't borrow fallbacks, so missing fields fail
 test("rates read from an old document still give the age 65 exemption", () => {
   const input = {
     maritalStatus: "single" as const,
-    hasChildOnChildBenefit: false,
     isPrincipalCarerOfDependentChild: false,
     age: 66,
     employmentIncome: 0,

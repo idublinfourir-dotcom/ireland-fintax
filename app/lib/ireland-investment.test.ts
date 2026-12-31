@@ -131,6 +131,18 @@ test("the plan projects each option from its own mid-range net return", () => {
   assert.ok(trust.projectedValue - etf.projectedValue > 3_800);
 });
 
+test("the 1% levy comes off money going into a life assurance policy, and nothing else", () => {
+  const plan = planInvestments(inputs({ amount: 100_000, risk: 5, horizon: "medium" }));
+  for (const r of plan.results) {
+    const invested = r.option.id === "unit-linked-life-fund" ? 99_000 : 100_000;
+    assert.equal(r.projectedValue, projectValue(invested, r.netReturn, 10), r.option.id);
+    assert.equal(r.gain, r.projectedValue - 100_000, r.option.id);
+  }
+  const fund = plan.results.find((r) => r.option.id === "unit-linked-life-fund");
+  assert.equal(Math.round(fund!.projectedValue), 140_665); // 142,085 before the levy
+  assert.deepEqual(INVESTMENT_OPTIONS.filter((o) => o.lifePolicy).map((o) => o.id), ["unit-linked-life-fund"]);
+});
+
 test("grossEquivalent restates a tax-free rate for a DIRT payer", () => {
   // 2.29% tax-free is worth 3.42% gross at 33% DIRT
   assert.ok(Math.abs(grossEquivalent(0.0229, TAX.dirt) - 0.0341791) < 1e-6);

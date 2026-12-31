@@ -53,6 +53,7 @@ export default async function PortalPage() {
     if (!service) return chat.generalQuestion;
     if (service === "Not sure yet") return contact.notSure;
     if (service === "Starting a company") return contact.startingCompany;
+    if (service === "Something looks wrong on the site") return contact.siteProblem;
     const href = TOOL_HREF_BY_LABEL.get(service);
     return (href && toolNames[locale][href]?.label) || service;
   };

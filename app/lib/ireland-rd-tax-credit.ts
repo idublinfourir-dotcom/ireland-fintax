@@ -41,6 +41,8 @@
    - Key Employee Reward (surrendering credit to staff).
    ────────────────────────────────────────────────────────────────────────── */
 
+import { localDate, numberFormat, percent, type Locale } from "./i18n.ts";
+
 /** When the rate/threshold below were last checked against Revenue. */
 export const RD_LAST_REVIEWED = "December 2026";
 export const RD_SOURCE_URL =
@@ -133,6 +135,32 @@ export function rdConfigForPeriod(config: RdConfig, period: RdPeriod): RdConfig 
   if (period === "earlier") return { ...config, ...RD_EARLIER_PERIOD };
   if (period === "later") return { ...config, ...RD_LATER_PERIOD };
   return config;
+}
+
+/** The return due dates that separate the periods, and the start date the
+    earlier one is limited to (older periods had lower first-year amounts). */
+export const RD_DATES = {
+  currentFrom: "23 September 2027",
+  currentTo: "22 September 2028",
+  laterFrom: "23 September 2028",
+  earlierStart: "1 January 2025",
+};
+
+/** The short answer above the form: `text` is rdMessages.answer. */
+export function rdShortAnswer(text: string, locale: Locale, config: RdConfig = RD_CONFIG_DEFAULT): string {
+  const eur = numberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const later = rdConfigForPeriod(config, "later");
+  const earlier = rdConfigForPeriod(config, "earlier");
+  return text
+    .replaceAll("{from}", localDate(locale, RD_DATES.currentFrom))
+    .replaceAll("{to}", localDate(locale, RD_DATES.currentTo))
+    .replaceAll("{later}", localDate(locale, RD_DATES.laterFrom))
+    .replaceAll("{start}", localDate(locale, RD_DATES.earlierStart))
+    .replaceAll("{rate}", percent(locale, config.ratePercent))
+    .replaceAll("{threshold}", eur.format(config.firstYearThresholdEur))
+    .replaceAll("{earlierRate}", percent(locale, earlier.ratePercent))
+    .replaceAll("{earlierThreshold}", eur.format(earlier.firstYearThresholdEur))
+    .replaceAll("{laterThreshold}", eur.format(later.firstYearThresholdEur));
 }
 
 /** Shown beside the qualifying-spend input. */

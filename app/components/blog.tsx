@@ -63,6 +63,7 @@ export async function PostCard({ post, headingLevel = 2 }: { post: PostSummary; 
         <PostImg
           image={post.cover}
           width={900}
+          sizes="(min-width: 1152px) 352px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           alt=""
           className="h-full w-full object-cover transition-transform duration-300 ease-snappy group-hover:scale-[1.03]"
         />
@@ -91,6 +92,7 @@ export async function FeaturedPost({ post }: { post: PostSummary }) {
         <PostImg
           image={post.cover}
           width={1400}
+          sizes="(min-width: 1152px) 620px, (min-width: 1024px) 55vw, 100vw"
           alt=""
           eager
           className="h-full w-full object-cover transition-transform duration-300 ease-snappy group-hover:scale-[1.02]"
@@ -228,7 +230,7 @@ export function PostCover({ image }: { image: PostImage }) {
   return (
     <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <div className="aspect-[16/9] overflow-hidden bg-surface-muted sm:aspect-[2/1]">
-        <PostImg image={image} width={1920} alt="" eager className="h-full w-full object-cover" />
+        <PostImg image={image} width={1920} sizes="(min-width: 1152px) 1088px, 100vw" alt="" eager className="h-full w-full object-cover" />
       </div>
     </div>
   );
