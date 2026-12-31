@@ -92,7 +92,7 @@ export function TaxCalendarBoard({
               <span className="mt-1.5 text-[9px] leading-none tracking-[0.1em] uppercase">{row.month}</span>
             </time>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-primary-300">{row.audience}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-primary-500">{row.audience}</p>
               <h3 className="mt-1.5 font-display text-lg leading-tight font-bold tracking-[-0.01em] text-ink sm:text-xl">
                 {row.title}
               </h3>

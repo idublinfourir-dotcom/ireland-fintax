@@ -41,6 +41,9 @@ export const YEARS = { before: 2026, after: 2027 } as const;
     which the calculator pages and home page show too. Move it whenever one changes. */
 export const BUDGET_DATA_AS_OF = BUDGETS.find((b) => b.year === YEARS.after)?.checked ?? "";
 
+/** The day the Finance (No. 2) Act 2026 was signed. */
+export const FINANCE_ACT_SIGNED = "22 December 2026";
+
 /* ---------- sources ---------- */
 
 export const BUDGET_SOURCES = {
@@ -399,7 +402,6 @@ function taxInput(p: BudgetProfile, opts: { rent: boolean; employmentIncome?: nu
   const kids = children(p) > 0;
   return {
     maritalStatus: p.married ? "married" : "single",
-    hasChildOnChildBenefit: kids,
     isPrincipalCarerOfDependentChild: !p.married && p.singleParent && kids,
     // The planner does not ask for an exact age, so under 66 is left blank rather
     // than invented. Age decides auto-enrolment (23 to 59) and the pension relief
@@ -527,20 +529,25 @@ const MEASURES: MeasureDef[] = [
     status: "made-law-in-force",
     source: "minimumWageOrder",
     appliesTo: (p) => p.minimumWage && pos(p.minimumWageHours) > 0,
-    impact: (p, { rates, tax }) => {
+    impact: (p, { rates }) => {
       const rise = (MINIMUM_WAGE.to - MINIMUM_WAGE.from) * pos(p.minimumWageHours) * 52;
-      const before = tax(YEARS.after, true).netIncome;
-      const after = computeIrishTax(
-        taxInput(p, { rent: true, employmentIncome: pos(p.employmentIncome) + rise }),
-        YEARS.after,
-        rates[YEARS.after],
-      ).netIncome;
+      // Pay left blank: use the hours at the old rate, or the rise would be
+      // taxed as if it were the whole year's pay.
+      const typed = pos(p.employmentIncome);
+      const pay = typed || MINIMUM_WAGE.from * pos(p.minimumWageHours) * 52;
+      const net = (employmentIncome: number) =>
+        computeIrishTax(taxInput(p, { rent: true, employmentIncome }), YEARS.after, rates[YEARS.after]).netIncome;
       return {
         kind: "exact",
-        amount: after - before,
+        amount: net(pay + rise) - net(pay),
         period: "year",
-        vars: { from: MINIMUM_WAGE.from, to: MINIMUM_WAGE.to, rise, hours: pos(p.minimumWageHours) },
-        detail: `€${MINIMUM_WAGE.from} to €${MINIMUM_WAGE.to} an hour: ${eur(rise)} more gross pay at ${pos(p.minimumWageHours)} hours a week, shown after tax and before any auto-enrolment pension.`,
+        vars: { from: MINIMUM_WAGE.from, to: MINIMUM_WAGE.to, rise, hours: pos(p.minimumWageHours), pay },
+        variant: typed ? undefined : "payBlank",
+        detail: `€${MINIMUM_WAGE.from} to €${MINIMUM_WAGE.to} an hour: ${eur(rise)} more gross pay at ${pos(p.minimumWageHours)} hours a week, shown after tax and before any auto-enrolment pension.${
+          typed
+            ? ""
+            : ` You left your pay blank, so this assumes ${eur(pay)} a year: ${pos(p.minimumWageHours)} hours a week at €${MINIMUM_WAGE.from} an hour.`
+        }`,
       };
     },
   },

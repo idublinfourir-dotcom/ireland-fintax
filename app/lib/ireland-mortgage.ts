@@ -71,6 +71,29 @@ export function fixedYearsFor(rateType: RateType, termYears: number): number {
 
 /* ---------- lender rate snapshot ---------- */
 
+/* Each lender's own rates page, by the lender name the rows carry (read
+   31 Dec 2026). ICS keeps its buy-to-let rates on a second page. */
+const RATE_PAGES = new Map<string, { url: string; buyToLet?: string }>([
+  ["AIB", { url: "https://www.aib.ie/our-products/mortgages/mortgage-interest-rates" }],
+  ["Avant Money", { url: "https://www.avantmoney.ie/mortgages/products-and-rates" }],
+  ["Bank of Ireland", { url: "https://personalbanking.bankofireland.com/borrow/mortgages/mortgage-interest-rates/" }],
+  ["EBS", { url: "https://www.ebs.ie/mortgages/mortgage-interest-rates" }],
+  ["Haven (AIB Group)", { url: "https://www.havenmortgages.ie/mortgage-centre/mortgage-rates" }],
+  ["ICS Mortgages", {
+    url: "https://www.icsmortgages.ie/mortgages/owner-occupier-rates",
+    buyToLet: "https://www.icsmortgages.ie/mortgages/buy-to-let-rates",
+  }],
+  ["MoCo", { url: "https://www.moco.ie/moco/our-rates" }],
+  ["Núa", { url: "https://nuamoney.com/mortgage-rates" }],
+  ["PTSB", { url: "https://www.ptsb.ie/mortgages/mortgage-interest-rates/" }],
+]);
+
+/** The lender's own page for this product's rate. Undefined: a lender not listed above. */
+export function lenderRatePage(product: Pick<LenderProduct, "lender" | "audience">): string | undefined {
+  const page = RATE_PAGES.get(product.lender);
+  return (product.audience.includes("investment") && page?.buyToLet) || page?.url;
+}
+
 /** BER letter, the same on old (A1 to G) and new (A0 to G) certificates. "X": exempt, or not known. */
 export type Ber = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "X";
 export const BERS: Ber[] = ["A", "B", "C", "D", "E", "F", "G", "X"];

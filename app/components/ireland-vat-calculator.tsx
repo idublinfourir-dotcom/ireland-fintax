@@ -13,7 +13,7 @@
    paid vs €2M received → €0.5M receivable).
    All maths + rates live in ../lib/ireland-vat (single source of truth). */
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   addVat,
   removeVat,
@@ -38,6 +38,7 @@ import {
 import { useLocale, useT } from "./locale-link";
 import { vatMessages } from "../lib/messages/vat";
 import { localDate, numberFormat, percent } from "../lib/i18n";
+import { rovingKeys } from "../lib/roving-keys";
 import { Emphasis, fill } from "./ui";
 
 type Side = "received" | "paid";
@@ -258,6 +259,7 @@ export function IrelandVatCalculator({ config }: { config: VatConfig }) {
   const pos = vatPosition(sales.vat, reclaimable);
 
   const received = side === "received";
+  const id = useId();
   const locale = useLocale();
 
   return (
@@ -274,6 +276,7 @@ export function IrelandVatCalculator({ config }: { config: VatConfig }) {
           <div
             role="tablist"
             aria-label={t.sideLabel}
+            onKeyDown={rovingKeys}
             className="flex gap-1.5 rounded-none border border-line bg-surface-muted p-1"
           >
             {(["received", "paid"] as Side[]).map((s) => {
@@ -283,7 +286,10 @@ export function IrelandVatCalculator({ config }: { config: VatConfig }) {
                   key={s}
                   type="button"
                   role="tab"
+                  id={`${id}-${s}`}
                   aria-selected={active}
+                  aria-controls={`${id}-panel`}
+                  tabIndex={active ? 0 : -1}
                   onClick={() => setSide(s)}
                   className={`min-w-0 flex-1 cursor-pointer rounded-none px-3 py-2 text-xs leading-4 font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
                     active ? "bg-primary-500 text-white" : "text-ink hover:bg-surface"
@@ -298,6 +304,8 @@ export function IrelandVatCalculator({ config }: { config: VatConfig }) {
           {/* active panel */}
           <div
             role="tabpanel"
+            id={`${id}-panel`}
+            aria-labelledby={`${id}-${side}`}
             className="mt-4 border border-line bg-surface p-4 sm:p-5"
           >
             <div className="flex items-baseline justify-between gap-3">

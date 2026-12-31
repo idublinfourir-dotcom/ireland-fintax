@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { rateLimitsCollection } from "./collections";
 
@@ -23,8 +23,10 @@ interface PublicActionLimits {
   failClosed?: boolean;
 }
 
+/** Keyed, because a plain hash of an IP address can be guessed back by anyone
+    who holds the database. Changing AUTH_SECRET restarts every count. */
 function hashIdentifier(value: string): string {
-  return createHash("sha256").update(value).digest("hex");
+  return createHmac("sha256", process.env.AUTH_SECRET ?? "").update(value).digest("hex");
 }
 
 async function requestIp(): Promise<string> {

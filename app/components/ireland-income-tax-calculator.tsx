@@ -18,6 +18,7 @@ import {
 } from "../lib/ireland-income-tax";
 import { LocaleLink, useT } from "./locale-link";
 import { incomeTaxMessages, type IncomeTaxMessages } from "../lib/messages/income-tax";
+import { rovingKeys } from "../lib/roving-keys";
 import { AdviceNote, RateStamp, ResultDisclaimer, useFormat } from "./calculator-fields";
 
 /* Money in the results table: whole euros (rounded like Deloitte) shown as .00.
@@ -61,6 +62,7 @@ function SegmentedField<T extends string>({
       <div
         role="radiogroup"
         aria-label={label}
+        onKeyDown={rovingKeys}
         className="mt-1.5 flex flex-wrap gap-1.5 rounded-none border border-line bg-surface-muted p-1"
       >
         {options.map((opt) => {
@@ -71,6 +73,7 @@ function SegmentedField<T extends string>({
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={active ? 0 : -1}
               onClick={() => onChange(opt.value)}
               className={`flex-1 cursor-pointer rounded-none px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
                 active ? "bg-primary-500 text-white" : "text-ink hover:bg-surface"
@@ -140,11 +143,15 @@ function CurrencyField({
   value,
   onChange,
   hint,
+  error,
+  inputRef,
 }: {
   label: string;
   value: number;
   onChange: (n: number) => void;
   hint?: React.ReactNode;
+  error?: string;
+  inputRef?: React.Ref<HTMLInputElement>;
 }) {
   const id = useId();
   const { text, handleChange } = useNumericText(value, onChange);
@@ -159,8 +166,11 @@ function CurrencyField({
         </span>
         <input
           id={id}
+          ref={inputRef}
           type="number"
           inputMode="decimal"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
           min={0}
           step="any"
           placeholder="0"
@@ -169,6 +179,11 @@ function CurrencyField({
           className="h-11 w-full rounded-none border border-line bg-surface ps-7 pe-3 text-sm text-ink tabular-nums transition-colors duration-200 focus:border-primary-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/40"
         />
       </div>
+      {error && (
+        <p id={`${id}-error`} role="alert" className="mt-1 text-sm text-secondary-600">
+          {error}
+        </p>
+      )}
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
@@ -236,6 +251,7 @@ const buildRows = (
   { label: t.yours, value: (r) => r.yourIncome },
   { label: t.spouse, value: (r) => r.spouseIncome, spouseOnly: true },
   { label: t.pension, value: (r) => r.pension.qualifying, deduct: true },
+  { label: t.pensionExcess, value: (r) => r.pension.nonQualifyingExcess, deduct: true, hideIfZero: true },
   {
     label: t.lower,
     rate: rateLabel(rates.incomeTax.standardRate),
@@ -368,7 +384,6 @@ function ResultsTable({
 
 const DEFAULTS: IncomeTaxInput = {
   maritalStatus: "single",
-  hasChildOnChildBenefit: false,
   isPrincipalCarerOfDependentChild: false,
   age: 0,
   employmentIncome: 0,
@@ -387,6 +402,7 @@ export function IrelandIncomeTaxCalculator({
   currentYear = 2026,
   priorYear = 2025,
   initialInput,
+  embedded = false,
 }: {
   /** Admin-managed per-year rates from the DB (tax-data.ts); static fallback. */
   ratesByYear?: Record<number, YearRates>;
@@ -394,8 +410,10 @@ export function IrelandIncomeTaxCalculator({
   currentYear?: number;
   priorYear?: number;
   /** Starts filled in with these figures (the Budget page hands over the
-      visitor's own), and calculated too when they include an age. */
+      visitor's own), and calculated too when they include an age and an income. */
   initialInput?: IncomeTaxInput;
+  /** Inside another page's results: no buttons that wipe the figures it handed over. */
+  embedded?: boolean;
 }) {
   const t = useT(incomeTaxMessages);
   const noRent = (
@@ -409,9 +427,16 @@ export function IrelandIncomeTaxCalculator({
   const { eur0 } = useFormat();
   const rateLabel = useRateLabel();
   const [form, setForm] = useState<IncomeTaxInput>(() => ({ ...DEFAULTS, ...initialInput }));
+  /** Null without any income: it would be a table of zeros. */
+  const compare = () => {
+    const c = compareYears(form, currentYear, priorYear, ratesByYear);
+    return c.current.grossIncome > 0 ? c : null;
+  };
   const [result, setResult] = useState<YearComparison | null>(() =>
-    initialInput && initialInput.age > 0 ? compareYears(form, currentYear, priorYear, ratesByYear) : null,
+    initialInput && initialInput.age > 0 ? compare() : null,
   );
+  const [needIncome, setNeedIncome] = useState(false);
+  const incomeRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   // Set by Calculate only: results that arrive filled in must not take focus.
@@ -427,16 +452,25 @@ export function IrelandIncomeTaxCalculator({
     resultsRef.current?.scrollIntoView({ block: "start" });
   }, [result]);
 
-  const set = <K extends keyof IncomeTaxInput>(key: K, value: IncomeTaxInput[K]) =>
+  const set = <K extends keyof IncomeTaxInput>(key: K, value: IncomeTaxInput[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
+    setNeedIncome(false);
+  };
 
   const calculate = () => {
+    const next = compare();
+    if (!next) {
+      setNeedIncome(true);
+      incomeRef.current?.focus();
+      return;
+    }
     focusResults.current = true;
-    setResult(compareYears(form, currentYear, priorYear, ratesByYear));
+    setResult(next);
   };
 
   const newCalculation = () => {
     setForm(DEFAULTS);
+    setNeedIncome(false);
     setResult(null);
   };
 
@@ -459,9 +493,11 @@ export function IrelandIncomeTaxCalculator({
           <button type="button" className={btnOutline} onClick={() => setResult(null)}>
             {t.goBack}
           </button>
-          <button type="button" className={btnPrimary} onClick={newCalculation}>
-            {t.newCalc}
-          </button>
+          {!embedded && (
+            <button type="button" className={btnPrimary} onClick={newCalculation}>
+              {t.newCalc}
+            </button>
+          )}
         </div>
         <p className="mt-8 text-center text-xs leading-5 text-muted">
           {t.footnote
@@ -496,14 +532,10 @@ export function IrelandIncomeTaxCalculator({
           ]}
         />
         <YesNoField
-          label={t.childBenefit}
-          value={form.hasChildOnChildBenefit}
-          onChange={(v) => set("hasChildOnChildBenefit", v)}
-        />
-        <YesNoField
           label={t.principalCarer}
           value={form.isPrincipalCarerOfDependentChild}
           onChange={(v) => set("isPrincipalCarerOfDependentChild", v)}
+          hint={t.principalCarerHint}
         />
         <NumberField
           label={t.age.replace("{current}", String(currentYear))}
@@ -524,6 +556,8 @@ export function IrelandIncomeTaxCalculator({
           label={t.employment}
           value={form.employmentIncome}
           onChange={(v) => set("employmentIncome", v)}
+          error={needIncome ? t.needIncome : undefined}
+          inputRef={incomeRef}
         />
         <CurrencyField
           label={t.selfEmployment}
@@ -594,9 +628,11 @@ export function IrelandIncomeTaxCalculator({
         <button type="submit" className={btnPrimary}>
           {t.calculate}
         </button>
-        <button type="button" className={btnOutline} onClick={newCalculation}>
-          {t.clear}
-        </button>
+        {!embedded && (
+          <button type="button" className={btnOutline} onClick={newCalculation}>
+            {t.clear}
+          </button>
+        )}
       </div>
       <div className="mt-6 text-center">
         <RateStamp asOf={INCOME_TAX_LAST_REVIEWED} sourceUrl={INCOME_TAX_SOURCE_URL} />

@@ -9,6 +9,8 @@ import { LIVE_LOCALES, isTranslated, localeHref } from "./lib/i18n";
    build would need the database to succeed. */
 export const dynamic = "force-dynamic";
 
+const PAGES_CHANGED = "2026-12-31";
+
 // No /services pages: the section is hidden (see next.config.ts redirects).
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   /* Each page once per language it exists in, each entry listing the others
@@ -35,10 +37,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/privacy",
   ].flatMap((path) => {
-    /* No lastModified: these pages have no stored edit date, and stamping
-       "now" on every request taught search engines to ignore the field.
-       Posts below carry their real updatedAt. */
-    const base = { changeFrequency: "monthly" as const, priority: path === "/" ? 1 : 0.8 };
+    /* These pages have no stored edit date, so it is written by hand: move it
+       when a release changes them. Never the build date or "now", which taught
+       search engines to ignore the field. Posts below carry their real
+       updatedAt. */
+    const base = {
+      changeFrequency: "monthly" as const,
+      priority: path === "/" ? 1 : 0.8,
+      // The blog index changes with its posts, not with a release.
+      ...(path !== "/blog" && { lastModified: PAGES_CHANGED }),
+    };
     if (!isTranslated(path)) return [{ ...base, url: `${site.url}${path}` }];
     const languages = Object.fromEntries(LIVE_LOCALES.map((l) => [l, `${site.url}${localeHref(l, path)}`]));
     return LIVE_LOCALES.map((l) => ({ ...base, url: languages[l], alternates: { languages } }));

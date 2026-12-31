@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { confirmHtml, confirmSubject, confirmText } from "./signup-email.ts";
 
 const base = {
-  name: "Cian Murphy",
   verifyUrl: "https://www.irishfintax.ie/auth/confirm?token=deadbeef",
   firmName: "Irish Fintax",
 };
@@ -27,6 +26,14 @@ test("both parts say a password is still to be chosen, never that one exists", (
 test("both parts state the same expiry window", () => {
   assert.match(confirmText(base), /24 hours/);
   assert.match(confirmHtml(base), /24 hours/);
+});
+
+test("nothing the sender typed can reach the mail: it greets nobody by name", () => {
+  // A caller that still passes a name must not bring it back.
+  const input = { ...base, name: "Win at evil.example" };
+  assert.match(confirmText(input), /^Hi there,\n/);
+  assert.match(confirmHtml(input), />Hi there,</);
+  for (const part of [confirmText(input), confirmHtml(input)]) assert.doesNotMatch(part, /evil\.example|Win/);
 });
 
 test("someone who did not sign up is told to ignore it", () => {

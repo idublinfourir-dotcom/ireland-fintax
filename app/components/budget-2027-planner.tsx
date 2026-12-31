@@ -432,6 +432,7 @@ function Statement({
                     currentYear={YEARS.after}
                     priorYear={YEARS.before}
                     initialInput={incomeTaxInputFor(profile)}
+                    embedded
                   />
                 </div>
               )}
@@ -582,7 +583,7 @@ export function Budget2027Planner({ ratesByYear }: { ratesByYear: Record<number,
                       type="button"
                       aria-pressed={on}
                       onClick={() => toggle(item.key)}
-                      className={`flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-3 text-start text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
+                      className={`flex min-h-12 scroll-mb-28 cursor-pointer items-center gap-3 border px-4 py-3 text-start text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
                         on
                           ? "border-primary-500 bg-primary-50 font-medium text-ink"
                           : "border-line bg-white text-ink-body hover:border-ink/30"

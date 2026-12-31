@@ -53,6 +53,7 @@ const en = {
     lede: "Tell us where to send it and we’ll email the file over.",
     requesting: "You are requesting",
     privacy: "We use these details only to send you this resource and to answer any follow-up. We do not add you to a marketing list.",
+    privacyLink: "How we handle your data",
     name: "Your name",
     phone: "Phone number (optional)",
     email: "Email address",
@@ -85,6 +86,7 @@ const en = {
     gone: "That resource is no longer available. Please go back and pick another.",
     rateLimited: "That is a lot of requests in one go. Please try again later.",
     saveFailed: "Something went wrong saving your request. Please try again.",
+    offline: "We couldn't reach the server. Check your connection and try again. What you typed is still here. If it keeps happening, copy what you typed and reload the page.",
   },
 };
 
@@ -162,6 +164,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       lede: "Dinos dónde enviarlo y te mandamos el archivo por correo.",
       requesting: "Estás pidiendo",
       privacy: "Usamos estos datos solo para enviarte este recurso y responder a cualquier consulta. No te añadimos a ninguna lista de marketing.",
+      privacyLink: "Cómo tratamos tus datos",
       name: "Tu nombre",
       phone: "Número de teléfono (opcional)",
       email: "Correo electrónico",
@@ -194,6 +197,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       gone: "Ese recurso ya no está disponible. Vuelve atrás y elige otro.",
       rateLimited: "Son muchas solicitudes de golpe. Inténtalo de nuevo más tarde.",
       saveFailed: "Algo ha fallado al guardar tu solicitud. Inténtalo de nuevo.",
+      offline: "No hemos podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo. Lo que has escrito sigue aquí. Si sigue pasando, copia lo que has escrito y recarga la página.",
     },
   },
 
@@ -266,6 +270,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       lede: "Diga para onde enviar e mandamos o arquivo por e-mail.",
       requesting: "Você está pedindo",
       privacy: "Usamos esses dados só para enviar este recurso e responder a qualquer dúvida. Não incluímos você em nenhuma lista de marketing.",
+      privacyLink: "Como tratamos seus dados",
       name: "Seu nome",
       phone: "Telefone (opcional)",
       email: "E-mail",
@@ -298,6 +303,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       gone: "Esse recurso não está mais disponível. Volte e escolha outro.",
       rateLimited: "São muitos pedidos de uma vez. Tente de novo mais tarde.",
       saveFailed: "Algo deu errado ao salvar seu pedido. Tente de novo.",
+      offline: "Não conseguimos acessar o servidor. Verifique sua conexão e tente de novo. O que você digitou continua aqui. Se continuar acontecendo, copie o que você digitou e recarregue a página.",
     },
   },
 
@@ -370,6 +376,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       lede: "Inis dúinn cá seolfaimid é agus seolfaimid an comhad chugat ar ríomhphost.",
       requesting: "Tá tú ag iarraidh",
       privacy: "Ní úsáidimid na sonraí seo ach chun an acmhainn seo a sheoladh chugat agus chun aon cheist leantach a fhreagairt. Ní chuirimid ar liosta margaíochta thú.",
+      privacyLink: "Conas a láimhseálaimid do shonraí",
       name: "D’ainm",
       phone: "Uimhir theileafóin (roghnach)",
       email: "Seoladh ríomhphoist",
@@ -402,6 +409,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       gone: "Níl an acmhainn sin ar fáil a thuilleadh. Téigh siar agus roghnaigh ceann eile.",
       rateLimited: "Sin a lán iarratas in aon iarracht amháin. Bain triail eile as ar ball.",
       saveFailed: "Chuaigh rud éigin amú agus d’iarratas á shábháil. Bain triail eile as.",
+      offline: "Níorbh fhéidir linn teacht ar an bhfreastalaí. Seiceáil do nasc agus bain triail eile as. Tá an méid a chlóscríobh tú anseo fós. Má leanann sé ar aghaidh, cóipeáil an méid a chlóscríobh tú agus athlódáil an leathanach.",
     },
   },
 
@@ -474,6 +482,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       lede: "أخبرنا إلى أين نرسلها وسنرسل الملف بالبريد الإلكتروني.",
       requesting: "أنت تطلب",
       privacy: "نستخدم هذه البيانات فقط لإرسال هذا المورد إليك والرد على أي متابعة. لا نضيفك إلى قائمة تسويقية.",
+      privacyLink: "كيف نتعامل مع بياناتك",
       name: "اسمك",
       phone: "رقم الهاتف (اختياري)",
       email: "البريد الإلكتروني",
@@ -506,6 +515,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       gone: "هذا المورد لم يعد متاحًا. يُرجى الرجوع واختيار مورد آخر.",
       rateLimited: "هذا عدد كبير من الطلبات دفعة واحدة. يُرجى المحاولة لاحقًا.",
       saveFailed: "حدث خطأ أثناء حفظ طلبك. يُرجى المحاولة مرة أخرى.",
+      offline: "تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى. ما كتبته لا يزال هنا. إذا تكرر ذلك، فانسخ ما كتبته وأعد تحميل الصفحة.",
     },
   },
 
@@ -578,6 +588,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       lede: "কোথায় পাঠাতে হবে জানান, আমরা ফাইলটি ইমেইলে পাঠিয়ে দেব।",
       requesting: "আপনি যার জন্য অনুরোধ করছেন",
       privacy: "আমরা এই তথ্য শুধুমাত্র রিসোর্সটি পাঠাতে এবং ফলো-আপের উত্তর দিতে ব্যবহার করি। আমরা কোনো মার্কেটিং তালিকায় আপনার নাম যুক্ত করি না।",
+      privacyLink: "আমরা আপনার তথ্য কীভাবে পরিচালনা করি",
       name: "আপনার নাম",
       phone: "ফোন নম্বর (ঐচ্ছিক)",
       email: "ইমেইল ঠিকানা",
@@ -610,6 +621,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       gone: "এই রিসোর্সটি আর উপলব্ধ নেই। পেছনে ফিরে গিয়ে অন্য একটি বেছে নিন।",
       rateLimited: "একসাথে অনেকগুলো অনুরোধ পাঠানো হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।",
       saveFailed: "আপনার অনুরোধ সংরক্ষণ করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+      offline: "সার্ভারের সাথে যোগাযোগ করা যায়নি। আপনার ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। আপনি যা লিখেছেন তা এখনো এখানেই আছে। বারবার এমন হলে, আপনার লেখাটি কপি করে পেজটি আবার লোড করুন।",
     },
   },
 
@@ -682,6 +694,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       lede: "बताइए कहाँ भेजें और हम फ़ाइल ईमेल कर देंगे।",
       requesting: "आप माँग रहे हैं",
       privacy: "हम इस जानकारी का इस्तेमाल केवल यह संसाधन भेजने और किसी भी आगे के सवाल का जवाब देने के लिए करते हैं। हम आपको किसी मार्केटिंग सूची में नहीं जोड़ते।",
+      privacyLink: "हम आपका डेटा कैसे सँभालते हैं",
       name: "आपका नाम",
       phone: "फ़ोन नंबर (वैकल्पिक)",
       email: "ईमेल पता",
@@ -714,6 +727,7 @@ export const toolkitMessages: Translations<ToolkitMessages> = {
       gone: "यह संसाधन अब उपलब्ध नहीं है। कृपया वापस जाकर कोई और चुनें।",
       rateLimited: "एक साथ बहुत ज़्यादा अनुरोध हुए हैं। कृपया बाद में फिर से कोशिश करें।",
       saveFailed: "आपका अनुरोध सहेजने में कुछ गड़बड़ हुई। कृपया फिर से कोशिश करें।",
+      offline: "हम सर्वर तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें। आपने जो लिखा है, वह यहीं है। अगर ऐसा बार-बार हो, तो आपने जो लिखा है उसे कॉपी करें और पेज फिर से लोड करें।",
     },
   },
 };

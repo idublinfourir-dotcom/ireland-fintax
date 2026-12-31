@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { useEffect, useRef } from "react";
 import { Panel } from "../../components/dashboard-ui";
 import { PasswordInput } from "../../components/password-input";
+import { useFormAction } from "../../components/use-form-action";
 import {
   deleteAccountAction,
   updateNameAction,
@@ -58,19 +59,29 @@ export function SettingsForm({
   /** Members only; admin accounts are removed in the database. */
   canDelete: boolean;
 }) {
-  const t = useT(accountMessages).settings;
-  const [nameState, nameAction, namePending] = useActionState(
+  const { settings: t, errors } = useT(accountMessages);
+  const guards = { offline: (): SettingsState => ({ error: errors.offline }) };
+  const [nameState, nameProps, namePending] = useFormAction(
     updateNameAction,
     initial,
+    guards,
   );
-  const [pwState, pwAction, pwPending] = useActionState(
+  const [pwState, pwProps, pwPending] = useFormAction(
     updatePasswordAction,
     initial,
+    guards,
   );
-  const [delState, delAction, delPending] = useActionState(
+  const [delState, delProps, delPending] = useFormAction(
     deleteAccountAction,
     initial,
+    guards,
   );
+
+  // useFormAction keeps what was typed; a changed password must not stay.
+  const pwForm = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (pwState.ok) pwForm.current?.reset();
+  }, [pwState]);
 
   return (
     <div className="mt-8 flex flex-col gap-6">
@@ -79,7 +90,7 @@ export function SettingsForm({
         <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
           {t.displayName}
         </h3>
-        <form action={nameAction} className="mt-4 flex flex-col gap-4">
+        <form {...nameProps} className="mt-4 flex flex-col gap-4">
           <div>
             <label htmlFor="full_name" className={labelClasses}>
               {t.fullName}
@@ -113,7 +124,7 @@ export function SettingsForm({
         <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
           {t.password}
         </h3>
-        <form action={pwAction} className="mt-4 flex flex-col gap-4">
+        <form ref={pwForm} {...pwProps} className="mt-4 flex flex-col gap-4">
           {hasPassword && (
             <div>
               <label htmlFor="current" className={labelClasses}>
@@ -161,7 +172,7 @@ export function SettingsForm({
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
             {t.deleteTitle}
           </h3>
-          <form action={delAction} className="mt-4 flex flex-col gap-4">
+          <form {...delProps} className="mt-4 flex flex-col gap-4">
             <p className="text-sm text-ink">{t.deleteIntro}</p>
             <div>
               <label htmlFor="confirm_email" className={labelClasses}>

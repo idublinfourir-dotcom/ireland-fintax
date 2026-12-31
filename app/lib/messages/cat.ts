@@ -10,11 +10,12 @@ const en = {
   meta: {
     title: "Ireland CAT Calculator: Gift & Inheritance Tax (Group A/B/C)",
     description:
-      "Estimate Irish Capital Acquisitions Tax on a gift or inheritance. Group A/B/C thresholds (€420,000 / €44,000 / €22,000 from 7 October 2026), the €3,000 small-gift exemption, agricultural and business relief at 90%, prior-benefit aggregation and 33%, with the pay & file date. Republic of Ireland.",
+      "€420,000 from a parent is tax-free in Ireland since 7 October 2026, €44,000 from close family, €22,000 from others. Work out the 33% tax above that.",
   },
   crumb: "Ireland CAT",
   title: "Ireland CAT calculator",
   lede: "Estimate gift and inheritance tax, group thresholds, small-gift exemption, agricultural and business relief, aggregation and the pay & file date. Figures current as of {date}.",
+  shortAnswer: "Since {from} the tax-free totals are {a} for gifts and inheritances from your parents (Group A), {b} from a brother, sister, grandparent, aunt or uncle, or for a gift from your child (Group B), and {c} from most other people (Group C). Each limit is a lifetime total for the group, not an amount per person: taxable gifts and inheritances since {since} count towards it. Tax is {rate} of anything above the limit. A grandchild under 18 who has never married gets the Group A limit if the parent who has died was the child of the grandparent giving, or of that grandparent's civil partner. Gifts and inheritances from a person who is your spouse or civil partner at that date are exempt and do not count towards any limit.",
   budgetNote: "Budget 2027 raised the thresholds for gifts and inheritances from 7 October 2026.",
   notes: [
     { title: "Group thresholds", body: "Your relationship to the disponer sets the tax-free threshold, Group A €420,000 (children), B €44,000 (close relatives), C €22,000 (everyone else), for gifts and inheritances from 7 October 2026. The tool derives it for you." },
@@ -101,6 +102,7 @@ const en = {
   otherBefore: "Tax under the thresholds before 7 October 2026",
   otherAfter: "Tax under the thresholds from 7 October 2026",
   basedOn: "Based on a {month} valuation date, the return and payment are due {date}.",
+  returnOnly: "No tax to pay, but with a {month} valuation date you must still file a return by {date}.",
   setMonth: "Set a valuation month to see the pay & file date.",
   computed: {
     "31 October (same year)": "31 October (same year)",
@@ -116,11 +118,12 @@ export const catMessages: Translations<CatMessages> = {
     meta: {
       title: "Calculadora del CAT de Irlanda: impuesto sobre donaciones y herencias (grupos A/B/C)",
       description:
-        "Calcula el impuesto irlandés sobre adquisiciones de capital (CAT) de una donación o herencia. Umbrales de los grupos A/B/C (420.000 € / 44.000 € / 22.000 € desde el 7 de octubre de 2026), la exención de 3.000 € para pequeñas donaciones, las deducciones agraria y empresarial del 90 %, la acumulación de beneficios anteriores y el 33 %, con la fecha de pago y presentación. República de Irlanda.",
+        "En Irlanda, desde el 7 de octubre de 2026: 420.000 € de los padres sin impuesto, 44.000 € de familiares cercanos, 22.000 € del resto. Calcula el 33 %.",
     },
     crumb: "CAT de Irlanda",
     title: "Calculadora del CAT de Irlanda",
     lede: "Calcula el impuesto sobre donaciones y herencias: umbrales por grupo, exención de pequeñas donaciones, deducciones agraria y empresarial, acumulación y fecha de pago y presentación. Cifras vigentes a {date}.",
+    shortAnswer: "Desde el {from}, los totales libres de impuesto son {a} para donaciones y herencias de tus padres (grupo A), {b} de un hermano, hermana, abuelo, abuela, tío o tía, o para una donación de tu hijo o hija (grupo B), y {c} de la mayoría de las demás personas (grupo C). Cada límite es un total para toda la vida por grupo, no una cantidad por persona: cuentan las donaciones y herencias imponibles desde el {since}. El impuesto es el {rate} de lo que supere el límite. Un nieto o nieta menor de 18 años que nunca se ha casado tiene el límite del grupo A si el padre o la madre que ha fallecido era hijo o hija del abuelo o abuela que da, o de su pareja de hecho registrada. Las donaciones y herencias de quien es tu cónyuge o pareja de hecho registrada en esa fecha están exentas y no cuentan para ningún límite.",
     budgetNote: "El Presupuesto 2027 subió los umbrales de donaciones y herencias desde el 7 de octubre de 2026.",
     notes: [
       { title: "Umbrales por grupo", body: "Tu relación con quien hace la donación o deja la herencia fija el umbral exento: grupo A 420.000 € (hijos), B 44.000 € (familiares cercanos), C 22.000 € (todos los demás), para donaciones y herencias desde el 7 de octubre de 2026. La herramienta lo calcula por ti." },
@@ -137,7 +140,7 @@ export const catMessages: Translations<CatMessages> = {
       parent: "Padre o madre: grupo A en una herencia absoluta, grupo B en una donación.",
       sibling: "Un hermano o una hermana de quien dona.",
       "niece-nephew": "Un sobrino o una sobrina de quien dona.",
-      grandchild: "Un nieto o una nieta: grupo B. ¿Eres menor de 18 años en la fecha del beneficio y ha fallecido tu padre o madre (hijo o hija de quien dona o de su pareja civil)? Elige Hijo/a: grupo A.",
+      grandchild: "Un nieto o una nieta: grupo B. ¿Eres menor de 18 años en la fecha del beneficio y ha fallecido tu padre o madre (hijo o hija de quien dona o de su pareja de hecho registrada)? Elige Hijo/a: grupo A.",
       grandparent: "Un abuelo o una abuela (ascendiente directo).",
       "uncle-aunt": "Un tío o una tía de quien dona.",
       cousin: "Un primo o una prima.",
@@ -205,6 +208,7 @@ export const catMessages: Translations<CatMessages> = {
     otherBefore: "Impuesto con los umbrales anteriores al 7 de octubre de 2026",
     otherAfter: "Impuesto con los umbrales desde el 7 de octubre de 2026",
     basedOn: "Con una fecha de valoración en {month}, la declaración y el pago vencen el {date}.",
+    returnOnly: "No hay impuesto que pagar, pero con una fecha de valoración en {month} debes presentar igualmente la declaración, que vence el {date}.",
     setMonth: "Elige un mes de valoración para ver la fecha de pago y presentación.",
     computed: {
       "31 October (same year)": "31 de octubre (mismo año)",
@@ -215,11 +219,12 @@ export const catMessages: Translations<CatMessages> = {
     meta: {
       title: "Calculadora do CAT da Irlanda: imposto sobre doações e heranças (grupos A/B/C)",
       description:
-        "Estime o imposto irlandês sobre aquisições de capital (CAT) de uma doação ou herança. Limites dos grupos A/B/C (€ 420.000 / € 44.000 / € 22.000 a partir de 7 de outubro de 2026), a isenção de € 3.000 para pequenas doações, os alívios agrícola e empresarial de 90%, a soma de benefícios anteriores e os 33%, com a data de pagamento e entrega. República da Irlanda.",
+        "Na Irlanda, desde 7 de outubro de 2026: € 420.000 dos pais sem imposto, € 44.000 de parentes próximos, € 22.000 dos demais. Calcule os 33%.",
     },
     crumb: "CAT da Irlanda",
     title: "Calculadora do CAT da Irlanda",
     lede: "Estime o imposto sobre doações e heranças: limites por grupo, isenção de pequenas doações, alívios agrícola e empresarial, soma de benefícios e data de pagamento e entrega. Números vigentes em {date}.",
+    shortAnswer: "Desde {from}, os totais sem imposto são {a} para doações e heranças dos seus pais (grupo A), {b} de um irmão, irmã, avô, avó, tio ou tia, ou para uma doação do seu filho ou filha (grupo B), e {c} da maioria das outras pessoas (grupo C). Cada limite é um total para a vida toda por grupo, não um valor por pessoa: contam as doações e heranças tributáveis desde {since}. O imposto é de {rate} sobre o que passar do limite. Um neto ou neta com menos de 18 anos que nunca se casou tem o limite do grupo A se o pai ou a mãe que faleceu era filho ou filha do avô ou da avó que doa, ou do parceiro civil dele ou dela. Doações e heranças de quem é seu cônjuge ou parceiro civil nessa data são isentas e não contam para nenhum limite.",
     budgetNote: "O Orçamento 2027 elevou os limites de doações e heranças a partir de 7 de outubro de 2026.",
     notes: [
       { title: "Limites por grupo", body: "Sua relação com quem doa ou deixa a herança define o limite isento: grupo A € 420.000 (filhos), B € 44.000 (parentes próximos), C € 22.000 (todos os demais), para doações e heranças a partir de 7 de outubro de 2026. A ferramenta calcula para você." },
@@ -304,6 +309,7 @@ export const catMessages: Translations<CatMessages> = {
     otherBefore: "Imposto com os limites anteriores a 7 de outubro de 2026",
     otherAfter: "Imposto com os limites a partir de 7 de outubro de 2026",
     basedOn: "Com data de avaliação em {month}, a declaração e o pagamento vencem em {date}.",
+    returnOnly: "Não há imposto a pagar, mas com data de avaliação em {month} você ainda precisa entregar a declaração até {date}.",
     setMonth: "Escolha um mês de avaliação para ver a data de pagamento e entrega.",
     computed: {
       "31 October (same year)": "31 de outubro (mesmo ano)",
@@ -314,11 +320,12 @@ export const catMessages: Translations<CatMessages> = {
     meta: {
       title: "Áireamhán CFC na hÉireann: cáin bhronntanais agus oidhreachta (Grúpa A/B/C)",
       description:
-        "Meas Cáin Fháltas Caipitiúil na hÉireann ar bhronntanas nó ar oidhreacht. Tairseacha Ghrúpa A/B/C (€420,000 / €44,000 / €22,000 ó 7 Deireadh Fómhair 2026), an díolúine €3,000 do bhronntanais bheaga, faoiseamh talmhaíochta agus gnó ag 90%, comhiomlánú sochar roimhe seo agus 33%, le dáta íoc agus comhdaigh. Poblacht na hÉireann.",
+        "In Éirinn ó 7 Deireadh Fómhair 2026: €420,000 ó thuismitheoir saor ó cháin, €44,000 ó ghaolta gaire, €22,000 ó dhaoine eile. Oibrigh amach an cháin 33%.",
     },
     crumb: "CFC na hÉireann",
     title: "Áireamhán CFC na hÉireann",
     lede: "Meas cáin bhronntanais agus oidhreachta, tairseacha grúpa, díolúine bronntanais bhig, faoiseamh talmhaíochta agus gnó, comhiomlánú agus an dáta íoc agus comhdaigh. Figiúirí reatha amhail {date}.",
+    shortAnswer: "Ó {from}, is iad na hiomláin saor ó cháin ná {a} do bhronntanais agus oidhreachtaí ó do thuismitheoirí (Grúpa A), {b} ó dheartháir, deirfiúr, seanthuismitheoir, aintín nó uncail, nó do bhronntanas ó do leanbh (Grúpa B), agus {c} ó fhormhór na ndaoine eile (Grúpa C). Is iomlán saoil don ghrúpa gach teorainn, ní méid in aghaidh an duine: áirítear bronntanais agus oidhreachtaí inchánach ó {since}. Is é an cháin {rate} d’aon rud os cionn na teorann. Faigheann garpháiste faoi 18 nár phós riamh teorainn Ghrúpa A más leanbh leis an seanthuismitheoir atá ag tabhairt, nó le páirtí sibhialta an tseanthuismitheora sin, an tuismitheoir a fuair bás. Tá bronntanais agus oidhreachtaí ó dhuine atá ina chéile nó ina pháirtí sibhialta agat ar an dáta sin díolmhaithe agus ní áirítear iad in aon teorainn.",
     budgetNote: "D’ardaigh Buiséad 2027 na tairseacha do bhronntanais agus oidhreachtaí ó 7 Deireadh Fómhair 2026.",
     notes: [
       { title: "Tairseacha grúpa", body: "Socraíonn do ghaol leis an diúscróir an tairseach saor ó cháin: Grúpa A €420,000 (leanaí), B €44,000 (gaolta gaire), C €22,000 (gach duine eile), do bhronntanais agus oidhreachtaí ó 7 Deireadh Fómhair 2026. Oibríonn an uirlis amach duit é." },
@@ -403,6 +410,7 @@ export const catMessages: Translations<CatMessages> = {
     otherBefore: "Cáin faoi na tairseacha roimh 7 Deireadh Fómhair 2026",
     otherAfter: "Cáin faoi na tairseacha ón 7 Deireadh Fómhair 2026",
     basedOn: "Bunaithe ar dháta luachála i mí {month}, tá an tuairisceán agus an íocaíocht dlite {date}.",
+    returnOnly: "Níl aon cháin le híoc, ach le dáta luachála i mí {month} caithfidh tú tuairisceán a chomhdú fós faoi {date}.",
     setMonth: "Socraigh mí luachála chun an dáta íoc agus comhdaigh a fheiceáil.",
     computed: {
       "31 October (same year)": "31 Deireadh Fómhair (an bhliain chéanna)",
@@ -413,11 +421,12 @@ export const catMessages: Translations<CatMessages> = {
     meta: {
       title: "حاسبة CAT في أيرلندا: ضريبة الهبات والمواريث (المجموعات A/B/C)",
       description:
-        "قدّر ضريبة الاقتناء الرأسمالي (CAT) الأيرلندية على هبة أو ميراث. حدود المجموعات A/B/C (420,000 / 44,000 / 22,000 يورو اعتبارًا من 7 أكتوبر 2026)، وإعفاء الهبة الصغيرة البالغ 3,000 يورو، والإعفاء الزراعي وإعفاء الأعمال بنسبة 90%، وتجميع المنافع السابقة ومعدل 33%، مع موعد الدفع والتقديم. جمهورية أيرلندا.",
+        "في أيرلندا منذ 7 أكتوبر 2026: 420,000 يورو من الوالدين دون ضريبة، و44,000 يورو من الأقارب المقربين، و22,000 يورو من غيرهم. احسب ضريبة 33% على ما زاد.",
     },
     crumb: "CAT في أيرلندا",
     title: "حاسبة CAT في أيرلندا",
     lede: "قدّر ضريبة الهبات والمواريث، وحدود المجموعات، وإعفاء الهبة الصغيرة، والإعفاء الزراعي وإعفاء الأعمال، والتجميع وموعد الدفع والتقديم. الأرقام محدّثة حتى {date}.",
+    shortAnswer: "منذ {from}، المبالغ الإجمالية المعفاة من الضريبة هي {a} للهبات والمواريث من والديك (المجموعة A)، و{b} من أخ أو أخت أو جد أو جدة أو عم أو خال أو عمة أو خالة، أو لهبة من ابنك أو ابنتك (المجموعة B)، و{c} من معظم الأشخاص الآخرين (المجموعة C). كل حد هو إجمالي مدى الحياة للمجموعة، وليس مبلغًا لكل شخص: تُحسب ضمنه الهبات والمواريث الخاضعة للضريبة منذ {since}. الضريبة هي {rate} على ما يزيد عن الحد. يحصل الحفيد أو الحفيدة دون 18 عامًا ممن لم يسبق له الزواج على حد المجموعة A إذا كان الوالد المتوفى أو الوالدة المتوفاة ابنًا أو ابنة للجد أو الجدة المانحة، أو لشريكهما المدني. الهبات والمواريث ممن هو زوجك أو زوجتك أو شريكك المدني في ذلك التاريخ معفاة ولا تُحسب ضمن أي حد.",
     budgetNote: "رفعت ميزانية 2027 حدود الهبات والمواريث اعتبارًا من 7 أكتوبر 2026.",
     notes: [
       { title: "حدود المجموعات", body: "علاقتك بالمانح تحدد الحد المعفى من الضريبة: المجموعة A ‏420,000 يورو (الأبناء)، وB ‏44,000 يورو (الأقارب المقربون)، وC ‏22,000 يورو (الجميع غيرهم)، للهبات والمواريث اعتبارًا من 7 أكتوبر 2026. الأداة تستنتجه لك." },
@@ -504,6 +513,7 @@ export const catMessages: Translations<CatMessages> = {
     otherBefore: "الضريبة وفق الحدود السارية قبل 7 أكتوبر 2026",
     otherAfter: "الضريبة وفق الحدود السارية من 7 أكتوبر 2026",
     basedOn: "بناءً على تاريخ تقييم في {month}، يُستحق الإقرار والدفع في {date}.",
+    returnOnly: "لا ضريبة للدفع، لكن مع تاريخ تقييم في {month} يجب عليك مع ذلك تقديم الإقرار بحلول {date}.",
     setMonth: "حدد شهر التقييم لترى موعد الدفع والتقديم.",
     computed: {
       "31 October (same year)": "31 أكتوبر (السنة نفسها)",
@@ -514,11 +524,12 @@ export const catMessages: Translations<CatMessages> = {
     meta: {
       title: "আয়ারল্যান্ড CAT ক্যালকুলেটর: উপহার ও উত্তরাধিকার কর (Group A/B/C)",
       description:
-        "উপহার বা উত্তরাধিকার সূত্রে প্রাপ্ত সম্পদে আইরিশ Capital Acquisitions Tax হিসাব করুন। Group A/B/C করমুক্ত সীমা (7 অক্টোবর 2026 থেকে €420,000 / €44,000 / €22,000), €3,000 ছোট উপহার কর অব্যাহতি, 90% হারে কৃষি ও ব্যবসায়িক কর ছাড়, পূর্ববর্তী সুবিধার যোগফল এবং 33% হারে দাখিল ও পরিশোধের তারিখসহ। আয়ারল্যান্ড প্রজাতন্ত্র।",
+        "আয়ারল্যান্ডে 7 অক্টোবর 2026 থেকে করমুক্ত: বাবা বা মায়ের থেকে €420,000, নিকটাত্মীয় €44,000, অন্যরা €22,000। এর বেশি অংশে 33% কর হিসাব করুন।",
     },
     crumb: "আইরিশ CAT",
     title: "আয়ারল্যান্ড CAT ক্যালকুলেটর",
     lede: "উপহার ও উত্তরাধিকার কর, বিভিন্ন গ্রুপের করমুক্ত সীমা, ছোট উপহার কর অব্যাহতি, কৃষি ও ব্যবসায়িক কর ছাড়, পূর্ববর্তী সুবিধার হিসাব এবং দাখিল ও পরিশোধের তারিখ হিসাব করুন। {date} অনুযায়ী হালনাগাদকৃত পরিসংখ্যান।",
+    shortAnswer: "{from} থেকে করমুক্ত মোট সীমা হলো: বাবা-মায়ের কাছ থেকে পাওয়া উপহার ও উত্তরাধিকারে {a} (Group A); ভাই, বোন, দাদা-দাদি, নানা-নানি, চাচা, মামা, খালা বা ফুফুর কাছ থেকে পেলে, অথবা নিজের সন্তানের দেওয়া উপহারে {b} (Group B); এবং অন্য বেশিরভাগ মানুষের কাছ থেকে পেলে {c} (Group C)। প্রতিটি সীমা পুরো গ্রুপের জন্য আজীবনের মোট অঙ্ক, জনপ্রতি আলাদা অঙ্ক নয়: {since} থেকে পাওয়া করযোগ্য উপহার ও উত্তরাধিকার এতে গোনা হয়। সীমার বেশি অংশের ওপর কর {rate}। 18 বছরের কম বয়সী ও কখনো বিয়ে করেননি এমন নাতি বা নাতনি Group A-এর সীমা পান, যদি তাঁর মারা যাওয়া বাবা বা মা সম্পদদাতা দাদা, দাদি, নানা বা নানির, অথবা তাঁর সিভিল পার্টনারের সন্তান হয়ে থাকেন। যিনি ওই তারিখে আপনার স্বামী, স্ত্রী বা সিভিল পার্টনার, তাঁর কাছ থেকে পাওয়া উপহার ও উত্তরাধিকার করমুক্ত এবং কোনো সীমায় গোনা হয় না।",
     budgetNote: "বাজেট 2027-এ 7 অক্টোবর 2026 থেকে প্রাপ্ত উপহার ও উত্তরাধিকারের করমুক্ত সীমা বৃদ্ধি করা হয়েছে।",
     notes: [
       { title: "গ্রুপভিত্তিক করমুক্ত সীমা", body: "হস্তান্তরকারীর সাথে আপনার সম্পর্কের ওপর করমুক্ত সীমা নির্ধারিত হয়: 7 অক্টোবর 2026 থেকে প্রাপ্ত উপহার ও উত্তরাধিকারের ক্ষেত্রে Group A €420,000 (সন্তান), B €44,000 (নিকটাত্মীয়), C €22,000 (অন্যান্য সবাই)। টুলটি আপনার জন্য এটি নির্ধারণ করে দেবে।" },
@@ -605,6 +616,7 @@ export const catMessages: Translations<CatMessages> = {
     otherBefore: "7 অক্টোবর 2026-এর আগের করমুক্ত সীমায় কর",
     otherAfter: "7 অক্টোবর 2026 থেকে প্রযোজ্য করমুক্ত সীমায় কর",
     basedOn: "{month} মূল্যায়নের তারিখের ভিত্তিতে, রিটার্ন দাখিল ও কর পরিশোধের শেষ সময় {date}।",
+    returnOnly: "কোনো কর দিতে হবে না, তবে মূল্যায়নের তারিখ {month} মাসে হওয়ায় আপনাকে তবু রিটার্ন দাখিল করতে হবে। শেষ তারিখ {date}।",
     setMonth: "দাখিল ও পরিশোধের তারিখ দেখতে মূল্যায়নের মাস নির্বাচন করুন।",
     computed: {
       "31 October (same year)": "31 অক্টোবর (একই বছর)",
@@ -615,11 +627,12 @@ export const catMessages: Translations<CatMessages> = {
     meta: {
       title: "आयरलैंड CAT कैलकुलेटर: उपहार और विरासत कर (Group A/B/C)",
       description:
-        "उपहार या विरासत पर आयरिश Capital Acquisitions Tax का अनुमान। Group A/B/C कर-मुक्त सीमाएँ (7 अक्टूबर 2026 से €420,000 / €44,000 / €22,000), €3,000 की छोटे उपहार की छूट, 90% कृषि और व्यवसाय राहत, पिछले लाभों का जोड़ और 33%, साथ में भुगतान और फ़ाइलिंग की तारीख़। आयरलैंड गणराज्य।",
+        "आयरलैंड में 7 अक्टूबर 2026 से माता-पिता से €420,000, क़रीबी रिश्तेदारों से €44,000 और बाक़ी सबसे €22,000 तक कर-मुक्त। उससे ऊपर 33% टैक्स का हिसाब लगाएँ।",
     },
     crumb: "आयरलैंड CAT",
     title: "आयरलैंड CAT कैलकुलेटर",
     lede: "उपहार और विरासत कर, समूह की कर-मुक्त सीमाएँ, छोटे उपहार की छूट, कृषि और व्यवसाय राहत, पिछले लाभों का जोड़ और भुगतान व फ़ाइलिंग की तारीख़ का अनुमान लगाएँ। आँकड़े {date} तक के हैं।",
+    shortAnswer: "{from} से कर-मुक्त कुल सीमाएँ ये हैं: माता-पिता से मिले उपहार और विरासत पर {a} (Group A), भाई, बहन, दादा-दादी, नाना-नानी, चाचा, मामा, बुआ या मौसी से, या अपनी संतान से मिले उपहार पर {b} (Group B), और ज़्यादातर दूसरे लोगों से {c} (Group C)। हर सीमा पूरे समूह के लिए जीवनभर की कुल सीमा है, हर व्यक्ति के लिए अलग रकम नहीं: {since} से मिले कर योग्य उपहार और विरासत इसमें गिने जाते हैं। सीमा से ऊपर की रकम पर {rate} टैक्स लगता है। 18 से कम उम्र के जिस पोते-पोती या नाती-नातिन की कभी शादी नहीं हुई, उसे Group A की सीमा मिलती है, अगर उसके जिस माता या पिता का निधन हुआ है वे देने वाले दादा-दादी या नाना-नानी की, या उनके सिविल पार्टनर की संतान थे। जो व्यक्ति उस तारीख़ पर आपका पति, पत्नी या सिविल पार्टनर है, उससे मिले उपहार और विरासत पर छूट है और वे किसी सीमा में नहीं गिने जाते।",
     budgetNote: "बजट 2027 ने 7 अक्टूबर 2026 से उपहार और विरासत की कर-मुक्त सीमाएँ बढ़ा दीं।",
     notes: [
       { title: "समूह की कर-मुक्त सीमाएँ", body: "दाता से आपका रिश्ता कर-मुक्त सीमा तय करता है, 7 अक्टूबर 2026 से उपहार और विरासत पर Group A €420,000 (बच्चे), B €44,000 (क़रीबी रिश्तेदार), C €22,000 (बाक़ी सब)। टूल इसे आपके लिए निकाल देता है।" },
@@ -706,6 +719,7 @@ export const catMessages: Translations<CatMessages> = {
     otherBefore: "7 अक्टूबर 2026 से पहले की कर-मुक्त सीमा पर कर",
     otherAfter: "7 अक्टूबर 2026 से लागू कर-मुक्त सीमा पर कर",
     basedOn: "{month} की मूल्यांकन तारीख़ के आधार पर, रिटर्न और भुगतान की अंतिम तारीख़ {date} है।",
+    returnOnly: "कोई टैक्स देय नहीं, लेकिन {month} की मूल्यांकन तारीख़ पर आपको {date} तक रिटर्न फिर भी फ़ाइल करना होगा।",
     setMonth: "भुगतान और फ़ाइलिंग की तारीख़ देखने के लिए मूल्यांकन का महीना चुनें।",
     computed: {
       "31 October (same year)": "31 अक्टूबर (उसी साल)",

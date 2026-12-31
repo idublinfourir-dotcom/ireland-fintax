@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "../components/locale-link";
-import { useActionState } from "react";
 import { signup, type SignupState } from "./actions";
+import { useFormAction } from "../components/use-form-action";
 import { GoogleButton } from "../components/google-button";
 import { useT } from "../components/locale-link";
 import { accountMessages } from "../lib/messages/account";
@@ -11,10 +11,22 @@ const inputClasses =
   "w-full rounded-none border border-line bg-canvas px-4 py-3 text-[15px] text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-500";
 
 const initialState: SignupState = {};
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const typed = (form: FormData) => ({
+  email: String(form.get("email")).trim(),
+  fullName: String(form.get("full_name")).trim(),
+});
 
 export function SignupForm({ googleEnabled }: { googleEnabled: boolean }) {
   const t = useT(accountMessages);
-  const [state, formAction, isPending] = useActionState(signup, initialState);
+  const [state, formProps, isPending] = useFormAction(signup, initialState, {
+    check: (form) => {
+      const values = typed(form);
+      if (values.fullName.length < 2) return { error: t.errors.tellName, values };
+      return EMAIL_RE.test(values.email) ? null : { error: t.errors.emailInvalid, values };
+    },
+    offline: (form) => ({ error: t.errors.offline, values: typed(form) }),
+  });
 
   if (state.checkEmail) {
     return (
@@ -89,7 +101,7 @@ export function SignupForm({ googleEnabled }: { googleEnabled: boolean }) {
         <span className="h-px flex-1 bg-line" />
       </div>
 
-      <form action={formAction} noValidate className="flex flex-col gap-5">
+      <form {...formProps} noValidate className="flex flex-col gap-5">
         <div>
           <label
             htmlFor="full_name"
@@ -142,6 +154,14 @@ export function SignupForm({ googleEnabled }: { googleEnabled: boolean }) {
             {t.signup.signIn}
           </Link>
         </p>
+        {/* A new tab, so that what is typed here stays. */}
+        <Link
+          href="/privacy"
+          target="_blank"
+          className="self-start text-xs text-muted underline underline-offset-2 transition-colors duration-200 hover:text-ink"
+        >
+          {t.signup.privacyLink}
+        </Link>
       </form>
     </div>
   );

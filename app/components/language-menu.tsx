@@ -1,21 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale } from "./locale-link";
-import { LIVE_LOCALES, LOCALE_NAMES, splitLocale, switchHref, type Locale } from "../lib/i18n";
+import { LIVE_LOCALES, LOCALE_NAMES, hasLocaleRoute, splitLocale, switchHref, type Locale } from "../lib/i18n";
 
 /* The language switchers: a dropdown in the header, a plain list in the
    footer. Both send you to the page you are on in the other language (or
    that language's home page, for an English-only page), read from the
    pathname on the client: the footer lives in the root layout, which a
    client navigation never re-renders, so a server-side path would go stale.
+   The query comes along (/toolkits?category=...). One leading slash only: a
+   path like //evil.example would be a link to another site.
    Plain <a>: switching language swaps <html lang dir>, which lives in the
    root layout too. */
 
 function useSwitchHref(): (l: Locale) => string {
-  const path = splitLocale(usePathname()).path;
-  return (l) => switchHref(l, path);
+  const path = splitLocale(usePathname()).path.replace(/^[/\\]+/, "/");
+  const query = useSearchParams().toString();
+  const tail = query && hasLocaleRoute(path) ? `?${query}` : "";
+  return (l) => switchHref(l, path) + tail;
 }
 
 function Globe() {
@@ -38,6 +42,7 @@ export function LanguageMenu({ label }: { label: string }) {
   const hrefFor = useSwitchHref();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -45,7 +50,9 @@ export function LanguageMenu({ label }: { label: string }) {
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -58,10 +65,11 @@ export function LanguageMenu({ label }: { label: string }) {
   return (
     <div ref={root} className="relative">
       <button
+        ref={button}
         type="button"
         aria-expanded={open}
         aria-controls="language-menu"
-        aria-label={`${label}: ${LOCALE_NAMES[locale]}`}
+        aria-label={`${locale.toUpperCase()}, ${label}: ${LOCALE_NAMES[locale]}`}
         title={label}
         onClick={() => setOpen((o) => !o)}
         className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-none border border-line px-2.5 text-xs font-semibold uppercase tracking-wide text-ink transition-colors duration-200 hover:bg-secondary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"

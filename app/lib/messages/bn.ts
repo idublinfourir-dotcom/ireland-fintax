@@ -54,13 +54,8 @@ export const bn: Messages = {
     resources: "রিসোর্স",
     company: "প্রতিষ্ঠান",
     links: {
-      mortgage: "মর্টগেজ ও ঋণ",
-      stampDuty: "স্ট্যাম্প ডিউটি",
-      investment: "বিনিয়োগ ও ডিমড ডিসপোজাল",
-      budget: "{budget} হাব",
       calendar: "কর ক্যালেন্ডার",
       about: "আমাদের কথা",
-      news: "সংবাদ ও আপডেট",
       contact: "যোগাযোগ",
       method: "পদ্ধতি ও মানদণ্ড",
       report: "সমস্যা জানান",

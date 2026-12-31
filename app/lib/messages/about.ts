@@ -22,8 +22,8 @@ const en = {
     "It is general information, not advice. Rates and rules change and your own situation matters, so check with Revenue or a qualified, regulated adviser before acting on a big decision.",
   ],
   sections: [
-    { title: "Tax Calculators", description: "Calculators for income tax, VAT, corporation tax, the R&D credit, capital allowances, CGT and CAT, using Irish rates." },
-    { title: "Personal Finance", description: "Work out a mortgage, and compare investment options side by side on risk, tax and access to your money." },
+    { title: "Tax Calculators", description: "Calculators for income tax, VAT, corporation tax, the R&D credit, capital allowances, CGT, CAT, rental income and crypto, using Irish rates." },
+    { title: "Personal Finance", description: "Work out a mortgage or the stamp duty on a property, and compare investment options side by side on risk, tax and access to your money." },
     { title: "Accounting Hub", description: "Memos, templates, tax and VAT forms and setup guides for starting and running a company." },
     { title: "Ask a question", description: "Stuck on something the tools don’t cover? Ask it in your own words and get a plain-English answer by email." },
   ],
@@ -37,6 +37,7 @@ const en = {
     { title: "Tell us if something looks wrong", body: "If a figure does not match what you see from Revenue or your lender, ask us. We check it against the source and correct it." },
   ],
   lastChecked: "Last full check of every calculator: {date}.",
+  reviewerTitle: "Who checks the figures",
   notFound: {
     title: "Page not found.",
     body: "The page you are looking for has moved or no longer exists. Try the home page, or ask us your question.",
@@ -67,8 +68,8 @@ export const aboutMessages: Translations<typeof en> = {
       "Es información general, no asesoramiento. Los tipos y las normas cambian y tu situación importa, así que consulta con Revenue o con un asesor cualificado y regulado antes de tomar una decisión importante.",
     ],
     sections: [
-      { title: "Calculadoras de impuestos", description: "Calculadoras del impuesto sobre la renta, IVA, impuesto de sociedades, crédito por I+D, amortizaciones fiscales, CGT y CAT, con los tipos irlandeses." },
-      { title: "Finanzas personales", description: "Calcula una hipoteca y compara opciones de inversión una al lado de otra según riesgo, impuestos y acceso a tu dinero." },
+      { title: "Calculadoras de impuestos", description: "Calculadoras del impuesto sobre la renta, IVA, impuesto de sociedades, crédito por I+D, amortizaciones fiscales, CGT, CAT, ingresos por alquiler y cripto, con los tipos irlandeses." },
+      { title: "Finanzas personales", description: "Calcula una hipoteca o el impuesto de timbre de un inmueble y compara opciones de inversión una al lado de otra según riesgo, impuestos y acceso a tu dinero." },
       { title: "Centro de contabilidad", description: "Notas, plantillas, formularios de impuestos y de IVA y guías para crear y gestionar una empresa." },
       { title: "Haz una pregunta", description: "¿Te has atascado con algo que las herramientas no cubren? Pregúntalo con tus palabras y recibe por correo una respuesta clara." },
     ],
@@ -82,6 +83,7 @@ export const aboutMessages: Translations<typeof en> = {
       { title: "Avísanos si algo no cuadra", body: "Si una cifra no coincide con lo que ves en Revenue o en tu banco, pregúntanos. La comprobamos con la fuente y la corregimos." },
     ],
     lastChecked: "Última revisión completa de todas las calculadoras: {date}.",
+    reviewerTitle: "Quién revisa las cifras",
     notFound: {
       title: "Página no encontrada.",
       body: "La página que buscas se ha movido o ya no existe. Vuelve al inicio o haznos tu pregunta.",
@@ -109,8 +111,8 @@ export const aboutMessages: Translations<typeof en> = {
       "É informação geral, não aconselhamento. Alíquotas e regras mudam e a sua situação importa, então confirme com a Revenue ou com um consultor qualificado e regulamentado antes de tomar uma decisão importante.",
     ],
     sections: [
-      { title: "Calculadoras de impostos", description: "Calculadoras de imposto de renda, IVA, imposto sobre empresas, crédito de P&D, depreciação fiscal, CGT e CAT, com as alíquotas irlandesas." },
-      { title: "Finanças pessoais", description: "Simule um financiamento e compare opções de investimento lado a lado por risco, imposto e acesso ao seu dinheiro." },
+      { title: "Calculadoras de impostos", description: "Calculadoras de imposto de renda, IVA, imposto sobre empresas, crédito de P&D, depreciação fiscal, CGT, CAT, renda de aluguel e cripto, com as alíquotas irlandesas." },
+      { title: "Finanças pessoais", description: "Simule um financiamento ou o imposto do selo de um imóvel e compare opções de investimento lado a lado por risco, imposto e acesso ao seu dinheiro." },
       { title: "Central de contabilidade", description: "Notas, modelos, formulários de impostos e de IVA e guias para abrir e administrar uma empresa." },
       { title: "Faça uma pergunta", description: "Travou em algo que as ferramentas não cobrem? Pergunte com suas palavras e receba por e-mail uma resposta clara." },
     ],
@@ -124,6 +126,7 @@ export const aboutMessages: Translations<typeof en> = {
       { title: "Avise se algo parecer errado", body: "Se um número não bater com o que você vê na Revenue ou no seu banco, pergunte. Conferimos com a fonte e corrigimos." },
     ],
     lastChecked: "Última revisão completa de todas as calculadoras: {date}.",
+    reviewerTitle: "Quem confere os números",
     notFound: {
       title: "Página não encontrada.",
       body: "A página que você procura foi movida ou não existe mais. Volte ao início ou faça a sua pergunta.",
@@ -151,8 +154,8 @@ export const aboutMessages: Translations<typeof en> = {
       "Is eolas ginearálta é, ní comhairle. Athraíonn rátaí agus rialacha agus tá tábhacht le do chás féin, mar sin déan seiceáil leis na Coimisinéirí Ioncaim nó le comhairleoir cáilithe rialáilte sula ndéanann tú cinneadh mór.",
     ],
     sections: [
-      { title: "Áireamháin chánach", description: "Áireamháin do cháin ioncaim, CBL, cáin chorparáide, an creidmheas T&F, liúntais chaipitiúla, CGC agus CFC, le rátaí na hÉireann." },
-      { title: "Airgeadas pearsanta", description: "Oibrigh amach morgáiste, agus cuir roghanna infheistíochta i gcomparáid taobh le taobh de réir riosca, cánach agus rochtana ar d’airgead." },
+      { title: "Áireamháin chánach", description: "Áireamháin do cháin ioncaim, CBL, cáin chorparáide, an creidmheas T&F, liúntais chaipitiúla, CGC, CFC, ioncam cíosa agus crypto, le rátaí na hÉireann." },
+      { title: "Airgeadas pearsanta", description: "Oibrigh amach morgáiste nó an dleacht stampála ar réadmhaoin, agus cuir roghanna infheistíochta i gcomparáid taobh le taobh de réir riosca, cánach agus rochtana ar d’airgead." },
       { title: "Mol Cuntasaíochta", description: "Meabhráin, teimpléid, foirmeacha cánach agus CBL agus treoracha chun comhlacht a bhunú agus a reáchtáil." },
       { title: "Cuir ceist", description: "Rud éigin nach gclúdaíonn na huirlisí? Cuir ceist i d’fhocail féin agus faigh freagra soiléir ar ríomhphost." },
     ],
@@ -166,6 +169,7 @@ export const aboutMessages: Translations<typeof en> = {
       { title: "Inis dúinn má tá rud éigin mícheart", body: "Mura n-oireann figiúr don rud a fheiceann tú ó na Coimisinéirí Ioncaim nó ó d'iasachtóir, fiafraigh dínn. Seiceálaimid é in aghaidh na foinse agus ceartaímid é." },
     ],
     lastChecked: "An tseiceáil iomlán dheireanach ar gach áireamhán: {date}.",
+    reviewerTitle: "Cé a sheiceálann na figiúirí",
     notFound: {
       title: "Níor aimsíodh an leathanach.",
       body: "Bogadh an leathanach atá á lorg agat, nó níl sé ann a thuilleadh. Fill ar an leathanach baile, nó cuir do cheist orainn.",
@@ -193,8 +197,8 @@ export const aboutMessages: Translations<typeof en> = {
       "إنها معلومات عامة، وليست نصيحة. المعدلات والقواعد تتغير ووضعك الخاص مهم، لذا تحقق مع Revenue أو مع مستشار مؤهل ومرخّص قبل أن تتخذ قرارًا كبيرًا.",
     ],
     sections: [
-      { title: "حاسبات الضرائب", description: "حاسبات لضريبة الدخل وضريبة القيمة المضافة وضريبة الشركات وائتمان البحث والتطوير والخصومات الرأسمالية وCGT وCAT، بالمعدلات الأيرلندية." },
-      { title: "التمويل الشخصي", description: "احسب الرهن العقاري، وقارن خيارات الاستثمار جنبًا إلى جنب من حيث المخاطر والضريبة وإمكانية الوصول إلى أموالك." },
+      { title: "حاسبات الضرائب", description: "حاسبات لضريبة الدخل وضريبة القيمة المضافة وضريبة الشركات وائتمان البحث والتطوير والخصومات الرأسمالية وCGT وCAT ودخل الإيجار والعملات المشفرة، بالمعدلات الأيرلندية." },
+      { title: "التمويل الشخصي", description: "احسب الرهن العقاري أو رسم الدمغة على عقار، وقارن خيارات الاستثمار جنبًا إلى جنب من حيث المخاطر والضريبة وإمكانية الوصول إلى أموالك." },
       { title: "مركز المحاسبة", description: "مذكرات ونماذج ونماذج ضريبية ونماذج ضريبة القيمة المضافة وأدلة لتأسيس شركة وإدارتها." },
       { title: "اطرح سؤالًا", description: "عالق في شيء لا تغطيه الأدوات؟ اسأل بكلماتك واحصل على إجابة بلغة بسيطة بالبريد الإلكتروني." },
     ],
@@ -208,6 +212,7 @@ export const aboutMessages: Translations<typeof en> = {
       { title: "أخبرنا إن بدا شيء خاطئًا", body: "إذا لم يطابق رقمٌ ما تراه لدى Revenue أو لدى مقرضك، اسألنا. نتحقق منه مقابل المصدر ونصحّحه." },
     ],
     lastChecked: "آخر مراجعة كاملة لكل الحاسبات: {date}.",
+    reviewerTitle: "من يراجع الأرقام",
     notFound: {
       title: "الصفحة غير موجودة.",
       body: "الصفحة التي تبحث عنها نُقلت أو لم تعد موجودة. عُد إلى الصفحة الرئيسية، أو اطرح علينا سؤالك.",
@@ -234,8 +239,8 @@ export const aboutMessages: Translations<typeof en> = {
       "এটি সাধারণ তথ্য, কোনো পেশাদার পরামর্শ নয়। করের হার এবং নিয়মাবলী পরিবর্তিত হয় এবং আপনার নিজস্ব পরিস্থিতি গুরুত্বপূর্ণ; তাই কোনো বড় সিদ্ধান্ত নেওয়ার আগে Revenue অথবা একজন অনুমোদিত পেশাদার উপদেষ্টার সাথে কথা বলুন।",
     ],
     sections: [
-      { title: "কর ক্যালকুলেটর", description: "আইরিশ করহারের ভিত্তিতে আয়কর, ভ্যাট, করপোরেট কর, R&D কর ক্রেডিট, মূলধনি ভাতা, CGT এবং CAT-এর ক্যালকুলেটর।" },
-      { title: "ব্যক্তিগত অর্থব্যবস্থা", description: "মর্টগেজের কিস্তি হিসাব করুন এবং ঝুঁকি, কর ও অর্থ উত্তোলনের সুবিধার ভিত্তিতে বিনিয়োগের বিকল্পগুলো পাশাপাশি তুলনা করুন।" },
+      { title: "কর ক্যালকুলেটর", description: "আইরিশ করহারের ভিত্তিতে আয়কর, ভ্যাট, করপোরেট কর, R&D কর ক্রেডিট, মূলধনি ভাতা, CGT, CAT, ভাড়ার আয় এবং ক্রিপ্টোর ক্যালকুলেটর।" },
+      { title: "ব্যক্তিগত অর্থব্যবস্থা", description: "মর্টগেজের কিস্তি বা সম্পত্তির স্ট্যাম্প ডিউটি হিসাব করুন এবং ঝুঁকি, কর ও অর্থ উত্তোলনের সুবিধার ভিত্তিতে বিনিয়োগের বিকল্পগুলো পাশাপাশি তুলনা করুন।" },
       { title: "Accounting Hub", description: "কোম্পানি শুরু এবং পরিচালনার জন্য প্রয়োজনীয় মেমো, টেমপ্লেট, কর ও ভ্যাট ফরম এবং দিকনির্দেশনা।" },
       { title: "একটি প্রশ্ন করুন", description: "ক্যালকুলেটরে নেই এমন কোনো বিষয়ে আটকে গেছেন? নিজের ভাষায় প্রশ্ন করুন এবং ইমেইলে সহজ ভাষায় উত্তর পান।" },
     ],
@@ -249,6 +254,7 @@ export const aboutMessages: Translations<typeof en> = {
       { title: "কোনো ভুল চোখে পড়লে আমাদের জানান", body: "যদি কোনো সংখ্যা Revenue বা আপনার ঋণদাতার তথ্যের সাথে না মেলে, আমাদের জানান। আমরা মূল উৎসের সাথে মিলিয়ে তা সংশোধন করব।" },
     ],
     lastChecked: "প্রতিটি ক্যালকুলেটরের সর্বশেষ পূর্ণাঙ্গ যাচাই: {date}।",
+    reviewerTitle: "হিসাবগুলো কে যাচাই করেন",
     notFound: {
       title: "পৃষ্ঠাটি পাওয়া যায়নি।",
       body: "আপনি যে পৃষ্ঠাটি খুঁজছেন তা স্থানান্তরিত হয়েছে অথবা আর বিদ্যমান নেই। হোম পেজে যান, অথবা আপনার প্রশ্নটি আমাদের পাঠান।",
@@ -275,8 +281,8 @@ export const aboutMessages: Translations<typeof en> = {
       "यह सामान्य जानकारी है, सलाह नहीं। दरें और नियम बदलते रहते हैं और आपकी अपनी स्थिति मायने रखती है, इसलिए कोई बड़ा फ़ैसला लेने से पहले Revenue या किसी योग्य, विनियमित सलाहकार से पुष्टि कर लें।",
     ],
     sections: [
-      { title: "टैक्स कैलकुलेटर", description: "आयरलैंड की दरों पर आयकर, वैट, कॉर्पोरेशन टैक्स, R&D क्रेडिट, पूंजीगत भत्ते, CGT और CAT के कैलकुलेटर।" },
-      { title: "निजी वित्त", description: "मॉर्टगेज का हिसाब लगाएँ, और जोखिम, टैक्स और पैसे तक पहुँच के आधार पर निवेश के विकल्पों की आमने-सामने तुलना करें।" },
+      { title: "टैक्स कैलकुलेटर", description: "आयरलैंड की दरों पर आयकर, वैट, कॉर्पोरेशन टैक्स, R&D क्रेडिट, पूंजीगत भत्ते, CGT, CAT, किराये की आय और क्रिप्टो के कैलकुलेटर।" },
+      { title: "निजी वित्त", description: "मॉर्टगेज या किसी संपत्ति की स्टांप ड्यूटी का हिसाब लगाएँ, और जोखिम, टैक्स और पैसे तक पहुँच के आधार पर निवेश के विकल्पों की आमने-सामने तुलना करें।" },
       { title: "अकाउंटिंग हब", description: "कंपनी शुरू करने और चलाने के लिए मेमो, टेम्पलेट, टैक्स और वैट फ़ॉर्म, और शुरुआत की गाइड।" },
       { title: "सवाल पूछें", description: "किसी ऐसी चीज़ पर अटके हैं जो टूल्स में नहीं है? अपने शब्दों में पूछें और ईमेल पर आसान भाषा में जवाब पाएँ।" },
     ],
@@ -290,6 +296,7 @@ export const aboutMessages: Translations<typeof en> = {
       { title: "कुछ ग़लत लगे तो बताएँ", body: "अगर कोई आँकड़ा Revenue या आपके ऋणदाता के पास दिखने वाले आँकड़े से मेल न खाए, तो हमसे पूछें। हम उसे स्रोत से मिलाकर ठीक करते हैं।" },
     ],
     lastChecked: "सभी कैलकुलेटरों की पिछली पूरी जाँच: {date}।",
+    reviewerTitle: "आँकड़े कौन जाँचता है",
     notFound: {
       title: "पेज नहीं मिला।",
       body: "आप जो पेज ढूँढ रहे हैं वह हटा दिया गया है या अब मौजूद नहीं है। होम पर वापस जाएँ, या हमसे अपना सवाल पूछें।",

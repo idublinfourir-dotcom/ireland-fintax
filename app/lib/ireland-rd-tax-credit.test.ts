@@ -11,6 +11,7 @@ import {
   computeRdCredit,
   parseRdConfig,
   rdConfigForPeriod,
+  rdShortAnswer,
   RD_OPEN_PERIOD,
   RD_PERIODS,
   round2,
@@ -18,6 +19,8 @@ import {
   RD_CONFIG_DEFAULT,
   type RdCreditResult,
 } from "./ireland-rd-tax-credit.ts";
+import { LOCALES } from "./i18n.ts";
+import { rdMessages } from "./messages/rd.ts";
 
 /** The instalments must always sum back to the credit, to the cent. */
 function assertReconciles(r: RdCreditResult) {
@@ -211,4 +214,32 @@ test("periods run newest first, and the later one keeps the other config fields"
 test("the card and the tool open on returns due 23 Sep 2027 to 22 Sep 2028: €450,000 pays €87,500 in year one", () => {
   const r = computeRdCredit(450_000, 0, rdConfigForPeriod(RD_CONFIG_DEFAULT, RD_OPEN_PERIOD));
   assert.deepEqual(r.instalments, { year1: 87_500, year2: 42_000, year3: 28_000 });
+});
+
+/* ---------- the short answer above the form ---------- */
+
+test("the short answer is the approved text, with every figure from this module", () => {
+  assert.equal(
+    rdShortAnswer(rdMessages.en!.answer, "en"),
+    "If your corporation tax return is due from 23 September 2027 to 22 September 2028, the credit is 35% of qualifying R&D spend. The year-one payment is €87,500 or half the credit, whichever is higher, but never more than the credit itself. If your return is due before 23 September 2027 and the period began on or after 1 January 2025, the credit is 30%, with €75,000 in place of €87,500. The €105,000 figure applies only to returns due on or after 23 September 2028.",
+  );
+  assert.match(rdShortAnswer(rdMessages.en!.answer, "en", { ...RD_CONFIG_DEFAULT, ratePercent: 40 }), /credit is 40% of/);
+});
+
+test("the short answer agrees with the period the calculator opens on", () => {
+  const open = rdConfigForPeriod(RD_CONFIG_DEFAULT, RD_OPEN_PERIOD);
+  assert.deepEqual(open, rdConfigForPeriod(RD_CONFIG_DEFAULT, "current"));
+  const year1 = (spend: number) => computeRdCredit(spend, 0, open).instalments.year1;
+  assert.equal(year1(100_000), 35_000, "never more than the credit itself");
+  assert.equal(year1(450_000), 87_500);
+  assert.equal(year1(1_000_000), 175_000, "half the credit when that is higher");
+});
+
+test("the short answer fills completely in every language", () => {
+  for (const locale of LOCALES) {
+    const text = rdShortAnswer(rdMessages[locale]!.answer, locale);
+    assert.doesNotMatch(text, /[{}]|undefined|NaN/, locale);
+    assert.equal(text.match(/2027|2028/g)?.length, 4, locale);
+    for (const figure of ["35", "87[.,]500", "30", "75[.,]000", "105[.,]000", "2025"]) assert.match(text, new RegExp(figure), locale);
+  }
 });

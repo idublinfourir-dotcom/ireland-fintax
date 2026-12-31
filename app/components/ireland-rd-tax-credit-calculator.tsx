@@ -153,6 +153,10 @@ export function IrelandRdTaxCreditCalculator({ config: current }: { config: RdCo
       {/* results */}
       <div className="flex flex-col">
         <div className="border border-line bg-surface">
+          {/* The figure updates as you type: announce it alone, not the panel. */}
+          <p className="sr-only" aria-live="polite" aria-atomic="true">
+            {t.heading}: {money(r.credit)}. {t.year1}: {money(year1)}
+          </p>
           {/* hero: the credit */}
           <div className="border-b border-line px-5 py-5 sm:px-6">
             <div className="flex items-baseline justify-between gap-4">
@@ -225,9 +229,11 @@ export function IrelandRdTaxCreditCalculator({ config: current }: { config: RdCo
             )}
           </dl>
 
-          <p className="border-t border-line px-5 py-3 text-xs leading-5 text-muted sm:px-6">
-            {instalmentNote}
-          </p>
+          {r.credit > 0 && (
+            <p className="border-t border-line px-5 py-3 text-xs leading-5 text-muted sm:px-6">
+              {instalmentNote}
+            </p>
+          )}
         </div>
 
         {/* how it's paid: info note */}

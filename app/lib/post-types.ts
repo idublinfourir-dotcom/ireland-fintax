@@ -118,6 +118,34 @@ export function imageUrl(image: PostImage, width = 1600): string {
   return url.toString();
 }
 
+const PHOTO_WIDTHS = [640, 960, 1280, 1600];
+
+/** A srcSet of an Unsplash photo's sizes up to `max` wide, so a phone fetches a
+    smaller file. Undefined for any other picture. */
+export function photoSrcSet(src: string, max = 1600): string | undefined {
+  if (!src.startsWith(`https://${IMAGE_HOST}/`)) return undefined;
+  const top = Math.min(max, 1600);
+  return [...PHOTO_WIDTHS.filter((w) => w < top), top]
+    .map((w) => {
+      const url = new URL(src);
+      const [fullW, h] = [Number(url.searchParams.get("w")), Number(url.searchParams.get("h"))];
+      url.searchParams.set("w", String(w));
+      if (h && fullW) url.searchParams.set("h", String(Math.round((h * w) / fullW)));
+      return `${url} ${w}w`;
+    })
+    .join(", ");
+}
+
+/** The picture a shared post shows: an Unsplash photo cropped to 1200x630, an
+    upload as it is. */
+export function shareImage(image: PostImage): { url: string; width: number; height: number } {
+  if (image.kind === "upload") return { url: imageUrl(image), width: image.width, height: image.height };
+  const url = new URL(imageUrl(image, 1200));
+  url.searchParams.set("h", "630");
+  url.searchParams.set("fit", "crop");
+  return { url: url.toString(), width: 1200, height: 630 };
+}
+
 /** A picture's pixel size where it is known: uploads and curated photos
     always, Unsplash links once measured. Used for the width and height
     attributes that stop the page jumping as pictures load. */

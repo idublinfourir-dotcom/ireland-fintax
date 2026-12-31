@@ -85,9 +85,10 @@ export type MaritalStatus = "single" | "married" | "widowed";
 
 export interface IncomeTaxInput {
   maritalStatus: MaritalStatus;
-  /** "Do you have a child(ren) in respect of whom you are in receipt of child benefit?" */
-  hasChildOnChildBenefit: boolean;
-  /** "Do you have any dependent child(ren) of which you are the principal carer?" */
+  /** "Are you the main carer of a child who lives with you for most of the
+      year?" It alone gives a single or widowed person the Single Person Child
+      Carer Credit and its band, and decides a widowed person's personal credit:
+      child benefit is not one of Revenue's conditions. */
   isPrincipalCarerOfDependentChild: boolean;
   /** Age attained during the tax year. */
   age: number;
@@ -156,8 +157,8 @@ export interface YearRates {
     credits: {
       personalSingle: number;
       personalMarried: number;
-      /** Widowed / surviving civil partner without dependent children, from the
-          year after the bereavement year (revenue.ie tax-relief-charts). */
+      /** Widowed / surviving civil partner without the Single Person Child Carer
+          Credit, from the year after the bereavement year (s.461A). */
       personalWidowed: number;
       /** Employee (PAYE) credit: applies when employmentIncome > 0. */
       employeePaye: number;
@@ -581,8 +582,8 @@ export function pensionReliefRate(age: number, rates: YearRates): number {
 /**
  * Qualifying pension contribution (the slice that gets income-tax relief).
  *   relief cap = age-band % × min(net relevant earnings, €115,000)
- * Only the QUALIFYING amount reduces taxable income (and later take-home);
- * any excess above the cap gets no relief and is NOT subtracted from net pay.
+ * Only the QUALIFYING amount reduces taxable income; any excess above the cap
+ * gets no relief, but it is still paid in, so take-home loses both.
  */
 export function computeQualifyingPension(
   input: IncomeTaxInput,
@@ -607,7 +608,6 @@ export function computeQualifyingPension(
 
 function spcccEligible(input: IncomeTaxInput): boolean {
   return (
-    input.hasChildOnChildBenefit &&
     input.isPrincipalCarerOfDependentChild &&
     (input.maritalStatus === "single" || input.maritalStatus === "widowed")
   );
@@ -680,19 +680,20 @@ export function computeIncomeTax(
       reason: "Married",
     });
   } else {
-    // A widowed person without dependent children gets the higher widowed
-    // credit; with children it is the single credit (plus the SPCCC below).
+    // s.461A: a widowed person not entitled to the SPCCC gets the higher widowed
+    // credit; with it, the single credit (plus the SPCCC below). Revenue's table
+    // says "without dependent children" for short.
     // The bereavement year itself (€4,000) and the Widowed Parent credit need a
     // year-of-bereavement field the form doesn't have, so they are excluded.
-    const widowedNoChildren = input.maritalStatus === "widowed" && !input.hasChildOnChildBenefit;
+    const widowedNoSpccc = input.maritalStatus === "widowed" && !spccc;
     credits.push({
       name: "Personal Tax Credit",
-      amount: widowedNoChildren ? it.credits.personalWidowed : it.credits.personalSingle,
+      amount: widowedNoSpccc ? it.credits.personalWidowed : it.credits.personalSingle,
       reason:
         input.maritalStatus === "widowed"
-          ? widowedNoChildren
-            ? "Widowed, without dependent children"
-            : "Widowed, with dependent children"
+          ? widowedNoSpccc
+            ? "Widowed, without the Single Person Child Carer Credit"
+            : "Widowed, with the Single Person Child Carer Credit"
           : "Single",
     });
   }
@@ -750,7 +751,7 @@ export function computeIncomeTax(
     credits.push({
       name: "Single Person Child Carer Credit",
       amount: it.credits.spccc,
-      reason: "Single/widowed principal carer in receipt of child benefit",
+      reason: "Single/widowed principal carer of a child",
     });
   }
 
@@ -1055,10 +1056,11 @@ export function computeIrishTax(
   const uscTotal = usc.total + spouseUsc.total;
   const prsiTotal = prsi.total + spousePrsi.total;
 
-  // Take-home. The qualifying pension is money actually paid into a pension, so
-  // it leaves take-home; the non-qualifying excess is NOT subtracted here.
+  // Take-home. The whole pension contribution has left your pocket, so all of it
+  // comes off, the part above the relief limit too. Revenue's limits cap the
+  // relief, not what you pay in. (Deloitte takes off only the part with relief.)
   const netIncomeBeforePrsi =
-    grossIncome - incomeTax.netTax - uscTotal - pension.qualifying;
+    grossIncome - incomeTax.netTax - uscTotal - sanitize(input.pensionContribution);
   const autoEnrolment =
     computeAutoEnrolment(input, rates, sanitize(input.employmentIncome)) +
     computeAutoEnrolment(input, rates, spouseIncomes(input).employment);
@@ -1122,4 +1124,29 @@ export function compareYears(
       weekly: current.weeklyNetIncome - prior.weeklyNetIncome,
     },
   };
+}
+
+/** The example above the form: a single employee aged 35 without children, on
+    `pay`. `keep` and `gain` are before the MyFutureFund payment. */
+export function workedExample(
+  pay: number,
+  currentYear: number,
+  priorYear: number,
+  ratesByYear?: Record<number, YearRates>,
+): { keep: number; gain: number; autoEnrolment: number } {
+  const { current, prior } = compareYears(
+    {
+      maritalStatus: "single",
+      isPrincipalCarerOfDependentChild: false,
+      age: 35,
+      employmentIncome: pay,
+      selfEmploymentOrOtherIncome: 0,
+      pensionContribution: 0,
+    },
+    currentYear,
+    priorYear,
+    ratesByYear,
+  );
+  const keep = current.netIncome + current.autoEnrolment;
+  return { keep, gain: keep - (prior.netIncome + prior.autoEnrolment), autoEnrolment: current.autoEnrolment };
 }

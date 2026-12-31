@@ -19,6 +19,7 @@ import {
   CGT_CONFIG_DEFAULT,
   CGT_MULTIPLIERS_DEFAULT,
 } from "./ireland-cgt.ts";
+import { cgtMessages } from "./messages/cgt.ts";
 
 const cfg = CGT_CONFIG_DEFAULT;
 const base = {
@@ -351,4 +352,10 @@ test("isReviewDue flags rates older than 12 months", () => {
   assert.equal(isReviewDue("2026-11-01T00:00:00Z", now), false); // ~2 months
   assert.equal(isReviewDue(null, now), false); // unknown → don't nag
   assert.equal(isReviewDue("not-a-date", now), false);
+});
+
+test("the search description fits in 155 characters", () => {
+  for (const [locale, t] of Object.entries(cgtMessages)) {
+    assert.ok([...t!.meta.description].length <= 155, `${locale}: ${[...t!.meta.description].length}`);
+  }
 });

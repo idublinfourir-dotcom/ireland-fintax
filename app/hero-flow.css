@@ -82,7 +82,8 @@
 
 .hf-card {
   --hf-fg: var(--color-ink);
-  --hf-mut: var(--color-muted);
+  /* 80% ink, not the site's muted grey: over this glass that measured 2.3 to 3.5 to 1 */
+  --hf-mut: rgb(11 13 20 / 0.8);
   --hf-line: rgb(11 13 20 / 0.1);
   --hf-track: rgb(11 13 20 / 0.07);
   --hf-c1: var(--color-ink);
@@ -534,6 +535,12 @@
 .hf-seg input:focus-visible + span {
   outline: 2px solid var(--color-primary-500);
   outline-offset: 1px;
+}
+
+.hf-note {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--hf-mut);
 }
 
 /* ---------- prev / pause / next under the cards ---------- */

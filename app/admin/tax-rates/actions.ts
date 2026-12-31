@@ -90,7 +90,7 @@ function parseYearForm(formData: FormData): { year: number; rates: YearRates } {
       credits: {
         personalSingle: euro(formData, "credit_personal_single", "Personal credit (single)"),
         personalMarried: euro(formData, "credit_personal_married", "Personal credit (married)"),
-        personalWidowed: euro(formData, "credit_personal_widowed", "Personal credit (widowed, no children)"),
+        personalWidowed: euro(formData, "credit_personal_widowed", "Personal credit (widowed, without the carer credit)"),
         employeePaye: euro(formData, "credit_employee_paye", "Employee PAYE credit"),
         earnedIncome: euro(formData, "credit_earned_income", "Earned income credit"),
         employmentCombinedCap: euro(

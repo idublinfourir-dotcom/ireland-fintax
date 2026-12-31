@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "../components/locale-link";
-import { useActionState } from "react";
 import { login, type AuthState } from "./actions";
+import { useFormAction } from "../components/use-form-action";
 import { PasswordInput } from "../components/password-input";
 import { GoogleButton } from "../components/google-button";
 import { useT } from "../components/locale-link";
@@ -12,6 +12,7 @@ const inputClasses =
   "w-full rounded-none border border-line bg-canvas px-4 py-3 text-[15px] text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-500";
 
 const initialState: AuthState = {};
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginForm({
   next,
@@ -23,7 +24,14 @@ export function LoginForm({
   googleEnabled: boolean;
 }) {
   const t = useT(accountMessages);
-  const [state, formAction, isPending] = useActionState(login, initialState);
+  const [state, formProps, isPending] = useFormAction(login, initialState, {
+    check: (form) => {
+      const values = { email: String(form.get("email")).trim() };
+      if (!values.email || !form.get("password")) return { error: t.errors.enterBoth, values };
+      return EMAIL_RE.test(values.email) ? null : { error: t.errors.emailInvalid, values };
+    },
+    offline: (form) => ({ error: t.errors.offline, values: { email: String(form.get("email")) } }),
+  });
   const email = state.values?.email ?? "";
 
   return (
@@ -50,7 +58,7 @@ export function LoginForm({
         <span className="h-px flex-1 bg-line" />
       </div>
 
-      <form action={formAction} noValidate className="flex flex-col gap-5">
+      <form {...formProps} noValidate className="flex flex-col gap-5">
         <input type="hidden" name="next" value={next ?? ""} />
 
         <div>

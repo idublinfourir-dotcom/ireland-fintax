@@ -9,7 +9,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computeStampDuty, type StampDutyInput } from "./ireland-stamp-duty.ts";
+import { computeStampDuty, stampDutyShortAnswer, type StampDutyInput } from "./ireland-stamp-duty.ts";
+import { LOCALES } from "./i18n.ts";
+import { stampDutyMessages } from "./messages/stamp-duty.ts";
 import { cpuMs } from "./cpu-time.ts";
 
 const duty = (over: Partial<StampDutyInput>) =>
@@ -108,4 +110,20 @@ test("Performance: 100,000 calculations in under 250 ms", () => {
   }
   const ms = cpuMs() - start;
   assert.ok(ms < 250, `took ${ms.toFixed(1)} ms`);
+});
+
+test("the short answer is the approved text, with every figure from this module", () => {
+  assert.equal(
+    stampDutyShortAnswer(stampDutyMessages.en!.answer, "en"),
+    "Stamp duty on a home is 1% of the price up to €1 million, 2% on the next €500,000 and 6% above €1.5 million. For a new home, VAT is taken out of the price first. Land and commercial property usually pay 7.5% of the whole price, with reliefs for some farm and family transfers. Different rates apply if you buy 10 or more houses in 12 months (15%) or three or more apartments in one block (1% and 2% only). These rates apply in 2027. On a €400,000 second-hand home the stamp duty is €4,000.",
+  );
+  assert.equal(duty({ price: 400_000 }).total, 4_000);
+});
+
+test("the short answer fills completely in every language", () => {
+  for (const locale of LOCALES) {
+    const text = stampDutyShortAnswer(stampDutyMessages[locale]!.answer, locale);
+    assert.doesNotMatch(text, /[{}]|undefined|NaN/, locale);
+    for (const figure of ["1[.,]5", "500[.,]000", "7[.,]5", "15", "400[.,]000", "4[.,]?000"]) assert.match(text, new RegExp(figure), locale);
+  }
 });

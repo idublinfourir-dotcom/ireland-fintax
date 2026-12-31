@@ -53,13 +53,8 @@ export const pt: Messages = {
     resources: "Recursos",
     company: "Empresa",
     links: {
-      mortgage: "Financiamento e empréstimo",
-      stampDuty: "Imposto do selo",
-      investment: "Investimento e alienação presumida",
-      budget: "Central do {budget}",
       calendar: "Calendário fiscal",
       about: "Sobre nós",
-      news: "Notícias e novidades",
       contact: "Contato",
       method: "Metodologia e padrões",
       report: "Relatar um problema",

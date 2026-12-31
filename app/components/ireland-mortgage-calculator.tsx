@@ -10,6 +10,7 @@ import {
   BERS,
   PRODUCT_TYPES,
   compareProducts,
+  lenderRatePage,
   maxTermFor,
   type Ber,
   type ComparisonResult,
@@ -21,8 +22,9 @@ import {
   type RateType,
 } from "../lib/ireland-mortgage";
 import { useT } from "./locale-link";
-import { mortgageMessages, type MortgageMessages } from "../lib/messages/mortgage";
-import { AdviceNote, SelectField, useFormat } from "./calculator-fields";
+import { mortgageMessages, productName } from "../lib/messages/mortgage";
+import { rovingKeys } from "../lib/roving-keys";
+import { AdviceNote, SegmentedField, SelectField, useFormat } from "./calculator-fields";
 import { localDate, numberFormat, plural } from "../lib/i18n";
 import { fill } from "./ui";
 
@@ -37,30 +39,6 @@ function useMortgageFormat() {
   return { money, moneyWhole: (n: number) => eur0(Math.round(n)), pct, rate, locale };
 }
 
-/* A product's name in the page's language when it follows the usual
-   patterns ("5 Year Fixed", "Buy-to-Let Variable"); otherwise as stored. */
-function translateProductName(name: string, t: MortgageMessages["products"]): string {
-  const one = (n: string): string | null => {
-    const fixed = /^(\d+) Year Fixed( Green)?$/.exec(n);
-    if (fixed) return t.yearFixed.replace("{n}", fixed[1]) + (fixed[2] ? ` (${t.green})` : "");
-    if (n === "Full-term Fixed") return t.fullTerm;
-    if (n === "Standard Variable") return t.standardVariable;
-    if (n === "Variable") return t.variable;
-    return null;
-  };
-  const hv = /^(.+) \(High Value\)$/.exec(name);
-  if (hv) {
-    const inner = one(hv[1]);
-    return inner ? t.highValue.replace("{name}", inner) : name;
-  }
-  const btl = /^Buy-to-Let (.+)$/.exec(name);
-  if (btl) {
-    const inner = one(btl[1]);
-    return inner ? t.buyToLet.replace("{name}", inner) : name;
-  }
-  return one(name) ?? name;
-}
-
 /* ---------- button styles (match app/components/ui.tsx Button) ---------- */
 
 const btnBase =
@@ -69,47 +47,6 @@ const btnPrimary = `${btnBase} bg-primary-500 text-white hover:bg-primary-600 fo
 const btnOutline = `${btnBase} border border-ink/20 text-ink hover:border-ink/40 hover:bg-ink/5 focus-visible:outline-ink/40`;
 
 /* ---------- inputs ---------- */
-
-function SegmentedField<T extends string>({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: T;
-  onChange: (v: T) => void;
-  options: { value: T; label: string }[];
-}) {
-  return (
-    <div>
-      <span className="block text-sm font-medium text-ink">{label}</span>
-      <div
-        role="radiogroup"
-        aria-label={label}
-        className="mt-1.5 flex flex-wrap gap-1.5 rounded-none border border-line bg-surface-muted p-1"
-      >
-        {options.map((opt) => {
-          const active = opt.value === value;
-          return (
-            <button
-              key={opt.value}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => onChange(opt.value)}
-              className={`flex-1 cursor-pointer rounded-none px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
-                active ? "bg-primary-500 text-white" : "text-ink hover:bg-surface"
-              }`}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 /* Numeric field with a local text buffer. Echoing String(parsedNumber) straight
    back into a controlled <input type="number"> destroys decimal entry: "5." is
@@ -134,17 +71,32 @@ function useNumericText(value: number, onChange: (n: number) => void) {
   return { text, handleChange };
 }
 
+/** `name` is the form key; `error` is the id of the message box while it is about this field. */
+interface FieldError {
+  name: string;
+  error?: string;
+}
+
+const inputBase =
+  "h-11 w-full rounded-none border bg-surface text-sm text-ink tabular-nums transition-colors duration-200 focus:outline-none focus-visible:ring-2";
+const inputTone = (error?: string) =>
+  error
+    ? "border-red-500 focus:border-red-500 focus-visible:ring-red-500/40"
+    : "border-line focus:border-primary-400 focus-visible:ring-primary-400/40";
+
 function CurrencyField({
   label,
   value,
   onChange,
   hint,
+  name,
+  error,
 }: {
   label: string;
   value: number;
   onChange: (n: number) => void;
   hint?: string;
-}) {
+} & FieldError) {
   const id = useId();
   const { text, handleChange } = useNumericText(value, onChange);
   return (
@@ -158,6 +110,9 @@ function CurrencyField({
         </span>
         <input
           id={id}
+          name={name}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={[hint && `${id}-hint`, error].filter(Boolean).join(" ") || undefined}
           type="number"
           inputMode="decimal"
           min={0}
@@ -165,10 +120,10 @@ function CurrencyField({
           placeholder="0"
           value={text}
           onChange={(e) => handleChange(e.target.value)}
-          className="h-11 w-full rounded-none border border-line bg-surface ps-7 pe-3 text-sm text-ink tabular-nums transition-colors duration-200 focus:border-primary-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/40"
+          className={`${inputBase} ps-7 pe-3 ${inputTone(error)}`}
         />
       </div>
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
 }
@@ -179,13 +134,15 @@ function NumberField({
   onChange,
   suffix,
   max = 120,
+  name,
+  error,
 }: {
   label: string;
   value: number;
   onChange: (n: number) => void;
   suffix?: string;
   max?: number;
-}) {
+} & FieldError) {
   const id = useId();
   const { text, handleChange } = useNumericText(value, onChange);
   return (
@@ -196,6 +153,9 @@ function NumberField({
       <div className="relative mt-1.5">
         <input
           id={id}
+          name={name}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error}
           type="number"
           inputMode="decimal"
           min={0}
@@ -204,7 +164,7 @@ function NumberField({
           placeholder="0"
           value={text}
           onChange={(e) => handleChange(e.target.value)}
-          className="h-11 w-full rounded-none border border-line bg-surface px-3 pe-14 text-sm text-ink tabular-nums transition-colors duration-200 focus:border-primary-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/40"
+          className={`${inputBase} ps-3 pe-14 ${inputTone(error)}`}
         />
         {suffix && (
           <span className="pointer-events-none absolute inset-e-3 top-1/2 -translate-y-1/2 text-sm text-muted">
@@ -272,6 +232,7 @@ function QuoteList({
 }) {
   const t = useT(mortgageMessages);
   const [tab, setTab] = useState<"all" | RateType>("all");
+  const id = useId();
   const quotes =
     tab === "all"
       ? result.quotes
@@ -283,34 +244,29 @@ function QuoteList({
         ? "border-primary-500 bg-primary-500 text-white"
         : "border-line bg-surface text-muted hover:text-ink"
     }`;
+  const tabProps = (value: "all" | RateType) => ({
+    id: `${id}-${value}`,
+    type: "button" as const,
+    role: "tab",
+    "aria-selected": tab === value,
+    "aria-controls": `${id}-panel`,
+    tabIndex: tab === value ? 0 : -1,
+    onClick: () => setTab(value),
+    className: tabClass(tab === value),
+  });
 
   return (
     <div>
-      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t.rateTypeLabel}>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "all"}
-          onClick={() => setTab("all")}
-          className={tabClass(tab === "all")}
-        >
-          {t.all}
-        </button>
+      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t.rateTypeLabel} onKeyDown={rovingKeys}>
+        <button {...tabProps("all")}>{t.all}</button>
         {result.availableRateTypes.map((rt) => (
-          <button
-            key={rt}
-            type="button"
-            role="tab"
-            aria-selected={tab === rt}
-            onClick={() => setTab(rt)}
-            className={tabClass(tab === rt)}
-          >
+          <button key={rt} {...tabProps(rt)}>
             {t.rateTypes[rt]}
           </button>
         ))}
       </div>
 
-      <div className="mt-4 border-t border-line">
+      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${tab}`} className="mt-4 border-t border-line">
         {quotes.length === 0 && (
           <p className="py-8 text-center text-sm text-muted">
             {t.noProducts}
@@ -344,6 +300,7 @@ function QuoteCard({ quote }: { quote: ProductQuote }) {
       (cashbackValue > 0 ? t.products.cashback.replace("{rate}", moneyWhole(cashbackValue)) : null);
   const detailsId = useId();
   const twoPhase = phases.length > 1;
+  const ratePage = lenderRatePage(product);
 
   return (
     <div className="border-b border-line py-5">
@@ -351,7 +308,7 @@ function QuoteCard({ quote }: { quote: ProductQuote }) {
         {/* lender + product */}
         <div>
           <p className="text-sm font-semibold text-ink">{product.lender}</p>
-          <p className="mt-0.5 text-sm text-muted">{translateProductName(product.name, t.products)}</p>
+          <p className="mt-0.5 text-sm text-muted">{productName(locale, product.name, t)}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {product.green && (
               <span className="rounded-none bg-secondary-50 px-2 py-0.5 text-[11px] font-semibold text-secondary-600">
@@ -364,6 +321,17 @@ function QuoteCard({ quote }: { quote: ProductQuote }) {
               </span>
             )}
           </div>
+          {ratePage && (
+            <a
+              href={ratePage}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1.5 inline-block text-xs font-medium text-primary-500 transition-colors duration-200 hover:text-primary-600"
+            >
+              {t.ratePage.replace("{lender}", product.lender)} <span aria-hidden="true">↗</span>
+              <span className="sr-only">{t.newTab}</span>
+            </a>
+          )}
         </div>
 
         {/* monthly */}
@@ -372,7 +340,7 @@ function QuoteCard({ quote }: { quote: ProductQuote }) {
             {money(monthly)}
           </p>
           <p className="text-xs text-muted">
-            {twoPhase ? t.monthlyFirst.replace("{years}", String(phases[0].years)) : t.monthly}
+            {twoPhase ? plural(locale, phases[0].years, t.monthlyFirst) : t.monthly}
           </p>
         </div>
 
@@ -448,7 +416,10 @@ function QuoteCard({ quote }: { quote: ProductQuote }) {
           </div>
 
           {product.details && (
-            <p className="mt-3 text-xs leading-5 text-muted">{product.details}</p>
+            <div className="mt-3 text-xs leading-5 text-muted">
+              {locale !== "en" && <p className="font-semibold">{t.lenderDetails}</p>}
+              <p lang="en" dir="ltr">{product.details}</p>
+            </div>
           )}
         </div>
       )}
@@ -521,14 +492,19 @@ export function IrelandMortgageCalculator({
   };
   const [form, setForm] = useState<FormState>(DEFAULTS);
   const [step, setStep] = useState(1);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ field: keyof FormState; text: string } | null>(null);
+  const errorId = useId();
+  const formRef = useRef<HTMLFormElement>(null);
   const [result, setResult] = useState<ComparisonResult | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   // After results render, bring the results section into view (not the page top).
   useEffect(() => {
     if (step === 3 && result) {
-      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      // The Calculate button is gone with the form, so focus would fall to <body>.
+      resultsRef.current?.focus({ preventScroll: true });
+      // Smooth or instant follows globals.css, which honours reduced motion.
+      resultsRef.current?.scrollIntoView({ block: "start" });
     }
   }, [step, result]);
 
@@ -537,12 +513,19 @@ export function IrelandMortgageCalculator({
 
   const maxTerm = maxTermFor(policy, form.productType);
 
+  const fail = (field: keyof FormState, text: string) => {
+    setError({ field, text });
+    formRef.current?.querySelector<HTMLInputElement>(`input[name="${field}"]`)?.focus();
+  };
+  const field = (name: keyof FormState) => ({ name, error: error?.field === name ? errorId : undefined });
+
   const goToStep2 = () => {
-    if (form.propertyValue <= 0) return setError(t.errors.value);
-    if (form.loanAmount <= 0) return setError(t.errors.borrow);
-    if (form.loanAmount > form.propertyValue) return setError(t.errors.tooMuch);
+    if (form.propertyValue <= 0) return fail("propertyValue", t.errors.value);
+    if (form.loanAmount <= 0) return fail("loanAmount", t.errors.borrow);
+    if (form.loanAmount > form.propertyValue) return fail("loanAmount", t.errors.tooMuch);
     if (form.termYears < 5 || form.termYears > maxTerm)
-      return setError(
+      return fail(
+        "termYears",
         (form.productType === "investment" ? t.errors.termInvestment : t.errors.termResidential).replace(
           "{max}",
           String(maxTerm),
@@ -553,11 +536,11 @@ export function IrelandMortgageCalculator({
   };
 
   const calculate = () => {
-    if (form.age1 < 18 || form.age1 > 80) return setError(t.errors.age);
-    if (form.income1 <= 0) return setError(t.errors.income);
+    if (form.age1 < 18 || form.age1 > 80) return fail("age1", t.errors.age);
+    if (form.income1 <= 0) return fail("income1", t.errors.income);
     if (form.application === "joint") {
-      if (form.age2 < 18 || form.age2 > 80) return setError(t.errors.age2);
-      if (form.income2 <= 0) return setError(t.errors.income2);
+      if (form.age2 < 18 || form.age2 > 80) return fail("age2", t.errors.age2);
+      if (form.income2 <= 0) return fail("income2", t.errors.income2);
     }
     setError(null);
 
@@ -591,14 +574,14 @@ export function IrelandMortgageCalculator({
 
   if (step === 3 && result) {
     return (
-      <div ref={resultsRef} className="scroll-mt-24">
+      <div ref={resultsRef} tabIndex={-1} role="group" aria-label={t.steps[2]} className="scroll-mt-24 outline-none">
         <StepIndicator current={3} />
 
         {/* requirements summary */}
         <div className="mx-auto mt-8 max-w-2xl rounded-none border border-line bg-surface-muted p-6 text-center">
-          <h3 className="font-display text-base font-semibold text-ink">
+          <h2 className="font-display text-base font-semibold text-ink">
             {t.requirements}
-          </h3>
+          </h2>
           <p className="mt-2 text-sm text-ink">
             {t.over.replace("{loan}", moneyWhole(form.loanAmount)).replace("{years}", String(form.termYears))}
           </p>
@@ -637,7 +620,7 @@ export function IrelandMortgageCalculator({
         )}
 
         <div className="mt-10">
-          <h3 className="font-display text-lg font-medium text-ink">{t.topResults}</h3>
+          <h2 className="font-display text-lg font-medium text-ink">{t.topResults}</h2>
           <p className="mt-1 text-sm text-muted">
             {t.ratesFor
               .replace("{ltv}", ltvFmt.format(form.loanAmount / form.propertyValue))
@@ -668,7 +651,10 @@ export function IrelandMortgageCalculator({
   /* ---------- steps 1 & 2: form ---------- */
 
   return (
+    // noValidate: goToStep2 and calculate check every field, in the page's language.
     <form
+      ref={formRef}
+      noValidate
       className="mx-auto max-w-xl"
       onSubmit={(e) => {
         e.preventDefault();
@@ -688,11 +674,13 @@ export function IrelandMortgageCalculator({
               options={PRODUCT_TYPES.map((o) => ({ ...o, label: t.productTypes[o.value] }))}
             />
             <CurrencyField
+              {...field("propertyValue")}
               label={t.homeValue}
               value={form.propertyValue}
               onChange={(v) => set("propertyValue", v)}
             />
             <CurrencyField
+              {...field("loanAmount")}
               label={t.borrow}
               value={form.loanAmount}
               onChange={(v) => set("loanAmount", v)}
@@ -703,6 +691,7 @@ export function IrelandMortgageCalculator({
               }
             />
             <NumberField
+              {...field("termYears")}
               label={t.term}
               value={form.termYears}
               onChange={(v) => set("termYears", v)}
@@ -729,10 +718,11 @@ export function IrelandMortgageCalculator({
               ]}
             />
 
-            <h3 className="mt-2 font-display text-sm font-semibold uppercase tracking-wide text-muted">
+            <h2 className="mt-2 font-display text-sm font-semibold uppercase tracking-wide text-muted">
               {t.applicant}
-            </h3>
+            </h2>
             <NumberField
+              {...field("age1")}
               label={t.ageNext}
               value={form.age1}
               onChange={(v) => set("age1", v)}
@@ -740,6 +730,7 @@ export function IrelandMortgageCalculator({
               max={80}
             />
             <CurrencyField
+              {...field("income1")}
               label={t.income}
               value={form.income1}
               onChange={(v) => set("income1", v)}
@@ -747,10 +738,11 @@ export function IrelandMortgageCalculator({
 
             {form.application === "joint" && (
               <>
-                <h3 className="mt-2 font-display text-sm font-semibold uppercase tracking-wide text-muted">
+                <h2 className="mt-2 font-display text-sm font-semibold uppercase tracking-wide text-muted">
                   {t.secondApplicant}
-                </h3>
+                </h2>
                 <NumberField
+                  {...field("age2")}
                   label={t.ageNext}
                   value={form.age2}
                   onChange={(v) => set("age2", v)}
@@ -758,6 +750,7 @@ export function IrelandMortgageCalculator({
                   max={80}
                 />
                 <CurrencyField
+                  {...field("income2")}
                   label={t.income}
                   value={form.income2}
                   onChange={(v) => set("income2", v)}
@@ -770,10 +763,11 @@ export function IrelandMortgageCalculator({
 
       {error && (
         <p
+          id={errorId}
           role="alert"
-          className="mt-5 rounded-none border border-secondary-400/40 bg-secondary-50 px-4 py-3 text-sm text-secondary-600"
+          className="mt-5 rounded-none border border-red-500 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
-          {error}
+          {error.text}
         </p>
       )}
 

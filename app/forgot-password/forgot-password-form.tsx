@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "../components/locale-link";
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import {
   requestResetCode,
   resetPasswordWithCode,
   type CompleteResetState,
   type RequestCodeState,
 } from "./actions";
+import { useFormAction } from "../components/use-form-action";
+import { looksLikeCode, validatePassword } from "../lib/account-validation";
 import { PasswordInput } from "../components/password-input";
 import { useT } from "../components/locale-link";
 import { accountMessages } from "../lib/messages/account";
@@ -27,6 +29,7 @@ const inputClasses =
 
 const requestInitial: RequestCodeState = {};
 const completeInitial: CompleteResetState = {};
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function Alert({ children }: { children: React.ReactNode }) {
   return (
@@ -41,13 +44,29 @@ function Alert({ children }: { children: React.ReactNode }) {
 
 export function ForgotPasswordForm() {
   const t = useT(accountMessages);
-  const [requestState, requestAction, requestPending] = useActionState(
+  const [requestState, requestForm, requestPending] = useFormAction(
     requestResetCode,
     requestInitial,
+    {
+      check: (form) => {
+        const email = String(form.get("email")).trim();
+        return EMAIL_RE.test(email) ? null : { error: t.errors.emailInvalid, email };
+      },
+      offline: (form) => ({ error: t.errors.offline, email: String(form.get("email")) }),
+    },
   );
-  const [completeState, completeAction, completePending] = useActionState(
+  const [completeState, completeForm, completePending] = useFormAction(
     resetPasswordWithCode,
     completeInitial,
+    {
+      check: (form) => {
+        const error =
+          validatePassword(String(form.get("password")), String(form.get("confirm")), t.errors) ??
+          (looksLikeCode(String(form.get("code"))) ? null : t.errors.codeRejected);
+        return error ? { error } : null;
+      },
+      offline: () => ({ error: t.errors.offline }),
+    },
   );
 
   /* Lets someone who mistyped the address go back without a page load. Kept in
@@ -76,7 +95,7 @@ export function ForgotPasswordForm() {
 
         {completeState.error && <Alert>{completeState.error}</Alert>}
 
-        <form action={completeAction} noValidate className="flex flex-col gap-5">
+        <form {...completeForm} noValidate className="flex flex-col gap-5">
           <input type="hidden" name="email" value={requestState.email ?? ""} />
 
           <div>
@@ -163,10 +182,13 @@ export function ForgotPasswordForm() {
       {requestState.error && <Alert>{requestState.error}</Alert>}
 
       <form
-        action={requestAction}
+        {...requestForm}
         noValidate
         className="flex flex-col gap-5"
-        onSubmit={() => setRestarted(false)}
+        onSubmit={(e) => {
+          setRestarted(false);
+          requestForm.onSubmit(e);
+        }}
       >
         <div>
           <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">

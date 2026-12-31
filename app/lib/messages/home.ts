@@ -24,7 +24,7 @@ const en = {
     title: "See what {budget} means *for your pay.*",
     lede: "{count} Irish tax calculators built on Revenue’s published rates, the Central Bank’s mortgage rules, and plain-English guides.",
     cta: "Start planning",
-    budget: "{budget} hub",
+    budget: "{budget}",
     checks: ["Budget 2027 and Finance (No. 2) Act 2026 included"],
     stats: {
       tools: "Tax calculators",
@@ -133,7 +133,7 @@ const en = {
     caption: "Your numbers. A clearer picture.",
     items: [
       {
-        title: "Tax calculator hub",
+        title: "Income tax and other calculators",
         note: "Personal tax (PAYE, USC, PRSI), VAT, corporation tax, CGT and inheritance tax.",
         tags: ["Income tax", "VAT", "Corporation tax", "CGT", "CAT"],
       },
@@ -158,7 +158,7 @@ const en = {
         tags: ["1% a year", "€12,000 a year in", "Planned: July 2027"],
       },
       {
-        title: "{budget} hub",
+        title: "{budget}",
         note: "What changes for your pocket: band shifts, USC and the Rent Tax Credit.",
         tags: ["Budget changes", "Rates at a glance"],
       },
@@ -196,11 +196,11 @@ const en = {
       {
         question: "How is an ETF taxed in Ireland?",
         answer: "Most Irish-domiciled and European UCITS ETFs are taxed under exit tax, not capital gains tax (CGT): 35% from 1 January 2027 under the Finance (No. 2) Act 2026 (38% in 2026). Tax is due when you sell, and every 8 years under the deemed disposal rule. Losses cannot be set against gains on ordinary shares.",
-        link: "Read the complete ETF guide",
+        link: "Read how savings and investments are taxed",
       },
       {
         question: "When do I legally need to register for VAT in Ireland?",
-        answer: "Once your turnover passes, or is likely to pass, {goods} for goods or {services} for services in any continuous 12 months. You can register earlier if you choose, for example to reclaim VAT on business costs.",
+        answer: "Once your turnover in a calendar year (January to December) passes {goods} for goods or {services} for services. You can register earlier if you choose, for example to reclaim VAT on business costs.",
         link: "See the business setup track",
       },
       {
@@ -257,7 +257,7 @@ const ga: HomeMessages = {
     title: "Féach cad a chiallaíonn {budget} *do do phá.*",
     lede: "Áireamháin chánach na hÉireann ({count}) bunaithe ar rátaí foilsithe Revenue, rialacha morgáiste an Bhainc Ceannais agus treoracha i dteanga shimplí.",
     cta: "Tosaigh ag pleanáil",
-    budget: "Mol {budget}",
+    budget: "{budget}",
     checks: ["Buiséad 2027 agus an tAcht Airgeadais (Uimh. 2) 2026 san áireamh"],
     stats: {
       tools: "Áireamháin chánach",
@@ -364,7 +364,7 @@ const ga: HomeMessages = {
     caption: "D’fhigiúirí féin. Pictiúr níos soiléire.",
     items: [
       {
-        title: "Mol na n-áireamhán cánach",
+        title: "Cáin ioncaim agus áireamháin eile",
         note: "Cáin phearsanta (ÍMAT, MSU, ÁSPC), CBL, cáin chorparáide, CGC agus cáin oidhreachta.",
         tags: ["Cáin ioncaim", "CBL", "Cáin chorparáide", "CGC", "CFC"],
       },
@@ -389,7 +389,7 @@ const ga: HomeMessages = {
         tags: ["1% sa bhliain", "€12,000 isteach sa bhliain", "Beartaithe: Iúil 2027"],
       },
       {
-        title: "Mol {budget}",
+        title: "{budget}",
         note: "Cad a athraíonn i do phóca: bandaí, MSU agus an Creidmheas Cánach Cíosa.",
         tags: ["Athruithe an Bhuiséid", "Rátaí go hachomair"],
       },
@@ -425,11 +425,11 @@ const ga: HomeMessages = {
       {
         question: "Conas a ghearrtar cáin ar ETF in Éirinn?",
         answer: "Gearrtar cáin scoir, ní cáin ghnóchan caipitiúil (CGC), ar fhormhór na ETFanna atá lonnaithe in Éirinn agus ar ETFanna Eorpacha UCITS: 35% ón 1 Eanáir 2027 faoin Acht Airgeadais (Uimh. 2) 2026 (38% in 2026). Bíonn cáin dlite nuair a dhíolann tú, agus gach 8 mbliana faoin riail diúscartha measta. Ní féidir caillteanais a fhritháireamh in aghaidh gnóchan ar ghnáthscaireanna.",
-        link: "Léigh an treoir iomlán ar ETFanna",
+        link: "Léigh conas a ghearrtar cáin ar choigilteas agus ar infheistíochtaí",
       },
       {
         question: "Cathain a chaithfidh mé clárú le haghaidh CBL in Éirinn?",
-        answer: "Nuair a sháraíonn do láimhdeachas, nó nuair is dócha go sárófar é, {goods} d’earraí nó {services} do sheirbhísí in aon 12 mhí leanúnacha. Is féidir leat clárú níos luaithe más mian leat, mar shampla chun CBL ar chostais ghnó a éileamh ar ais.",
+        answer: "Nuair a sháraíonn do láimhdeachas i mbliain féilire (Eanáir go Nollaig) {goods} d’earraí nó {services} do sheirbhísí. Is féidir leat clárú níos luaithe más mian leat, mar shampla chun CBL ar chostais ghnó a éileamh ar ais.",
         link: "Féach an rian bunaithe gnó",
       },
       {
@@ -484,7 +484,7 @@ const es: HomeMessages = {
     title: "Mira qué significa el {budget} *para tu sueldo.*",
     lede: "{count} calculadoras fiscales irlandesas basadas en los tipos publicados por Revenue, las reglas hipotecarias del Banco Central y guías con palabras sencillas.",
     cta: "Empieza a planificar",
-    budget: "Centro del {budget}",
+    budget: "{budget}",
     checks: ["Incluye el Presupuesto 2027 y la Ley de Finanzas (n.º 2) de 2026"],
     stats: {
       tools: "Calculadoras fiscales",
@@ -591,7 +591,7 @@ const es: HomeMessages = {
     caption: "Tus números. Una imagen más clara.",
     items: [
       {
-        title: "Calculadoras de impuestos",
+        title: "Impuesto sobre la renta y otras calculadoras",
         note: "Impuestos personales (PAYE, USC, PRSI), IVA, impuesto de sociedades, CGT e impuesto de herencias.",
         tags: ["Renta", "IVA", "Sociedades", "CGT", "CAT"],
       },
@@ -616,7 +616,7 @@ const es: HomeMessages = {
         tags: ["1% al año", "12.000 € al año", "Prevista: julio de 2027"],
       },
       {
-        title: "Centro del {budget}",
+        title: "{budget}",
         note: "Lo que cambia en tu bolsillo: las bandas, el USC y el crédito fiscal por alquiler.",
         tags: ["Cambios del Presupuesto", "Tipos de un vistazo"],
       },
@@ -652,11 +652,11 @@ const es: HomeMessages = {
       {
         question: "¿Cómo tributa un ETF en Irlanda?",
         answer: "La mayoría de los ETF domiciliados en Irlanda y de los ETF UCITS europeos tributan por el impuesto de salida, no por el impuesto sobre ganancias de capital (CGT): 35% desde el 1 de enero de 2027 según la Ley de Finanzas (n.º 2) de 2026 (38% en 2026). Se paga al vender y cada 8 años por la regla de la transmisión ficticia (deemed disposal). Las pérdidas no se pueden compensar con ganancias en acciones normales.",
-        link: "Lee la guía completa sobre ETF",
+        link: "Lee cómo tributan los ahorros y las inversiones",
       },
       {
         question: "¿Cuándo tengo que darme de alta en el IVA en Irlanda?",
-        answer: "Cuando tu facturación supera, o es probable que supere, {goods} en bienes o {services} en servicios en cualquier periodo continuo de 12 meses. Puedes darte de alta antes si quieres, por ejemplo para recuperar el IVA de los gastos del negocio.",
+        answer: "Cuando tu facturación en un año natural (de enero a diciembre) supera {goods} en bienes o {services} en servicios. Puedes darte de alta antes si quieres, por ejemplo para recuperar el IVA de los gastos del negocio.",
         link: "Ver la guía para crear un negocio",
       },
       {
@@ -711,7 +711,7 @@ const pt: HomeMessages = {
     title: "Veja o que o {budget} significa *para o seu salário.*",
     lede: "{count} calculadoras de impostos irlandeses baseadas nas taxas publicadas pela Revenue, as regras de financiamento do Banco Central e guias em palavras simples.",
     cta: "Comece a planejar",
-    budget: "Central do {budget}",
+    budget: "{budget}",
     checks: ["Inclui o Orçamento 2027 e a Lei de Finanças (n.º 2) de 2026"],
     stats: {
       tools: "Calculadoras de impostos",
@@ -818,7 +818,7 @@ const pt: HomeMessages = {
     caption: "Seus números. Uma imagem mais clara.",
     items: [
       {
-        title: "Calculadoras de impostos",
+        title: "Imposto de renda e outras calculadoras",
         note: "Impostos pessoais (PAYE, USC, PRSI), IVA, imposto sobre empresas, CGT e imposto sobre heranças.",
         tags: ["Imposto de renda", "IVA", "Empresas", "CGT", "CAT"],
       },
@@ -843,7 +843,7 @@ const pt: HomeMessages = {
         tags: ["1% ao ano", "€ 12.000 por ano", "Prevista: julho de 2027"],
       },
       {
-        title: "Central do {budget}",
+        title: "{budget}",
         note: "O que muda no seu bolso: as faixas, o USC e o crédito fiscal de aluguel.",
         tags: ["Mudanças do Orçamento", "Taxas num relance"],
       },
@@ -879,11 +879,11 @@ const pt: HomeMessages = {
       {
         question: "Como um ETF é tributado na Irlanda?",
         answer: "A maioria dos ETFs domiciliados na Irlanda e dos ETFs UCITS europeus paga imposto de saída, não o imposto sobre ganho de capital (CGT): 35% a partir de 1º de janeiro de 2027, pela Lei de Finanças (n.º 2) de 2026 (38% em 2026). O imposto é devido quando você vende e a cada 8 anos pela regra da alienação presumida (deemed disposal). Perdas não podem ser compensadas com ganhos em ações comuns.",
-        link: "Leia o guia completo sobre ETFs",
+        link: "Leia como a poupança e os investimentos são tributados",
       },
       {
         question: "Quando sou obrigado a me registrar no IVA na Irlanda?",
-        answer: "Quando seu faturamento passa, ou deve passar, de {goods} em mercadorias ou {services} em serviços em qualquer período contínuo de 12 meses. Você pode se registrar antes se quiser, por exemplo para recuperar o IVA dos custos do negócio.",
+        answer: "Quando seu faturamento em um ano civil (de janeiro a dezembro) passa de {goods} em mercadorias ou {services} em serviços. Você pode se registrar antes se quiser, por exemplo para recuperar o IVA dos custos do negócio.",
         link: "Ver o guia para abrir um negócio",
       },
       {
@@ -938,7 +938,7 @@ const ar: HomeMessages = {
     title: "اعرف ماذا تعني {budget} *لراتبك.*",
     lede: "{count} حاسبات ضريبية أيرلندية مبنية على الأسعار التي تنشرها Revenue، وقواعد الرهن العقاري للبنك المركزي، وأدلة بلغة بسيطة.",
     cta: "ابدأ التخطيط",
-    budget: "مركز {budget}",
+    budget: "{budget}",
     checks: ["تشمل ميزانية 2027 وقانون المالية (رقم 2) لعام 2026"],
     stats: {
       tools: "حاسبات ضريبية",
@@ -984,7 +984,7 @@ const ar: HomeMessages = {
       payFile: {
         audience: "العاملون لحسابهم والمؤجّرون",
         title: "الدفع وتقديم الإقرار",
-        note: "قدّم إقرارك عن {prev}، وادفع أي رصيد مستحق عن {prev}، وادفع الضريبة المسبقة عن {year}. هذا موعد الإقرارات الورقية والمدفوعات خارج ROS.",
+        note: "قدّم إقرارك عن {prev}، وادفع أي رصيد مستحق عن {prev}، وادفع الضريبة المبدئية عن {year}. هذا موعد الإقرارات الورقية والمدفوعات خارج ROS.",
         link: "تفاصيل الموعد",
       },
       rosExtension: {
@@ -995,15 +995,15 @@ const ar: HomeMessages = {
       },
       prelimCt: {
         audience: "الشركات المحدودة",
-        title: "ضريبة الشركات المسبقة",
+        title: "ضريبة الشركات المبدئية",
         note: "لسنة مالية تنتهي في 31 ديسمبر: الدفعة الوحيدة للشركة الصغيرة، أو القسط الثاني للشركة الكبيرة.",
-        link: "قواعد الضريبة المسبقة",
+        link: "قواعد الضريبة المبدئية",
       },
       prelimCtFirst: {
         audience: "الشركات الكبيرة",
-        title: "الضريبة المسبقة، القسط الأول",
+        title: "الضريبة المبدئية، القسط الأول",
         note: "الأولى من دفعتين لشركة كبيرة تنتهي سنتها المالية في 31 ديسمبر.",
-        link: "قواعد الضريبة المسبقة",
+        link: "قواعد الضريبة المبدئية",
       },
       ct1: {
         audience: "الشركات المحدودة",
@@ -1045,14 +1045,14 @@ const ar: HomeMessages = {
     caption: "أرقامك. صورة أوضح.",
     items: [
       {
-        title: "مركز الحاسبات الضريبية",
+        title: "ضريبة الدخل وحاسبات أخرى",
         note: "الضرائب الشخصية (PAYE وUSC وPRSI)، وضريبة القيمة المضافة، وضريبة الشركات، وضريبة الأرباح الرأسمالية، وضريبة المواريث.",
         tags: ["ضريبة الدخل", "ضريبة القيمة المضافة", "ضريبة الشركات", "CGT", "CAT"],
       },
       {
         title: "الاستثمار وصناديق ETF",
-        note: "قارن طرق الادخار والاستثمار بعد الضرائب الأيرلندية، من ضريبة الخروج إلى البيع الافتراضي.",
-        tags: ["ضريبة الخروج على ETF", "البيع الافتراضي"],
+        note: "قارن طرق الادخار والاستثمار بعد الضرائب الأيرلندية، من ضريبة الخروج إلى التصرف الافتراضي.",
+        tags: ["ضريبة الخروج على ETF", "التصرف الافتراضي"],
       },
       {
         title: "العقارات والرهن العقاري",
@@ -1066,11 +1066,11 @@ const ar: HomeMessages = {
       },
       {
         title: "حساب الاستثمار",
-        note: "لا يمكنك فتح حساب بعد: أصبح قانونًا، لكن يلزم أمر من وزير المالية. تخطط الحكومة لتاريخ 1 يوليو 2027. 1% سنويًا على القيمة التي تتجاوز € 50,000، ودون بيع افتراضي.",
-        tags: ["1% سنويًا", "€ 12,000 في السنة", "مخطط: يوليو 2027"],
+        note: "لا يمكنك فتح حساب بعد: أصبح قانونًا، لكن يلزم أمر من وزير المالية. تخطط الحكومة لتاريخ 1 يوليو 2027. 1% سنويًا على القيمة التي تتجاوز 50,000 يورو، ودون تصرف افتراضي.",
+        tags: ["1% سنويًا", "12,000 يورو في السنة", "مخطط: يوليو 2027"],
       },
       {
-        title: "مركز {budget}",
+        title: "{budget}",
         note: "ما يتغيّر في جيبك: الشرائح وUSC وائتمان ضريبة الإيجار.",
         tags: ["تغييرات الميزانية", "الأسعار بنظرة سريعة"],
       },
@@ -1081,7 +1081,7 @@ const ar: HomeMessages = {
   budget: {
     eyebrow: "{budget} · شرح مبسّط",
     title: "الميزانية كبيرة. *ابدأ بما يهمّك.*",
-    body: "ترتفع شريحة 20% إلى € 46,500، وتتّسع شريحة 2% من USC إلى € 30,300، ويرتفع ائتمان ضريبة الإيجار إلى € 1,150. هل تستأجر أو تشتري أو تدّخر للتقاعد أو تربّي أسرة؟ اكتشف ما يتغيّر بالنسبة إليك.",
+    body: "ترتفع شريحة 20% إلى 46,500 يورو، وتتّسع شريحة 2% من USC إلى 30,300 يورو، ويرتفع ائتمان ضريبة الإيجار إلى 1,150 يورو. هل تستأجر أو تشتري أو تدّخر للتقاعد أو تربّي أسرة؟ اكتشف ما يتغيّر بالنسبة إليك.",
     cta: "استكشف {budget}",
     cardEyebrow: "حياتك. أسئلتك.",
     topics: ["السكن والإيجار", "العمل والدخل", "الأسرة", "الادخار والمعاشات"],
@@ -1105,12 +1105,12 @@ const ar: HomeMessages = {
     items: [
       {
         question: "كيف تُفرض الضريبة على صناديق ETF في أيرلندا؟",
-        answer: "تخضع معظم صناديق ETF المسجّلة في أيرلندا وصناديق UCITS الأوروبية لضريبة الخروج، لا لضريبة الأرباح الرأسمالية (CGT): 35% اعتبارًا من 1 يناير 2027 بموجب قانون المالية (رقم 2) لعام 2026 (38% في 2026). تُستحق الضريبة عند البيع، وكل 8 سنوات وفق قاعدة البيع الافتراضي. ولا يمكن مقاصّة الخسائر بأرباح الأسهم العادية.",
-        link: "اقرأ الدليل الكامل عن ETF",
+        answer: "تخضع معظم صناديق ETF المسجّلة في أيرلندا وصناديق UCITS الأوروبية لضريبة الخروج، لا لضريبة الأرباح الرأسمالية (CGT): 35% اعتبارًا من 1 يناير 2027 بموجب قانون المالية (رقم 2) لعام 2026 (38% في 2026). تُستحق الضريبة عند البيع، وكل 8 سنوات وفق قاعدة التصرف الافتراضي. ولا يمكن مقاصّة الخسائر بأرباح الأسهم العادية.",
+        link: "اقرأ كيف تُفرض الضريبة على المدخرات والاستثمارات",
       },
       {
         question: "متى يجب عليّ قانونًا التسجيل في ضريبة القيمة المضافة في أيرلندا؟",
-        answer: "حين يتجاوز رقم أعمالك، أو يُرجَّح أن يتجاوز، {goods} للسلع أو {services} للخدمات خلال أي 12 شهرًا متتالية. ويمكنك التسجيل قبل ذلك إن شئت، مثلًا لاسترداد الضريبة على تكاليف النشاط.",
+        answer: "حين يتجاوز رقم أعمالك في السنة التقويمية (من يناير إلى ديسمبر) {goods} للسلع أو {services} للخدمات. ويمكنك التسجيل قبل ذلك إن شئت، مثلًا لاسترداد الضريبة على تكاليف النشاط.",
         link: "اطّلع على مسار تأسيس النشاط",
       },
       {
@@ -1119,9 +1119,9 @@ const ar: HomeMessages = {
         link: "احسب ضريبة الإيجار",
       },
       {
-        question: "ما البيع الافتراضي ومتى يُطبَّق؟",
+        question: "ما التصرف الافتراضي ومتى يُطبَّق؟",
         answer: "كل 8 سنوات، يُعامَل الصندوق أو ETF الذي تملكه ضريبيًا كأنك بعته واشتريته من جديد: تُستحق ضريبة الخروج على الربح حتى تلك اللحظة، رغم أنك لم تبع شيئًا. وتُخصم الضريبة المدفوعة من الضريبة المستحقة حين تبيع فعلًا.",
-        link: "البيع الافتراضي بشرح مبسّط",
+        link: "التصرف الافتراضي بشرح مبسّط",
       },
       {
         question: "كم يمكنني أن أرث دون ضريبة وفق ضريبة الهبات والمواريث (CAT)؟",
@@ -1165,7 +1165,7 @@ const bn: HomeMessages = {
     title: "দেখুন {budget} *আপনার বেতনে কী বদলাচ্ছে।*",
     lede: "Revenue-এর প্রকাশিত করহার, Central Bank-এর মর্টগেজ নীতিমালা এবং সহজ নির্দেশিকার ওপর ভিত্তি করে তৈরি {count}টি আইরিশ কর ক্যালকুলেটর।",
     cta: "পরিকল্পনা শুরু করুন",
-    budget: "{budget} হাব",
+    budget: "{budget}",
     checks: ["বাজেট 2027 ও Finance (No. 2) Act 2026 অন্তর্ভুক্ত"],
     stats: {
       tools: "কর ক্যালকুলেটর",
@@ -1272,7 +1272,7 @@ const bn: HomeMessages = {
     caption: "আপনার হিসাব। একটি স্পষ্ট ধারণা।",
     items: [
       {
-        title: "কর ক্যালকুলেটর হাব",
+        title: "আয়কর ও অন্যান্য ক্যালকুলেটর",
         note: "ব্যক্তিগত কর (PAYE, USC, PRSI), ভ্যাট, করপোরেট কর, CGT এবং উত্তরাধিকার কর।",
         tags: ["আয়কর", "ভ্যাট", "করপোরেট কর", "CGT", "CAT"],
       },
@@ -1297,7 +1297,7 @@ const bn: HomeMessages = {
         tags: ["বছরে 1%", "বছরে জমা €12,000", "পরিকল্পনা: জুলাই 2027"],
       },
       {
-        title: "{budget} হাব",
+        title: "{budget}",
         note: "আপনার আর্থিক হিসেবে কী বদলাচ্ছে: করের ধাপে পরিবর্তন, USC এবং Rent Tax Credit।",
         tags: ["বাজেটের পরিবর্তন", "একনজরে করহার"],
       },
@@ -1333,11 +1333,11 @@ const bn: HomeMessages = {
       {
         question: "আয়ারল্যান্ডে ETF-এর ওপর কীভাবে কর ধার্য হয়?",
         answer: "আয়ারল্যান্ডভিত্তিক ও ইউরোপীয় বেশিরভাগ UCITS ETF-এর ওপর মূলধনি লাভ কর (CGT)-এর বদলে এক্সিট ট্যাক্স (Exit Tax) প্রযোজ্য হয়: Finance (No. 2) Act 2026 অনুযায়ী 1 জানুয়ারি 2027 থেকে 35% (2026 সালে 38%)। বিক্রির সময় কর প্রদেয় হয়, এবং ডিমড ডিসপোজাল নিয়মের অধীনে প্রতি 8 বছর পর লাভ হিসাব করে কর দিতে হয়। এই ক্ষতি সাধারণ শেয়ারের লাভের সাথে সমন্বয় করা যায় না।",
-        link: "সম্পূর্ণ ETF গাইড পড়ুন",
+        link: "সঞ্চয় ও বিনিয়োগের ওপর কর কীভাবে ধার্য হয়, পড়ুন",
       },
       {
         question: "আয়ারল্যান্ডে আইনগতভাবে কখন ভ্যাট নিবন্ধন করতে হয়?",
-        answer: "যেকোনো ধারাবাহিক 12 মাসে পণ্যের ক্ষেত্রে টার্নওভার {goods} অথবা সেবার ক্ষেত্রে {services} অতিক্রম করলে বা করার সম্ভাবনা থাকলে। তবে চাইলে আপনি আগেও নিবন্ধন করতে পারেন, যেমন ব্যবসার খরচের ওপর পরিশোধিত ভ্যাট ফেরত পাওয়ার জন্য।",
+        answer: "এক ক্যালেন্ডার বছরে (জানুয়ারি থেকে ডিসেম্বর) আপনার টার্নওভার পণ্যের ক্ষেত্রে {goods} অথবা সেবার ক্ষেত্রে {services} অতিক্রম করলে। তবে চাইলে আপনি আগেও নিবন্ধন করতে পারেন, যেমন ব্যবসার খরচের ওপর পরিশোধিত ভ্যাট ফেরত পাওয়ার জন্য।",
         link: "ব্যবসা শুরুর প্রক্রিয়া দেখুন",
       },
       {
@@ -1392,7 +1392,7 @@ const hi: HomeMessages = {
     title: "देखें {budget} से *आपकी तनख़्वाह में क्या बदलता है।*",
     lede: "Revenue की प्रकाशित दरों पर बने {count} आयरिश टैक्स कैलकुलेटर, सेंट्रल बैंक के मॉर्गेज नियम और आसान भाषा में गाइड।",
     cta: "योजना शुरू करें",
-    budget: "{budget} हब",
+    budget: "{budget}",
     checks: ["बजट 2027 और Finance (No. 2) Act 2026 शामिल"],
     stats: {
       tools: "टैक्स कैलकुलेटर",
@@ -1499,7 +1499,7 @@ const hi: HomeMessages = {
     caption: "आपके आँकड़े। साफ़ तस्वीर।",
     items: [
       {
-        title: "टैक्स कैलकुलेटर हब",
+        title: "आयकर और दूसरे कैलकुलेटर",
         note: "निजी टैक्स (PAYE, USC, PRSI), VAT, कॉर्पोरेशन टैक्स, CGT और विरासत टैक्स।",
         tags: ["इनकम टैक्स", "VAT", "कॉर्पोरेशन टैक्स", "CGT", "CAT"],
       },
@@ -1524,7 +1524,7 @@ const hi: HomeMessages = {
         tags: ["सालाना 1%", "साल में €12,000 तक जमा", "योजना: जुलाई 2027"],
       },
       {
-        title: "{budget} हब",
+        title: "{budget}",
         note: "आपकी जेब पर क्या बदलता है: बैंड, USC और रेंट टैक्स क्रेडिट।",
         tags: ["बजट के बदलाव", "एक नज़र में दरें"],
       },
@@ -1560,11 +1560,11 @@ const hi: HomeMessages = {
       {
         question: "आयरलैंड में ETF पर टैक्स कैसे लगता है?",
         answer: "आयरलैंड में पंजीकृत ज़्यादातर ETF और यूरोपीय UCITS ETF पर एग्ज़िट टैक्स लगता है, कैपिटल गेन्स टैक्स (CGT) नहीं: Finance (No. 2) Act 2026 के तहत 1 जनवरी 2027 से 35% (2026 में 38%)। टैक्स बेचने पर लगता है, और डीम्ड डिस्पोज़ल नियम के तहत हर 8 साल पर भी। घाटे को आम शेयरों के मुनाफ़े से नहीं घटाया जा सकता।",
-        link: "ETF पर पूरी गाइड पढ़ें",
+        link: "पढ़ें कि बचत और निवेश पर टैक्स कैसे लगता है",
       },
       {
         question: "आयरलैंड में क़ानूनन VAT रजिस्ट्रेशन कब ज़रूरी है?",
-        answer: "जब लगातार किसी भी 12 महीनों में आपका टर्नओवर सामान के लिए {goods} या सेवाओं के लिए {services} पार करे, या पार करने की संभावना हो। चाहें तो पहले भी रजिस्टर कर सकते हैं, जैसे कारोबार के ख़र्चों पर लगा VAT वापस पाने के लिए।",
+        answer: "जब किसी कैलेंडर वर्ष (जनवरी से दिसंबर) में आपका टर्नओवर सामान के लिए {goods} या सेवाओं के लिए {services} पार करे। चाहें तो पहले भी रजिस्टर कर सकते हैं, जैसे कारोबार के ख़र्चों पर लगा VAT वापस पाने के लिए।",
         link: "कारोबार शुरू करने की गाइड देखें",
       },
       {

@@ -5,7 +5,7 @@ import { BudgetNoteLink } from "../../components/calculator-fields";
 import { ContactCta } from "../../components/sections";
 import { CalculatorTabs } from "../../components/tool-tabs";
 import { IrelandRdTaxCreditCalculator } from "../../components/ireland-rd-tax-credit-calculator";
-import { RD_LAST_REVIEWED } from "../../lib/ireland-rd-tax-credit";
+import { RD_LAST_REVIEWED, rdShortAnswer } from "../../lib/ireland-rd-tax-credit";
 import { getRdData } from "../../lib/rd-data";
 import { getMessages, getT } from "../../lib/messages";
 import { rdMessages } from "../../lib/messages/rd";
@@ -44,6 +44,7 @@ export default async function IrelandRdTaxCreditPage() {
 
       <Container className="py-16 sm:py-20">
         <CalculatorTabs current="/tools/ireland-rd-tax-credit" />
+        <p className="mb-8 max-w-3xl text-base leading-7 text-ink-body">{rdShortAnswer(t.answer, locale, config)}</p>
 
         <div className="rounded-none border border-line bg-canvas p-6 sm:p-8 lg:p-10">
           <IrelandRdTaxCreditCalculator config={config} />

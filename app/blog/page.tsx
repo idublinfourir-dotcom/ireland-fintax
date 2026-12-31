@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "../components/locale-link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, Container } from "../components/ui";
@@ -10,25 +10,51 @@ import { isPostCategory } from "../lib/post-types";
 import { getLocale, getT } from "../lib/messages";
 import { blogMessages } from "../lib/messages/blog";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getT(blogMessages);
-  return { ...t.meta, alternates: { canonical: "/blog" } };
-}
-
 const PER_PAGE = 12;
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
+type Search = Promise<{ category?: string | string[]; page?: string | string[] }>;
+
+/** The category and page number asked for, or none and 1. */
+async function asked(searchParams: Search) {
+  const params = await searchParams;
+  const requested = first(params.category);
+  const category = isPostCategory(requested) ? requested : null;
+  const n = Number(first(params.page));
+  return { category, page: Number.isSafeInteger(n) && n > 1 ? n : 1 };
+}
+
+function blogHref(category: string | null, page: number) {
+  const qs = new URLSearchParams();
+  if (category) qs.set("category", category);
+  if (page > 1) qs.set("page", String(page));
+  const s = qs.toString();
+  return s ? `/blog?${s}` : "/blog";
+}
+
+export async function generateMetadata(
+  { searchParams }: { searchParams: Search },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const [t, { category, page }] = await Promise.all([getT(blogMessages), asked(searchParams)]);
+  // A topic's first page points at the whole blog; a later page is its own address.
+  if (page === 1) return { ...t.meta, alternates: { canonical: "/blog" } };
+  const canonical = blogHref(category, page);
+  return {
+    ...t.meta,
+    title: `${t.meta.title} ${t.pageSuffix.replace("{page}", String(page))}`,
+    alternates: { canonical },
+    openGraph: { ...(await parent).openGraph, url: canonical },
+  };
+}
+
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string | string[]; page?: string | string[] }>;
+  searchParams: Search;
 }) {
-  const [params, t, locale] = await Promise.all([searchParams, getT(blogMessages), getLocale()]);
-  const requested = first(params.category);
-  const category = isPostCategory(requested) ? requested : null;
-  const pageParam = Number(first(params.page));
-  const page = Number.isSafeInteger(pageParam) && pageParam > 1 ? pageParam : 1;
+  const [{ category, page }, t, locale] = await Promise.all([asked(searchParams), getT(blogMessages), getLocale()]);
 
   const { posts, total, categories } = await listPublishedPosts({
     category,
@@ -38,14 +64,6 @@ export default async function BlogPage({
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   // A page past the end is a dead link, not an empty blog.
   if (page > pages && total > 0) notFound();
-
-  const hrefFor = (p: number) => {
-    const qs = new URLSearchParams();
-    if (category) qs.set("category", category);
-    if (p > 1) qs.set("page", String(p));
-    const s = qs.toString();
-    return s ? `/blog?${s}` : "/blog";
-  };
 
   /* Only categories with something in them get a tab, like the Founders Hub.
      One category alone needs no switcher. */
@@ -129,7 +147,7 @@ export default async function BlogPage({
               className="mt-16 flex items-center justify-between gap-4 border-t border-line pt-6 text-sm"
             >
               {page > 1 ? (
-                <Link href={hrefFor(page - 1)} className="font-semibold text-primary-600 hover:text-primary-500">
+                <Link href={blogHref(category, page - 1)} className="font-semibold text-primary-600 hover:text-primary-500">
                   <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {t.newer}
                 </Link>
               ) : (
@@ -139,7 +157,7 @@ export default async function BlogPage({
                 {t.pageOf.replace("{page}", String(page)).replace("{pages}", String(pages))}
               </span>
               {page < pages ? (
-                <Link href={hrefFor(page + 1)} className="font-semibold text-primary-600 hover:text-primary-500">
+                <Link href={blogHref(category, page + 1)} className="font-semibold text-primary-600 hover:text-primary-500">
                   {t.older} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
                 </Link>
               ) : (

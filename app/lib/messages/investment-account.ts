@@ -194,6 +194,7 @@ const en = {
     noWithdrawalTax: "Taking money out is not taxed.",
     refused:
       "{refused} of what you planned to pay in is over the {limit} limit for its calendar year, so it is left out. Providers are expected to refuse it: money over the limit is charged 1% a month until it is out, and the provider must take it out.",
+    tableCaption: "The account year by year",
     cols: {
       year: "Year",
       days: "Days open",
@@ -410,6 +411,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       noWithdrawalTax: "Sacar dinero no tributa.",
       refused:
         "{refused} de lo que pensabas aportar supera el límite de {limit} de su año natural, así que se deja fuera. Se espera que los proveedores lo rechacen: el dinero por encima del límite paga un 1% al mes hasta que sale, y el proveedor debe sacarlo.",
+      tableCaption: "La cuenta año a año",
       cols: {
         year: "Año",
         days: "Días abierta",
@@ -439,13 +441,13 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "Conta de investimento irlandesa: como funciona o imposto de 1%",
       description:
-        "Ainda não pode abrir uma; está prevista para 1 de julho de 2027. Quem pode abrir a conta de investimento irlandesa, o que pode ter dentro, como funciona o imposto de 1% sobre o valor acima de {threshold}, e uma calculadora que segue a lei dia a dia.",
+        "Você ainda não pode abrir uma; está prevista para 1 de julho de 2027. Quem pode abrir a conta de investimento irlandesa, o que pode ter dentro, como funciona o imposto de 1% sobre o valor acima de {threshold}, e uma calculadora que segue a lei dia a dia.",
     },
     home: "Início",
     crumb: "Conta de investimento",
     title: "Conta de investimento irlandesa",
-    lede: "Uma conta nova para ações, títulos e fundos, planejada para 1 de julho de 2027. Em vez de CGT ou imposto de saída, você paga 1% ao ano sobre o que ela valer acima de {threshold}, e o provedor trata com a Revenue.",
-    status: "Ainda não pode abrir uma. Prevista para 1 de julho de 2027.",
+    lede: "Uma conta nova para ações, títulos e fundos, planejada para 1 de julho de 2027. Em vez de CGT ou imposto de saída, você paga 1% ao ano sobre o que ela valer acima de {threshold}, e o provedor cuida disso com a Revenue.",
+    status: "Você ainda não pode abrir uma. Prevista para 1 de julho de 2027.",
     statusBody:
       "Já é lei na Lei de Finanças (n.º 2) de 2026, assinada em 22 de dezembro de 2026. Começa quando o ministro das Finanças emitir uma ordem; o Governo prevê 1 de julho de 2027. Última verificação: {date}.",
     canOpen: "Posso abrir uma?",
@@ -462,11 +464,11 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         term: "A média",
-        def: "A conta é avaliada no fecho de cada dia em que está aberta, e o imposto usa a média desses valores no ano.",
+        def: "A conta é avaliada no fechamento de cada dia em que está aberta, e o imposto usa a média desses valores no ano.",
       },
       {
         term: "Burocracia",
-        def: "Nenhuma para você. O provedor calcula o imposto, paga-o à Revenue a partir da conta e envia-lhe um extrato anual.",
+        def: "Nenhuma para você. O provedor calcula o imposto, paga à Revenue com o dinheiro da conta e envia a você um extrato anual.",
       },
     ],
     howTitle: "Como o imposto é calculado",
@@ -480,21 +482,21 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "O dinheiro aportado em 1 de dezembro fica na conta 31 dos 365 dias do ano, então só cerca de um doze avos dele conta para a média daquele ano.",
     ],
     partYear:
-      "A média cobre só os dias em que a conta esteve aberta. Se a fechar a meio do ano, essa parte do ano é tributada quando ela fecha.",
+      "A média cobre só os dias em que a conta esteve aberta. Se você a fechar no meio do ano, essa parte do ano é tributada quando ela fecha.",
     whoTitle: "Quem pode abrir",
     whoBody:
-      "Qualquer pessoa com {age} anos ou mais que seja residente fiscal na Irlanda e tenha número PPS. Você tem uma única conta, em seu nome. Se a fechar durante um ano, não pode abrir outra até o ano seguinte. Você dá ao provedor o seu nome, endereço, número PPS e data de nascimento, e ele só pode abrir a conta depois de a Revenue confirmar que esses dados coincidem e que você não tem outra conta nem fechou nenhuma nesse ano.",
+      "Qualquer pessoa com {age} anos ou mais que seja residente fiscal na Irlanda e tenha número PPS. Você tem uma única conta, em seu nome. Se você a fechar durante um ano, só pode abrir outra no ano seguinte. Você informa ao provedor o seu nome, endereço, número PPS e data de nascimento, e ele só pode abrir a conta depois de a Revenue confirmar que esses dados coincidem e que você não tem outra conta nem fechou nenhuma nesse ano.",
     whatTitle: "O que pode ter dentro",
     allowedTitle: "Permitido",
     allowed: [
-      "Ações negociadas num mercado regulamentado do EEE, ou num mercado equivalente noutro lugar",
+      "Ações negociadas em um mercado regulamentado do EEE, ou em um mercado equivalente em outro lugar",
       "Títulos negociados da mesma forma",
       "Fundos UCITS, o que inclui a maioria dos ETFs vendidos na Europa",
       "Produtos de investimento baseados em seguros",
     ],
     notAllowedTitle: "Não permitido",
     notAllowed: [
-      "Tudo o resto, como criptoativos e derivativos",
+      "Todo o resto, como criptoativos e derivativos",
       "Fundos que não são UCITS, como ETFs domiciliados nos EUA, e UCITS estruturados",
       "Fundos de carteira pessoal e apólices de vida de carteira pessoal",
       "Ações de um plano de ações para funcionários",
@@ -502,14 +504,14 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     ],
     calcTitle: "Calculadora",
     calcIntro:
-      "Escolha quando a abre, quanto aporta e uma taxa de crescimento. Ela avalia a conta em cada dia em que está aberta, calcula a média desses valores e tira 1% do que passar de {threshold}, como define a lei.",
+      "Escolha quando você abre a conta, quanto aporta e uma taxa de crescimento. A calculadora avalia a conta em cada dia em que está aberta, calcula a média desses valores e tira 1% do que passar de {threshold}, como define a lei.",
     notFitTitle: "Quando pode não ser para você",
     notFit: [
-      "Dinheiro de que pode precisar nos próximos anos. Os investimentos podem cair justamente quando precisa deles, por isso um fundo de emergência vai primeiro para uma conta de depósito, e investir costuma servir para objetivos a cinco anos ou mais.",
+      "Dinheiro de que você pode precisar nos próximos anos. Os investimentos podem cair justamente quando você precisa deles, por isso uma reserva de emergência vai primeiro para uma conta de depósito, e investir costuma servir para objetivos de cinco anos ou mais.",
       "Retornos esperados baixos. O 1% é cobrado sobre o valor, não sobre o lucro: com um valor médio de {avg}, o imposto é {tax} quer a conta tenha crescido {grew} naquele ano, quer não tenha crescido nada.",
-      "Margem de previdência por usar. As contribuições para a previdência têm alívio no imposto de renda, dentro de limites por idade, e esta conta não tem nenhum na entrada. Por outro lado, o dinheiro da previdência fica preso até a reforma, e esta conta pode ser esvaziada a qualquer momento.",
+      "Margem de previdência ainda não usada. As contribuições para a previdência têm alívio no imposto de renda, dentro de limites por idade, e esta conta não tem nenhum na entrada. Por outro lado, o dinheiro da previdência fica preso até a aposentadoria, e esta conta pode ser esvaziada a qualquer momento.",
     ],
-    openTitle: "Ainda por decidir",
+    openTitle: "O que ainda falta decidir",
     openIntro: "A lei responde à maioria das perguntas, mas não a estas.",
     openQs: [
       {
@@ -517,12 +519,12 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         said: "A lei não fixa data de início: as regras começam quando o ministro das Finanças emitir uma ordem. O Governo diz que os provedores começarão a oferecer contas a partir de 1 de julho de 2027.",
       },
       {
-        q: "Vai contar como poupança para os benefícios sociais sujeitos a prova de rendimentos?",
+        q: "Vai contar como poupança para os benefícios sociais sujeitos a comprovação de renda?",
         said: "A lei não trata disso.",
       },
       {
         q: "Quanto vai custar?",
-        said: "A lei não fixa um teto para as comissões. Diz apenas que o dinheiro aportado pode cobrir os custos razoáveis e necessários de operar a conta. O Irish Times noticiou em 8 de outubro de 2026 que fontes do setor esperam cerca de 0,5% ao ano no total sem aconselhamento e até 1,5% com ele. Nenhum provedor publicou preços.",
+        said: "A lei não fixa um teto para as taxas. Diz apenas que o dinheiro aportado pode cobrir os custos razoáveis e necessários de operar a conta. O Irish Times noticiou em 8 de outubro de 2026 que fontes do setor esperam cerca de 0,5% ao ano no total sem aconselhamento e até 1,5% com ele. Nenhum provedor publicou preços.",
       },
       {
         q: "Como os investimentos serão avaliados todos os dias?",
@@ -533,7 +535,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         said: "Não no lançamento. O ministro diz que serão consideradas em futuros Finance Bills.",
       },
     ],
-    timelineTitle: "Em que ponto está",
+    timelineTitle: "Em que pé está",
     timeline: [
       { what: "O ministro anuncia planos para um regime de poupança e investimento" },
       { what: "O Savings and Investment Forum define os princípios" },
@@ -549,37 +551,37 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     afterAct: "Depois da lei",
     providersTitle: "Quem pode oferecer",
     providersBody:
-      "Só empresas regulamentadas: empresas de investimento autorizadas ao abrigo da MiFID, intermediários de investimento, bancos com autorização para investimentos e seguradoras para os produtos baseados em seguros. Empresas de outros países do EEE também podem oferecer, desde que tratem do imposto irlandês por você. Cada provedor tem de se registar na Revenue, que vai publicar a lista. As credit unions querem participar, mas não estão entre os tipos nomeados na lei.",
+      "Só empresas regulamentadas: empresas de investimento autorizadas de acordo com a MiFID, intermediários de investimento, bancos com autorização para investimentos e seguradoras para os produtos baseados em seguros. Empresas de outros países do EEE também podem oferecer, desde que cuidem do imposto irlandês por você. Cada provedor precisa se registrar na Revenue, que vai publicar a lista. As credit unions querem participar, mas não estão entre os tipos nomeados na lei.",
     noBrands: "Não nomeamos marcas. Nenhuma publicou preços ainda, e uma lista seria lida como uma recomendação.",
     faqTitle: "Perguntas",
     faqs: [
       {
         q: "O meu dinheiro está garantido?",
-        a: "Não. A conta é um tratamento fiscal, não um produto de poupança do Estado. Tem ações, títulos e fundos, que podem cair, e você pode receber menos do que pôs. O 1% pode ser devido mesmo num ano em que a conta perde dinheiro, se o valor médio estiver acima de {threshold}.",
+        a: "Não. A conta é um tratamento fiscal, não um produto de poupança do Estado. Tem ações, títulos e fundos, que podem cair, e você pode receber menos do que colocou. O 1% pode ser devido mesmo em um ano em que a conta perde dinheiro, se o valor médio estiver acima de {threshold}.",
       },
       {
         q: "Posso retirar dinheiro?",
-        a: "Sim, a qualquer momento exceto enquanto a conta está sendo transferida para outro provedor, sem prazo mínimo e sem imposto na retirada. Só pode sair dinheiro: os investimentos são vendidos antes, não entregues a você. O dinheiro retirado não liberta nada dos {limit} daquele ano: o limite conta tudo o que foi aportado.",
+        a: "Sim, a qualquer momento exceto enquanto a conta está sendo transferida para outro provedor, sem prazo mínimo e sem imposto na retirada. Só pode sair dinheiro: os investimentos são vendidos antes, não entregues a você. O dinheiro retirado não libera nada dos {limit} daquele ano: o limite conta tudo o que foi aportado.",
       },
       {
         q: "Posso passar para a conta ações ou ETFs que já tenho?",
-        a: "Não. Só se pode aportar dinheiro, por isso teria de os vender primeiro, o que pode ser uma alienação tributável fora da conta.",
+        a: "Não. Só é possível aportar dinheiro, então você teria que vender esses investimentos primeiro, o que pode ser uma alienação tributável fora da conta.",
       },
       {
-        q: "E se eu aportar mais de {limit} num ano?",
-        a: "O excesso que ainda estiver na conta no fim de um mês paga 1%, e de novo a cada mês até desaparecer. Nos 30 dias seguintes a esse fim de mês, o provedor tem de retirar o excesso e pagá-lo a você, menos o custo das vendas necessárias. O provedor também sofre uma penalização se aceitou o pagamento sem uma justificação razoável, por isso é provável que os provedores não deixem passar do limite.",
+        q: "E se eu aportar mais de {limit} em um ano?",
+        a: "O excesso que ainda estiver na conta no fim de um mês paga 1%, e de novo a cada mês até desaparecer. Nos 30 dias seguintes a esse fim de mês, o provedor precisa retirar o excesso e pagar esse valor a você, menos o custo das vendas necessárias. O provedor também é penalizado se aceitou o pagamento sem uma justificativa razoável, por isso é provável que os provedores não deixem você passar do limite.",
       },
       {
-        q: "Um casal pode partilhar uma?",
+        q: "Um casal pode compartilhar uma?",
         a: "Não, contas conjuntas não são permitidas. Cada adulto pode ter a sua, então um casal tem {double} de margem isenta de imposto entre os dois.",
       },
       {
-        q: "E se eu me mudar para o estrangeiro?",
-        a: "Avise o seu provedor. A conta continua aberta, mas enquanto não for residente não pode aportar, e só pode transferi-la para outro provedor se o seu deixar de oferecer a conta.",
+        q: "E se eu me mudar para o exterior?",
+        a: "Avise o seu provedor. A conta continua aberta, mas enquanto você não for residente, não pode aportar, e só pode transferi-la para outro provedor se o seu deixar de oferecer a conta.",
       },
       {
         q: "O que acontece quando alguém morre?",
-        a: "Os seus representantes legais assumem a conta. Não se pode aportar mais nada, e os investimentos têm de ser vendidos no prazo de um ano após a concessão da sucessão (probate ou administration), ou, se até o terceiro aniversário da morte não tiver sido concedida, no prazo de um ano a contar desse aniversário. O prazo termina antes se a herança ficar totalmente administrada primeiro. O que não tiver sido vendido até lá é tratado como vendido a valor de mercado.",
+        a: "Os seus representantes legais assumem a conta. Não se pode aportar mais nada, e os investimentos precisam ser vendidos no prazo de um ano após a concessão da sucessão (probate ou administration), ou, se até o terceiro aniversário da morte não tiver sido concedida, no prazo de um ano a contar desse aniversário. O prazo termina antes se a herança ficar totalmente administrada primeiro. O que não tiver sido vendido até lá é tratado como vendido a valor de mercado.",
       },
       {
         q: "É o mesmo que uma ISA do Reino Unido?",
@@ -593,7 +595,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       { label: "Orçamento 2027", body: "as outras mudanças" },
       { label: "Como a poupança e os investimentos são tributados", body: "o guia mais longo, em inglês" },
     ],
-    ccpc: { label: "CCPC Investment Readiness Tool", body: "uma verificação rápida de se está pronto para investir (em inglês)" },
+    ccpc: { label: "CCPC Investment Readiness Tool", body: "uma verificação rápida de se você está pronto para investir (em inglês)" },
     sourcesTitle: "Fontes",
     disclaimer:
       "Apenas informação geral, não aconselhamento financeiro, fiscal ou jurídico. As regras são as da Lei de Finanças (n.º 2) de 2026, que já é lei mas precisa de uma ordem ministerial para a conta poder começar. A conta não tem garantia do Estado: os investimentos podem cair, além de subir.",
@@ -605,22 +607,23 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       yearly: "Extra todo janeiro",
       yearlyHint: "A partir do segundo ano.",
       until: "Manter até 31 de dezembro do ano",
-      growth: "Crescimento anual (a sua hipótese)",
+      growth: "Crescimento anual (a sua estimativa)",
       growthHint:
-        "Não é uma previsão. Crescimento dos investimentos depois das comissões dos próprios fundos. Os retornos reais sobem e descem, e podem ser negativos.",
-      fee: "Comissão anual do provedor",
+        "Não é uma previsão. Crescimento dos investimentos depois das taxas dos próprios fundos. Os retornos reais sobem e descem, e podem ser negativos.",
+      fee: "Taxa anual do provedor",
       feeHint: "Nenhum provedor publicou preços. Fontes do setor citadas pelo Irish Times (8 de outubro de 2026) esperam cerca de 0,5% ao ano sem aconselhamento e até 1,5% com ele.",
       paid: "Você aporta",
       growthTile: "Crescimento",
-      growthAfterFees: "Crescimento, após comissões",
+      growthAfterFees: "Crescimento, após taxas",
       taxTile: "Imposto de 1%, todos os anos",
       valueOn: "Valor em 31 de dezembro de {year}",
-      noTax: "O valor médio nunca passa de {threshold} num ano, então não há imposto a pagar.",
-      firstTax: "O 1% aplica-se pela primeira vez em {year}, o primeiro ano em que o valor médio passa de {threshold}.",
+      noTax: "O valor médio nunca passa de {threshold} em um ano, então não há imposto a pagar.",
+      firstTax: "O 1% se aplica pela primeira vez em {year}, o primeiro ano em que o valor médio passa de {threshold}.",
       share: "No período todo, o imposto equivale a {share} do crescimento.",
       noWithdrawalTax: "Retirar dinheiro não é tributado.",
       refused:
-        "{refused} do que planejava aportar passa do limite de {limit} do seu ano civil, por isso fica de fora. Espera-se que os provedores o recusem: o dinheiro acima do limite paga 1% ao mês até sair, e o provedor tem de o retirar.",
+        "{refused} do que você planejava aportar passa do limite de {limit} do seu ano civil, por isso fica de fora. Espera-se que os provedores o recusem: o dinheiro acima do limite paga 1% ao mês até sair, e o provedor precisa retirá-lo.",
+      tableCaption: "A conta ano a ano",
       cols: {
         year: "Ano",
         days: "Dias aberta",
@@ -632,15 +635,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       how: "Como é calculado",
       howItems: [
-        "A conta é avaliada no fecho de cada dia de calendário em que está aberta, fins de semana incluídos. O valor médio é a soma desses valores diários dividida pelo número de dias (secção 747Q(5)).",
+        "A conta é avaliada no fechamento de cada dia de calendário em que está aberta, fins de semana incluídos. O valor médio é a soma desses valores diários dividida pelo número de dias (seção 747Q(5)).",
         "Imposto do ano: (valor médio − {threshold}) × 1%, zero se der negativo (747Q(4) e (7)). No ano de abertura, a média cobre só os dias em que esteve aberta, e os {threshold} não são reduzidos.",
-        "Aqui o imposto é tirado da conta em 31 de dezembro. A lei deixa o provedor tirá-lo da conta ou de outra forma que combinem, e pagá-lo à Revenue até 14 de abril (747Q(6), 747T).",
-        "No máximo {limit} são aportados em cada ano civil, seja o que for retirado (747H, 747L). Os aportes são feitos no dia 1 do mês.",
-        "O crescimento e a comissão do provedor são distribuídos por igual pelos dias, então um ano completo cresce exatamente a taxa que escolheu, menos a comissão. O crescimento é mostrado depois das comissões e antes deste imposto.",
-        "Nada mais é tributado: nem imposto de saída, nem CGT, nem retenção sobre dividendos, nem alienação presumida dentro da conta, e nada ao retirar dinheiro (nova secção 747P, com alterações relacionadas na secção 32 da lei).",
+        "Aqui o imposto é tirado da conta em 31 de dezembro. A lei deixa o provedor tirá-lo da conta ou de outra forma que vocês combinarem, e pagá-lo à Revenue até 14 de abril (747Q(6), 747T).",
+        "No máximo {limit} são aportados em cada ano civil, não importa quanto for retirado (747H, 747L). Os aportes são feitos no dia 1 do mês.",
+        "O crescimento e a taxa do provedor são distribuídos por igual pelos dias, então um ano completo cresce exatamente a porcentagem que você escolheu, menos a taxa do provedor. O crescimento é mostrado depois das taxas e antes deste imposto.",
+        "Nada mais é tributado: nem imposto de saída, nem CGT, nem retenção sobre dividendos, nem alienação presumida dentro da conta, e nada ao retirar dinheiro (nova seção 747P, com alterações relacionadas na seção 32 da lei).",
       ],
       source: "Fonte:",
-      sourceLink: "Finance (No. 2) Act 2026, secção 31, nova Part 27A",
+      sourceLink: "Finance (No. 2) Act 2026, seção 31, nova Part 27A",
       illustration:
         "Apenas uma ilustração, não aconselhamento. Supõe um retorno constante todos os anos; os retornos reais variam e podem ser negativos. As regras são as da Lei de Finanças (n.º 2) de 2026, que precisa de uma ordem ministerial para a conta poder começar.",
     },
@@ -655,7 +658,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     home: "Baile",
     crumb: "Cuntas Infheistíochta",
     title: "Cuntas Infheistíochta na hÉireann",
-    lede: "Cuntas nua do scaireanna, bannaí agus cistí, beartaithe do 1 Iúil 2027. In ionad CGT nó cáin imeachta, íocann tú 1% sa bhliain ar a luach os cionn {threshold}, agus déileálann an soláthraí le Revenue.",
+    lede: "Cuntas nua do scaireanna, bannaí agus cistí, beartaithe do 1 Iúil 2027. In ionad CGC nó cáin scoir, íocann tú 1% sa bhliain ar a luach os cionn {threshold}, agus déileálann an soláthraí le Revenue.",
     status: "Ní féidir leat ceann a oscailt fós. Beartaithe don 1 Iúil 2027.",
     statusBody:
       "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026, a síníodh ar 22 Nollaig 2026. Tosóidh sé nuair a dhéanfaidh an tAire Airgeadais ordú; tá 1 Iúil 2027 beartaithe ag an Rialtas. Seiceáilte go deireanach {date}.",
@@ -669,7 +672,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         term: "An cháin",
-        def: "1% sa bhliain ar mheánluach an chuntais os cionn {threshold}. Faoi bhun sin, dada. Taobh istigh den chuntas níl aon CGT, cáin choinneála ar dhíbhinní, cáin imeachta ná diúscairt mheasta 8 mbliana, agus níl aon rud dlite nuair a bhaineann tú airgead amach.",
+        def: "1% sa bhliain ar mheánluach an chuntais os cionn {threshold}. Faoi bhun sin, dada. Taobh istigh den chuntas níl aon CGC, cáin choinneála ar dhíbhinní, cáin scoir ná diúscairt mheasta 8 mbliana, agus níl aon rud dlite nuair a bhaineann tú airgead amach.",
       },
       {
         term: "An meán",
@@ -800,7 +803,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     seeAlso: "Féach freisin",
     related: [
       { label: "Pleanálaí infheistíochta", body: "déan comparáid idir 32 rogha in Éirinn de réir toraidh tar éis cánach" },
-      { label: "Áireamhán CGT", body: "cáin ar scaireanna a dhíol lasmuigh den chuntas, ag 31%" },
+      { label: "Áireamhán CGC", body: "cáin ar scaireanna a dhíol lasmuigh den chuntas, ag 31%" },
       { label: "Buiséad 2027", body: "na hathruithe eile" },
       { label: "Conas a ghearrtar cáin ar choigilteas agus infheistíochtaí", body: "an treoir níos faide, i mBéarla" },
     ],
@@ -832,6 +835,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       noWithdrawalTax: "Ní ghearrtar cáin ar airgead a bhaint amach.",
       refused:
         "Tá {refused} den mhéid a bhí beartaithe agat a íoc isteach os cionn na teorann {limit} dá bhliain féilire, mar sin fágtar amach é. Táthar ag súil go ndiúltóidh soláthraithe dó: gearrtar 1% sa mhí ar airgead os cionn na teorann go dtí go mbíonn sé amuigh, agus caithfidh an soláthraí é a bhaint amach.",
+      tableCaption: "An cuntas bliain ar bhliain",
       cols: {
         year: "Bliain",
         days: "Laethanta oscailte",
@@ -848,7 +852,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         "Tógtar an cháin ón gcuntas ar 31 Nollaig anseo. Ligeann an dlí don soláthraí í a thógáil ón gcuntas nó ar bhealach eile a aontaíonn sibh, agus í a íoc le Revenue faoin 14 Aibreán (747Q(6), 747T).",
         "Íoctar {limit} ar a mhéad isteach gach bliain féilire, is cuma cad a bhaintear amach (747H, 747L). Déantar íocaíochtaí ar an 1ú lá den mhí.",
         "Scaiptear an fás agus táille an tsoláthraí go cothrom thar na laethanta, mar sin fásann bliain iomlán go díreach de réir an ráta a roghnaigh tú, lúide an táille. Taispeántar an fás tar éis táillí agus roimh an gcáin seo.",
-        "Ní ghearrtar cáin ar aon rud eile: gan cháin imeachta, CGT, cáin choinneála ar dhíbhinní ná diúscairt mheasta taobh istigh den chuntas, agus dada nuair a bhaineann tú airgead amach (alt nua 747P, agus athruithe gaolmhara in alt 32 den Acht).",
+        "Ní ghearrtar cáin ar aon rud eile: gan cháin scoir, CGC, cáin choinneála ar dhíbhinní ná diúscairt mheasta taobh istigh den chuntas, agus dada nuair a bhaineann tú airgead amach (alt nua 747P, agus athruithe gaolmhara in alt 32 den Acht).",
       ],
       source: "Foinse:",
       sourceLink: "Finance (No. 2) Act 2026, alt 31, Part 27A nua",
@@ -1043,6 +1047,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       noWithdrawalTax: "سحب المال لا تُفرض عليه ضريبة.",
       refused:
         "{refused} مما خططت لإيداعه يتجاوز حد {limit} لسنته الميلادية، لذا يُستبعد. ويُتوقع أن يرفضه المزوّدون: المال فوق الحد تُفرض عليه 1% شهريًا حتى يخرج، ويجب على المزوّد إخراجه.",
+      tableCaption: "الحساب سنة بسنة",
       cols: {
         year: "السنة",
         days: "أيام الفتح",
@@ -1254,6 +1259,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       noWithdrawalTax: "টাকা তোলার ওপর কোনো কর নেই।",
       refused:
         "আপনি যা জমা দিতে চেয়েছিলেন তার মধ্যে {refused} ক্যালেন্ডার বছরের {limit} সীমা অতিক্রম করে, তাই তা বাদ দেওয়া হয়েছে। সেবাদাতারা এটি প্রত্যাখ্যান করবে বলে প্রত্যাশিত: সীমার অতিরিক্ত অর্থ বের না হওয়া পর্যন্ত তার ওপর প্রতি মাসে 1% কর ধার্য হয়, এবং সেবাদাতাকে তা বের করতে হবে।",
+      tableCaption: "বছর অনুযায়ী অ্যাকাউন্টের হিসাব",
       cols: {
         year: "বছর",
         days: "চালু দিন",
@@ -1465,6 +1471,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       noWithdrawalTax: "पैसा निकालने पर टैक्स नहीं लगता।",
       refused:
         "आपकी योजना की जमा में से {refused} अपने कैलेंडर साल की {limit} सीमा से ऊपर है, इसलिए छोड़ दिया गया है। उम्मीद है कि प्रदाता इसे लौटा देंगे: सीमा से ऊपर के पैसे पर उसके निकलने तक हर महीने 1% लगता है, और प्रदाता को उसे निकालना होगा।",
+      tableCaption: "खाता साल दर साल",
       cols: {
         year: "साल",
         days: "खुले दिन",

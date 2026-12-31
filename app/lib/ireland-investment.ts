@@ -212,6 +212,9 @@ export interface InvestmentOption {
   minimum: number;
   /** Cap as written in the workbook, for display. */
   cap: string;
+  /** A life assurance policy: the 1% levy comes off the money going in, and
+      the range is before the fund's own charges. */
+  lifePolicy?: true;
   /** Numeric per-person ceiling where there is a hard one. */
   capAmount?: number;
   guarantee: Guarantee;
@@ -664,6 +667,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     grossHigh: 0.07,
     taxTreatment: "Exit tax 35% (38% before 2027) + 1% levy",
     effectiveTax: TAX.exit,
+    lifePolicy: true,
     liquidity: "Usually a 5-year exit penalty",
     lockYears: 5,
     minimum: 5_000,
@@ -1130,7 +1134,8 @@ export function planInvestments(inputs: PlannerInputs): PlanResult {
     }
 
     const net = netReturn(option, inputs.marginalRate);
-    const projectedValue = projectValue(inputs.amount, net, years);
+    const invested = inputs.amount * (1 - (option.lifePolicy ? TAX.lifeAssuranceLevy : 0));
+    const projectedValue = projectValue(invested, net, years);
     results.push({
       option,
       grossMid: grossMid(option),

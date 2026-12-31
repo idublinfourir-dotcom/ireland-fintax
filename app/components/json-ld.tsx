@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { jsonLdText } from "../lib/search-data";
 
 /* Structured data for search engines (schema.org JSON-LD). It carries the
    request's CSP nonce like every other script on the page, and "<" is escaped
@@ -9,7 +10,7 @@ export async function JsonLd({ data }: { data: Record<string, unknown> }) {
     <script
       type="application/ld+json"
       nonce={nonce}
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: jsonLdText(data) }}
     />
   );
 }

@@ -1,10 +1,10 @@
-import type { PluralForms, Translations } from "../i18n";
+import type { Locale, PluralForms, Translations } from "../i18n";
 import type { Ber, ProductType, RateType } from "../ireland-mortgage.ts";
 
 /* The mortgage page and calculator. Lender names stay as the lenders write
-   them; product names are translated by pattern (productName in the
-   calculator) and anything unrecognised shows as stored. {placeholders} are
-   filled at runtime. */
+   them; product names are translated by pattern (productName below) and
+   anything unrecognised shows as stored. {placeholders} are filled at
+   runtime. */
 
 const en = {
   meta: {
@@ -44,11 +44,14 @@ const en = {
   termNote: "Repayments shown over a {years}-year term. Fixed-rate quotes assume the balance rolls to the lender's variable rate when the fixed period ends. APRC is each lender's quoted Annual Percentage Rate of Charge.",
   greenMortgage: "Green Mortgage",
   monthly: "monthly",
-  monthlyFirst: "monthly, first {years} yrs",
+  monthlyFirst: { one: "monthly, first year", other: "monthly, first {n} yrs" } as PluralForms,
   rateAprc: "interest rate · APRC {aprc}",
   ask: "Ask about this →",
   hide: "Hide details ▴",
   see: "See details ▾",
+  ratePage: "{lender}: see its rates page",
+  newTab: "(opens in a new tab)",
+  lenderDetails: "Lender details",
   phase: "{years} of {amount}/month",
   phaseRate: "({rate} {kind} rate)",
   years: { one: "{n} year", other: "{n} years" } as PluralForms,
@@ -157,11 +160,14 @@ export const mortgageMessages: Translations<MortgageMessages> = {
     termNote: "Cuotas calculadas a un plazo de {years} años. En los tipos fijos se supone que, al acabar el periodo fijo, el saldo pasa al tipo variable del banco. La TAE es la que publica cada banco.",
     greenMortgage: "Hipoteca verde",
     monthly: "al mes",
-    monthlyFirst: "al mes, primeros {years} años",
+    monthlyFirst: { one: "al mes, el primer año", other: "al mes, primeros {n} años" },
     rateAprc: "tipo de interés · TAE {aprc}",
     ask: "Pregunta por esto →",
     hide: "Ocultar detalles ▴",
     see: "Ver detalles ▾",
+    ratePage: "{lender}: ver su página de tipos",
+    newTab: "(se abre en una pestaña nueva)",
+    lenderDetails: "Detalles del banco (en inglés)",
     phase: "{years} de {amount}/mes",
     phaseRate: "(tipo {kind} del {rate})",
     years: { one: "{n} año", other: "{n} años" },
@@ -265,11 +271,14 @@ export const mortgageMessages: Translations<MortgageMessages> = {
     termNote: "Parcelas calculadas num prazo de {years} anos. Nas taxas fixas, supõe-se que o saldo passa para a taxa variável do banco quando o período fixo termina. O CET é o informado por cada banco.",
     greenMortgage: "Financiamento verde",
     monthly: "por mês",
-    monthlyFirst: "por mês, primeiros {years} anos",
+    monthlyFirst: { one: "por mês, no primeiro ano", other: "por mês, primeiros {n} anos" },
     rateAprc: "taxa de juros · CET {aprc}",
     ask: "Pergunte sobre isto →",
     hide: "Ocultar detalhes ▴",
     see: "Ver detalhes ▾",
+    ratePage: "{lender}: ver a página de taxas",
+    newTab: "(abre em uma nova aba)",
+    lenderDetails: "Detalhes do banco (em inglês)",
     phase: "{years} de {amount}/mês",
     phaseRate: "(taxa {kind} de {rate})",
     years: { one: "{n} ano", other: "{n} anos" },
@@ -373,11 +382,14 @@ export const mortgageMessages: Translations<MortgageMessages> = {
     termNote: "Aisíocaíochtaí taispeánta thar théarma {years} bliain. Glactar leis i gcás rátaí seasta go mbogann an t-iarmhéid go ráta athraitheach an iasachtóra nuair a chríochnaíonn an tréimhse sheasta. Is é an RBMT Ráta Bliantúil Muirir Tomhaltóra luaite gach iasachtóra.",
     greenMortgage: "Morgáiste glas",
     monthly: "sa mhí",
-    monthlyFirst: "sa mhí, an chéad {years} bliain",
+    monthlyFirst: { one: "sa mhí, an chéad bhliain", two: "sa mhí, an chéad {n} bhliain", few: "sa mhí, an chéad {n} bliana", many: "sa mhí, an chéad {n} mbliana", other: "sa mhí, an chéad {n} bliain" },
     rateAprc: "ráta úis · RBMT {aprc}",
     ask: "Cuir ceist faoi seo →",
     hide: "Folaigh sonraí ▴",
     see: "Féach ar shonraí ▾",
+    ratePage: "{lender}: féach ar a leathanach rátaí",
+    newTab: "(osclaítear i gcluaisín nua é)",
+    lenderDetails: "Sonraí an iasachtóra (i mBéarla)",
     phase: "{years} de {amount}/mí",
     phaseRate: "(ráta {kind} {rate})",
     years: { one: "{n} bhliain", two: "{n} bhliain", few: "{n} bliana", many: "{n} mbliana", other: "{n} bliain" },
@@ -481,11 +493,14 @@ export const mortgageMessages: Translations<MortgageMessages> = {
     termNote: "الأقساط معروضة على مدة {years} سنة. تفترض عروض المعدل الثابت أن الرصيد ينتقل إلى المعدل المتغير لدى المقرض عند انتهاء الفترة الثابتة. APRC هو المعدل السنوي للتكلفة الذي يعلنه كل مقرض.",
     greenMortgage: "رهن أخضر",
     monthly: "شهريًا",
-    monthlyFirst: "شهريًا، أول {years} سنوات",
+    monthlyFirst: { one: "شهريًا، أول سنة", two: "شهريًا، أول سنتين", few: "شهريًا، أول {n} سنوات", many: "شهريًا، أول {n} سنة", other: "شهريًا، أول {n} سنة" },
     rateAprc: "معدل الفائدة · APRC ‏{aprc}",
     ask: "اسأل عن هذا ←",
     hide: "إخفاء التفاصيل ▴",
     see: "عرض التفاصيل ▾",
+    ratePage: "{lender}: عرض صفحة المعدلات",
+    newTab: "(يُفتح في تبويب جديد)",
+    lenderDetails: "تفاصيل المُقرض (بالإنجليزية)",
     phase: "{years} بقسط {amount} شهريًا",
     phaseRate: "(معدل {kind} {rate})",
     years: { zero: "{n} سنة", one: "سنة واحدة", two: "سنتان", few: "{n} سنوات", many: "{n} سنة", other: "{n} سنة" },
@@ -589,11 +604,14 @@ export const mortgageMessages: Translations<MortgageMessages> = {
     termNote: "{years} বছর মেয়াদের ওপর ভিত্তি করে প্রদর্শিত কিস্তি। ফিক্সড রেটের ক্ষেত্রে ধরে নেওয়া হয় ফিক্সড মেয়াদ শেষে ঋণদাতার ভ্যারিয়েবল রেট কার্যকর হবে। APRC হলো প্রতিটি ঋণদাতার নিজস্ব বার্ষিক সার্বিক ব্যয়ের হার।",
     greenMortgage: "গ্রিন মর্টগেজ",
     monthly: "মাসিক",
-    monthlyFirst: "মাসিক, প্রথম {years} বছর",
+    monthlyFirst: { other: "মাসিক, প্রথম {n} বছর" },
     rateAprc: "সুদের হার · APRC {aprc}",
     ask: "এ বিষয়ে জানতে চান →",
     hide: "বিস্তারিত লুকান ▴",
     see: "বিস্তারিত দেখুন ▾",
+    ratePage: "{lender}: সুদের হারের পেজ দেখুন",
+    newTab: "(নতুন ট্যাবে খোলে)",
+    lenderDetails: "ঋণদাতার বিস্তারিত তথ্য (ইংরেজিতে)",
     phase: "{years} মেয়াদে মাসে {amount}",
     phaseRate: "({rate} {kind} হার)",
     years: { one: "{n} বছর", other: "{n} বছর" },
@@ -697,11 +715,14 @@ export const mortgageMessages: Translations<MortgageMessages> = {
     termNote: "किस्तें {years} साल की अवधि पर दिखाई गई हैं। फ़िक्स्ड दर के अनुमान मानते हैं कि फ़िक्स्ड अवधि ख़त्म होने पर बाक़ी राशि ऋणदाता की परिवर्तनीय दर पर चली जाती है। APRC हर ऋणदाता की बताई Annual Percentage Rate of Charge है।",
     greenMortgage: "ग्रीन मॉर्टगेज",
     monthly: "मासिक",
-    monthlyFirst: "मासिक, पहले {years} साल",
+    monthlyFirst: { one: "मासिक, पहले साल", other: "मासिक, पहले {n} साल" },
     rateAprc: "ब्याज दर · APRC {aprc}",
     ask: "इसके बारे में पूछें →",
     hide: "विवरण छिपाएँ ▴",
     see: "विवरण देखें ▾",
+    ratePage: "{lender}: दरों का पेज देखें",
+    newTab: "(नए टैब में खुलता है)",
+    lenderDetails: "ऋणदाता का विवरण (अंग्रेज़ी में)",
     phase: "{years} तक {amount}/महीना",
     phaseRate: "({rate} {kind} दर)",
     years: { one: "{n} साल", other: "{n} साल" },
@@ -768,3 +789,31 @@ export const mortgageMessages: Translations<MortgageMessages> = {
     calculate: "गणना करें",
   },
 };
+
+/* A product's name in the page's language when it follows the usual
+   patterns ("5 Year Fixed", "Buy-to-Let Variable"); otherwise as stored. */
+export function productName(locale: Locale, name: string, { products: t, rateTypes }: MortgageMessages): string {
+  const one = (n: string): string | null => {
+    const fixed = /^(\d+) Year Fixed( Green)?$/.exec(n);
+    if (fixed) {
+      // The tab labels carry each language's plural; English tabs say "Yr".
+      const label = locale === "en" ? undefined : rateTypes[`fixed-${fixed[1]}` as RateType];
+      return (label ?? t.yearFixed.replace("{n}", fixed[1])) + (fixed[2] ? ` (${t.green})` : "");
+    }
+    if (n === "Full-term Fixed") return t.fullTerm;
+    if (n === "Standard Variable") return t.standardVariable;
+    if (n === "Variable") return t.variable;
+    return null;
+  };
+  const hv = /^(.+) \(High Value\)$/.exec(name);
+  if (hv) {
+    const inner = one(hv[1]);
+    return inner ? t.highValue.replace("{name}", inner) : name;
+  }
+  const btl = /^Buy-to-Let (.+)$/.exec(name);
+  if (btl) {
+    const inner = one(btl[1]);
+    return inner ? t.buyToLet.replace("{name}", inner) : name;
+  }
+  return one(name) ?? name;
+}

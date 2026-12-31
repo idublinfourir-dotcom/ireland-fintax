@@ -16,7 +16,6 @@ const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.01, `${a} â
 
 const person = (over: Partial<IncomeTaxInput> = {}): IncomeTaxInput => ({
   maritalStatus: "single",
-  hasChildOnChildBenefit: false,
   isPrincipalCarerOfDependentChild: false,
   age: 40,
   employmentIncome: 0,

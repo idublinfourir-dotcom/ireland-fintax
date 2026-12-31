@@ -14,6 +14,7 @@ const en = {
   hidePassword: "Hide password",
   google: "Continue with Google",
   redirecting: "Redirecting…",
+  loading: "Loading your account…",
 
   login: {
     meta: { title: "Sign in", description: "Sign in to your Irish Fintax account." },
@@ -47,6 +48,7 @@ const en = {
     creating: "Creating account…",
     create: "Create account",
     haveAccount: "Already have an account?",
+    privacyLink: "How we handle your data",
     signIn: "Sign in",
   },
 
@@ -97,6 +99,7 @@ const en = {
 
   errors: {
     notConfigured: "Accounts are unavailable right now: this site has no authentication backend configured yet.",
+    offline: "We couldn't reach the server. Check your connection and try again. What you typed is still here. If it keeps happening, copy what you typed and reload the page.",
     loginRejected: "Invalid login credentials. If you've just signed up, check your inbox (and your spam folder) for the confirmation link.",
     enterBoth: "Enter your email and password.",
     tooManySignIns: "Too many sign-in attempts. Please wait a few minutes and try again.",
@@ -139,6 +142,7 @@ export const accountMessages: Translations<AccountMessages> = {
     hidePassword: "Ocultar contraseña",
     google: "Continuar con Google",
     redirecting: "Redirigiendo…",
+    loading: "Cargando tu cuenta…",
     login: {
       meta: { title: "Iniciar sesión", description: "Inicia sesión en tu cuenta de Irish Fintax." },
       title: "Inicia sesión.",
@@ -170,6 +174,7 @@ export const accountMessages: Translations<AccountMessages> = {
       creating: "Creando la cuenta…",
       create: "Crear cuenta",
       haveAccount: "¿Ya tienes una cuenta?",
+      privacyLink: "Cómo tratamos tus datos",
       signIn: "Inicia sesión",
     },
     forgot: {
@@ -217,6 +222,7 @@ export const accountMessages: Translations<AccountMessages> = {
     },
     errors: {
       notConfigured: "Las cuentas no están disponibles ahora mismo: esta web aún no tiene configurado el sistema de acceso.",
+      offline: "No hemos podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo. Lo que has escrito sigue aquí. Si sigue pasando, copia lo que has escrito y recarga la página.",
       loginRejected: "Datos de acceso no válidos. Si acabas de registrarte, busca el enlace de confirmación en tu bandeja de entrada (y en la carpeta de spam).",
       enterBoth: "Escribe tu correo y tu contraseña.",
       tooManySignIns: "Demasiados intentos de inicio de sesión. Espera unos minutos y vuelve a intentarlo.",
@@ -254,6 +260,7 @@ export const accountMessages: Translations<AccountMessages> = {
     hidePassword: "Ocultar senha",
     google: "Continuar com o Google",
     redirecting: "Redirecionando…",
+    loading: "Carregando sua conta…",
     login: {
       meta: { title: "Entrar", description: "Entre na sua conta da Irish Fintax." },
       title: "Entrar.",
@@ -285,6 +292,7 @@ export const accountMessages: Translations<AccountMessages> = {
       creating: "Criando a conta…",
       create: "Criar conta",
       haveAccount: "Já tem uma conta?",
+      privacyLink: "Como tratamos seus dados",
       signIn: "Entrar",
     },
     forgot: {
@@ -332,6 +340,7 @@ export const accountMessages: Translations<AccountMessages> = {
     },
     errors: {
       notConfigured: "As contas não estão disponíveis no momento: este site ainda não tem um sistema de login configurado.",
+      offline: "Não conseguimos acessar o servidor. Verifique sua conexão e tente de novo. O que você digitou continua aqui. Se continuar acontecendo, copie o que você digitou e recarregue a página.",
       loginRejected: "Dados de login inválidos. Se você acabou de se cadastrar, procure o link de confirmação na sua caixa de entrada (e na pasta de spam).",
       enterBoth: "Informe seu e-mail e sua senha.",
       tooManySignIns: "Muitas tentativas de login. Aguarde alguns minutos e tente de novo.",
@@ -369,6 +378,7 @@ export const accountMessages: Translations<AccountMessages> = {
     hidePassword: "Folaigh an pasfhocal",
     google: "Lean ar aghaidh le Google",
     redirecting: "Á atreorú…",
+    loading: "Do chuntas á lódáil…",
     login: {
       meta: { title: "Sínigh isteach", description: "Sínigh isteach i do chuntas Irish Fintax." },
       title: "Sínigh isteach.",
@@ -400,6 +410,7 @@ export const accountMessages: Translations<AccountMessages> = {
       creating: "Ag cruthú an chuntais…",
       create: "Cruthaigh cuntas",
       haveAccount: "An bhfuil cuntas agat cheana?",
+      privacyLink: "Conas a láimhseálaimid do shonraí",
       signIn: "Sínigh isteach",
     },
     forgot: {
@@ -447,6 +458,7 @@ export const accountMessages: Translations<AccountMessages> = {
     },
     errors: {
       notConfigured: "Níl cuntais ar fáil faoi láthair: níl córas fíordheimhnithe socraithe ar an suíomh seo fós.",
+      offline: "Níorbh fhéidir linn teacht ar an bhfreastalaí. Seiceáil do nasc agus bain triail eile as. Tá an méid a chlóscríobh tú anseo fós. Má leanann sé ar aghaidh, cóipeáil an méid a chlóscríobh tú agus athlódáil an leathanach.",
       loginRejected: "Sonraí logála isteach neamhbhailí. Má chláraigh tú díreach anois, féach i do bhosca isteach (agus i d’fhillteán turscair) don nasc dearbhaithe.",
       enterBoth: "Cuir isteach do ríomhphost agus do phasfhocal.",
       tooManySignIns: "An iomarca iarrachtaí síniú isteach. Fan cúpla nóiméad agus bain triail eile as.",
@@ -484,6 +496,7 @@ export const accountMessages: Translations<AccountMessages> = {
     hidePassword: "إخفاء كلمة المرور",
     google: "المتابعة باستخدام Google",
     redirecting: "جارٍ التحويل…",
+    loading: "جارٍ تحميل حسابك…",
 
     login: {
       meta: { title: "تسجيل الدخول", description: "سجّل الدخول إلى حسابك في Irish Fintax." },
@@ -517,6 +530,7 @@ export const accountMessages: Translations<AccountMessages> = {
       creating: "جارٍ إنشاء الحساب…",
       create: "إنشاء حساب",
       haveAccount: "لديك حساب بالفعل؟",
+      privacyLink: "كيف نتعامل مع بياناتك",
       signIn: "تسجيل الدخول",
     },
 
@@ -567,6 +581,7 @@ export const accountMessages: Translations<AccountMessages> = {
 
     errors: {
       notConfigured: "الحسابات غير متاحة الآن: لم يُضبط لهذا الموقع نظام مصادقة بعد.",
+      offline: "تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى. ما كتبته لا يزال هنا. إذا تكرر ذلك، فانسخ ما كتبته وأعد تحميل الصفحة.",
       loginRejected: "بيانات تسجيل الدخول غير صحيحة. إذا كنت قد سجّلت للتو، فتحقق من صندوق الوارد (ومجلد الرسائل المزعجة) بحثًا عن رابط التأكيد.",
       enterBoth: "أدخل بريدك الإلكتروني وكلمة المرور.",
       tooManySignIns: "محاولات تسجيل دخول كثيرة جدًا. يُرجى الانتظار بضع دقائق والمحاولة مرة أخرى.",
@@ -603,6 +618,7 @@ export const accountMessages: Translations<AccountMessages> = {
     hidePassword: "পাসওয়ার্ড লুকান",
     google: "Google দিয়ে এগিয়ে যান",
     redirecting: "রিডাইরেক্ট করা হচ্ছে...",
+    loading: "আপনার অ্যাকাউন্ট লোড হচ্ছে…",
 
     login: {
       meta: { title: "লগইন করুন", description: "আপনার Irish Fintax অ্যাকাউন্টে লগইন করুন।" },
@@ -636,6 +652,7 @@ export const accountMessages: Translations<AccountMessages> = {
       creating: "অ্যাকাউন্ট তৈরি হচ্ছে...",
       create: "অ্যাকাউন্ট তৈরি করুন",
       haveAccount: "আগে থেকেই অ্যাকাউন্ট আছে?",
+      privacyLink: "আমরা আপনার তথ্য কীভাবে পরিচালনা করি",
       signIn: "লগইন করুন",
     },
 
@@ -686,6 +703,7 @@ export const accountMessages: Translations<AccountMessages> = {
 
     errors: {
       notConfigured: "অ্যাকাউন্ট ব্যবস্থা এখন অনুপলব্ধ: এই সাইটে এখনও প্রমাণীকরণ ব্যবস্থা কনফিগার করা হয়নি।",
+      offline: "সার্ভারের সাথে যোগাযোগ করা যায়নি। আপনার ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। আপনি যা লিখেছেন তা এখনো এখানেই আছে। বারবার এমন হলে, আপনার লেখাটি কপি করে পেজটি আবার লোড করুন।",
       loginRejected: "ভুল লগইন তথ্য। আপনি যদি এইমাত্র সাইন আপ করে থাকেন, তবে নিশ্চিতকরণ লিংকের জন্য ইনবক্স (এবং স্প্যাম ফোল্ডার) চেক করুন।",
       enterBoth: "আপনার ইমেইল এবং পাসওয়ার্ড লিখুন।",
       tooManySignIns: "লগইনের জন্য অতিরিক্ত চেষ্টা করা হয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
@@ -722,6 +740,7 @@ export const accountMessages: Translations<AccountMessages> = {
     hidePassword: "पासवर्ड छिपाएँ",
     google: "Google से जारी रखें",
     redirecting: "ले जाया जा रहा है…",
+    loading: "आपका खाता लोड हो रहा है…",
 
     login: {
       meta: { title: "साइन इन", description: "अपने Irish Fintax अकाउंट में साइन इन करें।" },
@@ -755,6 +774,7 @@ export const accountMessages: Translations<AccountMessages> = {
       creating: "अकाउंट बन रहा है…",
       create: "अकाउंट बनाएँ",
       haveAccount: "पहले से अकाउंट है?",
+      privacyLink: "हम आपका डेटा कैसे सँभालते हैं",
       signIn: "साइन इन",
     },
 
@@ -805,6 +825,7 @@ export const accountMessages: Translations<AccountMessages> = {
 
     errors: {
       notConfigured: "अभी अकाउंट उपलब्ध नहीं हैं: इस साइट पर अभी कोई ऑथेंटिकेशन बैकएंड सेट नहीं है।",
+      offline: "हम सर्वर तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें। आपने जो लिखा है, वह यहीं है। अगर ऐसा बार-बार हो, तो आपने जो लिखा है उसे कॉपी करें और पेज फिर से लोड करें।",
       loginRejected: "लॉगिन की जानकारी ग़लत है। अगर आपने अभी साइन अप किया है, तो पुष्टि लिंक के लिए अपना इनबॉक्स (और स्पैम फ़ोल्डर) देखें।",
       enterBoth: "अपना ईमेल और पासवर्ड डालें।",
       tooManySignIns: "साइन इन की बहुत ज़्यादा कोशिशें हुई हैं। कुछ मिनट रुककर फिर से कोशिश करें।",

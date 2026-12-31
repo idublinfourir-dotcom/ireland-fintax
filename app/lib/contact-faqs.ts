@@ -21,7 +21,7 @@ export interface ContactFaq {
 export const CONTACT_FAQS: ContactFaq[] = [
   {
     q: "Do I have to register for VAT?",
-    a: "The thresholds are €85,000 for goods and €42,500 for services in any 12 months. Our VAT tool shows your net position.",
+    a: "You register once your turnover in a calendar year passes €85,000 for goods or €42,500 for services. Our VAT tool shows your net position.",
     href: "/tools/ireland-vat",
     keywords: ["vat", "register for vat", "vat3", "threshold"],
   },

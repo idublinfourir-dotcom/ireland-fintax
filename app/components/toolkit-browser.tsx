@@ -18,6 +18,7 @@ import {
   toolkitSlug,
   type ToolkitCategory,
 } from "../lib/toolkit-types";
+import { rovingKeys } from "../lib/roving-keys";
 import { STARTER_RESOURCES, type StarterResource } from "../lib/toolkit-content";
 import { useT } from "./locale-link";
 import { toolkitMessages, type ToolkitMessages } from "../lib/messages/toolkits";
@@ -126,15 +127,13 @@ export function ToolkitBrowser() {
     window.history.replaceState(null, "", `?${params}`);
   };
 
-  const items = STARTER_RESOURCES.filter((r) => r.category === active);
-
   return (
     <div>
-      <nav aria-label={t.browser.nav} className="mb-8">
+      <div className="mb-8">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
           {t.browser.heading}
         </p>
-        <div role="tablist" className="flex flex-wrap gap-x-3 gap-y-2">
+        <div role="tablist" aria-label={t.browser.nav} onKeyDown={rovingKeys} className="flex flex-wrap gap-x-3 gap-y-2">
           {categories.map((category) => {
             const isActive = category.value === active;
             return (
@@ -142,27 +141,33 @@ export function ToolkitBrowser() {
                 key={category.value}
                 type="button"
                 role="tab"
+                id={`tab-${category.value}`}
                 aria-selected={isActive}
+                aria-controls={`panel-${category.value}`}
+                tabIndex={isActive ? 0 : -1}
                 onClick={() => select(category.value)}
-                className="group relative inline-block cursor-pointer outline-none"
+                className="group relative inline-block cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
               >
                 <TabInner label={t.browser.tabs[category.value]} active={isActive} />
               </button>
             );
           })}
         </div>
-      </nav>
+      </div>
 
-      <p className="text-sm leading-6 text-muted">{t.browser.intros[active]}</p>
-
-      {items.length > 0 && (
-        <section className="mt-8">
-          <p className="mb-4 text-sm leading-6 text-muted">
-            {t.browser.nothingToDownload}
-          </p>
-          <StarterList items={items} t={t} />
-        </section>
-      )}
+      {/* Every category is in the HTML; `hidden` keeps the closed ones' links
+          out of the Tab order. */}
+      {categories.map(({ value }) => (
+        <div key={value} role="tabpanel" id={`panel-${value}`} aria-labelledby={`tab-${value}`} hidden={value !== active}>
+          <p className="text-sm leading-6 text-muted">{t.browser.intros[value]}</p>
+          <section className="mt-8">
+            <p className="mb-4 text-sm leading-6 text-muted">
+              {t.browser.nothingToDownload}
+            </p>
+            <StarterList items={STARTER_RESOURCES.filter((r) => r.category === value)} t={t} />
+          </section>
+        </div>
+      ))}
     </div>
   );
 }

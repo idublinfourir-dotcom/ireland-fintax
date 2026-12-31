@@ -12,14 +12,11 @@
 import {
   button,
   emailShell,
-  greetingName,
   paragraph,
   signOff,
 } from "./email-layout.ts";
 
 export interface ConfirmEmailInput {
-  /** The name they gave at signup, for the greeting. */
-  name: string;
   /** Absolute /auth/confirm URL carrying the single-use token. */
   verifyUrl: string;
   firmName: string;
@@ -33,9 +30,13 @@ export function confirmSubject(): string {
     TTL in lib/auth/tokens.ts, so change them together. */
 const EXPIRY_LINE = "The link is good for 24 hours and can be used once.";
 
+/** Never the typed name: anyone can type any text and any address into the
+    sign-up form, and this mail would deliver it. */
+const GREETING = "Hi there,";
+
 export function confirmText(input: ConfirmEmailInput): string {
   return [
-    `Hi ${greetingName(input.name)},`,
+    GREETING,
     "",
     "Confirm your email address and choose a password to finish setting up your account:",
     input.verifyUrl,
@@ -51,7 +52,7 @@ export function confirmHtml(input: ConfirmEmailInput): string {
   return emailShell({
     firmName: input.firmName,
     bodyHtml: [
-      paragraph(`Hi ${greetingName(input.name)},`),
+      paragraph(GREETING),
       paragraph(
         "Confirm your email address and choose a password to finish setting up your account.",
       ),

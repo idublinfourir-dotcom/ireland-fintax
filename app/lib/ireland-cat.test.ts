@@ -17,6 +17,7 @@ import {
   PREVIOUS_THRESHOLDS,
   type CatInput,
 } from "./ireland-cat.ts";
+import { catMessages } from "./messages/cat.ts";
 
 /* External worked examples (Revenue, Citizens Information) were written for
    the thresholds in force before 7 Oct 2026, so they run on those. */
@@ -227,4 +228,43 @@ test("parseCatConfig: rejects bad blobs", () => {
   const negThreshold = structuredClone(CAT_CONFIG_DEFAULT);
   negThreshold.thresholds.groupB = -1;
   assert.equal(parseCatConfig(negThreshold), null);
+});
+
+/* Revenue, "Filing obligations" (IT38): a return is due above 80% of the group
+   threshold, tax or no tax, and always when farm or business relief is claimed.
+   "How to claim the exemption": the dwelling house exemption is claimed on an IT38. */
+test("returnDue: above 80% of the threshold, or with any relief", () => {
+  const benefit: CatInput = {
+    benefitType: "inheritance", relationship: "child", marketValue: 0, deductibleLiabilities: 0,
+    relief: "none", applySmallGiftExemption: false, priorBenefits: 0, valuationMonth: 6,
+  };
+  const due = (over: Partial<CatInput>) => computeCat({ ...benefit, ...over }, CAT_CONFIG_DEFAULT).returnDue;
+  assert.equal(due({}), false);
+  assert.equal(due({ marketValue: 336_000 }), false); // exactly 80% of 420,000
+  assert.equal(due({ marketValue: 336_000.01 }), true);
+  assert.equal(due({ marketValue: 36_000, priorBenefits: 300_001 }), true);
+  assert.equal(due({ priorBenefits: 400_000 }), false); // nothing new received
+  assert.equal(due({ marketValue: 330_000, takenBeforeRise: true }), true); // 80% of 400,000
+  assert.equal(due({ marketValue: 10_000, relief: "agricultural" }), true);
+  assert.equal(due({ marketValue: 10_000, relief: "business" }), true);
+  assert.equal(due({ marketValue: 0, relief: "business" }), false);
+  const house = { ...benefit, marketValue: 300_000, relief: "dwelling-house", dwellingConditionsMet: true } as const;
+  const exempt = computeCat(house, CAT_CONFIG_DEFAULT);
+  assert.deepEqual([exempt.currentTaxableValue, exempt.catDue, exempt.returnDue], [0, 0, true]);
+  assert.equal(due({ ...house, marketValue: 0 }), false);
+  assert.equal(due({ ...house, dwellingConditionsMet: false }), false); // not claimed, and below 80%
+  assert.equal(due({ marketValue: 500_000 }), true);
+});
+
+test("the short answer has a place for every figure in every language", () => {
+  for (const [locale, t] of Object.entries(catMessages)) {
+    for (const key of ["{from}", "{a}", "{b}", "{c}", "{since}", "{rate}"])
+      assert.equal(t!.shortAnswer.split(key).length, 2, `${locale} ${key}`);
+  }
+});
+
+test("the search description fits in 155 characters", () => {
+  for (const [locale, t] of Object.entries(catMessages)) {
+    assert.ok([...t!.meta.description].length <= 155, `${locale}: ${[...t!.meta.description].length}`);
+  }
 });

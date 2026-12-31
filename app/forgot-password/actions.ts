@@ -63,7 +63,7 @@ async function issueAndSend(email: string): Promise<void> {
   const users = await usersCollection();
   const account = await users.findOne(
     { email },
-    { projection: { name: 1, emailVerified: 1 } },
+    { projection: { emailVerified: 1 } },
   );
 
   if (!account) {
@@ -89,8 +89,8 @@ async function issueAndSend(email: string): Promise<void> {
   const sent = await sendMail({
     to: email,
     subject: resetSubject(),
-    html: resetHtml({ name: account.name ?? "", code, firmName: site.name }),
-    text: resetText({ name: account.name ?? "", code, firmName: site.name }),
+    html: resetHtml({ code, firmName: site.name }),
+    text: resetText({ code, firmName: site.name }),
     logPrefix: "[reset]",
   });
 

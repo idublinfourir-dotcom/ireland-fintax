@@ -1,9 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 export type HeroClip = { src: string; poster: string };
+
+/** The clips, as the carousel's pause button needs them: are there any here, and are they paused. */
+const Clips = createContext<{
+  playClips: boolean;
+  setPlayClips: (play: boolean) => void;
+  clipsPaused: boolean;
+  setClipsPaused: (paused: boolean) => void;
+}>({ playClips: false, setPlayClips: () => {}, clipsPaused: false, setClipsPaused: () => {} });
+export const useHeroClips = () => useContext(Clips);
+
+export function HeroMotion({ children }: { children: ReactNode }) {
+  const [playClips, setPlayClips] = useState(false);
+  const [clipsPaused, setClipsPaused] = useState(false);
+  return <Clips value={{ playClips, setPlayClips, clipsPaused, setClipsPaused }}>{children}</Clips>;
+}
 
 /**
  * Full-bleed hero background. The first clip's poster is always there as an
@@ -25,7 +40,7 @@ export function HeroVideo({
   className?: string;
 }) {
   const [index, setIndex] = useState(0);
-  const [playClips, setPlayClips] = useState(false);
+  const { playClips, setPlayClips, clipsPaused } = useHeroClips();
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
@@ -41,27 +56,28 @@ export function HeroVideo({
       reduced.removeEventListener("change", apply);
       wide.removeEventListener("change", apply);
     };
-  }, []);
+  }, [setPlayClips]);
 
   useEffect(() => {
     if (!playClips) return;
     const v = refs.current[index];
-    if (v) {
-      v.currentTime = 0;
-      v.play().catch(() => {});
-    }
-  }, [index, playClips]);
+    if (clipsPaused) v?.pause();
+    else v?.play().catch(() => {}); // goes on from where it was; a clip that ended starts again
+  }, [index, playClips, clipsPaused]);
 
   return (
     <div className={className} aria-hidden="true">
-      {/* Phones see a narrow, full-height slice of a 16:9 frame, so the
-          image is requested wider than the screen to stay sharp. */}
+      {/* Phones see a narrow, full-height slice of a 16:9 frame, so the image
+          is requested wider than the screen. 140vw, not the 330vw a sharp
+          slice needs: under the scrim the difference costs more than it shows
+          (134 KB against 59 KB on a mid-range phone). */}
       <Image
         src={clips[0].poster}
         alt=""
         fill
-        priority
-        sizes="(max-width: 767px) 330vw, 100vw"
+        loading="eager"
+        fetchPriority="high"
+        sizes="(max-width: 767px) 140vw, 100vw"
         className="object-cover"
       />
       {playClips &&

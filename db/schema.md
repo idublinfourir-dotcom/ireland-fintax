@@ -328,8 +328,9 @@ price from Coinbase or Bitstamp.
 
 `request_rate_limits` keys the whole window triple into `_id`, so one
 `findOneAndUpdate` with `$inc` + `upsert` is atomic and concurrent requests in
-a window increment the same document rather than racing. Only SHA-256
-identifiers are stored; raw IPs and email addresses never are. A TTL index on
+a window increment the same document rather than racing. Only identifiers
+hashed with `AUTH_SECRET` (HMAC-SHA-256) are stored; raw IPs and email
+addresses never are. A TTL index on
 `windowStart` reaps old windows, so nothing has to sweep them.
 
 ---

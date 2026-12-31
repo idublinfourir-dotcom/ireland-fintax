@@ -58,15 +58,10 @@ export const en = {
     suite: "Tax calculators",
     resources: "Resources",
     company: "Company",
-    /* {budget} is the Budget's label in this language, from header.tools. */
+    /* The pages the header does not list. The others use its names (site-footer.tsx). */
     links: {
-      mortgage: "Mortgage & borrowing",
-      stampDuty: "Stamp duty",
-      investment: "Investment & deemed disposal",
-      budget: "{budget} hub",
       calendar: "Tax calendar",
       about: "About us",
-      news: "News & updates",
       contact: "Contact",
       method: "Methodology & standards",
       report: "Report an issue",

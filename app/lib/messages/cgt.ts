@@ -20,7 +20,7 @@ const en = {
   meta: {
     title: "Ireland Capital Gains Tax Calculator: 31% CGT with Indexation Relief",
     description:
-      "Estimate Irish Capital Gains Tax: proceeds less the indexed acquisition cost, PPR and Entrepreneur reliefs, allowable losses and the €1,270 exemption at 31%. Includes Revenue's indexation multipliers 1974 to 2002 for older assets. Republic of Ireland.",
+      "Irish capital gains tax is 31% since 7 October 2026, after a €1,270 exemption a year. Work out the tax on a sale, with indexation, reliefs and losses.",
   },
   crumb: "Ireland capital gains tax",
   title: "Ireland capital gains tax calculator",
@@ -29,7 +29,7 @@ const en = {
   notes: [
     { title: "Indexation for older assets", body: "The cost of an asset acquired before 2003 is uplifted by Revenue's official multiplier for the year of purchase, so inflation isn't taxed as gain. Indexation is frozen, costs from 2003 onward get no uplift." },
     { title: "Reliefs and rates", body: "Standard CGT is 31% on disposals from 7 October 2026 (it was 33% before). Entrepreneur Relief gives 10% on qualifying business gains up to a €1.5m lifetime cap; Principal Private Residence relief exempts the main-home proportion. Each person also has a €1,270 exemption a year, shared across all their disposals that year, and it can't be passed to a spouse or civil partner. This calculator applies it in full to the one sale you enter. " + devLand.en },
-    { title: "Editable, verified rates", body: "The rates and the full multiplier table are sourced from revenue.ie and stored so they can be updated after each Budget without a redeploy. Estimates only, reliefs like retirement relief and share-matching rules aren't modelled." },
+    { title: "Editable, verified rates", body: "The rates and the full multiplier table are sourced from revenue.ie and stored so they can be updated after each Budget. Estimates only, reliefs like retirement relief and share-matching rules aren't modelled." },
   ],
   months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   verdict: {
@@ -112,7 +112,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     meta: {
       title: "Calculadora del impuesto sobre ganancias de capital de Irlanda: CGT del 31 % con ajuste por inflación",
       description:
-        "Calcula el impuesto irlandés sobre ganancias de capital (CGT): el precio de venta menos el coste de adquisición actualizado, las deducciones por vivienda habitual (PPR) y para emprendedores, las pérdidas compensables y la exención de 1.270 € al 31 %. Incluye los coeficientes de actualización de Revenue de 1974 a 2002 para activos antiguos. República de Irlanda.",
+        "El CGT irlandés es del 31 % desde el 7 de octubre de 2026, tras una exención anual de 1.270 €. Calcula el impuesto de una venta con deducciones y pérdidas.",
     },
     crumb: "Impuesto sobre ganancias de capital de Irlanda",
     title: "Calculadora del impuesto sobre ganancias de capital de Irlanda",
@@ -121,7 +121,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     notes: [
       { title: "Ajuste por inflación para activos antiguos", body: "El coste de un activo adquirido antes de 2003 se actualiza con el coeficiente oficial de Revenue del año de compra, para que la inflación no tribute como ganancia. La actualización está congelada: los costes desde 2003 no se actualizan." },
       { title: "Deducciones y tipos", body: "El CGT general es del 31 % en las ventas desde el 7 de octubre de 2026 (antes era del 33 %). La deducción para emprendedores (Entrepreneur Relief) aplica un 10 % a las ganancias empresariales que cumplen los requisitos, con un límite vitalicio de 1,5 millones de euros; la deducción por vivienda habitual (PPR) exime la parte correspondiente a la vivienda principal. Además, cada persona tiene una exención de 1.270 € al año, compartida entre todas sus ventas de ese año, que no se puede pasar al cónyuge ni a la pareja de hecho registrada. Esta calculadora la aplica entera a la venta que introduces. " + devLand.es },
-      { title: "Tipos editables y verificados", body: "Los tipos y la tabla completa de coeficientes provienen de revenue.ie y se guardan para poder actualizarlos después de cada Presupuesto sin volver a publicar la web. Son solo estimaciones: no se modelan deducciones como la de jubilación ni las reglas de identificación de acciones." },
+      { title: "Tipos editables y verificados", body: "Los tipos y la tabla completa de coeficientes provienen de revenue.ie y se guardan para poder actualizarlos después de cada Presupuesto. Son solo estimaciones: no se modelan deducciones como la de jubilación ni las reglas de identificación de acciones." },
     ],
     months: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
     verdict: {
@@ -199,7 +199,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     meta: {
       title: "Calculadora do imposto sobre ganho de capital da Irlanda: CGT de 31% com correção pela inflação",
       description:
-        "Estime o imposto irlandês sobre ganho de capital (CGT): o valor de venda menos o custo de aquisição corrigido, os alívios de residência principal (PPR) e para empreendedores, as perdas compensáveis e a isenção de € 1.270 a 31%. Inclui os multiplicadores de correção da Revenue de 1974 a 2002 para bens antigos. República da Irlanda.",
+        "O CGT irlandês é de 31% desde 7 de outubro de 2026, após uma isenção de € 1.270 por ano. Calcule o imposto de uma venda, com alívios e perdas.",
     },
     crumb: "Imposto sobre ganho de capital da Irlanda",
     title: "Calculadora do imposto sobre ganho de capital da Irlanda",
@@ -208,7 +208,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     notes: [
       { title: "Correção para bens antigos", body: "O custo de um bem adquirido antes de 2003 é corrigido pelo multiplicador oficial da Revenue do ano da compra, para que a inflação não seja tributada como ganho. A correção está congelada: custos a partir de 2003 não são corrigidos." },
       { title: "Alívios e alíquotas", body: "O CGT padrão é de 31% nas vendas a partir de 7 de outubro de 2026 (antes era 33%). O alívio para empreendedores (Entrepreneur Relief) dá 10% sobre ganhos empresariais qualificados até um limite vitalício de € 1,5 milhão; o alívio de residência principal (PPR) isenta a parte da moradia principal. Além disso, cada pessoa tem uma isenção de € 1.270 por ano, dividida entre todas as suas vendas daquele ano, que não pode ser passada ao cônjuge ou parceiro civil. Esta calculadora aplica a isenção inteira à venda que você informar. " + devLand.pt },
-      { title: "Alíquotas editáveis e verificadas", body: "As alíquotas e a tabela completa de multiplicadores vêm do revenue.ie e ficam guardadas para serem atualizadas depois de cada Orçamento sem publicar o site de novo. São só estimativas: alívios como o de aposentadoria e as regras de identificação de ações não estão modelados." },
+      { title: "Alíquotas editáveis e verificadas", body: "As alíquotas e a tabela completa de multiplicadores vêm do revenue.ie e ficam guardadas para serem atualizadas depois de cada Orçamento. São só estimativas: alívios como o de aposentadoria e as regras de identificação de ações não estão modelados." },
     ],
     months: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
     verdict: {
@@ -286,7 +286,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     meta: {
       title: "Áireamhán Cánach Gnóchan Caipitiúil na hÉireann: CGC 31% le faoiseamh innéacsaithe",
       description:
-        "Meas Cáin Ghnóchan Caipitiúil na hÉireann: fáltais lúide an costas fála innéacsaithe, faoisimh PPR agus Fiontraithe, caillteanais incheadaithe agus an díolúine €1,270 ag 31%. Áirítear iolraitheoirí innéacsaithe na gCoimisinéirí Ioncaim 1974 go 2002 do shócmhainní níos sine. Poblacht na hÉireann.",
+        "Is é 31% an CGC in Éirinn ó 7 Deireadh Fómhair 2026, tar éis díolúine €1,270 sa bhliain. Oibrigh amach an cháin ar dhíolachán, le faoisimh is caillteanais.",
     },
     crumb: "Cáin ghnóchan caipitiúil na hÉireann",
     title: "Áireamhán cánach gnóchan caipitiúil na hÉireann",
@@ -295,7 +295,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     notes: [
       { title: "Innéacsú do shócmhainní níos sine", body: "Ardaítear costas sócmhainne a fuarthas roimh 2003 le hiolraitheoir oifigiúil na gCoimisinéirí Ioncaim don bhliain cheannaigh, ionas nach ngearrtar cáin ar bhoilsciú mar ghnóchan. Tá innéacsú reoite: ní ardaítear costais ó 2003 ar aghaidh." },
       { title: "Faoisimh agus rátaí", body: "Is é 31% an CGC caighdeánach ar dhiúscairtí ó 7 Deireadh Fómhair 2026 (bhí sé 33% roimhe sin). Tugann Faoiseamh Fiontraithe 10% ar ghnóchain ghnó cháilitheacha suas le huasteorainn saoil €1.5m; díolmhaíonn faoiseamh Príomh-Áit Chónaithe (PPR) cion an phríomhthí. Tá díolúine €1,270 sa bhliain ag gach duine freisin, roinnte ar a ndiúscairtí uile sa bhliain sin, agus ní féidir í a aistriú chuig céile ná páirtí sibhialta. Cuireann an t-áireamhán seo i bhfeidhm ina hiomláine í ar an díolachán a chuireann tú isteach. " + devLand.ga },
-      { title: "Rátaí in-eagarthóireachta, fíoraithe", body: "Faightear na rátaí agus tábla iomlán na n-iolraitheoirí ó revenue.ie agus stóráiltear iad ionas gur féidir iad a nuashonrú tar éis gach Buiséid gan an suíomh a athfhoilsiú. Meastacháin amháin: ní dhéantar samhaltú ar fhaoisimh mar fhaoiseamh scoir ná ar rialacha meaitseála scaireanna." },
+      { title: "Rátaí in-eagarthóireachta, fíoraithe", body: "Faightear na rátaí agus tábla iomlán na n-iolraitheoirí ó revenue.ie agus stóráiltear iad ionas gur féidir iad a nuashonrú tar éis gach Buiséid. Meastacháin amháin: ní dhéantar samhaltú ar fhaoisimh mar fhaoiseamh scoir ná ar rialacha meaitseála scaireanna." },
     ],
     months: ["Eanáir", "Feabhra", "Márta", "Aibreán", "Bealtaine", "Meitheamh", "Iúil", "Lúnasa", "Meán Fómhair", "Deireadh Fómhair", "Samhain", "Nollaig"],
     verdict: {
@@ -373,7 +373,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     meta: {
       title: "حاسبة ضريبة الأرباح الرأسمالية في أيرلندا: CGT بنسبة 31% مع إعفاء التعديل بالتضخم",
       description:
-        "قدّر ضريبة الأرباح الرأسمالية الأيرلندية: حصيلة البيع ناقص تكلفة الاقتناء المعدّلة، وإعفاءا المسكن الرئيسي وروّاد الأعمال، والخسائر المسموح بها والإعفاء البالغ 1,270 يورو بنسبة 31%. يتضمن معاملات التعديل الصادرة عن Revenue للفترة 1974 إلى 2002 للأصول الأقدم. جمهورية أيرلندا.",
+        "ضريبة الأرباح الرأسمالية في أيرلندا 31% منذ 7 أكتوبر 2026، بعد إعفاء 1,270 يورو في السنة. احسب الضريبة على البيع مع التعديل بالتضخم والإعفاءات والخسائر.",
     },
     crumb: "ضريبة الأرباح الرأسمالية في أيرلندا",
     title: "حاسبة ضريبة الأرباح الرأسمالية في أيرلندا",
@@ -382,7 +382,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     notes: [
       { title: "التعديل بالتضخم للأصول الأقدم", body: "تُرفع تكلفة الأصل المقتنى قبل 2003 بمعامل Revenue الرسمي لسنة الشراء، فلا يُفرض على التضخم ضريبة كأنه ربح. التعديل مجمّد، والتكاليف من 2003 فصاعدًا لا تُرفع." },
       { title: "الإعفاءات والمعدلات", body: "المعدل العادي لـCGT هو 31% على عمليات التصرف اعتبارًا من 7 أكتوبر 2026 (كان 33% قبل ذلك). يمنح إعفاء روّاد الأعمال معدل 10% على أرباح الأعمال المؤهلة حتى سقف مدى الحياة قدره 1.5 مليون يورو؛ ويعفي إعفاء المسكن الرئيسي (PPR) الجزء الخاص بالمنزل الرئيسي. ولكل شخص أيضًا إعفاء قدره 1,270 يورو في السنة، يُقسَم على جميع عمليات التصرف في تلك السنة، ولا يمكن نقله إلى الزوج أو الشريك المدني. وتطبّق هذه الحاسبة الإعفاء كاملًا على عملية البيع التي تُدخلها. " + devLand.ar },
-      { title: "معدلات قابلة للتعديل ومُتحقق منها", body: "المعدلات وجدول المعاملات الكامل مأخوذة من revenue.ie ومخزنة بحيث يمكن تحديثها بعد كل ميزانية دون إعادة نشر. تقديرات فقط، والإعفاءات مثل إعفاء التقاعد وقواعد مطابقة الأسهم غير مشمولة." },
+      { title: "معدلات قابلة للتعديل ومُتحقق منها", body: "المعدلات وجدول المعاملات الكامل مأخوذة من revenue.ie ومخزنة بحيث يمكن تحديثها بعد كل ميزانية. تقديرات فقط، والإعفاءات مثل إعفاء التقاعد وقواعد مطابقة الأسهم غير مشمولة." },
     ],
     months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
     verdict: {
@@ -460,7 +460,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     meta: {
       title: "আয়ারল্যান্ড মূলধনি লাভ কর ক্যালকুলেটর: মূল্যস্ফীতি সমন্বয় ছাড়সহ 31% CGT",
       description:
-        "আইরিশ মূলধনি লাভ কর হিসাব করুন: মূল্যস্ফীতি সমন্বিত কেনার দাম, PPR ও Entrepreneur ছাড়, সমন্বয়যোগ্য লোকসান এবং 31% হারে €1,270 কর অব্যাহতি বাদ দিয়ে বিক্রয়লব্ধ অর্থ। পুরাতন সম্পদের জন্য 1974 থেকে 2002 পর্যন্ত Revenue-র সমন্বয় গুণক অন্তর্ভুক্ত। আয়ারল্যান্ড প্রজাতন্ত্র।",
+        "আয়ারল্যান্ডে 7 অক্টোবর 2026 থেকে মূলধনি লাভ কর 31%, বছরে €1,270 কর অব্যাহতির পর। মূল্যস্ফীতি সমন্বয়, কর ছাড় ও লোকসানসহ বিক্রির কর হিসাব করুন।",
     },
     crumb: "আইরিশ মূলধনি লাভ কর",
     title: "আয়ারল্যান্ড মূলধনি লাভ কর ক্যালকুলেটর",
@@ -469,7 +469,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     notes: [
       { title: "পুরাতন সম্পদে মূল্যস্ফীতি সমন্বয়", body: "2003 সালের পূর্বে অর্জিত সম্পদের মূল্যের সাথে ক্রয়ের বছরের জন্য Revenue-র সরকারি গুণক যোগ করে মূল্য বৃদ্ধি করা হয়, যাতে মূল্যস্ফীতিকে লাভ হিসেবে গণ্য করে কর না দিতে হয়। মূল্যস্ফীতি সমন্বয় এখন স্থগিত রয়েছে, তাই 2003 বা তার পরবর্তী খরচে কোনো অতিরিক্ত বৃদ্ধি পাওয়া যায় না।" },
       { title: "কর ছাড় ও করহার", body: "7 অক্টোবর 2026 থেকে সম্পদ বিক্রির ওপর সাধারণ CGT হলো 31% (পূর্বে যা ছিল 33%)। Entrepreneur Relief-এ আজীবন সর্বোচ্চ €1.5m পর্যন্ত যোগ্য ব্যবসায়িক লাভে 10% কর প্রযোজ্য; Principal Private Residence (PPR) ছাড় প্রধান বাসস্থানের অংশের ওপর সম্পূর্ণ কর অব্যাহতি দেয়। এছাড়া প্রত্যেকের বছরে €1,270 কর অব্যাহতি রয়েছে, যা ওই বছরের সব বিক্রির মধ্যে বণ্টিত হয় এবং স্বামী/স্ত্রী বা সিভিল পার্টনারের কাছে হস্তান্তর করা যায় না। এই ক্যালকুলেটরটিতে আপনি যে একটিমাত্র বিক্রির হিসাব লিখবেন তার ওপর এটি সম্পূর্ণ প্রয়োগ করা হয়। ডেভেলপমেন্ট জমি বিক্রি করছেন? এর ওপর কর এখনও 33%, এবং মূল্যস্ফীতি সমন্বয় ও লোকসানের ক্ষেত্রে সীমা আরও কঠোর। এই ক্যালকুলেটরে তা হিসাব করা হয় না।" },
-      { title: "যাচাইকৃত পরিবর্তনযোগ্য করহার", body: "করহার এবং সম্পূর্ণ গুণক তালিকা revenue.ie থেকে নেওয়া হয়েছে এবং ডাটাবেসে সংরক্ষিত রয়েছে যাতে প্রতিটি বাজেটের পর নতুন কোড ডিপ্লয় না করেই তা আপডেট করা যায়। এটি কেবল আনুমানিক হিসাব, অবসরকালীন ছাড় বা শেয়ার সমন্বয়ের বিশেষ নিয়ম এতে অন্তর্ভুক্ত নয়।" },
+      { title: "যাচাইকৃত পরিবর্তনযোগ্য করহার", body: "করহার এবং সম্পূর্ণ গুণক তালিকা revenue.ie থেকে নেওয়া হয়েছে এবং এমনভাবে সংরক্ষিত রয়েছে যাতে প্রতিটি বাজেটের পর তা আপডেট করা যায়। এটি কেবল আনুমানিক হিসাব, অবসরকালীন ছাড় বা শেয়ার সমন্বয়ের বিশেষ নিয়ম এতে অন্তর্ভুক্ত নয়।" },
     ],
     months: ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"],
     verdict: {
@@ -547,7 +547,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     meta: {
       title: "आयरलैंड पूंजीगत लाभ कर कैलकुलेटर: इंडेक्सेशन राहत के साथ 31% CGT",
       description:
-        "आयरिश Capital Gains Tax का अनुमान: बिक्री मूल्य में से इंडेक्स की गई ख़रीद लागत घटाकर, PPR और Entrepreneur राहत, घटाने योग्य घाटे और €1,270 की छूट, 31% पर। पुरानी संपत्तियों के लिए Revenue के 1974-2002 के इंडेक्सेशन गुणक शामिल। आयरलैंड गणराज्य।",
+        "आयरलैंड में 7 अक्टूबर 2026 से पूंजीगत लाभ कर 31% है, साल में €1,270 की छूट के बाद। इंडेक्सेशन, राहतों और घाटों के साथ बिक्री पर टैक्स का हिसाब लगाएँ।",
     },
     crumb: "आयरलैंड पूंजीगत लाभ कर",
     title: "आयरलैंड पूंजीगत लाभ कर कैलकुलेटर",
@@ -556,7 +556,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     notes: [
       { title: "पुरानी संपत्तियों का इंडेक्सेशन", body: "2003 से पहले ख़रीदी गई संपत्ति की लागत को ख़रीद के साल के लिए Revenue के आधिकारिक गुणक से बढ़ाया जाता है, ताकि महँगाई को लाभ मानकर टैक्स न लगे। इंडेक्सेशन रुका हुआ है, 2003 से आगे की लागतें नहीं बढ़ाई जातीं।" },
       { title: "राहतें और दरें", body: "7 अक्टूबर 2026 से बिक्री पर मानक CGT 31% है (पहले 33% था)। Entrepreneur Relief योग्य कारोबारी लाभ पर जीवनभर की €1.5m सीमा तक 10% दर देती है; Principal Private Residence राहत मुख्य घर वाले हिस्से को छूट देती है। इसके अलावा हर व्यक्ति को साल में €1,270 की छूट मिलती है, जो उस साल की सभी बिक्रियों में बँटती है और पति/पत्नी या सिविल पार्टनर को नहीं दी जा सकती। यह कैलकुलेटर पूरी छूट आपकी दर्ज की गई बिक्री पर लगाता है। " + devLand.hi },
-      { title: "बदले जा सकने वाली, जाँची हुई दरें", body: "दरें और पूरी गुणक तालिका revenue.ie से ली गई हैं और सहेजी गई हैं, ताकि हर बजट के बाद बिना दोबारा डिप्लॉय किए अपडेट की जा सकें। केवल अनुमान, रिटायरमेंट राहत और शेयर मिलान के नियम जैसी चीज़ें शामिल नहीं।" },
+      { title: "बदले जा सकने वाली, जाँची हुई दरें", body: "दरें और पूरी गुणक तालिका revenue.ie से ली गई हैं और सहेजी गई हैं, ताकि हर बजट के बाद अपडेट की जा सकें। केवल अनुमान, रिटायरमेंट राहत और शेयर मिलान के नियम जैसी चीज़ें शामिल नहीं।" },
     ],
     months: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
     verdict: {

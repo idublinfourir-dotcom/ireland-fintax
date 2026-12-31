@@ -23,6 +23,8 @@
      on insurers and banks, and adds a sports body relief.
    ────────────────────────────────────────────────────────────────────────── */
 
+import { numberFormat, percent, type Locale } from "./i18n.ts";
+
 export const STAMP_DUTY_LAST_REVIEWED = "December 2026";
 export const STAMP_DUTY_SOURCE_URL =
   "https://www.revenue.ie/en/tax-professionals/tdm/stamp-duty/stamp-duty-manual/schedules/schedule1-to-SDCA-1999.pdf";
@@ -34,6 +36,8 @@ export const RESIDENTIAL_BANDS = [
   { upTo: Infinity, rate: 0.06 },
 ] as const;
 export const NON_RESIDENTIAL_RATE = 0.075;
+/** Buying 10 or more houses in 12 months: named in the copy, not modelled. */
+export const BULK_HOUSES_RATE = 0.15;
 export const NEW_HOME_VAT = { house: 0.135, apartment: 0.09 } as const;
 
 export type PropertyKind = "residential" | "nonResidential" | "mixed";
@@ -114,4 +118,24 @@ export function computeStampDuty(input: StampDutyInput): StampDutyResult {
     total,
     effectiveRate: price > 0 ? total / price : 0,
   };
+}
+
+/** The short answer above the form: `text` is stampDutyMessages.answer. */
+export function stampDutyShortAnswer(text: string, locale: Locale): string {
+  const eur = numberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  const num = numberFormat(locale);
+  const [first, second, top] = RESIDENTIAL_BANDS;
+  const price = 400_000;
+  const duty = computeStampDuty({ kind: "residential", price, residentialPart: 0, vat: "none" }).total;
+  return text
+    .replaceAll("{r1}", percent(locale, first.rate * 100))
+    .replaceAll("{r2}", percent(locale, second.rate * 100))
+    .replaceAll("{r3}", percent(locale, top.rate * 100))
+    .replaceAll("{m1}", num.format(first.upTo / 1_000_000))
+    .replaceAll("{m2}", num.format(second.upTo / 1_000_000))
+    .replaceAll("{next}", eur.format(second.upTo - first.upTo))
+    .replaceAll("{other}", percent(locale, NON_RESIDENTIAL_RATE * 100))
+    .replaceAll("{bulk}", percent(locale, BULK_HOUSES_RATE * 100))
+    .replaceAll("{price}", eur.format(price))
+    .replaceAll("{duty}", eur.format(duty));
 }

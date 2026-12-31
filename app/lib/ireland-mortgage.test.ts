@@ -11,6 +11,7 @@ import {
   LENDER_PRODUCTS,
   compareProducts,
   formatBands,
+  lenderRatePage,
   parseBands,
   type Ber,
   type ComparisonInput,
@@ -18,6 +19,8 @@ import {
 } from "./ireland-mortgage.ts";
 import { changes, parseProduct } from "../admin/mortgage-rates/parse-product.ts";
 import { cpuMs } from "./cpu-time.ts";
+import { plural } from "./i18n.ts";
+import { mortgageMessages, productName } from "./messages/mortgage.ts";
 
 const input = (loanAmount: number): ComparisonInput => ({
   productType: "first-time",
@@ -247,4 +250,35 @@ test("the change log shows bands as lines, and nothing when they did not change"
   assert.deepEqual(changes(before, structuredClone(before)), []);
   // A row saved before bands existed has no such field.
   assert.deepEqual(changes({ ratePercent: 3.7 }, { ratePercent: 3.7, bands: null, switcherCash: null }), []);
+});
+
+/* ---------- lender links and names ---------- */
+
+test("every lender in the snapshot has a link to its own rates page", () => {
+  for (const p of LENDER_PRODUCTS) assert.match(lenderRatePage(p) ?? "", /^https:\/\//, p.lender);
+  const [home, buyToLet] = ["ics-3f", "ics-btl-var"].map((id) => lenderRatePage(LENDER_PRODUCTS.find((p) => p.id === id)!));
+  assert.match(home!, /owner-occupier/);
+  assert.match(buyToLet!, /buy-to-let/);
+});
+
+test("a lender name we do not know gives no link, whatever it says", () => {
+  for (const lender of ["", "aib", "constructor", "__proto__", "javascript:alert(1)", "https://example.com"]) {
+    assert.equal(lenderRatePage({ lender, audience: ["first-time"] }), undefined, lender);
+  }
+});
+
+test("product names and the first payment use the right plural", () => {
+  const { es, pt, ga, ar, en } = mortgageMessages;
+  assert.equal(productName("es", "1 Year Fixed", es), "Fijo 1 año");
+  assert.equal(productName("pt", "Buy-to-Let 1 Year Fixed", pt), "Para alugar: Fixa 1 ano");
+  assert.equal(productName("ga", "3 Year Fixed Green", ga), `${ga.rateTypes["fixed-3"]} (${ga.products.green})`);
+  assert.equal(productName("ar", "2 Year Fixed", ar), ar.rateTypes["fixed-2"]);
+  assert.equal(productName("es", "6 Year Fixed", es), "Fijo 6 años"); // no tab for 6 years
+  assert.equal(productName("en", "3 Year Fixed", en), "3 Year Fixed");
+  assert.equal(productName("es", "Something New", es), "Something New");
+  assert.equal(plural("en", 1, en.monthlyFirst), "monthly, first year");
+  assert.equal(plural("es", 1, es.monthlyFirst), "al mes, el primer año");
+  assert.equal(plural("es", 3, es.monthlyFirst), "al mes, primeros 3 años");
+  assert.equal(plural("ga", 3, ga.monthlyFirst), "sa mhí, an chéad 3 bliana");
+  assert.equal(plural("ar", 2, ar.monthlyFirst), "شهريًا، أول سنتين");
 });

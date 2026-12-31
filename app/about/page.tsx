@@ -9,6 +9,8 @@ import { getMessages, getT } from "../lib/messages";
 import { FIGURES_LAST_CHECKED } from "../lib/content";
 import { localDate } from "../lib/i18n";
 import { aboutMessages } from "../lib/messages/about";
+import { homeMessages } from "../lib/messages/home";
+import { REVIEWER_CREDENTIALS, REVIEWER_NAME } from "../lib/reviewer";
 
 export async function generateMetadata(): Promise<Metadata> {
   return (await getT(aboutMessages)).meta;
@@ -21,6 +23,7 @@ const sectionHrefs = ["/tools/ireland-income-tax", "/personal/mortgage", "/toolk
 
 export default async function AboutPage() {
   const t = await getT(aboutMessages);
+  const { founder } = await getT(homeMessages);
   const { locale } = await getMessages();
   return (
     <>
@@ -85,6 +88,23 @@ export default async function AboutPage() {
           <p className="mt-8 text-sm text-muted">
             {t.lastChecked.replace("{date}", localDate(locale, FIGURES_LAST_CHECKED))}
           </p>
+        </Container>
+      </section>
+
+      {/* The reviewer, in the home page's own words. No review date, on the
+          owner's instruction (lib/reviewer.ts). */}
+      <section id="reviewer" className="scroll-mt-24">
+        <Container className="py-16 sm:py-20">
+          <Reveal>
+            <SectionHeading eyebrow={founder.eyebrow} title={t.reviewerTitle} />
+            <h3 className="mt-8 font-display text-2xl font-semibold tracking-tight text-ink">{REVIEWER_NAME}</h3>
+            <p className="mt-1 text-sm font-semibold text-primary-500">{REVIEWER_CREDENTIALS}</p>
+            <div className="mt-5 flex max-w-3xl flex-col gap-4 text-[15px] leading-7 text-ink-body">
+              {founder.paragraphs.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+          </Reveal>
         </Container>
       </section>
 

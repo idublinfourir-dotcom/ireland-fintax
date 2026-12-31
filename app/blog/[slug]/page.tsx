@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { REVIEWER } from "../../lib/reviewer";
+import { REVIEWER, REVIEWER_CREDENTIALS, REVIEWER_NAME } from "../../lib/reviewer";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { Container, SectionHeading } from "../../components/ui";
@@ -18,7 +18,7 @@ import {
 } from "../../components/blog";
 import { getPublishedPost, getRelatedPosts, type Post } from "../../lib/posts";
 import { headingAnchors, splitPages, tableOfContents } from "../../lib/post-blocks";
-import { imageUrl } from "../../lib/post-types";
+import { imageUrl, shareImage } from "../../lib/post-types";
 import { site } from "../../lib/content";
 import { DEFAULT_LOCALE, type Locale } from "../../lib/i18n";
 import { getLocale, getT } from "../../lib/messages";
@@ -95,21 +95,23 @@ export async function generateMetadata({
   if (!post) return {};
   const page = await pageFrom(searchParams);
   const path = `/blog/${post.slug}${page > 1 ? `?page=${page}` : ""}`;
-  // An uploaded cover is a site path; Open Graph wants an absolute address.
-  const cover = imageUrl(post.cover, 1200);
+  // An uploaded cover is a site path, which metadataBase makes absolute.
+  const image = shareImage(post.cover);
   return {
     title: page > 1 ? `${post.title} (page ${page})` : post.title,
     description: post.excerpt,
     alternates: { canonical: path },
     openGraph: {
+      siteName: site.name,
       type: "article",
       title: post.title,
       description: post.excerpt,
       url: path,
       publishedTime: post.publishedAt.toISOString(),
       modifiedTime: post.updatedAt.toISOString(),
-      images: [cover.startsWith("/") ? `${site.url}${cover}` : cover],
+      images: [image],
     },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 
@@ -149,7 +151,17 @@ export default async function BlogPostPage({
     dateModified: post.updatedAt.toISOString(),
     image: coverUrl.startsWith("/") ? `${site.url}${coverUrl}` : coverUrl,
     inLanguage: "en",
-    mainEntityOfPage: url,
+    // The author is the site; a named person reviews the page. No review date is shown.
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+      reviewedBy: {
+        "@type": "Person",
+        name: REVIEWER_NAME,
+        honorificSuffix: REVIEWER_CREDENTIALS,
+        url: `${site.url}/about#reviewer`,
+      },
+    },
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/icon.svg` },
   };

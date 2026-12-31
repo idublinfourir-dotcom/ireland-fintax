@@ -27,6 +27,21 @@
   word-spacing: 0.12em;
 }
 
+/* Arabic first on Arabic pages. The next/font fallback behind Geist and Archivo
+   is Arial, which has Arabic letters of its own, so further down the stack the
+   chosen font was never reached. An English post on an Arabic page keeps Geist. */
+:is(body, [lang="ar"]):lang(ar) {
+  font-family: var(--font-arabic), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display:lang(ar) {
+  font-family: "AmpUpright", var(--font-arabic), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+:lang(ar) [lang="en"]:not(.font-display) {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Arabic letters join, and any letter-spacing (the tracking-* utilities on
    eyebrows and headings) pulls them apart. :lang, not [dir], so an English
    blog post wrapped in lang="en" keeps its tracking. Bengali and Devanagari
@@ -51,6 +66,8 @@
   --color-ink-body: #272c3a;
   --color-muted: #5f6577;
   --color-line: #e0e3ec;
+  /* the edge of a form field: 3 to 1 against white and the light panels */
+  --color-field: #7c8296;
 
   /* deep indigo: the one bold accent */
   --color-primary-50: #e4e8f7;
@@ -127,6 +144,75 @@ summary::-webkit-details-marker {
   display: none;
 }
 
+/* A field's border has to be seen; the hairlines around it stay light. The
+   border-line utility reads this variable, so focus and error colours still win. */
+input,
+select,
+textarea {
+  --color-line: var(--color-field);
+}
+
+/* Safari on iPhone zooms the page into any field with text under 16px. The
+   post editor's heading fields are larger already. */
+@media (max-width: 767px) {
+  :is(input, select, textarea):not(.font-display) {
+    font-size: 16px;
+  }
+}
+
+/* The indigo focus ring is lost on the dark bands: white there, indigo again
+   on the light cards that sit inside one. */
+:is(.bg-navy-900, .bg-navy-800, .bg-midnight) :focus-visible {
+  outline-color: #fff;
+}
+
+:is(.bg-navy-900, .bg-navy-800, .bg-midnight) .hf-card :focus-visible {
+  outline-color: var(--color-primary-500);
+}
+
+/* Reveal and ClipReveal (reveal.tsx). The HTML arrives visible; only a running
+   script marks a block "wait", so nothing stays hidden when scripts fail. */
+.reveal[data-reveal="wait"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal[data-reveal="in"] {
+  transition:
+    opacity 0.6s var(--ease-snappy) var(--reveal-delay, 0ms),
+    transform 0.6s var(--ease-snappy) var(--reveal-delay, 0ms);
+}
+
+.clip-reveal[data-reveal="wait"] > * {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.05);
+}
+
+.clip-reveal[data-reveal="in"] > * {
+  clip-path: inset(0);
+  transition:
+    clip-path 0.9s var(--ease-snappy),
+    transform 0.9s var(--ease-snappy);
+}
+
+/* Closed answers and tab panels open up without scripts, and answers in print.
+   In the base layer because Tailwind's own [hidden] rule there is !important,
+   which nothing outside the layer can beat. */
+@layer base {
+  @media (scripting: none) {
+    [data-answer][hidden],
+    [role="tabpanel"][hidden] {
+      display: block !important;
+    }
+  }
+
+  @media print {
+    [data-answer][hidden] {
+      display: block !important;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -159,4 +245,62 @@ summary::-webkit-details-marker {
 
 .post-grid > .post-wide {
   grid-column: wide;
+}
+
+/* Paper and PDF: the page's content only, dark ink on white, all of it shown. */
+@media print {
+  nav,
+  body > header,
+  body > footer,
+  video,
+  .hf-wrap,
+  [data-back-to-top],
+  [data-sticky-actions] {
+    display: none !important;
+  }
+
+  .reveal,
+  .clip-reveal > *,
+  .animate-fade-up {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  /* the dark bands: no photo, scrim or fill behind them */
+  :is(.bg-navy-900, .bg-navy-800, .bg-midnight),
+  :is(.bg-navy-900, .bg-navy-800, .bg-midnight) *,
+  [class*="text-white"] {
+    background: none !important;
+    color: var(--color-ink) !important;
+  }
+
+  :is(.bg-navy-900, .bg-navy-800, .bg-midnight) > :is(img, [aria-hidden="true"]).absolute {
+    display: none !important;
+  }
+
+  /* fills are gone, so a chosen option needs an outline to stand out */
+  [aria-checked="true"],
+  [aria-selected="true"] {
+    outline: 1px solid var(--color-ink);
+  }
+
+  /* a wide table shows whole instead of scrolling, and is not cut in two */
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  table,
+  tr,
+  figure,
+  img {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }
