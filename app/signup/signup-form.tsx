@@ -3,7 +3,6 @@
 import Link from "../components/locale-link";
 import { useActionState } from "react";
 import { signup, type SignupState } from "./actions";
-import { PasswordInput } from "../components/password-input";
 import { GoogleButton } from "../components/google-button";
 import { useT } from "../components/locale-link";
 import { accountMessages } from "../lib/messages/account";
@@ -123,22 +122,6 @@ export function SignupForm({ googleEnabled }: { googleEnabled: boolean }) {
             defaultValue={values.email}
             className={inputClasses}
             placeholder={t.emailPlaceholder}
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor="password"
-            className="mb-1.5 block text-sm font-medium text-ink"
-          >
-            {t.password}{" "}
-            <span className="font-normal text-muted">{t.signup.passwordHint}</span>
-          </label>
-          <PasswordInput
-            id="password"
-            name="password"
-            autoComplete="new-password"
-            minLength={8}
           />
         </div>
 

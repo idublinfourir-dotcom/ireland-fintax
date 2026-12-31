@@ -42,7 +42,7 @@ test("someone who did not sign up is told nothing changed", () => {
 });
 
 test("the name is HTML-escaped", () => {
-  const html = existingAccountHtml({ ...base, name: `<script>alert("x")</script>` });
+  const html = existingAccountHtml({ ...base, name: `<script>alert("x")` });
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;/);
 });

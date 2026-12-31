@@ -52,7 +52,7 @@ const en = {
     note: "No sales pitches, no tracking cookies. Independent tax and finance education for individuals, landlords and founders across Ireland.",
     caption: "Built on Revenue’s published rates · Calculators run in your browser",
     principles: [
-      { label: "Public interest", title: "For everyone", note: "Every calculator, guide and template is open to everyone." },
+      { label: "Public interest", title: "For everyone", note: "Every calculator and guide is open to everyone. Templates and forms are sent by email when you ask." },
       { label: "Plain English", title: "Jargon-free", note: "The rules explained the way you’d explain them to a friend, without the confusing jargon." },
       { label: "Built on public sources", title: "Checked against Revenue", note: "The calculators use Revenue’s published rates and link to where each figure comes from." },
       { label: "Information, not advice", title: "Clear about limits", note: "We help you understand. For a decision that hinges on your situation, see a regulated adviser." },
@@ -111,13 +111,25 @@ const en = {
         note: "Pay CGT on gains made in December {prev}.",
         link: "CGT payment dates",
       },
+      lptFull: {
+        audience: "Homeowners & landlords",
+        title: "Local Property Tax in full",
+        note: "The last day to pay your {year} Local Property Tax (LPT) in one payment, by debit or credit card or at An Post or Payzone.",
+        link: "LPT payment dates",
+      },
+      lptAnnualDebit: {
+        audience: "Homeowners & landlords",
+        title: "Local Property Tax by annual debit",
+        note: "If you chose the Annual Debit Instruction, Revenue takes your {year} Local Property Tax (LPT) from your bank account on this date.",
+        link: "LPT payment dates",
+      },
     },
   },
 
   topics: {
     eyebrow: "Everything in one place",
     title: "Whatever you’re dealing with, there’s a tool and a guide.",
-    lede: "Every calculator is built on Revenue’s published rates, the {budget} announcements and the Central Bank’s mortgage rules.",
+    lede: "Every calculator is built on Revenue’s published rates, the {budget} changes and the Central Bank’s mortgage rules.",
     caption: "Your numbers. A clearer picture.",
     items: [
       {
@@ -172,7 +184,7 @@ const en = {
     items: [
       { title: "Learn", note: "Read plain-English guides on income tax, USC bands, PRSI and investment tax rules.", link: "Browse guides" },
       { title: "Calculate", note: "Simulate take-home pay, 4x or 3.5x Central Bank mortgage borrowing limits and capital gains tax.", link: "Open calculators" },
-      { title: "Take action", note: "Execute Form 11 returns, claim rent tax credits, meet Revenue Pay & File deadlines and build tax-efficient wealth.", link: "View deadlines" },
+      { title: "Take action", note: "See when Form 11, capital gains tax, corporation tax and Local Property Tax are due, with a link to Revenue’s page for each date.", link: "View deadlines" },
     ],
   },
 
@@ -224,7 +236,7 @@ const en = {
 
   trust: [
     "Reviewed by {name} and Ireland-based finance professionals",
-    "Budget changes marked until they are law",
+    "Budget changes marked with their legal status",
     "Built on Revenue’s published rates",
     "Information, not regulated advice",
   ],
@@ -273,7 +285,7 @@ const ga: HomeMessages = {
     note: "Gan bhrú díolacháin, gan fianáin rianaithe. Oideachas neamhspleách ar cháin agus airgeadas do dhaoine aonair, tiarnaí talún agus bunaitheoirí ar fud na hÉireann.",
     caption: "Bunaithe ar rátaí foilsithe Revenue · Ritheann na háireamháin i do bhrabhsálaí",
     principles: [
-      { label: "Leas an phobail", title: "Do chách", note: "Tá gach áireamhán, treoir agus teimpléad oscailte do chách." },
+      { label: "Leas an phobail", title: "Do chách", note: "Tá gach áireamhán agus treoir oscailte do chách. Seoltar teimpléid agus foirmeacha ar ríomhphost nuair a iarrann tú iad." },
       { label: "Teanga shimplí", title: "Gan bhéarlagair", note: "Na rialacha mínithe mar a mhíneofá do chara iad, gan an béarlagair mearbhallach." },
       { label: "Bunaithe ar fhoinsí poiblí", title: "Seiceáilte in aghaidh Revenue", note: "Úsáideann na háireamháin na rátaí a fhoilsíonn Revenue agus nascann siad leis an áit as a dtagann gach figiúr." },
       { label: "Eolas, ní comhairle", title: "Soiléir faoi theorainneacha", note: "Cabhraímid leat tuiscint a fháil. Maidir le cinneadh a bhraitheann ar do chás, téigh chuig comhairleoir rialáilte." },
@@ -330,13 +342,25 @@ const ga: HomeMessages = {
         note: "Íoc CGC ar ghnóchain a rinneadh i mí na Nollag {prev}.",
         link: "Dátaí íocaíochta CGC",
       },
+      lptFull: {
+        audience: "Úinéirí tí agus tiarnaí talún",
+        title: "Cáin Mhaoine Áitiúil ina hiomláine",
+        note: "An lá deireanach le do Cháin Mhaoine Áitiúil (LPT) do {year} a íoc in aon íocaíocht amháin, le cárta dochair nó creidmheasa nó in An Post nó Payzone.",
+        link: "Dátaí íocaíochta LPT",
+      },
+      lptAnnualDebit: {
+        audience: "Úinéirí tí agus tiarnaí talún",
+        title: "Cáin Mhaoine Áitiúil le dochar bliantúil",
+        note: "Má roghnaigh tú an Treoir Dochair Bhliantúil (Annual Debit Instruction), tógann Revenue do Cháin Mhaoine Áitiúil (LPT) do {year} as do chuntas bainc ar an dáta seo.",
+        link: "Dátaí íocaíochta LPT",
+      },
     },
   },
 
   topics: {
     eyebrow: "Gach rud in aon áit amháin",
     title: "Is cuma cad atá romhat, tá uirlis agus treoir ann.",
-    lede: "Tá gach áireamhán bunaithe ar rátaí foilsithe Revenue, ar fhógraí {budget} agus ar rialacha morgáiste an Bhainc Ceannais.",
+    lede: "Tá gach áireamhán bunaithe ar rátaí foilsithe Revenue, ar athruithe {budget} agus ar rialacha morgáiste an Bhainc Ceannais.",
     caption: "D’fhigiúirí féin. Pictiúr níos soiléire.",
     items: [
       {
@@ -390,7 +414,7 @@ const ga: HomeMessages = {
     items: [
       { title: "Foghlaim", note: "Léigh treoracha soiléire ar cháin ioncaim, bandaí MSU, ÁSPC agus rialacha cánach ar infheistíocht.", link: "Brabhsáil na treoracha" },
       { title: "Áirigh", note: "Samhlaigh glanphá, teorainneacha iasachta morgáiste 4x nó 3.5x an Bhainc Ceannais agus cáin ghnóchan caipitiúil.", link: "Oscail na háireamháin" },
-      { title: "Gníomhaigh", note: "Comhdaigh tuairisceáin Fhoirm 11, éiligh creidmheasanna cánach cíosa, coinnigh spriocdhátaí Íoc agus Comhdaigh Revenue agus tóg saibhreas atá éifeachtach ó thaobh cánach de.", link: "Féach na spriocdhátaí" },
+      { title: "Gníomhaigh", note: "Féach cathain a bhíonn Foirm 11, cáin ghnóchan caipitiúil, cáin chorparáide agus Cáin Mhaoine Áitiúil dlite, le nasc chuig leathanach Revenue do gach dáta.", link: "Féach na spriocdhátaí" },
     ],
   },
 
@@ -441,7 +465,7 @@ const ga: HomeMessages = {
 
   trust: [
     "Athbhreithnithe ag {name} agus gairmithe airgeadais in Éirinn",
-    "Athruithe Buiséid marcáilte go dtí gur dlí iad",
+    "Athruithe Buiséid marcáilte lena stádas dlí",
     "Bunaithe ar rátaí foilsithe Revenue",
     "Eolas, ní comhairle rialáilte",
   ],
@@ -488,7 +512,7 @@ const es: HomeMessages = {
     note: "Sin discursos de venta, sin cookies de seguimiento. Formación independiente sobre impuestos y finanzas para particulares, arrendadores y emprendedores de toda Irlanda.",
     caption: "Basado en los tipos publicados por Revenue · Las calculadoras funcionan en tu navegador",
     principles: [
-      { label: "Interés público", title: "Para todos", note: "Todas las calculadoras, guías y plantillas están abiertas a todo el mundo." },
+      { label: "Interés público", title: "Para todos", note: "Todas las calculadoras y guías están abiertas a todo el mundo. Las plantillas y los formularios se envían por correo cuando los pides." },
       { label: "Palabras sencillas", title: "Sin jerga", note: "Las normas explicadas como se las explicarías a un amigo, sin jerga confusa." },
       { label: "Basado en fuentes públicas", title: "Contrastado con Revenue", note: "Las calculadoras usan los tipos que publica Revenue y enlazan al origen de cada cifra." },
       { label: "Información, no asesoramiento", title: "Claros con los límites", note: "Te ayudamos a entender. Para una decisión que depende de tu situación, consulta a un asesor regulado." },
@@ -545,13 +569,25 @@ const es: HomeMessages = {
         note: "Paga el CGT de las ganancias obtenidas en diciembre de {prev}.",
         link: "Fechas de pago del CGT",
       },
+      lptFull: {
+        audience: "Propietarios y arrendadores",
+        title: "Local Property Tax en un solo pago",
+        note: "Último día para pagar de una vez tu impuesto local sobre la vivienda (Local Property Tax, LPT) de {year}, con tarjeta de débito o crédito o en An Post o Payzone.",
+        link: "Fechas de pago del LPT",
+      },
+      lptAnnualDebit: {
+        audience: "Propietarios y arrendadores",
+        title: "Local Property Tax con cargo anual",
+        note: "Si elegiste el cargo anual (Annual Debit Instruction), Revenue cobra en esta fecha tu impuesto local sobre la vivienda (LPT) de {year} en tu cuenta bancaria.",
+        link: "Fechas de pago del LPT",
+      },
     },
   },
 
   topics: {
     eyebrow: "Todo en un mismo sitio",
     title: "Sea cual sea tu situación, hay una herramienta y una guía.",
-    lede: "Cada calculadora se basa en los tipos publicados por Revenue, los anuncios del {budget} y las reglas hipotecarias del Banco Central.",
+    lede: "Cada calculadora se basa en los tipos publicados por Revenue, los cambios del {budget} y las reglas hipotecarias del Banco Central.",
     caption: "Tus números. Una imagen más clara.",
     items: [
       {
@@ -605,7 +641,7 @@ const es: HomeMessages = {
     items: [
       { title: "Aprende", note: "Lee guías fáciles de entender sobre el impuesto sobre la renta, los tramos del USC, el PRSI y la fiscalidad de las inversiones.", link: "Ver las guías" },
       { title: "Calcula", note: "Simula tu sueldo neto, los límites hipotecarios de 4x o 3,5x del Banco Central y el impuesto sobre ganancias de capital.", link: "Abrir las calculadoras" },
-      { title: "Actúa", note: "Presenta el Form 11, solicita el crédito fiscal por alquiler, cumple los plazos de Pay & File de Revenue y construye un patrimonio eficiente en impuestos.", link: "Ver los plazos" },
+      { title: "Actúa", note: "Mira cuándo vencen el Form 11, el impuesto sobre las ganancias de capital, el impuesto de sociedades y el Local Property Tax, con un enlace a la página de Revenue de cada fecha.", link: "Ver los plazos" },
     ],
   },
 
@@ -656,7 +692,7 @@ const es: HomeMessages = {
 
   trust: [
     "Revisado por {name} y profesionales de las finanzas en Irlanda",
-    "Cambios del Presupuesto señalados hasta que sean ley",
+    "Cambios del Presupuesto señalados con su situación legal",
     "Basado en los tipos publicados por Revenue",
     "Información, no asesoramiento regulado",
   ],
@@ -703,7 +739,7 @@ const pt: HomeMessages = {
     note: "Sem papo de vendas, sem cookies de rastreamento. Educação independente sobre impostos e finanças para pessoas, proprietários de imóveis alugados e empreendedores em toda a Irlanda.",
     caption: "Baseado nas taxas publicadas pela Revenue · As calculadoras rodam no seu navegador",
     principles: [
-      { label: "Interesse público", title: "Para todos", note: "Todas as calculadoras, guias e modelos estão abertos a todos." },
+      { label: "Interesse público", title: "Para todos", note: "Todas as calculadoras e guias estão abertas a todos. Modelos e formulários são enviados por e-mail quando você pede." },
       { label: "Palavras simples", title: "Sem jargão", note: "As regras explicadas do jeito que você explicaria a um amigo, sem jargão confuso." },
       { label: "Baseado em fontes públicas", title: "Conferido com a Revenue", note: "As calculadoras usam as taxas publicadas pela Revenue e mostram de onde vem cada número." },
       { label: "Informação, não aconselhamento", title: "Claros sobre os limites", note: "Ajudamos você a entender. Para uma decisão que depende da sua situação, procure um consultor regulamentado." },
@@ -760,13 +796,25 @@ const pt: HomeMessages = {
         note: "Pague o CGT dos ganhos obtidos em dezembro de {prev}.",
         link: "Datas de pagamento do CGT",
       },
+      lptFull: {
+        audience: "Proprietários e locadores",
+        title: "Local Property Tax à vista",
+        note: "Último dia para pagar de uma só vez o seu imposto local sobre imóveis (Local Property Tax, LPT) de {year}, com cartão de débito ou crédito ou na An Post ou Payzone.",
+        link: "Datas de pagamento do LPT",
+      },
+      lptAnnualDebit: {
+        audience: "Proprietários e locadores",
+        title: "Local Property Tax em débito anual",
+        note: "Se você escolheu o débito anual (Annual Debit Instruction), a Revenue debita nesta data o seu imposto local sobre imóveis (LPT) de {year} da sua conta bancária.",
+        link: "Datas de pagamento do LPT",
+      },
     },
   },
 
   topics: {
     eyebrow: "Tudo em um só lugar",
     title: "Seja qual for a sua situação, há uma ferramenta e um guia.",
-    lede: "Cada calculadora se baseia nas taxas publicadas pela Revenue, nos anúncios do {budget} e nas regras de financiamento do Banco Central.",
+    lede: "Cada calculadora se baseia nas taxas publicadas pela Revenue, nas mudanças do {budget} e nas regras de financiamento do Banco Central.",
     caption: "Seus números. Uma imagem mais clara.",
     items: [
       {
@@ -820,7 +868,7 @@ const pt: HomeMessages = {
     items: [
       { title: "Aprenda", note: "Leia guias fáceis de entender sobre imposto de renda, faixas do USC, PRSI e a tributação de investimentos.", link: "Ver os guias" },
       { title: "Calcule", note: "Simule o salário líquido, os limites de financiamento de 4x ou 3,5x do Banco Central e o imposto sobre ganho de capital.", link: "Abrir as calculadoras" },
-      { title: "Aja", note: "Entregue o Form 11, peça o crédito fiscal de aluguel, cumpra os prazos de Pay & File da Revenue e construa um patrimônio eficiente em impostos.", link: "Ver os prazos" },
+      { title: "Aja", note: "Veja quando vencem o Form 11, o imposto sobre ganho de capital, o imposto sobre empresas e o Local Property Tax, com um link para a página da Revenue de cada data.", link: "Ver os prazos" },
     ],
   },
 
@@ -871,7 +919,7 @@ const pt: HomeMessages = {
 
   trust: [
     "Revisado por {name} e profissionais de finanças na Irlanda",
-    "Mudanças do Orçamento sinalizadas até virarem lei",
+    "Mudanças do Orçamento sinalizadas com sua situação legal",
     "Baseado nas taxas publicadas pela Revenue",
     "Informação, não aconselhamento regulamentado",
   ],
@@ -903,7 +951,7 @@ const ar: HomeMessages = {
     eyebrow: "دليل في 60 ثانية",
     title: "لست متأكدًا من أين تبدأ؟\nدعنا نرشدك.",
     items: [
-      { title: "الراتب والميزانية", note: "صافي الأجر، والشريحة القياسية {band}، والإعفاءات الضريبية." },
+      { title: "الراتب والميزانية", note: "صافي الأجر، والشريحة القياسية {band}، والائتمانات الضريبية." },
       { title: "الأسهم والعقارات والعملات المشفّرة", note: "ضريبة الأرباح الرأسمالية والإعفاء السنوي {exemption}." },
       { title: "شراء منزل", note: "حدّ الاقتراض 4 أو 3.5 أضعاف الدخل وأسعار المقرضين." },
       { title: "بدء نشاط تجاري", note: "تاجر فرد أم شركة محدودة، والتسجيل في ضريبة القيمة المضافة، ونموذج Form 11." },
@@ -918,7 +966,7 @@ const ar: HomeMessages = {
     note: "لا عروض بيع، ولا ملفات تعريف ارتباط للتتبّع. تعليم مستقل في الضرائب والمال للأفراد والمؤجّرين ورواد الأعمال في أنحاء أيرلندا.",
     caption: "مبني على الأسعار التي تنشرها Revenue · الحاسبات تعمل في متصفحك",
     principles: [
-      { label: "للمصلحة العامة", title: "للجميع", note: "كل الحاسبات والأدلة والنماذج متاحة للجميع." },
+      { label: "للمصلحة العامة", title: "للجميع", note: "كل الحاسبات والأدلة متاحة للجميع. أما القوالب والنماذج فتُرسل بالبريد الإلكتروني عند طلبها." },
       { label: "لغة بسيطة", title: "بلا مصطلحات معقّدة", note: "القواعد مشروحة كما تشرحها لصديق، دون مصطلحات مربكة." },
       { label: "مبني على مصادر عامة", title: "مُراجَع وفق Revenue", note: "تستخدم الحاسبات الأسعار التي تنشرها Revenue وتربط بمصدر كل رقم." },
       { label: "معلومات، لا نصيحة", title: "واضحون بشأن الحدود", note: "نساعدك على الفهم. أما القرار الذي يتوقف على ظروفك فاستشر فيه مستشارًا مرخّصًا." },
@@ -975,13 +1023,25 @@ const ar: HomeMessages = {
         note: "ادفع ضريبة الأرباح الرأسمالية (CGT) على الأرباح المحققة في ديسمبر {prev}.",
         link: "مواعيد دفع CGT",
       },
+      lptFull: {
+        audience: "مالكو المنازل والمؤجرون",
+        title: "ضريبة العقارات المحلية دفعة واحدة",
+        note: "آخر يوم لدفع ضريبة العقارات المحلية (LPT) عن {year} دفعة واحدة، ببطاقة الخصم أو الائتمان أو لدى An Post أو Payzone.",
+        link: "مواعيد دفع LPT",
+      },
+      lptAnnualDebit: {
+        audience: "مالكو المنازل والمؤجرون",
+        title: "ضريبة العقارات المحلية بالخصم السنوي",
+        note: "إذا اخترت الخصم السنوي (Annual Debit Instruction)، تخصم Revenue ضريبة العقارات المحلية (LPT) عن {year} من حسابك المصرفي في هذا التاريخ.",
+        link: "مواعيد دفع LPT",
+      },
     },
   },
 
   topics: {
     eyebrow: "كل شيء في مكان واحد",
     title: "مهما كان ما تتعامل معه، هناك أداة ودليل.",
-    lede: "كل حاسبة مبنية على الأسعار التي تنشرها Revenue وإعلانات {budget} وقواعد الرهن العقاري للبنك المركزي.",
+    lede: "كل حاسبة مبنية على الأسعار التي تنشرها Revenue وتغييرات {budget} وقواعد الرهن العقاري للبنك المركزي.",
     caption: "أرقامك. صورة أوضح.",
     items: [
       {
@@ -1011,7 +1071,7 @@ const ar: HomeMessages = {
       },
       {
         title: "مركز {budget}",
-        note: "ما يتغيّر في جيبك: الشرائح وUSC والإعفاء الضريبي على الإيجار.",
+        note: "ما يتغيّر في جيبك: الشرائح وUSC وائتمان ضريبة الإيجار.",
         tags: ["تغييرات الميزانية", "الأسعار بنظرة سريعة"],
       },
     ],
@@ -1021,7 +1081,7 @@ const ar: HomeMessages = {
   budget: {
     eyebrow: "{budget} · شرح مبسّط",
     title: "الميزانية كبيرة. *ابدأ بما يهمّك.*",
-    body: "ترتفع شريحة 20% إلى € 46,500، وتتّسع شريحة 2% من USC إلى € 30,300، ويرتفع الإعفاء الضريبي على الإيجار إلى € 1,150. هل تستأجر أو تشتري أو تدّخر للتقاعد أو تربّي أسرة؟ اكتشف ما يتغيّر بالنسبة إليك.",
+    body: "ترتفع شريحة 20% إلى € 46,500، وتتّسع شريحة 2% من USC إلى € 30,300، ويرتفع ائتمان ضريبة الإيجار إلى € 1,150. هل تستأجر أو تشتري أو تدّخر للتقاعد أو تربّي أسرة؟ اكتشف ما يتغيّر بالنسبة إليك.",
     cta: "استكشف {budget}",
     cardEyebrow: "حياتك. أسئلتك.",
     topics: ["السكن والإيجار", "العمل والدخل", "الأسرة", "الادخار والمعاشات"],
@@ -1035,7 +1095,7 @@ const ar: HomeMessages = {
     items: [
       { title: "تعلّم", note: "اقرأ أدلة سهلة الفهم عن ضريبة الدخل وشرائح USC وPRSI وقواعد ضرائب الاستثمار.", link: "تصفّح الأدلة" },
       { title: "احسب", note: "احسب صافي الأجر، وحدود الاقتراض العقاري 4 أو 3.5 أضعاف الدخل من البنك المركزي، وضريبة الأرباح الرأسمالية.", link: "افتح الحاسبات" },
-      { title: "تصرّف", note: "قدّم إقرارات Form 11، واطلب الإعفاء الضريبي على الإيجار، والتزم بمواعيد Pay & File لدى Revenue، وابنِ ثروة بكفاءة ضريبية.", link: "عرض المواعيد" },
+      { title: "تصرّف", note: "اعرف مواعيد Form 11 وضريبة الأرباح الرأسمالية وضريبة الشركات وضريبة العقارات المحلية، مع رابط إلى صفحة Revenue لكل موعد.", link: "عرض المواعيد" },
     ],
   },
 
@@ -1086,7 +1146,7 @@ const ar: HomeMessages = {
 
   trust: [
     "راجعه {name} ومتخصصون ماليون في أيرلندا",
-    "تغييرات الميزانية موضّحة حتى تصبح قانونًا",
+    "تغييرات الميزانية موضّحة مع وضعها القانوني",
     "مبني على الأسعار التي تنشرها Revenue",
     "معلومات، لا نصيحة منظَّمة",
   ],
@@ -1133,7 +1193,7 @@ const bn: HomeMessages = {
     note: "কোনো কিছু বিক্রির চেষ্টা নেই, কোনো ট্র্যাকিং কুকিজ নেই। আয়ারল্যান্ডজুড়ে সাধারণ মানুষ, বাড়িওয়ালা ও উদ্যোক্তাদের জন্য কর ও অর্থব্যবস্থার নিরপেক্ষ শিক্ষা।",
     caption: "Revenue-এর প্রকাশিত করহারের ওপর নির্মিত · ক্যালকুলেটরগুলো আপনার ব্রাউজারেই চলে",
     principles: [
-      { label: "জনকল্যাণ", title: "সবার জন্য উন্মুক্ত", note: "প্রতিটি ক্যালকুলেটর, নির্দেশিকা ও টেমপ্লেট সবার জন্য উন্মুক্ত।" },
+      { label: "জনকল্যাণ", title: "সবার জন্য উন্মুক্ত", note: "প্রতিটি ক্যালকুলেটর ও নির্দেশিকা সবার জন্য উন্মুক্ত। টেমপ্লেট ও ফরম আপনি চাইলে ইমেইলে পাঠানো হয়।" },
       { label: "সহজ ভাষা", title: "জটিলতামুক্ত", note: "কোনো দুর্বোধ্য পরিভাষা ছাড়াই একজন বন্ধুর মতো সহজ ভাষায় নিয়মগুলো ব্যাখ্যা করা হয়েছে।" },
       { label: "সরকারি তথ্যের ওপর নির্মিত", title: "Revenue-এর তথ্যের সাথে যাচাইকৃত", note: "ক্যালকুলেটরগুলোতে Revenue-এর প্রকাশিত করহার ব্যবহৃত হয়েছে এবং প্রতিটি সংখ্যার উৎস উল্লেখ করা আছে।" },
       { label: "কেবল তথ্য, পরামর্শ নয়", title: "সীমার ব্যাপারে স্পষ্ট", note: "আমরা আপনাকে বুঝতে সাহায্য করি। আপনার ব্যক্তিগত পরিস্থিতির ওপর নির্ভরশীল কোনো সিদ্ধান্তের জন্য অনুমোদিত পেশাদার উপদেষ্টার পরামর্শ নিন।" },
@@ -1190,13 +1250,25 @@ const bn: HomeMessages = {
         note: "ডিসেম্বর {prev}-এ অর্জিত লাভের ওপর CGT পরিশোধ করুন।",
         link: "CGT পরিশোধের তারিখ",
       },
+      lptFull: {
+        audience: "নিজ বাড়ির মালিক ও বাড়িওয়ালা",
+        title: "একবারে পুরো স্থানীয় সম্পত্তি কর (LPT)",
+        note: "{year} সালের স্থানীয় সম্পত্তি কর (Local Property Tax, LPT) একবারে পুরোটা পরিশোধের শেষ দিন: ডেবিট বা ক্রেডিট কার্ডে, অথবা An Post বা Payzone-এ।",
+        link: "LPT পরিশোধের তারিখ",
+      },
+      lptAnnualDebit: {
+        audience: "নিজ বাড়ির মালিক ও বাড়িওয়ালা",
+        title: "বার্ষিক ডেবিটে স্থানীয় সম্পত্তি কর (LPT)",
+        note: "আপনি Annual Debit Instruction বেছে নিয়ে থাকলে, Revenue এই তারিখে আপনার ব্যাংক অ্যাকাউন্ট থেকে {year} সালের স্থানীয় সম্পত্তি কর (Local Property Tax, LPT) কেটে নেয়।",
+        link: "LPT পরিশোধের তারিখ",
+      },
     },
   },
 
   topics: {
     eyebrow: "সবকিছু এক জায়গায়",
     title: "আপনার আর্থিক প্রয়োজন যাই হোক, এখানে রয়েছে প্রয়োজনীয় টুল ও গাইড।",
-    lede: "প্রতিটি ক্যালকুলেটর Revenue-এর প্রকাশিত করহার, {budget}-এর ঘোষণা এবং Central Bank-এর মর্টগেজ নীতিমালার ওপর ভিত্তি করে তৈরি।",
+    lede: "প্রতিটি ক্যালকুলেটর Revenue-এর প্রকাশিত করহার, {budget}-এর পরিবর্তন এবং Central Bank-এর মর্টগেজ নীতিমালার ওপর ভিত্তি করে তৈরি।",
     caption: "আপনার হিসাব। একটি স্পষ্ট ধারণা।",
     items: [
       {
@@ -1236,7 +1308,7 @@ const bn: HomeMessages = {
   budget: {
     eyebrow: "{budget} · সহজ ব্যাখ্যা",
     title: "বাজেট অনেক বড়। শুরু করুন যা *আপনার জন্য জরুরি।*",
-    body: "20% করের ধাপ বেড়ে €46,500 হয়েছে, USC 2% ধাপ প্রসারিত হয়ে €30,300 হয়েছে এবং Rent Tax Credit বৃদ্ধি পেয়ে €1,150 হয়েছে। ভাড়া দিচ্ছেন, বাড়ি কিনছেন, পেনশনের জন্য সঞ্চয় করছেন নাকি সন্তান পালন করছেন? দেখে নিন আপনার জন্য কী বদলাচ্ছে।",
+    body: "20% করের ধাপ বেড়ে €46,500 হয়েছে, USC 2% ধাপ প্রসারিত হয়ে €30,300 হয়েছে এবং Rent Tax Credit বৃদ্ধি পেয়ে €1,150 হয়েছে। ভাড়া বাসায় থাকছেন, বাড়ি কিনছেন, পেনশনের জন্য সঞ্চয় করছেন নাকি সন্তান পালন করছেন? দেখে নিন আপনার জন্য কী বদলাচ্ছে।",
     cta: "{budget} দেখুন",
     cardEyebrow: "আপনার জীবন। আপনার প্রশ্ন।",
     topics: ["বাড়ি ও ভাড়া", "কাজ ও আয়", "পরিবার", "সঞ্চয় ও পেনশন"],
@@ -1250,7 +1322,7 @@ const bn: HomeMessages = {
     items: [
       { title: "জানুন", note: "আয়কর, USC-এর ধাপ, PRSI এবং বিনিয়োগ করের নিয়মের ওপর সহজ নির্দেশিকা পড়ুন।", link: "গাইডগুলো দেখুন" },
       { title: "হিসাব করুন", note: "ঘরে নেওয়া আয়, Central Bank-এর 4 বা 3.5 গুণ মর্টগেজ ঋণ গ্রহণের সীমা এবং মূলধনি লাভ করের হিসাব যাচাই করুন।", link: "ক্যালকুলেটর খুলুন" },
-      { title: "পদক্ষেপ নিন", note: "Form 11 রিটার্ন জমা দিন, Rent Tax Credit দাবি করুন, Revenue-এর Pay & File সময়সীমা মেনে চলুন এবং কর সাশ্রয়ী সম্পদ গড়ে তুলুন।", link: "সময়সীমা দেখুন" },
+      { title: "পদক্ষেপ নিন", note: "Form 11, মূলধনি লাভ কর, করপোরেট কর এবং স্থানীয় সম্পত্তি কর (LPT) কখন দিতে হয় দেখে নিন; প্রতিটি তারিখের সাথে Revenue-এর পেজের লিংক আছে।", link: "সময়সীমা দেখুন" },
     ],
   },
 
@@ -1301,7 +1373,7 @@ const bn: HomeMessages = {
 
   trust: [
     "{name} এবং আয়ারল্যান্ডের আর্থিক পেশাজীবীদের দ্বারা পর্যালোচিত",
-    "আইন হওয়ার পূর্ব পর্যন্ত বাজেটের পরিবর্তনগুলো চিহ্নিত থাকে",
+    "বাজেটের পরিবর্তনগুলোর আইনি অবস্থা চিহ্নিত থাকে",
     "Revenue-এর প্রকাশিত করহারের ওপর ভিত্তি করে তৈরি",
     "কেবল তথ্য, অনুমোদিত আর্থিক পরামর্শ নয়",
   ],
@@ -1348,7 +1420,7 @@ const hi: HomeMessages = {
     note: "कोई बिक्री की बात नहीं, कोई ट्रैकिंग कुकी नहीं। पूरे आयरलैंड के लोगों, मकान-मालिकों और संस्थापकों के लिए स्वतंत्र टैक्स और वित्त शिक्षा।",
     caption: "Revenue की प्रकाशित दरों पर आधारित · कैलकुलेटर आपके ब्राउज़र में ही चलते हैं",
     principles: [
-      { label: "जनहित में", title: "सबके लिए", note: "हर कैलकुलेटर, गाइड और टेम्पलेट सबके लिए खुला है।" },
+      { label: "जनहित में", title: "सबके लिए", note: "हर कैलकुलेटर और गाइड सबके लिए खुला है। टेम्पलेट और फ़ॉर्म माँगने पर ईमेल से भेजे जाते हैं।" },
       { label: "आसान भाषा", title: "बिना उलझे शब्दों के", note: "नियम वैसे समझाए गए जैसे आप किसी दोस्त को समझाते, बिना उलझाने वाली शब्दावली के।" },
       { label: "सार्वजनिक स्रोतों पर आधारित", title: "Revenue से मिलान किया गया", note: "कैलकुलेटर Revenue की प्रकाशित दरें इस्तेमाल करते हैं और हर आँकड़े के स्रोत का लिंक देते हैं।" },
       { label: "जानकारी, सलाह नहीं", title: "सीमाओं को लेकर साफ़", note: "हम समझने में मदद करते हैं। जो फ़ैसला आपकी परिस्थिति पर टिका हो, उसके लिए किसी विनियमित सलाहकार से मिलें।" },
@@ -1405,13 +1477,25 @@ const hi: HomeMessages = {
         note: "दिसंबर {prev} में हुए मुनाफ़े पर CGT चुकाएँ।",
         link: "CGT भुगतान की तारीख़ें",
       },
+      lptFull: {
+        audience: "घर के मालिक और मकान-मालिक",
+        title: "लोकल प्रॉपर्टी टैक्स, एकमुश्त",
+        note: "{year} का लोकल प्रॉपर्टी टैक्स (LPT) एक बार में चुकाने का आख़िरी दिन: डेबिट या क्रेडिट कार्ड से, या An Post या Payzone पर।",
+        link: "LPT भुगतान की तारीख़ें",
+      },
+      lptAnnualDebit: {
+        audience: "घर के मालिक और मकान-मालिक",
+        title: "लोकल प्रॉपर्टी टैक्स, सालाना डेबिट",
+        note: "अगर आपने सालाना डेबिट (Annual Debit Instruction) चुना है, तो Revenue इस तारीख़ को आपके बैंक खाते से {year} का लोकल प्रॉपर्टी टैक्स (LPT) काटता है।",
+        link: "LPT भुगतान की तारीख़ें",
+      },
     },
   },
 
   topics: {
     eyebrow: "सब कुछ एक जगह",
     title: "आप जिस भी चीज़ से जूझ रहे हों, उसके लिए एक टूल और एक गाइड है।",
-    lede: "हर कैलकुलेटर Revenue की प्रकाशित दरों, {budget} की घोषणाओं और सेंट्रल बैंक के मॉर्गेज नियमों पर आधारित है।",
+    lede: "हर कैलकुलेटर Revenue की प्रकाशित दरों, {budget} के बदलावों और सेंट्रल बैंक के मॉर्गेज नियमों पर आधारित है।",
     caption: "आपके आँकड़े। साफ़ तस्वीर।",
     items: [
       {
@@ -1465,7 +1549,7 @@ const hi: HomeMessages = {
     items: [
       { title: "सीखें", note: "इनकम टैक्स, USC के स्लैब, PRSI और निवेश पर टैक्स के नियमों पर आसान गाइड पढ़ें।", link: "गाइड देखें" },
       { title: "हिसाब लगाएँ", note: "हाथ में आने वाली तनख़्वाह, सेंट्रल बैंक की 4x या 3.5x मॉर्गेज सीमा और कैपिटल गेन्स टैक्स का हिसाब लगाएँ।", link: "कैलकुलेटर खोलें" },
-      { title: "क़दम उठाएँ", note: "Form 11 रिटर्न भरें, रेंट टैक्स क्रेडिट क्लेम करें, Revenue की पे एंड फ़ाइल समय-सीमाएँ निभाएँ और टैक्स-कुशल संपत्ति बनाएँ।", link: "समय-सीमाएँ देखें" },
+      { title: "क़दम उठाएँ", note: "देखें कि Form 11, कैपिटल गेन्स टैक्स, कॉर्पोरेशन टैक्स और लोकल प्रॉपर्टी टैक्स कब देय हैं, हर तारीख़ के लिए Revenue के पेज के लिंक के साथ।", link: "समय-सीमाएँ देखें" },
     ],
   },
 
@@ -1516,7 +1600,7 @@ const hi: HomeMessages = {
 
   trust: [
     "{name} और आयरलैंड के वित्त पेशेवरों द्वारा समीक्षित",
-    "क़ानून बनने तक बजट के बदलाव चिह्नित",
+    "बजट के हर बदलाव के साथ उसकी क़ानूनी स्थिति",
     "Revenue की प्रकाशित दरों पर आधारित",
     "जानकारी, विनियमित सलाह नहीं",
   ],

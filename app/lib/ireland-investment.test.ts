@@ -26,6 +26,7 @@ import {
   projectValue,
   type PlannerInputs,
 } from "./ireland-investment.ts";
+import { investmentData } from "./messages/investment-options.ts";
 
 const inputs = (over: Partial<PlannerInputs> = {}): PlannerInputs => ({
   ...DEFAULT_INPUTS,
@@ -37,6 +38,20 @@ const byId = (id: string) => {
   assert.ok(option, `no option ${id}`);
   return option;
 };
+
+/* ---------- wording ---------- */
+
+test("no option or notice tells the reader what to buy", () => {
+  const plans = ([1, 5] as const).map((risk) => planInvestments(inputs({ risk, horizon: "short", amount: 1_000_000 })));
+  const text = JSON.stringify([
+    INVESTMENT_OPTIONS.map((o) => o.note),
+    plans.map((p) => [p.warnings, p.results.map((r) => r.flags)]),
+  ]);
+  assert.doesNotMatch(
+    text,
+    /best guaranteed|poor value|much better|far more sense|worst treated|suits? |suitable|allocation only|more efficiently|keep it to|invest only|try a |so spread/i,
+  );
+});
 
 /* ---------- dataset integrity ---------- */
 
@@ -369,4 +384,17 @@ test("pension routes flag money above the 2027 Standard Fund Threshold", () => {
       ?.flagCodes.filter((f) => f.kind === "cap");
   assert.deepEqual(caps(2_400_000), []);
   assert.deepEqual(caps(2_400_001), [{ kind: "cap", cap: 2_400_000 }]);
+});
+
+test("Angel Investor Relief is the CGT rate less 17 points, and every language says so", () => {
+  // TCA 1997 s.600M(3): "the rate specified in section 28 minus 17 per cent".
+  assert.equal(TAX.angelRelief.toFixed(2), (TAX.cgt - 0.17).toFixed(2));
+  const angel = byId("angel-investment");
+  assert.equal(angel.effectiveTax, 0.14);
+  const texts = [angel, ...Object.values(investmentData).map((l) => l.options["angel-investment"])];
+  for (const t of texts) {
+    assert.match(t.taxTreatment, /14/);
+    assert.match(t.note, /14/);
+    assert.doesNotMatch(`${t.taxTreatment} ${t.note}`, /16/);
+  }
 });

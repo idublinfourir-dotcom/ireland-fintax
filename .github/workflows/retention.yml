@@ -1,6 +1,7 @@
 # Deletes personal data past its retention period, as /privacy promises
 # (app/lib/retention.ts: questions and their replies 2 years after the last
-# message, resource requests 2 years after the request).
+# message, resource requests 2 years after the request, accounts never
+# confirmed 7 days after they were created).
 #
 # Secrets: MONGODB_URI (or DB_USER, DB_PASSWORD, DB_CLUSTER) and MONGODB_DB,
 # the same ones the news agent uses.
@@ -8,8 +9,8 @@ name: Retention cleanup
 
 on:
   schedule:
-    # 03:41 UTC on the 1st of each month: off the hour, like the news agent.
-    - cron: "41 3 1 * *"
+    # 03:41 UTC every day: off the hour, like the news agent.
+    - cron: "41 3 * * *"
   workflow_dispatch:
 
 permissions:

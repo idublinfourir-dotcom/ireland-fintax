@@ -96,8 +96,8 @@ export const calcMessages: Translations<CalcMessages> = {
     home: "الرئيسية",
     tools: "الأدوات",
     personal: "شخصي",
-    ratesAsOf: "المعدلات سارية حتى {date}.",
-    figuresAsOf: "الأرقام سارية حتى {date}.",
+    ratesAsOf: "المعدلات محدّثة حتى {date}.",
+    figuresAsOf: "الأرقام محدّثة حتى {date}.",
     source: "المصدر: revenue.ie",
     disclaimer:
       "هذا تقدير إرشادي فقط، وليس نصيحة ضريبية. الأرقام عامة وقد لا تعكس الإعفاءات أو الاستثناءات أو ظروفك الخاصة. تحقق من أي رقم مع مستشار مؤهل أو {link} قبل أن تتصرف بناءً عليه.",

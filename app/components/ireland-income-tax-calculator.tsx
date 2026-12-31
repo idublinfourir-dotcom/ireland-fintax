@@ -16,7 +16,7 @@ import {
   type YearComparison,
   type YearRates,
 } from "../lib/ireland-income-tax";
-import { useT } from "./locale-link";
+import { LocaleLink, useT } from "./locale-link";
 import { incomeTaxMessages, type IncomeTaxMessages } from "../lib/messages/income-tax";
 import { AdviceNote, RateStamp, ResultDisclaimer, useFormat } from "./calculator-fields";
 
@@ -144,7 +144,7 @@ function CurrencyField({
   label: string;
   value: number;
   onChange: (n: number) => void;
-  hint?: string;
+  hint?: React.ReactNode;
 }) {
   const id = useId();
   const { text, handleChange } = useNumericText(value, onChange);
@@ -398,6 +398,14 @@ export function IrelandIncomeTaxCalculator({
   initialInput?: IncomeTaxInput;
 }) {
   const t = useT(incomeTaxMessages);
+  const noRent = (
+    <>
+      {t.noRent}{" "}
+      <LocaleLink href="/tools/ireland-rental-tax" className="font-medium text-primary-500 underline underline-offset-2">
+        {t.rentalLink}
+      </LocaleLink>
+    </>
+  );
   const { eur0 } = useFormat();
   const rateLabel = useRateLabel();
   const [form, setForm] = useState<IncomeTaxInput>(() => ({ ...DEFAULTS, ...initialInput }));
@@ -521,6 +529,7 @@ export function IrelandIncomeTaxCalculator({
           label={t.selfEmployment}
           value={form.selfEmploymentOrOtherIncome}
           onChange={(v) => set("selfEmploymentOrOtherIncome", v)}
+          hint={noRent}
         />
 
         {form.maritalStatus === "married" && (
@@ -537,7 +546,11 @@ export function IrelandIncomeTaxCalculator({
               label={t.spouseSelf}
               value={form.spouseSelfEmploymentOrOtherIncome ?? 0}
               onChange={(v) => set("spouseSelfEmploymentOrOtherIncome", v)}
-              hint={t.spouseHint.replace("{amount}", eur0(ratesByYear[currentYear].incomeTax.srcop.marriedBandIncrease))}
+              hint={
+                <>
+                  {t.spouseHint.replace("{amount}", eur0(ratesByYear[currentYear].incomeTax.srcop.marriedBandIncrease))} {noRent}
+                </>
+              }
             />
             <YesNoField
               label={t.homeCarer}

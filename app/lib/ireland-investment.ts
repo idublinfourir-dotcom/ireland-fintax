@@ -39,8 +39,8 @@ export const TAX = {
   cgtExemption: 1270,
   /** Revised Entrepreneur Relief: lifetime limit raised to €1.5m in 2026. */
   entrepreneurRelief: 0.1,
-  /** Angel Investor Relief (18% via a partnership). */
-  angelRelief: 0.16,
+  /** Angel Investor Relief: the CGT rate less 17 points (TCA 1997 s.600M(3)); less 15, so 16%, via a partnership. */
+  angelRelief: 0.14,
   /** Dividend withholding tax, creditable against income tax. */
   dwt: 0.25,
   /** Pension Standard Fund Threshold for 2027 (€2.2m in 2026; Revenue Form 787S). */
@@ -247,7 +247,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     capAmount: 250_000,
     guarantee: "state-full",
     lumpSum: true,
-    note: "State-guaranteed in full, not just to €100,000. The rate rose from 0.75% to 1.25% on 30 August 2026. No minimum deposit. Up to €3,000 a day is paid on demand at a Post Office and more needs 7 days' notice, so it suits a large emergency buffer you can wait a week for.",
+    note: "State-guaranteed in full, not just to €100,000. The rate rose from 0.75% to 1.25% on 30 August 2026. No minimum deposit. Up to €3,000 a day is paid on demand at a Post Office and more needs 7 days' notice.",
     link: {
       label: "Open on State Savings",
       url: "https://www.statesavings.ie/our-products/book-based-deposit-account",
@@ -293,7 +293,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     capAmount: 120_000,
     guarantee: "state-full",
     lumpSum: true,
-    note: "The AER rose 0.55 points to 2.29%. Gross-equivalent 3.42% for a DIRT payer, which beats every taxed Irish deposit, with a full State guarantee and no €100,000 ceiling.",
+    note: "The AER rose 0.55 points to 2.29%. Gross-equivalent 3.42% for a DIRT payer, with a full State guarantee and no €100,000 ceiling.",
     link: {
       label: "Open on State Savings",
       url: "https://www.statesavings.ie/our-products/5-year-savings-certificates",
@@ -316,7 +316,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     capAmount: 120_000,
     guarantee: "state-full",
     lumpSum: true,
-    note: "The AER rose 0.65 points to 2.66%, the best guaranteed tax-free rate available in Ireland, a 3.97% gross-equivalent. It locks capital for a decade, and an early exit forfeits future interest.",
+    note: "The AER rose 0.65 points to 2.66%. Tax-free and State-guaranteed in full, a 3.97% gross-equivalent for a DIRT payer. It locks capital for a decade, and an early exit forfeits future interest.",
     link: {
       label: "Open on State Savings",
       url: "https://www.statesavings.ie/our-products/10-year-national-solidarity-bond",
@@ -338,7 +338,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "€1,000 per month",
     guarantee: "state-full",
     lumpSum: false,
-    note: "AER 2.33%, but monthly only at €25 to €1,000, so it cannot absorb a lump sum. Useful for redirecting surplus income rather than for placing capital.",
+    note: "AER 2.33%, but monthly only at €25 to €1,000, so it cannot absorb a lump sum.",
     link: {
       label: "Open on State Savings",
       url: "https://www.statesavings.ie/our-products/instalment-savings",
@@ -361,7 +361,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     capAmount: 250_000,
     guarantee: "state-full",
     lumpSum: true,
-    note: "The prize fund rate rose from 1.00% to 1.50% on 1 September 2026, but there is no guaranteed return at all and most holders get well below 1.5%. Capital is fully State-guaranteed. Treat it as safe cash with a lottery ticket attached, not as an investment.",
+    note: "The prize fund rate rose from 1.00% to 1.50% on 1 September 2026, but there is no guaranteed return at all and most holders get well below 1.5%. Capital is fully State-guaranteed.",
     link: {
       label: "Open Prize Bonds",
       url: "https://www.prizebonds.ie/",
@@ -405,7 +405,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "Diversified across euro-area issuers and convenient, but the fund wrapper drags it to 35% exit tax and the deemed-disposal clock applies. Direct bonds or a pension give the same exposure more efficiently.",
+    note: "Diversified across euro-area issuers and convenient, but the fund wrapper drags it to 35% exit tax and the deemed-disposal clock applies.",
     link: {
       label: "How ETFs are taxed in Ireland",
       url: "https://etf.ie/tax/",
@@ -516,7 +516,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "Often €40,000 to €100,000",
     guarantee: "dgs",
     lumpSum: true,
-    note: "Member-owned and covered by the deposit guarantee, but dividends are decided retrospectively and most pay well under 1%. Many cap large balances, so it is not a home for six figures.",
+    note: "Member-owned and covered by the deposit guarantee, but dividends are decided retrospectively and most pay well under 1%. Many cap large balances.",
     link: {
       label: "Find your credit union",
       url: "https://www.creditunion.ie/",
@@ -626,7 +626,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "The cheapest, most diversified equity exposure there is, and the worst treated by Irish tax: 35% on gains (38% until the end of 2026), no annual exemption, no loss offset, no step-up on death, and a forced tax event every eight years. Excellent inside a pension or, once it opens, the new Investment Account; painful outside them.",
+    note: "Low-cost, diversified equity exposure, taxed under the fund rules: 35% on gains (38% until the end of 2026), no annual exemption, no loss offset, no step-up on death, and a forced tax event every eight years.",
     link: {
       label: "How ETFs are taxed in Ireland",
       url: "https://etf.ie/tax/",
@@ -692,7 +692,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "A higher yield than sovereigns in exchange for credit risk. The coupon is taxed at about 52%, which makes these poor value outside a pension and much better inside one.",
+    note: "A higher yield than sovereigns in exchange for credit risk. The coupon is taxed at about 52% outside a pension.",
     link: {
       label: "CCPC: investments",
       url: "https://www.ccpc.ie/manage-your-money/saving-and-investments/investments",
@@ -759,7 +759,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     capAmount: TAX.standardFundThreshold,
     guarantee: "none",
     lumpSum: true,
-    note: "The same property bought through a self-administered pension pays no income tax on the rent and no CGT on the sale inside the fund. The rules are strict: no personal use, arm's-length tenants only, limited borrowing. But this is where direct property makes far more sense in Ireland.",
+    note: "The same property bought through a self-administered pension pays no income tax on the rent and no CGT on the sale inside the fund. The rules are strict: no personal use, arm's-length tenants only, limited borrowing.",
     link: {
       label: "Revenue: pensions",
       url: "https://www.revenue.ie/en/jobs-and-pensions/pension/index.aspx",
@@ -798,7 +798,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     risk: 5,
     grossLow: -0.1,
     grossHigh: 0.2,
-    taxTreatment: "CGT 16% (Angel Investor Relief)",
+    taxTreatment: "CGT 14% (Angel Investor Relief)",
     effectiveTax: TAX.angelRelief,
     liquidity: "3 years minimum",
     lockYears: 3,
@@ -806,7 +806,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "€10m lifetime relieved gain",
     guarantee: "none",
     lumpSum: true,
-    note: "16% CGT instead of the standard 31% on certified innovative companies under seven years old. Minimum €20,000, or €10,000 if you take 5% or more, and the relieved gain is capped at twice your investment. The shares must be issued by 30 June 2027, moved from 31 December 2026 by the Finance (No. 2) Act 2026. The Minister for Finance can extend that by order, to 31 December 2027 at the latest, but only if new EU state aid rules allow it. Most start-ups fail, so invest only what you can lose entirely.",
+    note: "14% CGT instead of the standard 31% on certified innovative companies under seven years old. Minimum €20,000, or €10,000 if you take 5% or more, and the relieved gain is capped at twice your investment. The shares must be issued by 30 June 2027, moved from 31 December 2026 by the Finance (No. 2) Act 2026. The Minister for Finance can extend that by order, to 31 December 2027 at the latest, but only if new EU state aid rules allow it. Most start-ups fail, and you can lose the whole amount.",
     link: {
       label: "Revenue: CGT and reliefs",
       url: "https://www.revenue.ie/en/gains-gifts-and-inheritance/index.aspx",
@@ -828,7 +828,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "Irish and pan-European funds. Illiquid for a decade, capital called in tranches, 2%-and-20% fee structures common, and the dispersion between top and bottom managers is enormous. Suitable only for money you will not need, and generally only for a modest slice of it.",
+    note: "Irish and pan-European funds. Illiquid for a decade, capital called in tranches, 2%-and-20% fee structures common, and the dispersion between top and bottom managers is enormous.",
     link: {
       label: "CCPC: investments",
       url: "https://www.ccpc.ie/manage-your-money/saving-and-investments/investments",
@@ -872,7 +872,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "Short-dated loans to Irish developers. The headline rates are attractive, but there is no deposit guarantee, no capital protection, borrower default is a real risk, and the interest is taxed as income at about 52%. Small allocation only.",
+    note: "Short-dated loans to Irish developers. There is no deposit guarantee, no capital protection, borrower default is a real risk, and the interest is taxed as income at about 52%.",
     link: {
       label: "Property Bridges",
       url: "https://www.propertybridges.com/",
@@ -895,7 +895,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     capAmount: 1_500_000,
     guarantee: "none",
     lumpSum: true,
-    note: "Often the highest-return use of capital for an owner-manager, and Revised Entrepreneur Relief now shelters €1.5m of lifetime gains at 10% CGT, raised from €1m on 1 January 2026. The catch is concentration: your income, your capital and your pension would all depend on one business.",
+    note: "Revised Entrepreneur Relief now shelters €1.5m of lifetime gains at 10% CGT, raised from €1m on 1 January 2026. The catch is concentration: your income, your capital and your pension would all depend on one business.",
     link: {
       label: "Revenue: CGT and reliefs",
       url: "https://www.revenue.ie/en/gains-gifts-and-inheritance/index.aspx",
@@ -939,7 +939,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "Taxed as an asset at 31% CGT, with every trade a disposal and full record-keeping required. Extreme volatility, no cash flow and no intrinsic yield. If it is included at all, keep it to a percentage you would shrug off losing entirely.",
+    note: "Taxed as an asset at 31% CGT, with every trade a disposal and full record-keeping required. Extreme volatility, no cash flow and no intrinsic yield. You can lose the whole amount.",
     link: {
       label: "Revenue: crypto-assets",
       url: "https://www.revenue.ie/en/companies-and-charities/financial-services/cryptocurrencies/index.aspx",
@@ -1061,7 +1061,7 @@ function flagText(flag: OptionFlag): string {
     case "cap":
       return `Caps at ${formatEuro(flag.cap)}, so the rest has to go somewhere else.`;
     case "dgs":
-      return `Deposit guarantee covers ${formatEuro(flag.limit)} per person per institution, so spread this across several.`;
+      return `Deposit guarantee covers ${formatEuro(flag.limit)} per person per institution. Anything above that at one institution is not covered.`;
     case "monthly":
       return "Takes monthly contributions only, not a lump sum.";
     case "pension":
@@ -1175,9 +1175,9 @@ function noticeText(notice: PlanNotice): string {
     case "dgs":
       return `Deposit guarantee cover is ${formatEuro(notice.limit)} per person per institution. A cash balance above that has to be spread across institutions, or held somewhere carrying the full State guarantee.`;
     case "inflation":
-      return `Every option that fits these answers returns less than ${(notice.inflation * 100).toFixed(0)}% inflation after tax, so the money loses purchasing power. Widening the horizon or the risk level is what changes that.`;
+      return `Every option that matches your filters returns less than ${(notice.inflation * 100).toFixed(0)}% inflation after tax, so the money loses purchasing power.`;
     case "none":
-      return "Nothing matches these answers. Try a longer horizon, a higher risk level, or turn off the capital-guarantee filter.";
+      return "Nothing matches your filters. The timeframe, the risk level and the capital-guarantee filter decide what is shown.";
     case "risk5":
       return "Risk level 5 includes options where losing the entire amount is a realistic outcome, and several cannot be sold for years.";
   }
@@ -1277,8 +1277,8 @@ export const SOURCES: { topic: string; source: string; url: string }[] = [
   },
   {
     topic: "Angel Investor Relief",
-    source: "Revenue: Tax and Duty Manual Part 19-06A-02, Angel Investor Relief",
-    url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-19/19-06A-02.pdf",
+    source: "Finance Act 2024, section 54: the CGT rate less 17 percentage points",
+    url: "https://www.irishstatutebook.ie/eli/2024/act/43/section/54/enacted/en/html",
   },
   {
     topic: "EIIS and Angel Investor Relief extended to 30 June 2027",

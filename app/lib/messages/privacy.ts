@@ -5,7 +5,8 @@ import type { PluralForms, Translations } from "../i18n";
    to what is collected, who processes it or how long it is kept (see the
    page's header comment). The English notice is the one that applies; the
    others say so (`translation`). {ask} is the link to the question form,
-   {name} the processor's name in bold, {years} the retention period. */
+   {name} the processor's name in bold, {years} the retention period, {days}
+   the days an unconfirmed account is kept. */
 
 const en = {
   meta: {
@@ -82,6 +83,8 @@ const en = {
     resources: "Resource requests: deleted automatically {years} after the request.",
     accounts:
       "Accounts: kept until you delete yours (Settings, then Delete my account) or ask us to. Deleting an account also deletes your questions and our replies.",
+    unconfirmed:
+      "Accounts whose email address is never confirmed: deleted automatically {days} days after they were created.",
     links:
       "Email confirmation links expire after 24 hours and password reset codes after 15 minutes; both are then deleted.",
     abuse: "Abuse-prevention counts: deleted after 8 days.",
@@ -180,6 +183,8 @@ export const privacyMessages: Translations<PrivacyMessages> = {
       resources: "Solicitudes de recursos: se borran automáticamente {years} después de la solicitud.",
       accounts:
         "Cuentas: se conservan hasta que borres la tuya (Ajustes y luego Eliminar mi cuenta) o nos lo pidas. Al borrar una cuenta también se borran tus preguntas y nuestras respuestas.",
+      unconfirmed:
+        "Cuentas cuyo correo electrónico no se confirma: se borran automáticamente {days} días después de crearse.",
       links:
         "Los enlaces de confirmación de correo caducan a las 24 horas y los códigos para restablecer la contraseña a los 15 minutos; después se borran.",
       abuse: "Recuentos para evitar abusos: se borran a los 8 días.",
@@ -274,6 +279,8 @@ export const privacyMessages: Translations<PrivacyMessages> = {
       resources: "Pedidos de recursos: apagados automaticamente {years} após o pedido.",
       accounts:
         "Contas: guardadas até você apagar a sua (Configurações, depois Excluir minha conta) ou nos pedir. Apagar uma conta apaga também as suas perguntas e as nossas respostas.",
+      unconfirmed:
+        "Contas cujo e-mail nunca é confirmado: apagadas automaticamente {days} dias após serem criadas.",
       links:
         "Os links de confirmação de e-mail expiram após 24 horas e os códigos de redefinição de senha após 15 minutos; depois disso, são apagados.",
       abuse: "Contagens para prevenir abusos: apagadas após 8 dias.",
@@ -368,6 +375,8 @@ export const privacyMessages: Translations<PrivacyMessages> = {
       resources: "Iarratais ar acmhainní: scriostar iad go huathoibríoch {years} tar éis an iarratais.",
       accounts:
         "Cuntais: coinnítear iad go dtí go scriosann tú do chuntas (Socruithe, ansin Scrios mo chuntas) nó go n-iarrann tú orainn é a dhéanamh. Nuair a scriostar cuntas, scriostar do cheisteanna agus ár bhfreagraí freisin.",
+      unconfirmed:
+        "Cuntais nach ndearbhaítear a seoladh ríomhphoist: scriostar iad go huathoibríoch {days} lá tar éis a gcruthaithe.",
       links:
         "Téann naisc dearbhaithe ríomhphoist in éag tar éis 24 uair an chloig agus cóid athshocraithe pasfhocail tar éis 15 nóiméad; scriostar iad ansin.",
       abuse: "Comhairimh chun mí-úsáid a chosc: scriostar iad tar éis 8 lá.",
@@ -462,6 +471,8 @@ export const privacyMessages: Translations<PrivacyMessages> = {
       resources: "طلبات الموارد: تُحذف تلقائيًا بعد {years} من الطلب.",
       accounts:
         "الحسابات: نحتفظ بها حتى تحذف حسابك (الإعدادات، ثم احذف حسابي) أو تطلب منا ذلك. وحذف الحساب يحذف أيضًا أسئلتك وردودنا.",
+      unconfirmed:
+        "الحسابات التي لا يُؤكَّد عنوان بريدها الإلكتروني: تُحذف تلقائيًا بعد {days} أيام من إنشائها.",
       links:
         "تنتهي صلاحية روابط تأكيد البريد الإلكتروني بعد 24 ساعة، ورموز إعادة تعيين كلمة المرور بعد 15 دقيقة، ثم تُحذف كلتاهما.",
       abuse: "عدّادات منع إساءة الاستخدام: تُحذف بعد 8 أيام.",
@@ -555,6 +566,8 @@ export const privacyMessages: Translations<PrivacyMessages> = {
       resources: "রিসোর্সের অনুরোধ: অনুরোধের {years} পর স্বয়ংক্ৰিয়ভাবে মুছে ফেলা হয়।",
       accounts:
         "অ্যাকাউন্ট: আপনি নিজের অ্যাকাউন্ট মুছে না ফেলা পর্যন্ত (সেটিংস, তারপর 'আমার অ্যাকাউন্ট মুছে ফেলুন') অথবা আমাদের তা করতে না বলা পর্যন্ত সংরক্ষিত থাকে। অ্যাকাউন্ট মুছে ফেললে আপনার প্রশ্ন ও আমাদের উত্তরও মুছে যায়।",
+      unconfirmed:
+        "যেসব অ্যাকাউন্টের ইমেইল ঠিকানা নিশ্চিত করা হয় না: তৈরির {days} দিন পর স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়।",
       links:
         "ইমেইল নিশ্চিতকরণ লিংক 24 ঘণ্টা পর এবং পাসওয়ার্ড রিসেট কোড 15 মিনিট পর মেয়াদোত্তীর্ণ হয়; উভয়ই তখন মুছে ফেলা হয়।",
       abuse: "অপব্যবহার প্রতিরোধ গণনা: 8 দিন পর মুছে ফেলা হয়।",
@@ -649,6 +662,8 @@ export const privacyMessages: Translations<PrivacyMessages> = {
       resources: "संसाधन के अनुरोध: अनुरोध के {years} बाद अपने-आप हटा दिए जाते हैं।",
       accounts:
         "अकाउंट: तब तक रखे जाते हैं जब तक आप अपना अकाउंट न हटाएँ (सेटिंग्स, फिर मेरा अकाउंट हटाएँ) या हमसे न कहें। अकाउंट हटाने पर आपके सवाल और हमारे जवाब भी हट जाते हैं।",
+      unconfirmed:
+        "जिन अकाउंट के ईमेल पते की पुष्टि नहीं होती: बनने के {days} दिन बाद अपने-आप हटा दिए जाते हैं।",
       links:
         "ईमेल पुष्टि के लिंक 24 घंटे बाद और पासवर्ड रीसेट के कोड 15 मिनट बाद समाप्त हो जाते हैं; फिर दोनों हटा दिए जाते हैं।",
       abuse: "दुरुपयोग रोकने की गिनती: 8 दिन बाद हटा दी जाती है।",

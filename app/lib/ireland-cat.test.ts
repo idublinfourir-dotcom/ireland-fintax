@@ -127,12 +127,30 @@ test("agricultural relief knocks 90% off before threshold", () => {
 test("dwelling house exemption zeroes the taxable value", () => {
   const r = computeCat(
     { ...base, benefitType: "inheritance", relationship: "other",
-      marketValue: 500_000, relief: "dwelling-house", applySmallGiftExemption: false },
+      marketValue: 500_000, relief: "dwelling-house", dwellingConditionsMet: true, applySmallGiftExemption: false },
     CAT_CONFIG_DEFAULT,
   );
   assert.equal(r.reducedValue, 0);
   assert.equal(r.taxableExcess, 0);
   assert.equal(r.catDue, 0);
+});
+
+test("dwelling house exemption applies only once the conditions are confirmed", () => {
+  const house = { ...base, marketValue: 600_000, relief: "dwelling-house" as const };
+  // Gift of a €600,000 house to a child: 597,000 − 420,000 = 177,000 × 33%.
+  for (const dwellingConditionsMet of [undefined, false]) {
+    const r = computeCat({ ...house, dwellingConditionsMet }, CAT_CONFIG_DEFAULT);
+    assert.equal(r.reliefPercent, 0);
+    assert.equal(r.reliefAmount, 0);
+    assert.equal(r.catDue, 58_410);
+  }
+  assert.equal(computeCat({ ...house, dwellingConditionsMet: true }, CAT_CONFIG_DEFAULT).catDue, 0);
+  // The tick belongs to the house alone: it changes nothing for other reliefs.
+  const farm = { ...house, relief: "agricultural" as const };
+  assert.deepEqual(
+    computeCat({ ...farm, dwellingConditionsMet: true }, CAT_CONFIG_DEFAULT),
+    computeCat(farm, CAT_CONFIG_DEFAULT),
+  );
 });
 
 test("deductible liabilities reduce the incumbrance-free value", () => {

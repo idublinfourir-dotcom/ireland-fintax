@@ -156,7 +156,6 @@ export function ResourceRequestForm({ slug }: { slug: string }) {
           id="phone"
           name="phone"
           type="tel"
-          required
           autoComplete="tel"
           maxLength={40}
           placeholder="+353 …"
@@ -177,7 +176,7 @@ export function ResourceRequestForm({ slug }: { slug: string }) {
           required
           autoComplete="email"
           maxLength={254}
-          placeholder="you@company.ie"
+          placeholder="you@example.ie"
           className={inputClass}
         />
       </Field>
@@ -192,7 +191,6 @@ export function ResourceRequestForm({ slug }: { slug: string }) {
           id="website"
           name="website"
           type="text"
-          required
           inputMode="url"
           autoComplete="url"
           maxLength={200}

@@ -372,6 +372,7 @@ export function IrelandCgtCalculator({
             </SelectField>
           </div>
           <p className="mt-1 text-xs leading-5 text-muted">{t.saleMonthHint}</p>
+          <p className="mt-2 text-xs leading-5 text-ink">{t.devLand}</p>
         </div>
 
         {inCutMonth && (

@@ -72,7 +72,7 @@ test("someone who did not ask is told ignoring it changes nothing", () => {
 test("the name and the code are HTML-escaped", () => {
   const html = resetHtml({
     ...base,
-    name: `<script>alert("x")</script>`,
+    name: `<script>alert("x")`,
     code: "<b>99</b>",
   });
   assert.doesNotMatch(html, /<script>/);

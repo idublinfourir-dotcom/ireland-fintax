@@ -11,6 +11,7 @@ import { SiteFooter } from "./components/site-footer";
 import { BackToTop } from "./components/back-to-top";
 import { ChromeGate } from "./components/chrome-gate";
 import { RouteProgress } from "./components/route-progress";
+import { NumberWheelGuard } from "./components/number-wheel-guard";
 import { getSessionUser } from "./lib/auth/guards";
 import { site } from "./lib/content";
 import { RTL_LOCALES } from "./lib/i18n";
@@ -100,6 +101,7 @@ export default async function RootLayout({
       >
         <LocaleProvider locale={locale}>
           <RouteProgress />
+          <NumberWheelGuard />
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:absolute focus:inset-s-4 focus:top-4 focus:z-60 focus:rounded-none focus:bg-navy-900 focus:px-5 focus:py-3 focus:text-sm focus:text-white"

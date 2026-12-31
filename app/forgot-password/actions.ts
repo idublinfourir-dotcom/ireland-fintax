@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { maskEmail } from "../lib/log-safe";
 import { localePath } from "../lib/messages";
 import { AuthError } from "next-auth";
@@ -135,12 +136,13 @@ export async function requestResetCode(
     };
   }
 
-  try {
-    await issueAndSend(email.toLowerCase());
-  } catch (err) {
-    // Swallowed on purpose. See issueAndSend.
-    console.error("[reset] could not issue a code:", err);
-  }
+  // After the response, so the wait for the mail does not say who has an account.
+  after(() =>
+    issueAndSend(email.toLowerCase()).catch((err) => {
+      // Swallowed on purpose. See issueAndSend.
+      console.error("[reset] could not issue a code:", err);
+    }),
+  );
 
   /* The SAME screen either way: unknown address, unconfirmed address, refused
      send, database error. A reset form that answers differently is an account

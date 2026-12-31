@@ -5,18 +5,30 @@ import { AuthError } from "next-auth";
 import { signIn } from "../../../auth";
 import { isAuthConfigured } from "../../lib/auth/config";
 import { safeRedirectOr } from "../../lib/safe-redirect";
+import { validatePassword } from "../../lib/account-validation";
+import { getT } from "../../lib/messages";
+import { accountMessages } from "../../lib/messages/account";
+
+export interface ConfirmState {
+  error?: string;
+}
 
 /**
- * Redeems the signup confirmation token from the button on /auth/confirm:
- * marks the address proved, starts the session and claims any matching guest
- * enquiries (the `signIn` event in auth.ts), then forwards the user on.
+ * Redeems the signup confirmation token from the form on /auth/confirm: marks
+ * the address proved, saves the password chosen there, starts the session and
+ * claims any matching guest enquiries (the `verify-email` provider and the
+ * `signIn` event in auth.ts), then forwards the user on.
  *
- * Only a POST spends the token. Opening the link (a GET) shows the button, so
+ * Only a POST spends the token. Opening the link (a GET) shows the form, so
  * mail scanners that open every link in advance (Outlook Safe Links,
  * Mimecast) no longer use it up before the person clicks.
  */
-export async function confirmEmailAction(formData: FormData) {
+export async function confirmEmailAction(
+  _prev: ConfirmState,
+  formData: FormData,
+): Promise<ConfirmState> {
   const token = String(formData.get("token") ?? "");
+  const password = String(formData.get("password") ?? "");
   const next = safeRedirectOr(String(formData.get("next") ?? ""), "/portal");
 
   // No backend: no token could have been issued, so there is nothing to verify.
@@ -25,13 +37,17 @@ export async function confirmEmailAction(formData: FormData) {
     redirect("/login?notice=confirm");
   }
 
-  /* Every failure lands on the same /login?notice=confirm screen, so this log
-     is the only way to tell them apart afterwards. Never log the token itself:
-     it is a single-use credential. */
+  // Said here, before the token is touched, so the link still works after it.
+  const invalid = validatePassword(password, password, (await getT(accountMessages)).errors);
+  if (invalid) return { error: invalid };
+
+  /* Every other failure lands on the same /login?notice=confirm screen, so
+     this log is the only way to tell them apart afterwards. Never log the
+     token itself: it is a single-use credential. */
   let confirmed = false;
   if (token) {
     try {
-      const result = await signIn("verify-email", { token, redirect: false });
+      const result = await signIn("verify-email", { token, password, redirect: false });
       if (typeof result === "string" && result.includes("error=")) {
         console.error("[auth] confirm: the token was rejected");
       } else {

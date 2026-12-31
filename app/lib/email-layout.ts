@@ -121,9 +121,11 @@ export function emailShell(input: { firmName: string; bodyHtml: string }): strin
 }
 
 /** First name for a greeting, falling back to something that still reads as a
-    sentence when the record has no usable name on it. */
+    sentence when the record has no usable name on it. A web address is not one:
+    anyone can type a name at sign-up, and mail apps turn an address into a link. */
 export function greetingName(name: string): string {
-  return name.trim().split(/\s+/)[0] || "there";
+  const first = name.trim().split(/\s+/)[0];
+  return !first || /[/:@]|\.\p{L}/u.test(first) ? "there" : first;
 }
 
 /** Sign-off line shared by every message. */

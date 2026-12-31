@@ -1,10 +1,10 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { ObjectId } from "mongodb";
-import { usersCollection } from "../lib/collections";
+import { usersCollection, type UserDoc } from "../lib/collections";
 import { allowPublicAction } from "../lib/rate-limit";
-import { hashPassword } from "../lib/auth/password";
 import { createVerificationToken } from "../lib/auth/tokens";
 import {
   isAuthConfigured,
@@ -88,8 +88,8 @@ async function sendConfirmationEmail(
  * Tell the address itself that it already has an account.
  *
  * The form cannot say this, so the detail goes where only the owner can read
- * it. They submitted a signup form and are owed an explanation for why the
- * password they just chose will not work.
+ * it. They submitted a signup form and are owed an explanation for why no
+ * confirmation link came.
  *
  * Best-effort, like the confirmation link: the caller shows the same screen
  * either way, because a visible send failure would confirm the address exists
@@ -116,6 +116,63 @@ async function sendExistingAccountEmail(
   });
 }
 
+type ExistingAccount = Pick<UserDoc, "_id" | "name" | "emailVerified">;
+
+/**
+ * The half of a signup that depends on whether the address is known. Runs
+ * after the response, so a failure is logged and never shown.
+ */
+async function completeSignup(
+  existing: ExistingAccount | null,
+  email: string,
+  fullName: string,
+): Promise<void> {
+  try {
+    /* Already registered and confirmed. No second account, and the form says
+       nothing about it: the old "an account with this email already exists"
+       answered a stranger's question about who banks with this firm. The real
+       owner is told the same thing by email, where only they can read it. */
+    if (existing?.emailVerified) {
+      await sendExistingAccountEmail(email, existing.name ?? fullName);
+      return;
+    }
+
+    /* Registered but never confirmed. Only the link is reissued, which is what
+       the real owner needs when the first message went to spam. The name and
+       any password hash from before stay ALONE: whoever posts this form has
+       not proved they own the address. */
+    if (existing) {
+      await sendConfirmationEmail(existing._id, email, existing.name ?? fullName);
+      return;
+    }
+
+    const userId = new ObjectId();
+    const users = await usersCollection();
+    await users.insertOne({
+      _id: userId,
+      name: fullName,
+      email,
+      // Confirmation is a security boundary: guest enquiries may only be
+      // claimed once this address has been proved, and `authorize` refuses to
+      // sign in an account where this is still null.
+      emailVerified: null,
+      image: null,
+      role: roleForEmail(email),
+      // Chosen on /auth/confirm by whoever holds the emailed link, never here:
+      // a password typed into this form could be a stranger's.
+      passwordHash: null,
+      createdAt: new Date(),
+    });
+
+    await sendConfirmationEmail(userId, email, fullName);
+  } catch (err) {
+    // 11000 = duplicate key: two signups for the same address raced and the
+    // unique index caught the loser. The winner's confirmation email is out.
+    if ((err as { code?: number } | null)?.code === 11000) return;
+    console.error("[signup] could not create the account:", err);
+  }
+}
+
 export async function signup(
   _prev: SignupState,
   formData: FormData,
@@ -124,14 +181,11 @@ export async function signup(
   // Capped: the name rides in the session cookie and the admin inbox.
   const fullName = String(formData.get("full_name") ?? "").trim().slice(0, 120);
   const email = String(formData.get("email") ?? "").trim();
-  const password = String(formData.get("password") ?? "");
   const values = { email, fullName };
 
   if (fullName.length < 2) return { error: t.tellName, values };
   if (!EMAIL_RE.test(email) || email.length > 254)
     return { error: t.emailInvalid, values };
-  if (password.length < 8)
-    return { error: t.passwordShort, values };
 
   if (!isAuthConfigured()) return { error: t.notConfigured, values };
 
@@ -167,88 +221,22 @@ export async function signup(
   // boundary, and Auth.js' adapter looks accounts up by exact match.
   const normalisedEmail = email.toLowerCase();
 
-  /* Hashed BEFORE the lookup, so every branch below pays the same ~250ms.
-     Doing it only on the create path made a new address measurably slower
-     than a registered one, which is the same fact the error messages used to
-     give away, just told by the clock instead. */
-  const passwordHash = await hashPassword(password);
-
+  /* The lookup is the only thing the visitor waits for, and it is the same for
+     every address. Everything that differs (a new account, a fresh link, a
+     note to a confirmed one) runs after the response is sent, so neither the
+     message nor the clock says which case it was. */
+  let existing: ExistingAccount | null;
   try {
     const users = await usersCollection();
-    const existing = await users.findOne({ email: normalisedEmail });
-
-    /* Already registered and confirmed. No second account, and the form says
-       nothing about it: the old "an account with this email already exists"
-       answered a stranger's question about who banks with this firm. The real
-       owner is told the same thing by email, where only they can read it. */
-    if (existing?.emailVerified) {
-      await sendExistingAccountEmail(
-        normalisedEmail,
-        existing.name ?? fullName,
-      );
-      return { checkEmail: true, values };
-    }
-
-    if (existing) {
-      /* Registered but never confirmed. No second account is created, and the
-         name and password hash on this one are deliberately left ALONE.
-
-         Overwriting them, which is what this did originally, is an account
-         takeover primitive. Whoever submits this form has not proved they own
-         the address: Mallory submits Alice's address with a password Mallory
-         chooses, the hash on Alice's pending account becomes Mallory's, Alice
-         gets a confirmation mail that looks like the one she was waiting for
-         and clicks it, and confirmation stamps emailVerified. Mallory can now
-         sign in as Alice with the password she set. Reissuing the link is safe
-         because it only ever goes to the address on the account; rewriting the
-         credentials is not.
-
-         So the remedy is the resend alone, which is also exactly what the real
-         owner needs when the first message went to spam. */
-      await sendConfirmationEmail(
-        existing._id,
-        normalisedEmail,
-        existing.name ?? fullName,
-      );
-      // Same screen as a brand-new signup. Saying "already registered but not
-      // confirmed" named the address just as precisely as the error above did.
-      return { checkEmail: true, values };
-    }
-
-    const userId = new ObjectId();
-    await users.insertOne({
-      _id: userId,
-      name: fullName,
-      email: normalisedEmail,
-      // Confirmation is a security boundary: guest enquiries may only be
-      // claimed once this address has been proved, and `authorize` refuses to
-      // sign in an account where this is still null.
-      emailVerified: null,
-      image: null,
-      role: roleForEmail(normalisedEmail),
-      passwordHash,
-      createdAt: new Date(),
-    });
-
-    await sendConfirmationEmail(userId, normalisedEmail, fullName);
-    return { checkEmail: true, values };
+    existing = await users.findOne(
+      { email: normalisedEmail },
+      { projection: { name: 1, emailVerified: 1 } },
+    );
   } catch (err) {
-    /* 11000 = duplicate key: two signups for the same address raced and the
-       unique index caught the loser. The winner's confirmation email is out,
-       so this reports exactly what the winner reported. It used to answer with
-       the "already exists" error, which made a race a third way to ask whether
-       an address is registered. */
-    if (
-      typeof err === "object" &&
-      err !== null &&
-      (err as { code?: number }).code === 11000
-    ) {
-      return { checkEmail: true, values };
-    }
-    console.error("[signup] could not create the account:", err);
-    return {
-      error: t.signupFailed,
-      values,
-    };
+    console.error("[signup] could not read the accounts:", err);
+    return { error: t.signupFailed, values };
   }
+
+  after(() => completeSignup(existing, normalisedEmail, fullName));
+  return { checkEmail: true, values };
 }

@@ -9,7 +9,7 @@
    which is the one place only its owner can read.
 
    The real owner is not left guessing either: they submitted a signup form
-   and need to know why the password they just chose will not work.
+   and need to know why no confirmation link came.
 
    Pure: composes strings, sends nothing. */
 

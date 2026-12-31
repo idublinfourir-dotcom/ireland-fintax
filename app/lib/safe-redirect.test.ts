@@ -22,6 +22,29 @@ test("rejects the backslash form the naive check lets through", () => {
   }
 });
 
+test("rejects every spelling that collapses to a double slash", () => {
+  /* These stay on our origin while parsing, and only the PATH that comes out
+     starts with "//", which a redirect then reads as another site. */
+  const hidden = [
+    "/.//evil.ie", "/./\\evil.ie", "/.\\/evil.ie", "/.\\\\evil.ie", "/..//evil.ie", "/a/..//evil.ie",
+    "/%2e//evil.ie", "/%2E%2e//evil.ie", "/a/%2e%2e/\\evil.ie", "/portal/../..//evil.ie/x?y=1#z",
+    "/\t/evil.ie", "/\n/evil.ie", "/\r/evil.ie", "/\t\\evil.ie", "/.\n//evil.ie", " //evil.ie", "\t//evil.ie",
+    "///evil.ie", "////evil.ie", "/\\\t/evil.ie", "//user@evil.ie", "//evil.ie:443/x",
+    // Behind a language prefix, which the site may strip.
+    "/ga//evil.ie", "/ar/\\evil.ie", "/es/.//evil.ie", "/en/%2e//evil.ie", "/hi/\t/evil.ie",
+  ];
+  for (const p of hidden) assert.equal(safeRedirectPath(p), null, JSON.stringify(p));
+});
+
+test("whatever comes back stays on the site when it is followed", () => {
+  // Still encoded, a slash or backslash is an ordinary character in a path.
+  for (const p of ["/%2F/evil.ie", "/%2Fevil.ie", "/%5Cevil.ie", "/%5C%5Cevil.ie", "/%09/evil.ie", "/ga/%5Cevil.ie", "/x?next=//evil.ie", "/x#//evil.ie"]) {
+    const out = safeRedirectPath(p);
+    if (out !== null) assert.equal(new URL(out, "https://www.irishfintax.ie").host, "www.irishfintax.ie", p);
+  }
+  assert.equal(safeRedirectPath("/x?next=//evil.ie"), "/x?next=//evil.ie");
+});
+
 test("rejects an absolute URL, whatever the scheme", () => {
   for (const p of ["https://evil.ie", "http://evil.ie", "javascript:alert(1)", "data:text/html,x"]) {
     assert.equal(safeRedirectPath(p), null, p);

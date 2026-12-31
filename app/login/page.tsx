@@ -6,7 +6,10 @@ import { getT } from "../lib/messages";
 import { accountMessages } from "../lib/messages/account";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return (await getT(accountMessages)).login.meta;
+  return {
+    ...(await getT(accountMessages)).login.meta,
+    robots: { index: false, follow: true },
+  };
 }
 
 /* Notices are accountMessages.login.notices. `reset`: the forgot-password flow

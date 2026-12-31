@@ -57,7 +57,7 @@ const en = {
     eyebrow: "{rate} credit, paid over three years",
     spend: "Qualifying R&D spend",
     result: "R&D tax credit",
-    sub: "Year 1 payment {amount} · {earlier} for earlier periods",
+    yearOne: "Year 1 payment {amount}, return due 23 Sep 2027 to 22 Sep 2028",
     year: "Year {n}",
   },
   ca: {
@@ -218,7 +218,7 @@ export const heroCardMessages: Translations<typeof en> = {
       eyebrow: "Crédito del {rate}, pagado en tres años",
       spend: "Gasto en I+D que cumple los requisitos",
       result: "Crédito fiscal por I+D",
-      sub: "Pago del año 1: {amount} · {earlier} en periodos anteriores",
+      yearOne: "Pago del año 1: {amount}, declaración con vencimiento del 23/9/2027 al 22/9/2028",
       year: "Año {n}",
     },
     ca: {
@@ -376,7 +376,7 @@ export const heroCardMessages: Translations<typeof en> = {
       eyebrow: "Crédito de {rate}, pago em três anos",
       spend: "Gasto qualificado de P&D",
       result: "Crédito fiscal de P&D",
-      sub: "Pagamento do ano 1: {amount} · {earlier} em períodos anteriores",
+      yearOne: "Pagamento do ano 1: {amount}, declaração com prazo de 23/9/2027 a 22/9/2028",
       year: "Ano {n}",
     },
     ca: {
@@ -534,7 +534,7 @@ export const heroCardMessages: Translations<typeof en> = {
       eyebrow: "Creidmheas {rate}, íoctha thar thrí bliana",
       spend: "Caiteachas incháilithe T&F",
       result: "Creidmheas cánach T&F",
-      sub: "Íocaíocht bhliain 1: {amount} · {earlier} do thréimhsí níos luaithe",
+      yearOne: "Íocaíocht bhliain 1: {amount}, tuairisceán dlite 23/9/2027 go 22/9/2028",
       year: "Bliain {n}",
     },
     ca: {
@@ -692,7 +692,7 @@ export const heroCardMessages: Translations<typeof en> = {
       eyebrow: "ائتمان {rate}، يُدفع على ثلاث سنوات",
       spend: "إنفاق البحث والتطوير المؤهل",
       result: "الائتمان الضريبي للبحث والتطوير",
-      sub: "دفعة السنة 1: {amount} · {earlier} للفترات السابقة",
+      yearOne: "دفعة السنة 1: {amount}، للإقرار المستحق من 23/9/2027 إلى 22/9/2028",
       year: "السنة {n}",
     },
     ca: {
@@ -850,7 +850,7 @@ export const heroCardMessages: Translations<typeof en> = {
       eyebrow: "{rate} ক্রেডিট, তিন বছরে পরিশোধিত",
       spend: "যোগ্য R&D খরচ",
       result: "R&D কর ক্রেডিট",
-      sub: "প্রথম বছরের পরিশোধ {amount} · পূর্ববর্তী হিসাবকালে {earlier}",
+      yearOne: "প্রথম বছরের কিস্তি {amount}, রিটার্ন দেয় 23/9/2027 থেকে 22/9/2028",
       year: "বছর {n}",
     },
     ca: {
@@ -1008,7 +1008,7 @@ export const heroCardMessages: Translations<typeof en> = {
       eyebrow: "{rate} क्रेडिट, तीन साल में भुगतान",
       spend: "योग्य R&D ख़र्च",
       result: "R&D टैक्स क्रेडिट",
-      sub: "साल 1 का भुगतान {amount} · पहले की अवधियों पर {earlier}",
+      yearOne: "साल 1 का भुगतान {amount}, रिटर्न देय 23/9/2027 से 22/9/2028",
       year: "साल {n}",
     },
     ca: {

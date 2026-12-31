@@ -1,6 +1,6 @@
 /** When every calculator's figures were last checked against their official
     sources together (shown on About). Move it after each full re-check. */
-export const FIGURES_LAST_CHECKED = "October 2026";
+export const FIGURES_LAST_CHECKED = "December 2026";
 
 export const site = {
   name: "Irish Fintax",
