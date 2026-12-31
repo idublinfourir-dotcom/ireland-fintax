@@ -3,12 +3,13 @@
 /* Ireland VAT calculator: a business's net VAT position, as on the VAT3
    return. Two INPUT tabs, one per side:
    • VAT received: VAT you charge customers on SALES (output VAT, T1).
-   • VAT paid    : VAT you pay suppliers on PURCHASES (input VAT, T2).
+   • VAT paid    : VAT you pay suppliers on PURCHASES (input VAT; T2 counts
+     only the reclaimable part: see reclaimableVat).
    The category dropdown mirrors across the tabs ("what you buy" defaults to
    "what you sell") but is independently changeable. Amounts are per side.
 
    The RESULT (right) is not a tab, it computes the verdict from both sides:
-   received > paid → PAYABLE; paid > received → RECEIVABLE (e.g. KFC: €2.5M
+   received > reclaimable → PAYABLE; the reverse → RECEIVABLE (e.g. KFC: €2.5M
    paid vs €2M received → €0.5M receivable).
    All maths + rates live in ../lib/ireland-vat (single source of truth). */
 
@@ -18,6 +19,7 @@ import {
   removeVat,
   vatPosition,
   getVatRate,
+  reclaimableVat,
   VAT_CATEGORIES,
   VAT_LAST_REVIEWED,
   VAT_SOURCE_URL,
@@ -249,8 +251,11 @@ export function IrelandVatCalculator({ config }: { config: VatConfig }) {
   // (supplier invoices show the total you actually paid).
   const sales = addVat(salesAmount, salesRate.percent);
   const purchases = removeVat(purchaseAmount, purchaseRate.percent);
-  // received = output VAT (T1); paid = input VAT (T2).
-  const pos = vatPosition(sales.vat, purchases.vat);
+  // T1 is the VAT on sales; T2 only the part of the VAT paid that comes back.
+  const reclaimable = reclaimableVat(purchaseCategory, purchases.vat, salesCategory);
+  const blocked =
+    purchaseCategory !== salesCategory && VAT_CATEGORIES.some((c) => c.label === purchaseCategory && c.noReclaim);
+  const pos = vatPosition(sales.vat, reclaimable);
 
   const received = side === "received";
   const locale = useLocale();
@@ -346,6 +351,9 @@ export function IrelandVatCalculator({ config }: { config: VatConfig }) {
                       {rateText(purchaseRate).note && (
                         <span className="block">{rateText(purchaseRate).note}</span>
                       )}
+                      {blocked && (
+                        <span className="mt-0.5 block font-medium text-ink">{t.noReclaim}</span>
+                      )}
                       <span className="mt-0.5 block text-muted">
                         {purchaseMirrored ? t.mirrored : t.independent}
                         {!purchaseMirrored && (
@@ -414,6 +422,12 @@ export function IrelandVatCalculator({ config }: { config: VatConfig }) {
               {money(purchases.vat)}
             </span>
           </span>
+          {blocked && (
+            <span>
+              {t.recapReclaimable}{" "}
+              <span className="font-semibold text-ink tabular-nums">{money(reclaimable)}</span>
+            </span>
+          )}
         </div>
       </div>
 

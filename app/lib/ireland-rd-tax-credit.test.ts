@@ -11,6 +11,7 @@ import {
   computeRdCredit,
   parseRdConfig,
   rdConfigForPeriod,
+  RD_OPEN_PERIOD,
   RD_PERIODS,
   round2,
   RD_CREDIT,
@@ -205,4 +206,9 @@ test("periods run newest first, and the later one keeps the other config fields"
   const cfg = rdConfigForPeriod({ ...RD_CONFIG_DEFAULT, ratePercent: 40 }, "later");
   assert.equal(cfg.ratePercent, 40, "the rate stays admin-editable");
   assert.equal(cfg.firstYearThresholdEur, 105_000);
+});
+
+test("the card and the tool open on returns due 23 Sep 2027 to 22 Sep 2028: €450,000 pays €87,500 in year one", () => {
+  const r = computeRdCredit(450_000, 0, rdConfigForPeriod(RD_CONFIG_DEFAULT, RD_OPEN_PERIOD));
+  assert.deepEqual(r.instalments, { year1: 87_500, year2: 42_000, year3: 28_000 });
 });

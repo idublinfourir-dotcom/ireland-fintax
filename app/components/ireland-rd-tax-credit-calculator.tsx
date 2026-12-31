@@ -13,6 +13,7 @@ import {
   computeRdCredit,
   rdConfigForPeriod,
   RD_LAST_REVIEWED,
+  RD_OPEN_PERIOD,
   RD_PERIODS,
   RD_SOURCE_URL,
   type RdConfig,
@@ -62,9 +63,9 @@ export function IrelandRdTaxCreditCalculator({ config: current }: { config: RdCo
   const { money, eur0, rate } = useFormat();
   const [spend, setSpend] = useState(0);
   const [grant, setGrant] = useState(0);
-  /* By return due date: from 23 Sep 2028 €105,000 in year one (leads),
-     then the current rules, then 30% and €75,000 before 23 Sep 2027. */
-  const [period, setPeriod] = useState<RdPeriod>(RD_PERIODS[0]);
+  /* By return due date: €105,000 in year one from 23 Sep 2028, the current
+     rules before that (it opens here), 30% and €75,000 before 23 Sep 2027. */
+  const [period, setPeriod] = useState<RdPeriod>(RD_OPEN_PERIOD);
   const config = useMemo(() => rdConfigForPeriod(current, period), [current, period]);
   const threshold = eur0(config.firstYearThresholdEur);
   const combined = config.ratePercent + config.tradingDeductionPercent;

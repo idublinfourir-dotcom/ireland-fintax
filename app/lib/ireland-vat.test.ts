@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import {
   addVat,
   removeVat,
+  reclaimableVat,
   vatPosition,
   round2,
   VAT_RATES,
@@ -121,6 +122,23 @@ test("Net position: zero and negative inputs clamp to zero", () => {
     netVat: 250,
     direction: "receivable",
   });
+});
+
+test("Food, drink, entertainment and hotel stays: the VAT paid is not reclaimable", () => {
+  const { vat } = removeVat(1_090, 9);
+  assert.equal(vat, 90);
+  assert.equal(reclaimableVat("Restaurant & catering meals", vat), 0);
+  assert.equal(reclaimableVat("Hot takeaway food & hot drinks", vat), 0);
+  assert.equal(reclaimableVat("Hotel & holiday accommodation", vat), 0);
+  assert.equal(reclaimableVat("Alcohol, soft drinks & bottled water", vat), 0);
+  assert.equal(reclaimableVat("Cinema, and live shows with food or drink", vat), 0);
+  assert.equal(vatPosition(0, reclaimableVat("Restaurant & catering meals", vat)).direction, "balanced");
+  // A hotel or a pub buys them as part of what it sells: that is the exception.
+  assert.equal(reclaimableVat("Hotel & holiday accommodation", vat, "Hotel & holiday accommodation"), 90);
+  assert.equal(reclaimableVat("Hotel & holiday accommodation", vat, "Hairdressing"), 0);
+  // Everything else is reclaimed as before.
+  assert.equal(reclaimableVat("Professional services (legal, accountancy, consultancy)", 23), 23);
+  assert.equal(VAT_CATEGORIES.filter((c) => c.noReclaim).length, 5);
 });
 
 test("round2 absorbs binary-float error", () => {

@@ -168,10 +168,13 @@ Whenever anything else gets hidden rather than deleted, add a row here.
 - **Signup requires verified email ownership.** `app/signup/actions.ts` creates
   the account with `emailVerified: null` and emails a single-use token
   (`lib/auth/tokens.ts`: only its SHA-256 is stored). `/auth/confirm` shows a
-  "Confirm my email" button and only its POST (`app/auth/confirm/actions.ts`)
+  form that asks for the password, and only its POST (`app/auth/confirm/actions.ts`)
   redeems the token, so mail scanners that open links in advance cannot spend
-  it. It goes through the `verify-email` Credentials provider, which marks the address
-  proved and signs the user in. `authorize` refuses to sign in an account whose
+  it. The sign-up form never takes a password: whoever posts it has not proved
+  the address. The `verify-email` Credentials provider checks the length before
+  the token is spent, then writes `emailVerified` and `passwordHash` together,
+  only where `emailVerified` is still null, and signs the user in. Never split
+  that write or drop that filter. `authorize` refuses to sign in an account whose
   `emailVerified` is still null. Never relax that: confirmation is the boundary
   that lets guest enquiries be claimed by address. The action refuses up front
   when no SMTP backend is configured (`isSignupEmailConfigured`, which is now
@@ -187,20 +190,24 @@ Whenever anything else gets hidden rather than deleted, add a row here.
   race said it a third way. A confirmed address is instead told by email
   (`lib/signup-existing-email.ts`) that no second account was made, with
   sign-in and reset links, so someone who genuinely forgot is not left waiting
-  for a confirmation that will never arrive. The password is hashed **before**
-  the lookup so the create path is not measurably slower than the others.
+  for a confirmation that will never arrive. Everything that
+  depends on the address runs in `after()`, once the response is sent. Never
+  await it: the wait for the mail or the insert would tell the cases apart.
   Don't reintroduce a branch that reports which case happened.
 - **An address that already has an account cannot sign up again.** A confirmed
   account gets no second account. An UNCONFIRMED one does not create a second
   account and, importantly, does not have its name or password hash rewritten:
-  the action only reissues the confirmation link and reports `resent`. The
-  overwrite this replaced was an account-takeover primitive, because whoever
-  posts the form has not proved they own the address. Mallory posts Alice's
-  address with a password of her choosing, Alice clicks the confirmation mail
-  she was already expecting, `emailVerified` is stamped, and Mallory signs in
-  with the password she set. Never restore the `$set` on `passwordHash` here.
+  the action only reissues the confirmation link, because whoever posts the
+  form has not proved they own the address. The form takes no password now; an
+  old pending account may still hold a hash a stranger chose, and confirming
+  overwrites it. Never write `passwordHash` in the sign-up action.
   A real owner who has forgotten their password uses `/forgot-password`, not
   this form.
+- **Accounts never confirmed are deleted 7 days after creation**
+  (`lib/retention.ts`, run daily by `retention.yml`): never an admin, a linked
+  account, one with a question or a confirmation link that is still good, or
+  one without `createdAt`. Integration tests:
+  `node --test scripts/tests/signup-security.test.mjs` (needs a local MongoDB).
 - **Password reset is a code, not a link.** `/forgot-password` has two server
   actions on two separate throttle keys, because asking for a code is an
   email-volume problem and submitting one is a brute-force problem. Step 1
@@ -284,11 +291,9 @@ Whenever anything else gets hidden rather than deleted, add a row here.
   provider. Don't remove that: without it a password set later on the settings
   page can never sign in. **That same one-time stamp also clears
   `passwordHash` and the account's pending confirmation links** (Oct 2026). An
-  unconfirmed account's password was set by whoever posted the signup form,
-  which proves nothing: without the clear, Mallory pre-registers Alice's
-  address, Alice later continues with Google, the account is linked by email
-  and verified, and Mallory's password now signs in to it (as an admin, if the
-  address is in `ADMIN_EMAILS`). Never drop the `passwordHash: null` from that
+  old unconfirmed account can hold a password whoever posted the signup form
+  chose, which proves nothing about the address, so linking it to Google must
+  not make that password work. Never drop the `passwordHash: null` from that
   write. The `signIn` callback in `auth.config.ts` also refuses a Google
   profile with `email_verified` not true, since the linking rests on it, and it
   runs before Auth.js links anything. `/auth/callback` is now only a
@@ -482,6 +487,9 @@ Whenever anything else gets hidden rather than deleted, add a row here.
   (Blog pictures are the one exception, approved Oct 2026: they are uploaded
   in the post editor and stored in MongoDB. See "Blog" below. That does not
   open the door to documents.)
+- Phone and website are optional on the request form (stored as empty strings,
+  hidden in the admin list). The field checks are in
+  `app/lib/toolkit-request-validation.ts`.
 - The catalogue **is** `app/lib/toolkit-content.ts` (a pure module, no DB).
   Adding a resource = adding an entry there. `toolkit-types.ts` holds the
   categories and the title→slug helper both the browser and the request route
@@ -511,9 +519,10 @@ Whenever anything else gets hidden rather than deleted, add a row here.
   more than once (USC "2.5%", fuel "27c / 32c"). A date or rule no official
   source has published is shown as "Not announced yet", never guessed. The
   verification log lives in the gitignored `docs/budget-2027-plan.md`.
-- Each measure carries a status (in force / awaiting the Finance Act /
-  announced / already law). When the Finance Act passes, re-check and flip
-  them, and move `BUDGET_DATA_AS_OF`.
+- Each measure carries a status (`Status` in `budget-2027.ts`: which Act or
+  order it is in, `awaiting-order`, `announced`, `already-law`, or `in-effect`
+  for a change no Act sets). When one changes, re-check and move it, and move
+  `checked` in `budgets.ts`.
 - Next October: copy the module and page for the new year and add it to the
   top of `BUDGETS` in `app/lib/budgets.ts`; the nav dropdown, the footer, the
   sitemap, the home banner, the `/budget` redirect and every calculator

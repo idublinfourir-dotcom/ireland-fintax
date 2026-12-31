@@ -38,6 +38,20 @@ const byId = (id: string) => {
   return option;
 };
 
+/* ---------- wording ---------- */
+
+test("no option or notice tells the reader what to buy", () => {
+  const plans = ([1, 5] as const).map((risk) => planInvestments(inputs({ risk, horizon: "short", amount: 1_000_000 })));
+  const text = JSON.stringify([
+    INVESTMENT_OPTIONS.map((o) => o.note),
+    plans.map((p) => [p.warnings, p.results.map((r) => r.flags)]),
+  ]);
+  assert.doesNotMatch(
+    text,
+    /best guaranteed|poor value|much better|far more sense|worst treated|suits? |suitable|allocation only|more efficiently|keep it to|invest only|try a |so spread/i,
+  );
+});
+
 /* ---------- dataset integrity ---------- */
 
 test("carries all 32 options with unique ids", () => {

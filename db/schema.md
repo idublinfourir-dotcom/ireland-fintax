@@ -50,7 +50,7 @@ lookup is never a second query:
   emailVerified: Date | null,    // Auth.js field. null = address not yet proved
   image: "https://…" | null,     // Auth.js field. Google avatar
   role: "client" | "admin",      // ours. Set once, at account creation
-  passwordHash: "$2b$12$…" | null, // ours. null for Google-only accounts
+  passwordHash: "$2b$12$…" | null, // ours. null until confirmed, and for Google-only accounts
   createdAt: Date,               // ours
 }
 ```

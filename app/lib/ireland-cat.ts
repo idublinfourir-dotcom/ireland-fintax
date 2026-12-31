@@ -36,6 +36,11 @@
        revenue.ie/.../cat-exemptions/small-gift-exemption
    - Agricultural relief 90%: .../cat-reliefs/agricultural-relief
    - Business relief 90%: .../cat-reliefs/business-relief
+   - Dwelling house exemption 100%, conditions for a gift and for an inheritance
+     after 25 Dec 2016 (read 31 December 2026; the lists are in messages/cat.ts):
+       .../cat-exemptions/dwelling-house/qualifying-conditions-gift-on-after-251216
+       .../cat-exemptions/dwelling-house/qualifying-conditions-inheritance-on-after-251216
+       .../cat-exemptions/dwelling-house/withdrawal-or-clawback-exemption
    - Pay & file (31 Oct rule): .../important-dates-for-cat
 
    Figures are ESTIMATES for guidance only: not tax advice.
@@ -48,8 +53,9 @@
    - Disponer-pays-tax grossing-up; gift-splitting 3-year rule.
    - Parent + inheritance is assumed an ABSOLUTE interest (Group A); a limited
      interest would be Group B: not offered as an input.
-   - Dwelling House Exemption shown as a 100% relief toggle; in law it is chiefly
-     an inheritance relief (a gift qualifies only for a dependent relative).
+   - Dwelling House Exemption: the visitor confirms the conditions
+     (dwellingConditionsMet); the tool lists them but cannot test them. The
+     clawback on a later sale or move is not worked out.
    - €3,000 small gift is per disponer per year across multiple gifts: one
      benefit modelled at a time (hence the toggle).
    ────────────────────────────────────────────────────────────────────────── */
@@ -222,6 +228,9 @@ export interface CatInput {
   /** Liabilities / costs / consideration paid: reduce the taxable value. */
   deductibleLiabilities: number;
   relief: ReliefKind;
+  /** The visitor confirms every condition of the dwelling house exemption.
+      Without it that relief is worth nothing. */
+  dwellingConditionsMet?: boolean;
   /** Apply the €3,000 small gift exemption (gifts only; ignored for inheritances). */
   applySmallGiftExemption: boolean;
   /** Prior taxable benefits in the SAME group since 5 Dec 1991. */
@@ -270,7 +279,9 @@ export function computeCat(input: CatInput, config: CatConfig): CatResult {
 
   const incumbranceFreeValue = round2(Math.max(0, marketValue - deductibleLiabilities));
 
-  const reliefPercent = reliefPercentFor(input.relief, config);
+  const relief =
+    input.relief === "dwelling-house" && !input.dwellingConditionsMet ? "none" : input.relief;
+  const reliefPercent = reliefPercentFor(relief, config);
   const reliefAmount = round2(incumbranceFreeValue * (reliefPercent / 100));
   const reducedValue = round2(incumbranceFreeValue - reliefAmount);
 
@@ -313,8 +324,8 @@ export function computeCat(input: CatInput, config: CatConfig): CatResult {
     marketValue,
     deductibleLiabilities,
     incumbranceFreeValue,
-    relief: input.relief,
-    reliefLabel: RELIEF_LABEL[input.relief],
+    relief,
+    reliefLabel: RELIEF_LABEL[relief],
     reliefPercent,
     reliefAmount,
     reducedValue,

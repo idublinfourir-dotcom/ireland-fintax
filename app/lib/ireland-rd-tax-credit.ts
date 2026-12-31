@@ -120,8 +120,11 @@ export const RD_EARLIER_PERIOD = { ratePercent: 30, firstYearThresholdEur: 75_00
 export const RD_LATER_PERIOD = { firstYearThresholdEur: 105_000 };
 
 export type RdPeriod = "later" | "current" | "earlier";
-/** Newest first: the calculator opens on it. */
+/** Newest first. */
 export const RD_PERIODS: RdPeriod[] = ["later", "current", "earlier"];
+/** The period the home card and the calculator open on: the next one to be
+    claimed. The card names its dates (hero-cards.ts, `rd.yearOne`): change both together. */
+export const RD_OPEN_PERIOD: RdPeriod = "current";
 
 /** The config for a period: the current one, the higher
     first-year amount for a later period, or the old rate and first-year amount

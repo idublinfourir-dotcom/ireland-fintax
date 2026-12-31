@@ -243,3 +243,33 @@ test("Derelict Property Tax shows only for owners of a run-down building", () =>
   const renter = personalise(profile({ renting: true, rentMonthly: 1_000, employee: true, employmentIncome: 40_000 }));
   assert.equal([...renter.exact, ...renter.info].some((l) => l.id === "derelict-property"), false);
 });
+
+/* Employer PRSI is in the Social Welfare Act, not the Finance Act the rest of the company row cites. */
+test("a company director sees employer PRSI once, under its own Act, and the same money total", () => {
+  const worker = { employee: true, employmentIncome: 52_000 };
+  const r = personalise(profile({ ...worker, companyDirector: true }));
+  const without = personalise(profile(worker));
+  assert.ok(Math.abs(r.totalPerYear - 688) <= 1, `total ${r.totalPerYear}`); // DoF Example 4, as before the split
+  assert.deepEqual([r.totalPerYear, r.totalOnce], [without.totalPerYear, without.totalOnce]);
+
+  const naming = [...r.exact, ...r.perUnit, ...r.info].filter((l) => /employer PRSI/i.test(l.title + JSON.stringify(l.impact)));
+  assert.deepEqual(naming.map((l) => l.id), ["employer-prsi"]);
+  assert.equal(naming[0].status, "welfare-act");
+  assert.match(naming[0].source.label, /Social Welfare Act 2026/);
+  assert.equal(naming[0].starts.date, "2027-01-01");
+  assert.doesNotMatch(allMeasures().find((m) => m.id === "company")?.summary ?? "", /PRSI/);
+});
+
+test("the student contribution is in effect without naming an Act", () => {
+  const m = allMeasures().find((x) => x.id === "student-contribution");
+  assert.equal(m?.status, "in-effect");
+  assert.doesNotMatch(m?.statusLabel ?? "", /law|act\b/i);
+});
+
+/* A measure missing from a language would fall back to English without failing. */
+test("every language has every measure", () => {
+  const ids = allMeasures().map((m) => m.id).sort();
+  for (const [locale, t] of Object.entries(budgetMessages)) {
+    assert.deepEqual(Object.keys(t.measures).sort(), ids, locale);
+  }
+});

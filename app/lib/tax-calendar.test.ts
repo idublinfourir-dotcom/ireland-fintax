@@ -25,11 +25,23 @@ test("the dates follow Revenue's rules", () => {
     if (d.kind === "payFile") assert.deepEqual([month, day], [10, 31], d.date);
     if (d.kind === "cgtInitial") assert.deepEqual([month, day], [12, 15], d.date);
     if (d.kind === "cgtLater") assert.deepEqual([month, day], [1, 31], d.date);
+    if (d.kind === "lptFull") assert.deepEqual([month, day], [1, 11], d.date);
+    if (d.kind === "lptAnnualDebit") assert.deepEqual([month, day], [3, 21], d.date);
     // 31 December year end: 23rd of months 6, 9 and 11.
     if (d.kind === "prelimCtFirst") assert.deepEqual([month, day], [6, 23], d.date);
     if (d.kind === "ct1") assert.deepEqual([month, day], [9, 23], d.date);
     if (d.kind === "prelimCt") assert.deepEqual([month, day], [11, 23], d.date);
   }
+});
+
+test("the 2027 Local Property Tax dates come next in the new year", () => {
+  const next = upcomingDeadlines("2027-01-01").slice(0, 3);
+  assert.deepEqual(
+    next.map((d) => [d.date, d.kind]),
+    [["2027-01-11", "lptFull"], ["2027-01-31", "cgtLater"], ["2027-03-21", "lptAnnualDebit"]],
+  );
+  assert.equal(upcomingDeadlines("2027-01-11")[0].kind, "lptFull");
+  assert.equal(upcomingDeadlines("2027-01-12")[0].kind, "cgtLater");
 });
 
 test("a deadline stays open for the whole of its day", () => {

@@ -41,7 +41,8 @@ export interface UserDoc {
   /** Avatar URL from Google. Was user_metadata.avatar_url. */
   image: string | null;
   role: UserRole;
-  /** bcrypt hash. Null for accounts that only ever signed in with Google. */
+  /** bcrypt hash. Null until the address is confirmed, and for accounts that
+      only ever signed in with Google. */
   passwordHash: string | null;
   /**
    * When a password reset last completed. Absent on accounts that never had
@@ -467,9 +468,10 @@ export interface ToolkitRequestDoc {
   _id: ObjectId;
   resourceTitle: string;
   name: string;
+  /** Empty when not given. */
   phone: string;
   email: string;
-  /** Requester's organisation website, always stored with its scheme. */
+  /** Requester's organisation website, stored with its scheme; empty when not given. */
   website: string;
   purpose: string;
   status: ToolkitRequestStatus;

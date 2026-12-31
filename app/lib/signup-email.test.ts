@@ -17,6 +17,13 @@ test("the subject says what the mail is for", () => {
   assert.equal(confirmSubject(), "Confirm your email address");
 });
 
+test("both parts say a password is still to be chosen, never that one exists", () => {
+  for (const part of [confirmText(base), confirmHtml(base)]) {
+    assert.match(part, /choose a password/);
+    assert.doesNotMatch(part, /your password|password you/i);
+  }
+});
+
 test("both parts state the same expiry window", () => {
   assert.match(confirmText(base), /24 hours/);
   assert.match(confirmHtml(base), /24 hours/);

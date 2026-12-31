@@ -67,6 +67,11 @@ test("the greeting falls back to something that still reads as a sentence", () =
   assert.equal(greetingName("   "), "there");
 });
 
+test("a web address typed as a name never reaches the greeting", () => {
+  for (const name of ["https://evil.example/claim now", "evil.example", "//evil", "a@b.ie"]) assert.equal(greetingName(name), "there");
+  assert.equal(greetingName("J. Byrne"), "J.");
+});
+
 test("the sign-off escapes the firm name", () => {
   assert.match(signOff("Smith & Co"), /Smith &amp; Co/);
 });

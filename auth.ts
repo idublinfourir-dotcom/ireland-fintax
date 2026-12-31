@@ -11,7 +11,8 @@ import {
   verificationTokensCollection,
   type UserDoc,
 } from "./app/lib/collections";
-import { verifyPassword } from "./app/lib/auth/password";
+import { validatePassword } from "./app/lib/account-validation";
+import { hashPassword, verifyPassword } from "./app/lib/auth/password";
 import { roleForEmail } from "./app/lib/auth/config";
 import { consumeVerificationToken } from "./app/lib/auth/tokens";
 import { claimVerifiedGuestEnquiries } from "./app/lib/enquiry-ownership";
@@ -237,8 +238,9 @@ export const {
          `emailVerified: null` in the filter makes this a one-time stamp.
 
          The same write CLEARS the password hash, and that is load-bearing.
-         An unconfirmed account's password was chosen by whoever posted the
-         signup form, which proves nothing about the address. Mallory signs up
+         The signup form used to ask for a password, so an old unconfirmed
+         account can hold one chosen by whoever posted the form, which proves
+         nothing about the address. Mallory signs up
          with Alice's address and a password of her own; the account sits
          unconfirmed; Alice later clicks "Continue with Google", Auth.js links
          Google to that account by email, and this stamp would otherwise turn
@@ -349,23 +351,41 @@ export const {
     Credentials({
       id: "verify-email",
       name: "Email confirmation",
-      credentials: { token: { label: "Token", type: "text" } },
+      credentials: {
+        token: { label: "Token", type: "text" },
+        password: { label: "Password", type: "password" },
+      },
 
       /**
        * Redeems the token from a signup confirmation link: marks the address
-       * proved and signs the user straight in. The token is single-use (see
-       * consumeVerificationToken), so a replayed link lands on the same
-       * failure notice as an expired one.
+       * proved, sets the password chosen on /auth/confirm and signs the user
+       * straight in. The token is single-use (see consumeVerificationToken),
+       * so a replayed link lands on the same failure notice as an expired one.
+       *
+       * A new account's password is only ever taken here, from the person
+       * holding the emailed link, and is saved in the same write as `emailVerified`. That
+       * write also replaces a hash an old signup left behind, which a stranger
+       * may have chosen. `emailVerified: null` in the filter means a link left
+       * over from before the account was confirmed cannot reset its password.
+       *
+       * The checks live HERE because Auth.js also serves this provider at
+       * POST /api/auth/callback/verify-email. A bad password is refused before
+       * the token is spent, so the link still works; bcrypt runs after, so it
+       * costs one valid emailed link per call and needs no rate limit.
        */
       async authorize(credentials) {
         const token = String(credentials?.token ?? "");
+        const password = String(credentials?.password ?? "");
+        if (validatePassword(password, password)) return null;
+
         const userId = await consumeVerificationToken(token);
         if (!userId) return null;
 
+        const passwordHash = await hashPassword(password);
         const users = await usersCollection();
         const user = await users.findOneAndUpdate(
-          { _id: userId },
-          { $set: { emailVerified: new Date() } },
+          { _id: userId, emailVerified: null },
+          { $set: { emailVerified: new Date(), passwordHash } },
           { returnDocument: "after" },
         );
         if (!user) return null;

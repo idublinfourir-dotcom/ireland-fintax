@@ -64,6 +64,10 @@ export const BUDGET_SOURCES = {
     label: "Department of Social Protection, Budget 2027",
     url: "https://www.gov.ie/en/department-of-social-protection/publications/budget-2027/",
   },
+  fuelAllowance: {
+    label: "Citizens Information, Fuel Allowance",
+    url: "https://www.citizensinformation.ie/en/social-welfare/extra-social-welfare-benefits/fuel-allowance/",
+  },
   dcde: {
     label: "Department of Children, Disability and Equality, Budget 2027",
     url: "https://www.gov.ie/en/department-of-children-disability-and-equality/press-releases/press-release-budget-2027/",
@@ -275,6 +279,7 @@ type Status =
   | "finance-act"
   | "awaiting-order"
   | "welfare-act"
+  | "in-effect"
   | "announced"
   | "already-law"
   | "made-law"
@@ -287,6 +292,8 @@ const STATUS_LABEL: Record<Status, string> = {
   // Act s.31(2) and s.83(24): nothing starts until the order is made.
   "awaiting-order": "Now law in the Finance (No. 2) Act 2026, starts when the Minister for Finance makes an order",
   "welfare-act": "Now law in the Social Welfare Act 2026, already in effect",
+  // For a change no Act sets, such as the student contribution.
+  "in-effect": "Already in effect",
   announced: "Announced",
   "already-law": "Already law before this Budget",
   "made-law": "Now law, set by ministerial order",
@@ -663,14 +670,14 @@ const MEASURES: MeasureDef[] = [
     group: "Family",
     title: "Student contribution",
     starts: { label: "2026/27 academic year" },
-    status: "announced",
+    status: "in-effect",
     source: "studentGrant",
     appliesTo: (p) => students(p) > 0,
     impact: (p) => ({
       kind: "exact",
       amount: 150 * students(p),
       period: "year",
-      detail: `€150 less a year for each student (€2,500 to €2,350), from the 2026/27 academic year. If you have already paid in full, ask your college about a refund.`,
+      detail: `€150 less a year for each student (€2,500 to €2,350), from the 2026/27 academic year. If you already paid for 2026/27, your college refunds €150.`,
     }),
   },
   {
@@ -778,15 +785,15 @@ const MEASURES: MeasureDef[] = [
     summary: "Up €5 to €43 a week from January 2027.",
     group: "Support",
     title: "Fuel Allowance",
-    starts: { date: "2027-01-01", label: "January 2027 (first higher payment in March)" },
+    starts: { date: "2027-01-04", label: "Week beginning 4 January 2027" },
     status: "announced",
-    source: "dsp",
+    source: "fuelAllowance",
     appliesTo: (p) => p.fuelAllowance,
     impact: () => ({
       kind: "exact",
       amount: 5 * 28,
       period: "year",
-      detail: "€38 to €43 a week. The Department puts a full year at over €1,200, which is 28 weeks at €43; this line is €5 for those 28 weeks. The means limit for a single person aged 66 or over rises from €534 to €640.80 a week.",
+      detail: "€38 to €43 a week. A full season is 28 weeks, so €1,204 at €43; this line is €5 for those 28 weeks. The weekly income limit for a single person aged 66 or over rises from €534 to €653: it goes from half to 60% of the couple limit.",
     }),
   },
   {
@@ -807,7 +814,7 @@ const MEASURES: MeasureDef[] = [
   },
   {
     id: "cost-of-disability",
-    summary: "A one-off €500 in 2027 for people on long-term disability payments.",
+    summary: "€500 in February 2027 for people on long-term disability payments: the first phase of a new permanent payment, not taxed.",
     group: "Support",
     title: "Cost of Disability payment",
     starts: { date: "2027-02-17", label: "February 2027" },
@@ -818,7 +825,7 @@ const MEASURES: MeasureDef[] = [
       kind: "exact",
       amount: 500,
       period: "once",
-      detail: "A one-off €500 for people getting a long-term disability payment, about 240,000 people: Blind Pension, Disability Allowance, Invalidity Pension or Partial Capacity Benefit. It is added to the normal payment in the week starting 17 or 18 February 2027, depending on the payment.",
+      detail: "€500 for people getting a long-term disability payment, about 240,000 people: Blind Pension, Disability Allowance, Invalidity Pension or Partial Capacity Benefit. It is the first phase of a new permanent payment and is not taxed. It is added to the normal payment in the week starting 17 or 18 February 2027, depending on the payment.",
     }),
   },
   {
@@ -932,8 +939,8 @@ const MEASURES: MeasureDef[] = [
       id: kind,
       summary:
         kind === "petrol"
-          ? "The temporary excise cut ends in steps from 28 February to 30 June 2027 (25c a litre); carbon tax rises on 1 May 2027."
-          : "The temporary excise cut ends in steps from 28 February to 30 June 2027 (30c a litre); carbon tax rises on 1 May 2027.",
+          ? "The temporary excise cut ends in steps from 28 February to 30 June 2027 (25c a litre); carbon tax rises on 1 May and 13 October 2027."
+          : "The temporary excise cut ends in steps from 28 February to 30 June 2027 (30c a litre); carbon tax rises on 1 May and 13 October 2027.",
       group: "Spending",
       title: kind === "petrol" ? "Petrol" : "Diesel",
       starts: { date: "2027-02-28", label: "28 February to 30 June 2027" },
@@ -1068,8 +1075,22 @@ const MEASURES: MeasureDef[] = [
 
   /* Business */
   {
+    id: "employer-prsi",
+    summary: "The lower rate now covers pay up to €600 a week (was €552).",
+    group: "Business",
+    title: "Employer PRSI",
+    starts: { date: "2027-01-01", label: "1 January 2027" },
+    status: "welfare-act",
+    source: "socialWelfareAct2026",
+    appliesTo: (p) => p.companyDirector,
+    impact: () => ({
+      kind: "info",
+      text: "If you employ staff, the lower rate of employer PRSI applies to pay of up to €600 a week (was €552).",
+    }),
+  },
+  {
     id: "company",
-    summary: "Employer PRSI threshold €600 a week, start-up relief to 2030, R&D first-year payment €105,000, preliminary tax small company limit €350,000.",
+    summary: "Start-up relief to the end of 2030; R&D first-year payment €105,000 for returns due from 23 September 2028; preliminary tax small company limit €350,000 for accounting periods starting on or after 1 January 2027.",
     group: "Business",
     title: "Running a company",
     starts: { date: "2027-01-01", label: "Various" },
@@ -1079,22 +1100,22 @@ const MEASURES: MeasureDef[] = [
     appliesTo: (p) => p.companyDirector,
     impact: () => ({
       kind: "info",
-      text: "Employer PRSI's lower rate applies up to €600 a week of pay (was €552) from 1 January 2027, under the Social Welfare Act 2026. Start-up relief is extended to the end of 2030. The \"small company\" limit for preliminary tax rises from €200,000 to €350,000, for accounting periods starting on or after 1 January 2027. The R&D credit paid in full in year one rises from €87,500 to €105,000, for accounting periods whose return is due on or after 23 September 2028.",
+      text: "Start-up relief is extended to the end of 2030. The \"small company\" limit for preliminary tax rises from €200,000 to €350,000, for accounting periods starting on or after 1 January 2027. The R&D credit paid in full in year one rises from €87,500 to €105,000, for accounting periods whose return is due on or after 23 September 2028.",
     }),
   },
   {
     id: "farm",
-    summary: "Flat-rate addition 4.8%, Succession Farm Partnership credit €10,000, farm safety allowances to 2029.",
+    summary: "Flat-rate addition 4.8% from 1 January 2027; Succession Farm Partnership credit €10,000 a year if registered from 1 January 2027 (€5,000 if earlier); farm safety allowances to 2029.",
     group: "Business",
     title: "Farming",
-    starts: { date: "2027-01-01", label: "2027" },
+    starts: { date: "2027-01-01", label: "1 January 2027" },
     status: "in-force",
     source: "financeAct2026",
     calculator: { href: "/tools/ireland-capital-allowances", label: "Capital allowances calculator" },
     appliesTo: (p) => p.farmer,
     impact: () => ({
       kind: "info",
-      text: "The flat-rate addition for unregistered farmers is 4.8%. The Succession Farm Partnership credit doubles to €10,000 for partnerships registered from 1 January 2027. Accelerated allowances on farm safety equipment run to the end of 2029, with 12 more items.",
+      text: "The flat-rate addition for unregistered farmers is 4.8% from 1 January 2027. The Succession Farm Partnership credit doubles to €10,000 for partnerships registered from 1 January 2027. Accelerated allowances on farm safety equipment run to the end of 2029, with 12 more items.",
     }),
   },
 ];

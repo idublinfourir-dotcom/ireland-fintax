@@ -28,6 +28,10 @@ export function safeRedirectPath(value: string | null | undefined): string | nul
   try {
     const url = new URL(raw, BASE);
     if (url.origin !== BASE) return null;
+    // Dots, tabs and backslashes can parse away to a path of "//evil.ie", on
+    // this origin here but another site once redirected to. No page here has
+    // a double slash, so one anywhere (after a language prefix too) is refused.
+    if (url.pathname.includes("//")) return null;
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
     return null;

@@ -294,7 +294,7 @@ const es: CryptoMessages = {
   outOfRange: "Antes de 2013: asignada, pero no se calcula el impuesto.",
   restrictedLeft: "{amount} de pérdidas restringidas siguen esperando una venta de las monedas recompradas. No están en las pérdidas a arrastrar.",
   notIncluded: "No incluido",
-  notIncludedBody: "Operar con cripto como negocio (impuesto sobre la renta), y staking, minería, airdrops y salario en cripto, que son renta al recibirlos: anota esas monedas como compra a su valor en euros en ese momento. Tampoco claves perdidas ni reclamaciones de valor insignificante, donaciones y herencias, cónyuges y parejas de hecho, no residentes y sociedades. Las pérdidas de transmisiones anteriores a 2013 van en la casilla de pérdidas arrastradas.",
+  notIncludedBody: "Operar con cripto como negocio (impuesto sobre la renta), y staking, minería, airdrops y salario en cripto, que son renta al recibirlos: anota esas monedas como compra a su valor en euros en ese momento. Tampoco claves perdidas ni reclamaciones de valor insignificante, donaciones y herencias, cónyuges y parejas de hecho registradas, no residentes y sociedades. Las pérdidas de transmisiones anteriores a 2013 van en la casilla de pérdidas arrastradas.",
   footnote: "El manual de Revenue sobre cripto (TDM Part 02-01-03) aplica las reglas ordinarias del CGT y no fija una regla de asignación propia. Esta calculadora usa la regla de las cuatro semanas, que Revenue aplica a cualquier activo intercambiable (TDM Part 19-04-03), y después primera entrada, primera salida, como para las acciones. Las pérdidas y la exención se restan primero de las ganancias al tipo más alto (s.546(6) y s.601(3)), lo que importa en 2026.",
 };
 

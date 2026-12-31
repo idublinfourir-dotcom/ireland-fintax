@@ -6,7 +6,10 @@ import { getT } from "../lib/messages";
 import { accountMessages } from "../lib/messages/account";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return (await getT(accountMessages)).signup.meta;
+  return {
+    ...(await getT(accountMessages)).signup.meta,
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function SignupPage() {

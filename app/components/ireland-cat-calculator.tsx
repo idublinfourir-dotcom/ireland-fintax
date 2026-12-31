@@ -55,6 +55,7 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
   const [marketValue, setMarketValue] = useState(0);
   const [deductibleLiabilities, setDeductibleLiabilities] = useState(0);
   const [relief, setRelief] = useState<ReliefKind>("none");
+  const [dwellingConditionsMet, setDwellingConditionsMet] = useState(false);
   const [applySmallGift, setApplySmallGift] = useState(true);
   const [priorBenefits, setPriorBenefits] = useState(0);
   const [valuationMonth, setValuationMonth] = useState(6);
@@ -66,6 +67,7 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
     marketValue,
     deductibleLiabilities,
     relief,
+    dwellingConditionsMet,
     applySmallGiftExemption: applySmallGift,
     priorBenefits,
     valuationMonth,
@@ -88,7 +90,10 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
         <SegmentedField<BenefitType>
           label={t.benefitType}
           value={benefitType}
-          onChange={setBenefitType}
+          onChange={(v) => {
+            setBenefitType(v);
+            setDwellingConditionsMet(false);
+          }}
           options={[
             { value: "gift", label: t.gift },
             { value: "inheritance", label: t.inheritance },
@@ -141,7 +146,10 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
         <SegmentedField<ReliefKind>
           label={t.relief}
           value={relief}
-          onChange={setRelief}
+          onChange={(v) => {
+            setRelief(v);
+            setDwellingConditionsMet(false);
+          }}
           options={[
             { value: "none", label: t.none },
             { value: "agricultural", label: t.agricultural.replace("{rate}", rate(config.reliefs.agriculturalPercent)) },
@@ -149,6 +157,30 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
             { value: "dwelling-house", label: t.dwelling.replace("{rate}", rate(config.reliefs.dwellingHousePercent)) },
           ]}
         />
+
+        {relief === "dwelling-house" && (
+          <div className="border border-line bg-surface-muted px-4 py-3 text-xs leading-5 text-ink-body">
+            <p className="font-semibold text-ink">
+              {isGift ? t.dwellingGiftTitle : t.dwellingInheritanceTitle}
+            </p>
+            <ul className="mt-2 flex list-disc flex-col gap-1.5 ps-4">
+              {(isGift ? t.dwellingGift : t.dwellingInheritance).map((condition) => (
+                <li key={condition}>{condition}</li>
+              ))}
+            </ul>
+            <p className="mt-2">{t.dwellingClawback}</p>
+            <label className="mt-3 flex cursor-pointer items-start gap-2.5 border-t border-line pt-3 text-sm font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={dwellingConditionsMet}
+                onChange={(e) => setDwellingConditionsMet(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary-500"
+              />
+              {t.dwellingConfirm}
+            </label>
+            {!dwellingConditionsMet && <p className="mt-1.5 text-muted">{t.dwellingNotApplied}</p>}
+          </div>
+        )}
 
         {isGift && (
           <SegmentedField<"on" | "off">
@@ -204,6 +236,9 @@ export function IrelandCatCalculator({ config }: { config: CatConfig }) {
                     .replace("{group}", r.group)
                 : t.within.replace("{threshold}", money(r.groupThreshold)).replace("{group}", r.group)}
             </p>
+            {relief === "dwelling-house" && !dwellingConditionsMet && (
+              <p className="mt-2 text-sm font-medium text-ink">{t.dwellingNotApplied}</p>
+            )}
           </div>
           <dl className="divide-y divide-line">
             <Line label={t.lineMarket} value={money(r.marketValue)} />

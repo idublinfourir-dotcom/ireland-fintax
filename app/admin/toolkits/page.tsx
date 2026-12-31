@@ -126,41 +126,45 @@ export default async function AdminToolkitsPage() {
                     </dt>
                     <dd className="mt-0.5 break-all">
                       <a
-                        href={`mailto:${r.email}?subject=${encodeURIComponent(r.resourceTitle)}`}
+                        href={`mailto:${encodeURIComponent(r.email).replace("%40", "@")}?subject=${encodeURIComponent(r.resourceTitle)}`}
                         className="font-medium text-primary-600 transition-colors duration-200 hover:text-primary-500"
                       >
                         {r.email}
                       </a>
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                      Phone
-                    </dt>
-                    <dd className="mt-0.5 text-ink">{r.phone}</dd>
-                  </div>
-                  <div className="sm:col-span-3">
-                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                      Website
-                    </dt>
-                    <dd className="mt-0.5 break-all">
-                      {/* New rows are normalised to http(s) by the request
-                          action; rows captured before this field existed hold
-                          a placeholder, so only link what is actually a URL. */}
-                      {/^https?:\/\//.test(r.website) ? (
-                        <a
-                          href={r.website}
-                          target="_blank"
-                          rel="noopener noreferrer nofollow"
-                          className="font-medium text-primary-600 transition-colors duration-200 hover:text-primary-500"
-                        >
-                          {r.website}
-                        </a>
-                      ) : (
-                        <span className="text-muted">{r.website}</span>
-                      )}
-                    </dd>
-                  </div>
+                  {r.phone && (
+                    <div>
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                        Phone
+                      </dt>
+                      <dd className="mt-0.5 text-ink">{r.phone}</dd>
+                    </div>
+                  )}
+                  {r.website && (
+                    <div className="sm:col-span-3">
+                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                        Website
+                      </dt>
+                      <dd className="mt-0.5 break-all">
+                        {/* New rows are normalised to http(s) by the request
+                            action; rows captured before this field existed hold
+                            a placeholder, so only link what is actually a URL. */}
+                        {/^https?:\/\//.test(r.website) ? (
+                          <a
+                            href={r.website}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            className="font-medium text-primary-600 transition-colors duration-200 hover:text-primary-500"
+                          >
+                            {r.website}
+                          </a>
+                        ) : (
+                          <span className="text-muted">{r.website}</span>
+                        )}
+                      </dd>
+                    </div>
+                  )}
                   <div className="sm:col-span-3">
                     <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                       Purpose

@@ -10,7 +10,7 @@ import { computeCorporationTax, type CtConfig } from "../lib/ireland-corporation
 import { computeCryptoCgt, LAST_TAX_YEAR } from "../lib/ireland-crypto-cgt";
 import { computeIrishTax, type YearRates } from "../lib/ireland-income-tax";
 import { monthlyPayment } from "../lib/ireland-mortgage";
-import { computeRdCredit, rdConfigForPeriod, RD_EARLIER_PERIOD, RD_PERIODS, type RdConfig } from "../lib/ireland-rd-tax-credit";
+import { computeRdCredit, rdConfigForPeriod, RD_OPEN_PERIOD, type RdConfig } from "../lib/ireland-rd-tax-credit";
 import { computeRentalTax, RENT_A_ROOM_LIMIT, type Letting } from "../lib/ireland-rental-tax";
 import { computeStampDuty, NON_RESIDENTIAL_RATE, RESIDENTIAL_BANDS, type HomeVat } from "../lib/ireland-stamp-duty";
 import { addVat, getVatRate, removeVat, type VatConfig, type VatRateKey } from "../lib/ireland-vat";
@@ -68,8 +68,7 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
   const target = useRef(0);
   const pan = useRef<number | null>(null);
   const moved = useRef(false);
-  // When the cards were last touched: autoplay waits DWELL after it.
-  const touched = useRef(0);
+  const touchX = useRef(0);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const N = CARDS.length;
@@ -91,6 +90,11 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
     tr.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: "smooth" });
   };
   const step = (by: number) => go(Math.round(target.current) + by);
+  /** A turn the visitor makes: autoplay stops for good (the pause button shows it). */
+  const turn = (by: number) => {
+    setPaused(true);
+    step(by);
+  };
 
   // Every change of pos lays the fan out; nothing runs once it settles.
   useEffect(() => {
@@ -136,16 +140,20 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pos, N]);
 
-  // Autoplay: always on unless paused with the button. Touching the cards
-  // (a drag, a slider, a toggle) restarts the wait, so a card never slides
-  // away mid-use. Plays under prefers-reduced-motion too, at the owner's ask;
-  // the pause button is the way to stop it.
+  // Autoplay: starts by itself, under prefers-reduced-motion too, at the
+  // owner's ask. Waits while the pointer or focus is on the cards, arrows or
+  // dots (not the pause button, or pressing play would do nothing), and stops
+  // for good on the first use: a slider, a choice, an arrow, a dot, a drag.
   useEffect(() => {
     if (paused) return;
-    touched.current = Date.now();
+    let idle = 0; // ms since anyone was on the cards
     const id = setInterval(() => {
-      if (pan.current === null && Date.now() - touched.current >= DWELL) {
-        touched.current = Date.now();
+      // A tap leaves :hover set on a touch screen, so only a real pointer counts.
+      const on = matchMedia("(hover: hover)").matches ? ":is(:hover, :focus-within)" : ":focus-within";
+      const held = stage.current?.parentElement?.querySelector(`:is(.hf-stage, .hf-dots, .hf-step)${on}`);
+      idle = held ? 0 : idle + 250;
+      if (idle >= DWELL) {
+        idle = 0;
         step(1);
       }
     }, 250);
@@ -162,6 +170,7 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
     const wheel = (ev: WheelEvent) => {
       if (phone() || Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
       ev.preventDefault();
+      setPaused(true);
       target.current += (clamp(ev.deltaX, -180, 180) * dir()) / 360;
       pos.set(target.current);
       clearTimeout(timer);
@@ -182,9 +191,13 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
         aria-label={t.carousel}
         onPointerDown={() => {
           moved.current = false;
-          touched.current = Date.now();
         }}
-        onInput={() => (touched.current = Date.now())}
+        onInput={() => setPaused(true)}
+        onTouchStart={(ev) => (touchX.current = ev.touches[0].clientX)}
+        onTouchMove={(ev) => {
+          // A swipe on the phone strip: it scrolls natively, so no pan reaches us.
+          if (Math.abs(ev.touches[0].clientX - touchX.current) > 30) setPaused(true);
+        }}
         onScroll={(ev) => {
           // Phones: the card nearest the strip's centre is the active one.
           const mid = ev.currentTarget.getBoundingClientRect();
@@ -200,6 +213,7 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
         onPanStart={(ev) => {
           // Phones scroll natively; sliders, radios and links keep their own drag.
           if (phone() || (ev.target as Element).closest("input, button, a, label")) return;
+          setPaused(true);
           pos.stop();
           pan.current = pos.get();
           moved.current = true;
@@ -218,12 +232,11 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
         }}
         onKeyDown={(ev) => {
           // Sliders and radios use the arrow keys themselves.
-          touched.current = Date.now();
           if ((ev.target as Element).matches("input")) return;
           const by = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
           if (!by) return;
           ev.preventDefault();
-          step(by * dir());
+          turn(by * dir());
         }}
       >
         {CARDS.map(({ href, Card }, i) => (
@@ -242,7 +255,7 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
             onClick={(ev) => {
               if (i !== active && !moved.current) {
                 ev.preventDefault();
-                go(Math.round(target.current) + wrap(i - active));
+                turn(wrap(i - active));
               }
             }}
           >
@@ -262,17 +275,17 @@ export function HeroCoverflow({ data }: { data: HeroCardsData }) {
               type="button"
               aria-current={i === active}
               aria-label={t.slide.replace("{name}", names[href]?.label ?? href).replace("{n}", String(i + 1)).replace("{total}", String(N))}
-              onClick={() => go(Math.round(target.current) + wrap(i - active))}
+              onClick={() => turn(wrap(i - active))}
             />
           ))}
         </div>
-        <button type="button" className="hf-btn hf-step" onClick={() => step(-1)} aria-label={t.prev}>
+        <button type="button" className="hf-btn hf-step" onClick={() => turn(-1)} aria-label={t.prev}>
           <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span>
         </button>
         <button type="button" className="hf-btn" onClick={() => setPaused(!paused)} aria-label={paused ? t.play : t.pause}>
           <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
         </button>
-        <button type="button" className="hf-btn hf-step" onClick={() => step(1)} aria-label={t.next}>
+        <button type="button" className="hf-btn hf-step" onClick={() => turn(1)} aria-label={t.next}>
           <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
         </button>
       </div>
@@ -654,7 +667,7 @@ function RdCard({ d, n }: CardProps) {
   const f = useFmt();
   const [spend, setSpend] = useState(450000);
   // The period the R&D page opens on, so the card and the page agree.
-  const r = computeRdCredit(spend, 0, rdConfigForPeriod(d.rd, RD_PERIODS[0]));
+  const r = computeRdCredit(spend, 0, rdConfigForPeriod(d.rd, RD_OPEN_PERIOD));
   const years = [r.instalments.year1, r.instalments.year2, r.instalments.year3];
   return (
     <Shell
@@ -663,7 +676,7 @@ function RdCard({ d, n }: CardProps) {
       eyebrow={t.eyebrow.replace("{rate}", f.rate(d.rd.ratePercent))}
       result={t.result}
       big={f.eur0(r.credit)}
-      sub={t.sub.replace("{amount}", f.eur0(r.instalments.year1)).replace("{earlier}", f.rate(RD_EARLIER_PERIOD.ratePercent))}
+      sub={t.yearOne.replace("{amount}", f.eur0(r.instalments.year1))}
       viz={<Columns items={years.map((v, i) => ({ label: t.year.replace("{n}", f.num(i + 1)), value: v, text: f.k(v), tone: i === 0 ? 1 : 2 }))} />}
     >
       <Range label={t.spend} value={spend} min={0} max={3000000} step={5000} show={f.eur0} onChange={setSpend} />

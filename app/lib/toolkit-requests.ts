@@ -17,9 +17,10 @@ export interface ToolkitRequest {
   id: string;
   resourceTitle: string;
   name: string;
+  /** Empty when not given. */
   phone: string;
   email: string;
-  /** Requester's organisation website, stored with its scheme. */
+  /** Requester's organisation website, stored with its scheme; empty when not given. */
   website: string;
   purpose: string;
   status: RequestStatus;

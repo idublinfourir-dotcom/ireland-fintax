@@ -6,6 +6,16 @@ import type { Translations } from "../i18n";
    its label, the 2001 row by its yearKey "2001" (its stored label may still
    carry a dash); anything else shows as returned. {placeholders} are filled at runtime. */
 
+/* One sentence, shown in the notes and beside the sale date. */
+const devLand = {
+  en: "Selling development land? It is still taxed at 33%, with tighter limits on indexation and losses. This calculator does not cover it.",
+  es: "¿Vendes suelo urbanizable? Sigue tributando al 33 %, con límites más estrictos en el ajuste por inflación y en las pérdidas. Esta calculadora no lo cubre.",
+  pt: "Vai vender um terreno para incorporação? Ele continua tributado a 33%, com limites mais rígidos para a correção pela inflação e para as perdas. Esta calculadora não cobre esse caso.",
+  ga: "Talamh forbartha á dhíol agat? Gearrtar cáin 33% air go fóill, le teorainneacha níos déine ar innéacsú agus ar chaillteanais. Ní chlúdaíonn an t-áireamhán seo é.",
+  ar: "هل تبيع أرضًا للتطوير؟ لا تزال تخضع للضريبة بنسبة 33%، مع قيود أشد على التعديل بالتضخم وعلى الخسائر. هذه الحاسبة لا تغطي هذه الحالة.",
+  hi: "डेवलपमेंट ज़मीन बेच रहे हैं? उस पर अब भी 33% टैक्स लगता है, और इंडेक्सेशन तथा घाटों पर सख़्त सीमाएँ हैं। यह कैलकुलेटर इसे शामिल नहीं करता।",
+};
+
 const en = {
   meta: {
     title: "Ireland Capital Gains Tax Calculator: 31% CGT with Indexation Relief",
@@ -18,7 +28,7 @@ const en = {
   budgetNote: "Budget 2027 cut the standard rate to 31% for disposals from 7 October 2026.",
   notes: [
     { title: "Indexation for older assets", body: "The cost of an asset acquired before 2003 is uplifted by Revenue's official multiplier for the year of purchase, so inflation isn't taxed as gain. Indexation is frozen, costs from 2003 onward get no uplift." },
-    { title: "Reliefs and rates", body: "Standard CGT is 31% on disposals from 7 October 2026 (it was 33% before). Entrepreneur Relief gives 10% on qualifying business gains up to a €1.5m lifetime cap; Principal Private Residence relief exempts the main-home proportion. Each person also has a €1,270 exemption a year, shared across all their disposals that year, and it can't be passed to a spouse or civil partner. This calculator applies it in full to the one sale you enter." },
+    { title: "Reliefs and rates", body: "Standard CGT is 31% on disposals from 7 October 2026 (it was 33% before). Entrepreneur Relief gives 10% on qualifying business gains up to a €1.5m lifetime cap; Principal Private Residence relief exempts the main-home proportion. Each person also has a €1,270 exemption a year, shared across all their disposals that year, and it can't be passed to a spouse or civil partner. This calculator applies it in full to the one sale you enter. " + devLand.en },
     { title: "Editable, verified rates", body: "The rates and the full multiplier table are sourced from revenue.ie and stored so they can be updated after each Budget without a redeploy. Estimates only, reliefs like retirement relief and share-matching rules aren't modelled." },
   ],
   months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -58,6 +68,7 @@ const en = {
   indexedCost: "Indexed cost: {cost} × {multiplier} = {indexed}",
   saleMonth: "Month of sale (optional)",
   saleMonthHint: "Sets the rate and the payment date. The standard rate was 33% for sales before 7 October 2026 and is 31% from then on. A sale from January to November is paid by 15 December, a December sale by 31 January. Sales before 2026 had other rules and are not covered.",
+  devLand: devLand.en,
   selectMonth: "Select a month…",
   saleYear: "Year of sale",
   saleDay: "Date in October 2026",
@@ -109,7 +120,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     budgetNote: "El Presupuesto 2027 bajó el tipo general al 31 % para las ventas desde el 7 de octubre de 2026.",
     notes: [
       { title: "Ajuste por inflación para activos antiguos", body: "El coste de un activo adquirido antes de 2003 se actualiza con el coeficiente oficial de Revenue del año de compra, para que la inflación no tribute como ganancia. La actualización está congelada: los costes desde 2003 no se actualizan." },
-      { title: "Deducciones y tipos", body: "El CGT general es del 31 % en las ventas desde el 7 de octubre de 2026 (antes era del 33 %). La deducción para emprendedores (Entrepreneur Relief) aplica un 10 % a las ganancias empresariales que cumplen los requisitos, con un límite vitalicio de 1,5 millones de euros; la deducción por vivienda habitual (PPR) exime la parte correspondiente a la vivienda principal. Además, cada persona tiene una exención de 1.270 € al año, compartida entre todas sus ventas de ese año, que no se puede pasar al cónyuge ni a la pareja de hecho. Esta calculadora la aplica entera a la venta que introduces." },
+      { title: "Deducciones y tipos", body: "El CGT general es del 31 % en las ventas desde el 7 de octubre de 2026 (antes era del 33 %). La deducción para emprendedores (Entrepreneur Relief) aplica un 10 % a las ganancias empresariales que cumplen los requisitos, con un límite vitalicio de 1,5 millones de euros; la deducción por vivienda habitual (PPR) exime la parte correspondiente a la vivienda principal. Además, cada persona tiene una exención de 1.270 € al año, compartida entre todas sus ventas de ese año, que no se puede pasar al cónyuge ni a la pareja de hecho registrada. Esta calculadora la aplica entera a la venta que introduces. " + devLand.es },
       { title: "Tipos editables y verificados", body: "Los tipos y la tabla completa de coeficientes provienen de revenue.ie y se guardan para poder actualizarlos después de cada Presupuesto sin volver a publicar la web. Son solo estimaciones: no se modelan deducciones como la de jubilación ni las reglas de identificación de acciones." },
     ],
     months: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
@@ -149,6 +160,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     indexedCost: "Coste actualizado: {cost} × {multiplier} = {indexed}",
     saleMonth: "Mes de la venta (opcional)",
     saleMonthHint: "Fija el tipo y la fecha de pago. El tipo general era del 33 % para las ventas anteriores al 7 de octubre de 2026 y es del 31 % desde entonces. De enero a noviembre se paga antes del 15 de diciembre; diciembre, antes del 31 de enero. Las ventas anteriores a 2026 tenían otras normas y no se cubren.",
+    devLand: devLand.es,
     selectMonth: "Elige un mes…",
     saleYear: "Año de la venta",
     saleDay: "Fecha en octubre de 2026",
@@ -195,7 +207,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     budgetNote: "O Orçamento 2027 reduziu a alíquota padrão para 31% nas vendas a partir de 7 de outubro de 2026.",
     notes: [
       { title: "Correção para bens antigos", body: "O custo de um bem adquirido antes de 2003 é corrigido pelo multiplicador oficial da Revenue do ano da compra, para que a inflação não seja tributada como ganho. A correção está congelada: custos a partir de 2003 não são corrigidos." },
-      { title: "Alívios e alíquotas", body: "O CGT padrão é de 31% nas vendas a partir de 7 de outubro de 2026 (antes era 33%). O alívio para empreendedores (Entrepreneur Relief) dá 10% sobre ganhos empresariais qualificados até um limite vitalício de € 1,5 milhão; o alívio de residência principal (PPR) isenta a parte da moradia principal. Além disso, cada pessoa tem uma isenção de € 1.270 por ano, dividida entre todas as suas vendas daquele ano, que não pode ser passada ao cônjuge ou companheiro. Esta calculadora aplica a isenção inteira à venda que você informar." },
+      { title: "Alívios e alíquotas", body: "O CGT padrão é de 31% nas vendas a partir de 7 de outubro de 2026 (antes era 33%). O alívio para empreendedores (Entrepreneur Relief) dá 10% sobre ganhos empresariais qualificados até um limite vitalício de € 1,5 milhão; o alívio de residência principal (PPR) isenta a parte da moradia principal. Além disso, cada pessoa tem uma isenção de € 1.270 por ano, dividida entre todas as suas vendas daquele ano, que não pode ser passada ao cônjuge ou parceiro civil. Esta calculadora aplica a isenção inteira à venda que você informar. " + devLand.pt },
       { title: "Alíquotas editáveis e verificadas", body: "As alíquotas e a tabela completa de multiplicadores vêm do revenue.ie e ficam guardadas para serem atualizadas depois de cada Orçamento sem publicar o site de novo. São só estimativas: alívios como o de aposentadoria e as regras de identificação de ações não estão modelados." },
     ],
     months: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
@@ -235,6 +247,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     indexedCost: "Custo corrigido: {cost} × {multiplier} = {indexed}",
     saleMonth: "Mês da venda (opcional)",
     saleMonthHint: "Define a alíquota e a data de pagamento. A alíquota padrão era de 33% nas vendas antes de 7 de outubro de 2026 e é de 31% a partir daí. De janeiro a novembro, paga-se até 15 de dezembro; em dezembro, até 31 de janeiro. Vendas antes de 2026 tinham outras regras e não estão incluídas.",
+    devLand: devLand.pt,
     selectMonth: "Escolha um mês…",
     saleYear: "Ano da venda",
     saleDay: "Data em outubro de 2026",
@@ -281,7 +294,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     budgetNote: "Ghearr Buiséad 2027 an ráta caighdeánach go 31% do dhiúscairtí ó 7 Deireadh Fómhair 2026.",
     notes: [
       { title: "Innéacsú do shócmhainní níos sine", body: "Ardaítear costas sócmhainne a fuarthas roimh 2003 le hiolraitheoir oifigiúil na gCoimisinéirí Ioncaim don bhliain cheannaigh, ionas nach ngearrtar cáin ar bhoilsciú mar ghnóchan. Tá innéacsú reoite: ní ardaítear costais ó 2003 ar aghaidh." },
-      { title: "Faoisimh agus rátaí", body: "Is é 31% an CGC caighdeánach ar dhiúscairtí ó 7 Deireadh Fómhair 2026 (bhí sé 33% roimhe sin). Tugann Faoiseamh Fiontraithe 10% ar ghnóchain ghnó cháilitheacha suas le huasteorainn saoil €1.5m; díolmhaíonn faoiseamh Príomh-Áit Chónaithe (PPR) cion an phríomhthí. Tá díolúine €1,270 sa bhliain ag gach duine freisin, roinnte ar a ndiúscairtí uile sa bhliain sin, agus ní féidir í a aistriú chuig céile ná páirtí sibhialta. Cuireann an t-áireamhán seo i bhfeidhm ina hiomláine í ar an díolachán a chuireann tú isteach." },
+      { title: "Faoisimh agus rátaí", body: "Is é 31% an CGC caighdeánach ar dhiúscairtí ó 7 Deireadh Fómhair 2026 (bhí sé 33% roimhe sin). Tugann Faoiseamh Fiontraithe 10% ar ghnóchain ghnó cháilitheacha suas le huasteorainn saoil €1.5m; díolmhaíonn faoiseamh Príomh-Áit Chónaithe (PPR) cion an phríomhthí. Tá díolúine €1,270 sa bhliain ag gach duine freisin, roinnte ar a ndiúscairtí uile sa bhliain sin, agus ní féidir í a aistriú chuig céile ná páirtí sibhialta. Cuireann an t-áireamhán seo i bhfeidhm ina hiomláine í ar an díolachán a chuireann tú isteach. " + devLand.ga },
       { title: "Rátaí in-eagarthóireachta, fíoraithe", body: "Faightear na rátaí agus tábla iomlán na n-iolraitheoirí ó revenue.ie agus stóráiltear iad ionas gur féidir iad a nuashonrú tar éis gach Buiséid gan an suíomh a athfhoilsiú. Meastacháin amháin: ní dhéantar samhaltú ar fhaoisimh mar fhaoiseamh scoir ná ar rialacha meaitseála scaireanna." },
     ],
     months: ["Eanáir", "Feabhra", "Márta", "Aibreán", "Bealtaine", "Meitheamh", "Iúil", "Lúnasa", "Meán Fómhair", "Deireadh Fómhair", "Samhain", "Nollaig"],
@@ -321,6 +334,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     indexedCost: "Costas innéacsaithe: {cost} × {multiplier} = {indexed}",
     saleMonth: "Mí an díolacháin (roghnach)",
     saleMonthHint: "Socraíonn sé an ráta agus dáta na híocaíochta. Ba é 33% an ráta caighdeánach do dhíolacháin roimh 7 Deireadh Fómhair 2026, agus is é 31% ó shin i leith. Íoctar díolachán ó Eanáir go Samhain faoi 15 Nollaig, agus díolachán i mí na Nollag faoi 31 Eanáir. Bhí rialacha eile ann roimh 2026, agus níl siad clúdaithe.",
+    devLand: devLand.ga,
     selectMonth: "Roghnaigh mí…",
     saleYear: "Bliain an díolacháin",
     saleDay: "Dáta i nDeireadh Fómhair 2026",
@@ -363,11 +377,11 @@ export const cgtMessages: Translations<CgtMessages> = {
     },
     crumb: "ضريبة الأرباح الرأسمالية في أيرلندا",
     title: "حاسبة ضريبة الأرباح الرأسمالية في أيرلندا",
-    lede: "احسب CGT على عملية التصرف، مع إعفاء التعديل بالتضخم للأصول الأقدم، والإعفاءات الرئيسية والإعفاء البالغ 1,270 يورو بنسبة {rate}. الأرقام سارية حتى {date}.",
+    lede: "احسب CGT على عملية التصرف، مع إعفاء التعديل بالتضخم للأصول الأقدم، والإعفاءات الرئيسية والإعفاء البالغ 1,270 يورو بنسبة {rate}. الأرقام محدّثة حتى {date}.",
     budgetNote: "خفّضت ميزانية 2027 المعدل العادي إلى 31% لعمليات التصرف اعتبارًا من 7 أكتوبر 2026.",
     notes: [
       { title: "التعديل بالتضخم للأصول الأقدم", body: "تُرفع تكلفة الأصل المقتنى قبل 2003 بمعامل Revenue الرسمي لسنة الشراء، فلا يُفرض على التضخم ضريبة كأنه ربح. التعديل مجمّد، والتكاليف من 2003 فصاعدًا لا تُرفع." },
-      { title: "الإعفاءات والمعدلات", body: "المعدل العادي لـCGT هو 31% على عمليات التصرف اعتبارًا من 7 أكتوبر 2026 (كان 33% قبل ذلك). يمنح إعفاء روّاد الأعمال معدل 10% على أرباح الأعمال المؤهلة حتى سقف مدى الحياة قدره 1.5 مليون يورو؛ ويعفي إعفاء المسكن الرئيسي (PPR) الجزء الخاص بالمنزل الرئيسي. ولكل شخص أيضًا إعفاء قدره 1,270 يورو في السنة، يُقسَم على جميع عمليات التصرف في تلك السنة، ولا يمكن نقله إلى الزوج أو الشريك المدني. وتطبّق هذه الحاسبة الإعفاء كاملًا على عملية البيع التي تُدخلها." },
+      { title: "الإعفاءات والمعدلات", body: "المعدل العادي لـCGT هو 31% على عمليات التصرف اعتبارًا من 7 أكتوبر 2026 (كان 33% قبل ذلك). يمنح إعفاء روّاد الأعمال معدل 10% على أرباح الأعمال المؤهلة حتى سقف مدى الحياة قدره 1.5 مليون يورو؛ ويعفي إعفاء المسكن الرئيسي (PPR) الجزء الخاص بالمنزل الرئيسي. ولكل شخص أيضًا إعفاء قدره 1,270 يورو في السنة، يُقسَم على جميع عمليات التصرف في تلك السنة، ولا يمكن نقله إلى الزوج أو الشريك المدني. وتطبّق هذه الحاسبة الإعفاء كاملًا على عملية البيع التي تُدخلها. " + devLand.ar },
       { title: "معدلات قابلة للتعديل ومُتحقق منها", body: "المعدلات وجدول المعاملات الكامل مأخوذة من revenue.ie ومخزنة بحيث يمكن تحديثها بعد كل ميزانية دون إعادة نشر. تقديرات فقط، والإعفاءات مثل إعفاء التقاعد وقواعد مطابقة الأسهم غير مشمولة." },
     ],
     months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
@@ -407,6 +421,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     indexedCost: "التكلفة المعدّلة: {cost} × {multiplier} = {indexed}",
     saleMonth: "شهر البيع (اختياري)",
     saleMonthHint: "يحدد المعدل وموعد الدفع. كان المعدل العادي 33% للبيع قبل 7 أكتوبر 2026، وأصبح 31% منذ ذلك التاريخ. البيع من يناير إلى نوفمبر يُدفع بحلول 15 ديسمبر، والبيع في ديسمبر بحلول 31 يناير. ولا يشمل البيع قبل 2026، إذ كانت قواعده مختلفة.",
+    devLand: devLand.ar,
     selectMonth: "اختر شهرًا…",
     saleYear: "سنة البيع",
     saleDay: "التاريخ في أكتوبر 2026",
@@ -453,7 +468,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     budgetNote: "বাজেট 2027 অনুযায়ী 7 অক্টোবর 2026 থেকে সম্পদ বিক্রির ক্ষেত্রে সাধারণ করহার কমিয়ে 31% করা হয়েছে।",
     notes: [
       { title: "পুরাতন সম্পদে মূল্যস্ফীতি সমন্বয়", body: "2003 সালের পূর্বে অর্জিত সম্পদের মূল্যের সাথে ক্রয়ের বছরের জন্য Revenue-র সরকারি গুণক যোগ করে মূল্য বৃদ্ধি করা হয়, যাতে মূল্যস্ফীতিকে লাভ হিসেবে গণ্য করে কর না দিতে হয়। মূল্যস্ফীতি সমন্বয় এখন স্থগিত রয়েছে, তাই 2003 বা তার পরবর্তী খরচে কোনো অতিরিক্ত বৃদ্ধি পাওয়া যায় না।" },
-      { title: "কর ছাড় ও করহার", body: "7 অক্টোবর 2026 থেকে সম্পদ বিক্রির ওপর সাধারণ CGT হলো 31% (পূর্বে যা ছিল 33%)। Entrepreneur Relief-এ আজীবন সর্বোচ্চ €1.5m পর্যন্ত যোগ্য ব্যবসায়িক লাভে 10% কর প্রযোজ্য; Principal Private Residence (PPR) ছাড় প্রধান বাসস্থানের অংশের ওপর সম্পূর্ণ কর অব্যাহতি দেয়। এছাড়া প্রত্যেকের বছরে €1,270 কর অব্যাহতি রয়েছে, যা ওই বছরের সব বিক্রির মধ্যে বণ্টিত হয় এবং স্বামী/স্ত্রীর কাছে হস্তান্তর করা যায় না। এই ক্যালকুলেটরটিতে আপনি যে একটিমাত্র বিক্রির হিসাব লিখবেন তার ওপর এটি সম্পূর্ণ প্রয়োগ করা হয়।" },
+      { title: "কর ছাড় ও করহার", body: "7 অক্টোবর 2026 থেকে সম্পদ বিক্রির ওপর সাধারণ CGT হলো 31% (পূর্বে যা ছিল 33%)। Entrepreneur Relief-এ আজীবন সর্বোচ্চ €1.5m পর্যন্ত যোগ্য ব্যবসায়িক লাভে 10% কর প্রযোজ্য; Principal Private Residence (PPR) ছাড় প্রধান বাসস্থানের অংশের ওপর সম্পূর্ণ কর অব্যাহতি দেয়। এছাড়া প্রত্যেকের বছরে €1,270 কর অব্যাহতি রয়েছে, যা ওই বছরের সব বিক্রির মধ্যে বণ্টিত হয় এবং স্বামী/স্ত্রী বা সিভিল পার্টনারের কাছে হস্তান্তর করা যায় না। এই ক্যালকুলেটরটিতে আপনি যে একটিমাত্র বিক্রির হিসাব লিখবেন তার ওপর এটি সম্পূর্ণ প্রয়োগ করা হয়। ডেভেলপমেন্ট জমি বিক্রি করছেন? এর ওপর কর এখনও 33%, এবং মূল্যস্ফীতি সমন্বয় ও লোকসানের ক্ষেত্রে সীমা আরও কঠোর। এই ক্যালকুলেটরে তা হিসাব করা হয় না।" },
       { title: "যাচাইকৃত পরিবর্তনযোগ্য করহার", body: "করহার এবং সম্পূর্ণ গুণক তালিকা revenue.ie থেকে নেওয়া হয়েছে এবং ডাটাবেসে সংরক্ষিত রয়েছে যাতে প্রতিটি বাজেটের পর নতুন কোড ডিপ্লয় না করেই তা আপডেট করা যায়। এটি কেবল আনুমানিক হিসাব, অবসরকালীন ছাড় বা শেয়ার সমন্বয়ের বিশেষ নিয়ম এতে অন্তর্ভুক্ত নয়।" },
     ],
     months: ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"],
@@ -493,6 +508,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     indexedCost: "মূল্যস্ফীতি সমন্বিত খরচ: {cost} × {multiplier} = {indexed}",
     saleMonth: "বিক্রির মাস (ঐচ্ছিক)",
     saleMonthHint: "করহার এবং পরিশোধের তারিখ নির্ধারণ করে। 7 অক্টোবর 2026-এর পূর্বে বিক্রির ক্ষেত্রে সাধারণ হার ছিল 33% এবং তারপর থেকে 31%। জানুয়ারি থেকে নভেম্বরের বিক্রির কর 15 ডিসেম্বরের মধ্যে এবং ডিসেম্বরের বিক্রির কর 31 জানুয়ারির মধ্যে দিতে হয়। 2026 সালের পূর্ববর্তী বিক্রির নিয়ম ভিন্ন ছিল এবং তা এখানে অন্তর্ভুক্ত নয়।",
+    devLand: "ডেভেলপমেন্ট জমি বিক্রি করছেন? এর ওপর কর এখনও 33%, এবং মূল্যস্ফীতি সমন্বয় ও লোকসানের ক্ষেত্রে সীমা আরও কঠোর। এই ক্যালকুলেটরে তা হিসাব করা হয় না।",
     selectMonth: "মাস নির্বাচন করুন…",
     saleYear: "বিক্রির বছর",
     saleDay: "অক্টোবর 2026-এর তারিখ",
@@ -539,7 +555,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     budgetNote: "बजट 2027 ने 7 अक्टूबर 2026 से बिक्री पर मानक दर घटाकर 31% कर दी।",
     notes: [
       { title: "पुरानी संपत्तियों का इंडेक्सेशन", body: "2003 से पहले ख़रीदी गई संपत्ति की लागत को ख़रीद के साल के लिए Revenue के आधिकारिक गुणक से बढ़ाया जाता है, ताकि महँगाई को लाभ मानकर टैक्स न लगे। इंडेक्सेशन रुका हुआ है, 2003 से आगे की लागतें नहीं बढ़ाई जातीं।" },
-      { title: "राहतें और दरें", body: "7 अक्टूबर 2026 से बिक्री पर मानक CGT 31% है (पहले 33% था)। Entrepreneur Relief योग्य कारोबारी लाभ पर जीवनभर की €1.5m सीमा तक 10% दर देती है; Principal Private Residence राहत मुख्य घर वाले हिस्से को छूट देती है। इसके अलावा हर व्यक्ति को साल में €1,270 की छूट मिलती है, जो उस साल की सभी बिक्रियों में बँटती है और पति/पत्नी या सिविल पार्टनर को नहीं दी जा सकती। यह कैलकुलेटर पूरी छूट आपकी दर्ज की गई बिक्री पर लगाता है।" },
+      { title: "राहतें और दरें", body: "7 अक्टूबर 2026 से बिक्री पर मानक CGT 31% है (पहले 33% था)। Entrepreneur Relief योग्य कारोबारी लाभ पर जीवनभर की €1.5m सीमा तक 10% दर देती है; Principal Private Residence राहत मुख्य घर वाले हिस्से को छूट देती है। इसके अलावा हर व्यक्ति को साल में €1,270 की छूट मिलती है, जो उस साल की सभी बिक्रियों में बँटती है और पति/पत्नी या सिविल पार्टनर को नहीं दी जा सकती। यह कैलकुलेटर पूरी छूट आपकी दर्ज की गई बिक्री पर लगाता है। " + devLand.hi },
       { title: "बदले जा सकने वाली, जाँची हुई दरें", body: "दरें और पूरी गुणक तालिका revenue.ie से ली गई हैं और सहेजी गई हैं, ताकि हर बजट के बाद बिना दोबारा डिप्लॉय किए अपडेट की जा सकें। केवल अनुमान, रिटायरमेंट राहत और शेयर मिलान के नियम जैसी चीज़ें शामिल नहीं।" },
     ],
     months: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
@@ -579,6 +595,7 @@ export const cgtMessages: Translations<CgtMessages> = {
     indexedCost: "इंडेक्स की गई लागत: {cost} × {multiplier} = {indexed}",
     saleMonth: "बिक्री का महीना (वैकल्पिक)",
     saleMonthHint: "दर और भुगतान की तारीख़ तय करता है। 7 अक्टूबर 2026 से पहले की बिक्री पर मानक दर 33% थी, उसके बाद से 31% है। जनवरी से नवंबर की बिक्री का भुगतान 15 दिसंबर तक, और दिसंबर की बिक्री का 31 जनवरी तक। 2026 से पहले की बिक्री पर दूसरे नियम थे, वे यहाँ शामिल नहीं हैं।",
+    devLand: devLand.hi,
     selectMonth: "महीना चुनें…",
     saleYear: "बिक्री का साल",
     saleDay: "अक्टूबर 2026 में तारीख़",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "../components/locale-link";
 import { Container, fill, PageHero } from "../components/ui";
-import { RETENTION_YEARS } from "../lib/retention";
+import { RETENTION_YEARS, UNCONFIRMED_DAYS } from "../lib/retention";
 import { localDate, plural } from "../lib/i18n";
 import { getLocale, getT } from "../lib/messages";
 import { privacyMessages } from "../lib/messages/privacy";
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return (await getT(privacyMessages)).meta;
 }
 
-const UPDATED = "28 October 2026";
+const UPDATED = "31 December 2026";
 
 /* Pairs by index with processors.items in messages/privacy.ts. */
 const PROCESSORS = ["Vercel", "MongoDB Atlas", "Zoho", "Google", "Unsplash"];
@@ -103,6 +103,7 @@ export default async function PrivacyPage() {
                 <li>{t.keep.questions.replace("{years}", years)}</li>
                 <li>{t.keep.resources.replace("{years}", years)}</li>
                 <li>{t.keep.accounts}</li>
+                <li>{t.keep.unconfirmed.replace("{days}", String(UNCONFIRMED_DAYS))}</li>
                 <li>{t.keep.links}</li>
                 <li>{t.keep.abuse}</li>
                 <li>{t.keep.visits}</li>

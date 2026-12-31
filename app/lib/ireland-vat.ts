@@ -177,6 +177,8 @@ export function parseVatConfig(raw: unknown): VatConfig | null {
 export interface VatCategory {
   label: string;
   rateKey: VatRateKey;
+  /** VAT on buying this is normally blocked: see reclaimableVat. */
+  noReclaim?: boolean;
 }
 
 export const VAT_CATEGORIES: VatCategory[] = [
@@ -184,19 +186,19 @@ export const VAT_CATEGORIES: VatCategory[] = [
   { label: "General goods & services (standard rate)", rateKey: "standard" },
   { label: "Adult clothing & footwear", rateKey: "standard" },
   { label: "Electrical goods & appliances", rateKey: "standard" },
-  { label: "Alcohol, soft drinks & bottled water", rateKey: "standard" },
+  { label: "Alcohol, soft drinks & bottled water", rateKey: "standard", noReclaim: true },
   { label: "Professional services (legal, accountancy, consultancy)", rateKey: "standard" },
   { label: "Furniture, cosmetics & most retail goods", rateKey: "standard" },
   // Reduced: 13.5%
   { label: "Home heating oil & solid fuel", rateKey: "reduced" },
   { label: "Building & construction (houses and other work, not apartment blocks)", rateKey: "reduced" },
   { label: "General repairs & maintenance", rateKey: "reduced" },
-  { label: "Hotel & holiday accommodation", rateKey: "reduced" },
-  { label: "Cinema, and live shows with food or drink", rateKey: "reduced" },
+  { label: "Hotel & holiday accommodation", rateKey: "reduced", noReclaim: true },
+  { label: "Cinema, and live shows with food or drink", rateKey: "reduced", noReclaim: true },
   { label: "Greyhounds & hire of horses", rateKey: "reduced" },
   // Second reduced: 9%
-  { label: "Restaurant & catering meals", rateKey: "second-reduced" },
-  { label: "Hot takeaway food & hot drinks", rateKey: "second-reduced" },
+  { label: "Restaurant & catering meals", rateKey: "second-reduced", noReclaim: true },
+  { label: "Hot takeaway food & hot drinks", rateKey: "second-reduced", noReclaim: true },
   { label: "Hairdressing", rateKey: "second-reduced" },
   { label: "Electricity & gas (domestic energy)", rateKey: "second-reduced" },
   { label: "Magazines & periodicals", rateKey: "second-reduced" },
@@ -262,23 +264,33 @@ export function removeVat(gross: number, percent: number): VatBreakdown {
 
 /* ---------- net VAT position (the VAT3 return) ----------
    A registered business charges VAT on its sales (output VAT: owed to
-   Revenue) and pays VAT on its purchases (input VAT: reclaimable). At the
+   Revenue) and pays VAT on its purchases (input VAT: mostly reclaimable). At the
    end of the period the two are netted on the VAT3 return:
 
      T1  VAT on sales      (output)
-     T2  VAT on purchases  (input)
+     T2  VAT on purchases  (input, only what reclaimableVat lets through)
      T3  = T1 − T2  if positive  → VAT PAYABLE to Revenue
      T4  = T2 − T1  if positive  → VAT REPAYABLE by Revenue
 
    e.g. paid €2.5M input VAT but only charged €2M output VAT
         → €0.5M receivable from Revenue. */
 
+/**
+ * The part of the VAT paid on a purchase that goes in T2. Food, drink,
+ * accommodation and entertainment are blocked (Revenue, "Who can reclaim VAT"),
+ * except for a business that sells the same thing. The other exception (a
+ * qualifying conference stay) is a note on the page, not worked out.
+ */
+export function reclaimableVat(bought: string, vat: number, sold?: string): number {
+  return bought !== sold && VAT_CATEGORIES.find((c) => c.label === bought)?.noReclaim ? 0 : vat;
+}
+
 export type VatDirection = "payable" | "receivable" | "balanced";
 
 export interface VatPosition {
   /** T1: VAT charged on sales, owed to Revenue. */
   outputVat: number;
-  /** T2: VAT paid on purchases, reclaimable. */
+  /** T2: reclaimable VAT on purchases. */
   inputVat: number;
   /** |T1 − T2|: the amount that changes hands. */
   netVat: number;
