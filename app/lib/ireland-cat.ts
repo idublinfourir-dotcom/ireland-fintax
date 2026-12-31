@@ -55,7 +55,7 @@
    ────────────────────────────────────────────────────────────────────────── */
 
 /** When the rates below were last checked against Revenue. */
-export const CAT_LAST_REVIEWED = "November 2026";
+export const CAT_LAST_REVIEWED = "December 2026";
 export const CAT_SOURCE_URL =
   "https://www.revenue.ie/en/gains-gifts-and-inheritance/gift-and-inheritance-tax-cat/how-do-you-calculate-cat.aspx";
 
@@ -172,6 +172,8 @@ export function groupFor(rel: Relationship, benefit: BenefitType): CatGroup {
       return benefit === "inheritance" ? "A" : "B";
     case "sibling":
     case "niece-nephew":
+    // A minor whose parent (the disponer's child) has died is Group A: the
+    // grandchild hint sends them to "child".
     case "grandchild":
     case "grandparent":
       return "B";

@@ -9,7 +9,8 @@
 
    The USER classifies which income is trading or passive: this engine never
    guesses. Trading = active business profits. Passive = rental income,
-   interest, and most foreign dividends (Case III/IV/V).
+   interest, and foreign dividends that do not get the 12.5% rate of s.21B
+                     (Case III/IV/V).
 
    Sources (verified per line):
    - 12.5% / 25% basis of charge:
@@ -29,12 +30,13 @@
    - TODO: Section 486C start-up relief (first five years of trading; full relief
            where CT is €40,000 or less, marginal to €60,000; capped by PRSI paid;
            extended to 31 Dec 2030 by Budget 2027, DoF Tax Policy Changes 4.4)
-   - TODO: chargeable gains (effective 33%; no annual exemption for companies;
+   - TODO: chargeable gains (effective 31% since 7 October 2026, development
+     land 33%; no annual exemption for companies;
            participation exemption on qualifying share disposals, development-land CGT)
    ────────────────────────────────────────────────────────────────────────── */
 
 /** When the rates below were last checked against Revenue. */
-export const CT_LAST_REVIEWED = "November 2026";
+export const CT_LAST_REVIEWED = "December 2026";
 export const CT_SOURCE_URL =
   "https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/basis-of-charge.aspx";
 
@@ -90,7 +92,7 @@ export function round2(n: number): number {
 export interface CorporationTaxInput {
   /** Active trading profit (taxed at 12.5%). */
   tradingProfit: number;
-  /** Passive / non-trading income: rent, interest, most foreign dividends (25%). */
+  /** Passive / non-trading income: rent, interest, foreign dividends outside s.21B (25%). */
   passiveIncome: number;
 }
 

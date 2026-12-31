@@ -37,6 +37,8 @@ const TOPICS: { value: string; href?: string }[] = [
 
 const STEP_COUNT = 3;
 
+type FieldIssue = { field: "message" | "name" | "email"; message: string };
+
 function Check({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden="true">
@@ -180,7 +182,7 @@ export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<FieldIssue | null>(null);
   const promptRef = useRef<HTMLHeadingElement>(null);
 
   // Move focus to the step prompt when the step changes (a11y), but not on
@@ -192,17 +194,25 @@ export function ContactForm() {
     promptRef.current?.focus();
   }, [step]);
 
+  // After the render, so the field is already marked when it is announced.
+  useEffect(() => {
+    if (error) document.getElementById(error.field)?.focus();
+  }, [error]);
+
   if (state.status === "success") return <SuccessCard t={t} />;
 
   const related = getRelatedFaqs(message, faqs);
-  const serverErrors = state.errors ?? {};
+  // One marking path: a client error replaces whatever the server last said.
+  const fieldErrors: Partial<Record<FieldIssue["field"], string>> = error
+    ? { [error.field]: error.message }
+    : (state.errors ?? {});
 
-  const validateStep = (s: number): string | null => {
+  const validateStep = (s: number): FieldIssue | null => {
     if (s === 2 && message.trim().length < 10)
-      return all.errors.message;
+      return { field: "message", message: all.errors.message };
     if (s === 3) {
-      if (name.trim().length < 2) return all.errors.name;
-      if (!EMAIL_RE.test(email.trim())) return all.errors.email;
+      if (name.trim().length < 2) return { field: "name", message: all.errors.name };
+      if (!EMAIL_RE.test(email.trim())) return { field: "email", message: all.errors.email };
     }
     return null; // step 1: the default topic is always valid.
   };
@@ -230,10 +240,8 @@ export function ContactForm() {
       return;
     }
     const err = validateStep(STEP_COUNT);
-    if (err) {
-      e.preventDefault();
-      setError(err);
-    }
+    if (err) e.preventDefault();
+    setError(err);
   };
 
   return (
@@ -290,12 +298,12 @@ export function ContactForm() {
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          aria-invalid={Boolean(serverErrors.message)}
-          aria-describedby={serverErrors.message ? "message-error" : undefined}
+          aria-invalid={Boolean(fieldErrors.message)}
+          aria-describedby={fieldErrors.message ? "message-error" : undefined}
           className={`${inputClasses} resize-y`}
           placeholder={t.questionPlaceholder}
         />
-        <FieldError id="message-error" message={serverErrors.message} />
+        <FieldError id="message-error" message={fieldErrors.message} />
 
         {related.length > 0 && (
           <div className="rounded-none border-s-[3px] border-primary-400 bg-surface-muted p-4">
@@ -336,12 +344,12 @@ export function ContactForm() {
               autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              aria-invalid={Boolean(serverErrors.name)}
-              aria-describedby={serverErrors.name ? "name-error" : undefined}
+              aria-invalid={Boolean(fieldErrors.name)}
+              aria-describedby={fieldErrors.name ? "name-error" : undefined}
               className={inputClasses}
               placeholder={t.namePlaceholder}
             />
-            <FieldError id="name-error" message={serverErrors.name} />
+            <FieldError id="name-error" message={fieldErrors.name} />
           </div>
           <div>
             <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">
@@ -354,12 +362,12 @@ export function ContactForm() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={Boolean(serverErrors.email)}
-              aria-describedby={serverErrors.email ? "email-error" : undefined}
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? "email-error" : undefined}
               className={inputClasses}
               placeholder={t.emailPlaceholder}
             />
-            <FieldError id="email-error" message={serverErrors.email} />
+            <FieldError id="email-error" message={fieldErrors.email} />
           </div>
         </div>
         <div>
@@ -379,11 +387,6 @@ export function ContactForm() {
         </div>
       </fieldset>
 
-      {error && (
-        <p role="alert" className="text-sm text-red-700">
-          {error}
-        </p>
-      )}
       {state.formError && (
         <p role="alert" className="text-sm text-red-700">
           {state.formError}

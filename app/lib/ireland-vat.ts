@@ -22,7 +22,7 @@
    ────────────────────────────────────────────────────────────────────────── */
 
 /** When the rates/thresholds below were last checked against Revenue. */
-export const VAT_LAST_REVIEWED = "November 2026";
+export const VAT_LAST_REVIEWED = "December 2026";
 export const VAT_SOURCE_URL = "https://www.revenue.ie/en/vat/vat-rates/index.aspx";
 
 /* ---------- rates ---------- */
@@ -75,13 +75,14 @@ export const VAT_CONFIG_DEFAULT: VatConfig = {
       key: "reduced",
       percent: 13.5,
       label: "Reduced: 13.5%",
-      applies: "Heating oil and solid fuel, construction, general repairs, cinema and theatre tickets",
+      applies: "Heating oil and solid fuel, construction (other than qualifying apartments), general repairs, cinema, and live shows with food or drink",
+      note: "Tickets for other live theatre and concerts are VAT exempt (not the same as 0%) and are not covered here.",
     },
     {
       key: "second-reduced",
       percent: 9,
       label: "Second reduced: 9%",
-      applies: "Food & catering, hairdressing, electricity and gas, magazines, sporting facilities",
+      applies: "Food & catering, hairdressing, electricity and gas, magazines, sporting facilities, new residential apartments in multi-storey blocks of 3 or more with shared access (to 31 December 2030), supply and installation of low emissions heat pump heating",
       note: "Food & catering and hairdressing moved from 13.5% to 9% on 1 July 2026.",
     },
     {
@@ -168,7 +169,9 @@ export function parseVatConfig(raw: unknown): VatConfig | null {
    edge cases. Source: revenue.ie/en/vat/vat-rates (rate database); the
    13.5%, 9% and 0% lists re-checked 16 November 2026 on Revenue's
    reduced-rate, second-reduced-rate and zero-rate pages (electricity and gas
-   9% to 31 Dec 2030; cinema and theatre 13.5% since 1 Sep 2023; newspapers
+   9% to 31 Dec 2030; cinema 13.5%; live theatre and music exempt unless food or
+   drink is available (Sch 1 para 5(2)); apartment blocks 9% from 26 Nov 2025 to
+   31 Dec 2030 (Sch 3 para 9B) and heat pumps 9% (para 12A); newspapers
    and books 0%; greyhounds and horse hire 13.5%). */
 
 export interface VatCategory {
@@ -186,10 +189,10 @@ export const VAT_CATEGORIES: VatCategory[] = [
   { label: "Furniture, cosmetics & most retail goods", rateKey: "standard" },
   // Reduced: 13.5%
   { label: "Home heating oil & solid fuel", rateKey: "reduced" },
-  { label: "Building & construction services", rateKey: "reduced" },
+  { label: "Building & construction (houses and other work, not apartment blocks)", rateKey: "reduced" },
   { label: "General repairs & maintenance", rateKey: "reduced" },
   { label: "Hotel & holiday accommodation", rateKey: "reduced" },
-  { label: "Cinema, theatre & concert admission", rateKey: "reduced" },
+  { label: "Cinema, and live shows with food or drink", rateKey: "reduced" },
   { label: "Greyhounds & hire of horses", rateKey: "reduced" },
   // Second reduced: 9%
   { label: "Restaurant & catering meals", rateKey: "second-reduced" },
@@ -198,6 +201,8 @@ export const VAT_CATEGORIES: VatCategory[] = [
   { label: "Electricity & gas (domestic energy)", rateKey: "second-reduced" },
   { label: "Magazines & periodicals", rateKey: "second-reduced" },
   { label: "Sporting facilities & gym membership", rateKey: "second-reduced" },
+  { label: "New apartments, sale or building (blocks of 3+, not houses)", rateKey: "second-reduced" },
+  { label: "Heat pump heating, low emissions: supply and installation", rateKey: "second-reduced" },
   // Livestock: 4.8%
   { label: "Livestock (cattle, sheep, pigs)", rateKey: "livestock" },
   // Zero: 0%

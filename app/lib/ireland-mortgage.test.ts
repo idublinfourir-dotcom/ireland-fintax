@@ -6,7 +6,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { LENDER_PRODUCTS, compareProducts, type ComparisonInput } from "./ireland-mortgage.ts";
+import {
+  BERS,
+  LENDER_PRODUCTS,
+  compareProducts,
+  formatBands,
+  parseBands,
+  type Ber,
+  type ComparisonInput,
+  type LenderProduct,
+} from "./ireland-mortgage.ts";
+import { changes, parseProduct } from "../admin/mortgage-rates/parse-product.ts";
 import { cpuMs } from "./cpu-time.ts";
 
 const input = (loanAmount: number): ComparisonInput => ({
@@ -16,6 +26,7 @@ const input = (loanAmount: number): ComparisonInput => ({
   termYears: 30,
   age: 30,
   income: 200_000,
+  ber: "B",
 });
 
 const ids = (loan: number) => compareProducts(input(loan)).quotes.map((q) => String(q.product.id));
@@ -37,7 +48,7 @@ test("High Value rates show from exactly their minimum loan", () => {
 
 test("High Value rates are never offered on buy-to-let", () => {
   const btl = compareProducts({ ...input(400_000), productType: "investment", propertyValue: 600_000 });
-  assert.ok(!btl.quotes.some((q) => q.product.minLoan));
+  assert.ok(!btl.quotes.some((q) => q.product.name.includes("High Value")));
 });
 
 test("snapshot rows are plausible and consistent", () => {
@@ -51,10 +62,22 @@ test("snapshot rows are plausible and consistent", () => {
     assert.ok(p.maxLtv >= 0.5 && p.maxLtv <= 1, id);
     assert.equal(p.cashback != null, p.cashbackPercent != null, `${id}: badge and cashback % disagree`);
     // A High Value name always carries its minimum, and those rates pay no cashback.
-    assert.equal(/\(High Value\)$/.test(p.name), p.minLoan != null, id);
-    if (p.minLoan != null) {
-      assert.ok(p.minLoan > 0, id);
-      assert.equal(p.cashbackPercent, undefined, id);
+    if (/\(High Value\)$/.test(p.name)) assert.ok(p.minLoan != null, id);
+    if (p.name.endsWith("(High Value)")) assert.equal(p.cashbackPercent, undefined, id);
+    if (p.minLoan != null) assert.ok(p.minLoan > 0, id);
+    if (p.bands) {
+      // The admin form's own rules: plausible, sorted, main rate among the lines.
+      assert.deepEqual(parseBands(formatBands(p.bands), p.ratePercent), p.bands, id);
+      assert.ok(
+        p.bands.some(
+          (b) =>
+            b.maxLtv === p.maxLtv &&
+            b.ratePercent === p.ratePercent &&
+            b.aprcPercent === p.aprcPercent &&
+            b.revertRatePercent === p.revertRatePercent,
+        ),
+        `${id}: top-level rate is not one of its bands`,
+      );
     }
   }
 });
@@ -63,6 +86,165 @@ test("comparison stays fast over the whole snapshot", () => {
   const start = cpuMs();
   for (let i = 0; i < 2_000; i++) compareProducts(input(200_000 + i * 100));
   const ms = cpuMs() - start;
-  // ~42 products x 2,000 runs; budget is generous for slow CI runners.
+  // 75 products x 2,000 runs; budget is generous for slow CI runners.
   assert.ok(ms < 1_500, `took ${ms.toFixed(0)}ms`);
+});
+
+/* ---------- the buyer's own rate ---------- */
+
+const at = (loanAmount: number, propertyValue: number, over: Partial<ComparisonInput> = {}) =>
+  compareProducts({ ...input(loanAmount), propertyValue, ...over });
+const find = (r: ReturnType<typeof compareProducts>, id: string) => r.quotes.find((q) => q.product.id === id);
+const rateOf = (id: string, loan: number, value: number, over?: Partial<ComparisonInput>) =>
+  find(at(loan, value, over), id)?.product.ratePercent;
+
+test("a loan exactly on a band edge gets the lower band, one euro more does not", () => {
+  assert.equal(rateOf("ptsb-4f", 300_000, 500_000), 3.2);
+  assert.equal(rateOf("ptsb-4f", 300_001, 500_000), 3.45);
+  assert.equal(rateOf("ptsb-4f", 400_000, 500_000), 3.45);
+  assert.equal(rateOf("ptsb-4f", 400_001, 500_000), 3.7);
+});
+
+test("PTSB 4 year at 59.5% loan-to-value is 3.20%, with its own APRC and revert rate", () => {
+  const q = find(at(250_000, 420_000), "ptsb-4f");
+  assert.ok(q);
+  assert.equal(q.product.ratePercent, 3.2);
+  assert.equal(q.product.aprcPercent, 4.04);
+  assert.equal(q.monthly, 1081.17);
+  assert.deepEqual(q.phases.map((p) => p.ratePercent), [3.2, 4.4]);
+});
+
+test("Bank of Ireland is priced by BER letter, exempt dearest", () => {
+  const rates = BERS.map((ber) => rateOf("boi-5f", 300_000, 400_000, { ber }));
+  assert.deepEqual(rates, [3.9, 3.95, 4, 4.05, 4.1, 4.15, 4.2, 4.25]);
+});
+
+test("green rates need A or B, and GreenA needs A", () => {
+  const shown = (id: string) => BERS.filter((ber: Ber) => rateOf(id, 300_000, 400_000, { ber }) != null);
+  assert.deepEqual(shown("aib-green-5f"), ["A", "B"]);
+  assert.deepEqual(shown("aib-greena-3f"), ["A"]);
+  assert.deepEqual(shown("aib-3f"), BERS);
+});
+
+test("above the 90% limit the top band is still quoted", () => {
+  assert.equal(rateOf("ptsb-4f", 380_000, 400_000), 3.7);
+  assert.equal(rateOf("boi-5f", 380_000, 400_000, { ber: "X" }), 4.25);
+});
+
+test("a product without bands is quoted as it stands", () => {
+  const row: LenderProduct = {
+    id: "db", lender: "L", name: "3 Year Fixed", rateType: "fixed-3", ratePercent: 4, aprcPercent: 4.2,
+    maxLtv: 0.9, revertRatePercent: 4.5, audience: ["first-time"],
+  };
+  for (const loan of [100_000, 360_000]) {
+    const { quotes } = compareProducts({ ...input(loan), propertyValue: 400_000, ber: "X" }, [row]);
+    assert.equal(quotes.length, 1);
+    assert.equal(quotes[0].product, row);
+  }
+});
+
+test("a product whose bands do not cover the buyer is not offered", () => {
+  const row = { ...LENDER_PRODUCTS.find((p) => p.id === "ptsb-4f")!, bands: [{ maxLtv: 0.6, ratePercent: 3.2, aprcPercent: 4 }] };
+  assert.equal(compareProducts({ ...input(300_000), propertyValue: 400_000 }, [row]).quotes.length, 0);
+});
+
+test("cash offers: Haven's minimum loan, the switcher sum, and percent offers", () => {
+  const cash = (id: string, loan: number, productType: ComparisonInput["productType"]) =>
+    find(at(loan, 600_000, { productType }), id)?.cashbackValue;
+  assert.equal(cash("haven-3f", 250_000, "first-time"), 5_000);
+  assert.equal(cash("haven-3f", 249_999, "first-time"), 0);
+  assert.equal(cash("haven-3f", 249_999, "switch"), 3_000);
+  assert.equal(cash("haven-3f", 250_000, "switch"), 5_000);
+  assert.equal(cash("aib-3f", 300_000, "switch"), 3_000);
+  assert.equal(cash("aib-3f", 300_000, "trading-up"), 0);
+  assert.equal(cash("ebs-3f", 300_000, "first-time"), 6_000);
+  assert.equal(cash("moco-3f", 300_000, "first-time"), 1_500);
+});
+
+/* ---------- the admin form ---------- */
+
+test("bands parse from text in any order, and format back", () => {
+  const text = "90 | 3.7 | 4.43 | 4.7\r\n\n 60|3.2|4.04|4.4 \n80 | 3.45 | 4.21";
+  const bands = parseBands(text, 3.7);
+  assert.deepEqual(bands, [
+    { maxLtv: 0.6, ratePercent: 3.2, aprcPercent: 4.04, revertRatePercent: 4.4 },
+    { maxLtv: 0.8, ratePercent: 3.45, aprcPercent: 4.21 },
+    { maxLtv: 0.9, ratePercent: 3.7, aprcPercent: 4.43, revertRatePercent: 4.7 },
+  ]);
+  assert.equal(formatBands(bands as Exclude<typeof bands, string>), "60 | 3.2 | 4.04 | 4.4\n80 | 3.45 | 4.21\n90 | 3.7 | 4.43 | 4.7");
+  assert.deepEqual(parseBands("90 | 4 | 4.2 | | a", 4), [{ maxLtv: 0.9, ber: "A", ratePercent: 4, aprcPercent: 4.2 }]);
+  assert.deepEqual(parseBands(" \n ", 4), []);
+});
+
+test("bad or hostile band text is refused with the line named", () => {
+  const good = "90 | 4 | 4.2";
+  for (const [line, why] of [
+    ["90 | 4", /line 2: expected/],
+    ["90 | 4 | 4.2 | 4.5 | A | x", /line 2: expected/],
+    ["9 | 4 | 4.2", /line 2: LTV/],
+    ["80 | 35 | 4.2", /line 2: rate looks/],
+    ["80 | 3,5 | 4.2", /line 2: rate looks/],
+    ["80 | 1e1 | 4.2", /line 2: rate looks/],
+    ["80 | 0x5 | 4.2", /line 2: rate looks/],
+    ["80 | -4 | 4.2", /line 2: rate looks/],
+    ["80 | 4 | NaN", /line 2: APRC/],
+    ["80 | 4 | 4.2 | Infinity", /line 2: rate after fixed/],
+    ["80 | 4 | 4.2 | | B3", /line 2: BER letter must/],
+    ["80 | 4 | 4.2 | | <script>", /line 2: BER letter must/],
+    ["80 | 4 | 4.2 | | A", /line 2: give a BER letter/],
+    ["90 | 4.1 | 4.3", /line 2: the same LTV/],
+    ['{"$gt": ""}', /line 2: expected/],
+  ] as const) {
+    assert.match(String(parseBands(`${good}\n${line}`, 4)), why, line);
+  }
+  assert.match(String(parseBands(good, 3.9)), /main interest rate \(3.9\) must be one of the lines/);
+  assert.match(String(parseBands(Array(21).fill(good).join("\n"), 4)), /at most 20 lines/);
+  const start = cpuMs();
+  parseBands(`${"9".repeat(500_000)}x | ${" |".repeat(200_000)}`, 4);
+  assert.ok(cpuMs() - start < 500, "a huge paste must not hang the server");
+});
+
+const form = (over: Record<string, string> = {}) => {
+  const f = new FormData();
+  const fields = {
+    lender: "PTSB", name: "4 Year Fixed", rate_type: "fixed-4", rate_percent: "3.7", aprc_percent: "4.43",
+    max_ltv_percent: "90", audience: "switch", active: "on", ...over,
+  };
+  for (const [k, v] of Object.entries(fields)) f.set(k, v);
+  return f;
+};
+
+test("the admin form gives the document that is saved", () => {
+  const saved = parseProduct(form({ bands: "90 | 3.7 | 4.43 | 4.7", cashback_min_loan: "250000", switcher_cash: "3000" }));
+  assert.deepEqual(saved, {
+    lender: "PTSB", name: "4 Year Fixed", rateType: "fixed-4", ratePercent: 3.7, aprcPercent: 4.43, maxLtv: 0.9,
+    green: false, cashback: null, revertRatePercent: null, cashbackPercent: null, cashbackFlat: null, minLoan: null,
+    cashbackMinLoan: 250_000, switcherCash: 3_000,
+    bands: [{ maxLtv: 0.9, ratePercent: 3.7, aprcPercent: 4.43, revertRatePercent: 4.7 }],
+    details: null, audience: ["switch"], active: true,
+  });
+  const empty = parseProduct(form({ bands: "", cashback_min_loan: "", switcher_cash: "" }));
+  assert.ok(typeof empty !== "string");
+  assert.deepEqual([empty.bands, empty.cashbackMinLoan, empty.switcherCash], [null, null, null]);
+});
+
+test("the admin form refuses implausible values", () => {
+  for (const [over, why] of [
+    [{ switcher_cash: "300000" }, /Switcher cash/],
+    [{ switcher_cash: "abc" }, /Switcher cash/],
+    [{ cashback_min_loan: "-1" }, /Cashback minimum loan/],
+    [{ rate_percent: "3.8", bands: "90 | 3.7 | 4.43" }, /main interest rate/],
+    [{ bands: "90 | 37 | 4.43" }, /line 1: rate looks/],
+  ] as const) {
+    assert.match(String(parseProduct(form(over))), why);
+  }
+});
+
+test("the change log shows bands as lines, and nothing when they did not change", () => {
+  const before = { ratePercent: 3.7, bands: [{ maxLtv: 0.9, ratePercent: 3.7, aprcPercent: 4.43 }] };
+  const after = { ratePercent: 3.7, bands: [{ maxLtv: 0.9, ratePercent: 3.7, aprcPercent: 4.5 }] };
+  assert.deepEqual(changes(before, after), [{ field: "bands", from: "90 | 3.7 | 4.43", to: "90 | 3.7 | 4.5" }]);
+  assert.deepEqual(changes(before, structuredClone(before)), []);
+  // A row saved before bands existed has no such field.
+  assert.deepEqual(changes({ ratePercent: 3.7 }, { ratePercent: 3.7, bands: null, switcherCash: null }), []);
 });

@@ -147,6 +147,11 @@ export async function SiteFooter() {
             </a>
           </p>
         </div>
+
+        {/* Faint on purpose, at the owner's request. A credit, so English everywhere. */}
+        <p lang="en" dir="ltr" className="mt-4 text-center text-[10px] leading-4 text-white/30">
+          Developed by Dublin4IR
+        </p>
       </div>
     </footer>
   );

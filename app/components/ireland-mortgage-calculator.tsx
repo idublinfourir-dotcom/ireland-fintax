@@ -7,9 +7,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "./locale-link";
 import {
+  BERS,
   PRODUCT_TYPES,
   compareProducts,
   maxTermFor,
+  type Ber,
   type ComparisonResult,
   type LenderProduct,
   type MortgageNotice,
@@ -20,7 +22,7 @@ import {
 } from "../lib/ireland-mortgage";
 import { useT } from "./locale-link";
 import { mortgageMessages, type MortgageMessages } from "../lib/messages/mortgage";
-import { AdviceNote, useFormat } from "./calculator-fields";
+import { AdviceNote, SelectField, useFormat } from "./calculator-fields";
 import { localDate, numberFormat, plural } from "../lib/i18n";
 import { fill } from "./ui";
 
@@ -336,6 +338,10 @@ function QuoteCard({ quote }: { quote: ProductQuote }) {
   const { money, moneyWhole, pct, rate, locale } = useMortgageFormat();
   const years = (n: number) => plural(locale, n, t.years);
   const cashbackRate = /^(\d+(?:\.\d+)?)% cashback$/i.exec(product.cashback ?? "");
+  const cashback = cashbackRate
+    ? t.products.cashback.replace("{rate}", rate(Number(cashbackRate[1])))
+    : product.cashback ||
+      (cashbackValue > 0 ? t.products.cashback.replace("{rate}", moneyWhole(cashbackValue)) : null);
   const detailsId = useId();
   const twoPhase = phases.length > 1;
 
@@ -352,11 +358,9 @@ function QuoteCard({ quote }: { quote: ProductQuote }) {
                 {t.greenMortgage}
               </span>
             )}
-            {product.cashback && (
+            {cashback && (
               <span className="rounded-none bg-primary-50 px-2 py-0.5 text-[11px] font-semibold text-primary-600">
-                {cashbackRate
-                  ? t.products.cashback.replace("{rate}", rate(Number(cashbackRate[1])))
-                  : product.cashback}
+                {cashback}
               </span>
             )}
           </div>
@@ -459,8 +463,7 @@ interface FormState {
   propertyValue: number;
   loanAmount: number;
   termYears: number;
-  /** Green-mortgage rates need a Building Energy Rating of B3 or better. */
-  ber: "b3plus" | "below";
+  ber: Ber;
   application: "single" | "joint";
   age1: number;
   income1: number;
@@ -473,7 +476,7 @@ const DEFAULTS: FormState = {
   propertyValue: 300_000,
   loanAmount: 200_000,
   termYears: 30,
-  ber: "b3plus",
+  ber: "X",
   application: "single",
   age1: 30,
   income1: 0,
@@ -568,7 +571,7 @@ export function IrelandMortgageCalculator({
           termYears: form.termYears,
           age: joint ? Math.max(form.age1, form.age2) : form.age1,
           income: form.income1 + (joint ? form.income2 : 0),
-          berB3Plus: form.ber === "b3plus",
+          ber: form.ber,
         },
         products,
         policy,
@@ -635,6 +638,11 @@ export function IrelandMortgageCalculator({
 
         <div className="mt-10">
           <h3 className="font-display text-lg font-medium text-ink">{t.topResults}</h3>
+          <p className="mt-1 text-sm text-muted">
+            {t.ratesFor
+              .replace("{ltv}", ltvFmt.format(form.loanAmount / form.propertyValue))
+              .replace("{ber}", t.berOptions[form.ber])}
+          </p>
           <div className="mt-4">
             <QuoteList result={result} termYears={form.termYears} />
           </div>
@@ -701,20 +709,13 @@ export function IrelandMortgageCalculator({
               suffix={t.yearsSuffix}
               max={maxTerm}
             />
-            <div>
-              <SegmentedField
-                label={t.ber}
-                value={form.ber}
-                onChange={(v) => set("ber", v)}
-                options={[
-                  { value: "b3plus", label: t.berPlus },
-                  { value: "below", label: t.berBelow },
-                ]}
-              />
-              <p className="mt-1 text-xs text-muted">
-                {t.berHint}
-              </p>
-            </div>
+            <SelectField label={t.ber} value={form.ber} onChange={(v) => set("ber", v as Ber)} hint={t.berHint}>
+              {BERS.map((b) => (
+                <option key={b} value={b}>
+                  {t.berOptions[b]}
+                </option>
+              ))}
+            </SelectField>
           </>
         ) : (
           <>

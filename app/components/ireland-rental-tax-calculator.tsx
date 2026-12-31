@@ -9,7 +9,6 @@ import type { MaritalStatus, YearRates } from "../lib/ireland-income-tax";
 import {
   computeRentalTax,
   RENT_A_ROOM_LIMIT,
-  RENT_A_ROOM_PENDING,
   RENTAL_LAST_REVIEWED,
   RENTAL_SOURCE_URL,
   type Letting,
@@ -124,19 +123,12 @@ export function IrelandRentalTaxCalculator({
           <span className="font-semibold text-ink">{t.introTitle}</span> {t.introBody}
         </div>
 
-        <div>
-          <SegmentedField
-            label={t.year}
-            value={String(year)}
-            onChange={(v) => setYear(Number(v))}
-            options={years.map((y) => ({ value: String(y), label: String(y) }))}
-          />
-          {RENT_A_ROOM_PENDING.includes(year) && (
-            <p className={hintClass}>
-              {t.pendingYear.replace("{limit}", eur0(r.limit)).replace("{year}", String(year))}
-            </p>
-          )}
-        </div>
+        <SegmentedField
+          label={t.year}
+          value={String(year)}
+          onChange={(v) => setYear(Number(v))}
+          options={years.map((y) => ({ value: String(y), label: String(y) }))}
+        />
 
         <div>
           <SegmentedField
@@ -243,7 +235,7 @@ export function IrelandRentalTaxCalculator({
             ) : (
               <Row label={t.rows.profit} value={money(r.profit)} strong />
             )}
-            <Row label={t.rows.incomeTax} value={money(s.incomeTax)} />
+            <Row label={t.rows.incomeTax} value={money(s.incomeTax + s.rprir)} />
             {s.rprir > 0 && <Row label={t.rows.rprir} value={less(s.rprir)} />}
             <Row label={t.rows.usc} value={money(s.usc)} />
             <Row label={t.rows.prsi} value={money(s.prsi)} />

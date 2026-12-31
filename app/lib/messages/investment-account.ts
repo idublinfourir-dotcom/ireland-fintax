@@ -6,21 +6,21 @@ import type { Translations } from "../i18n";
    lives in one place and each language formats it its own way: {limit} the
    yearly limit, {threshold} the tax-free value, {age} the minimum age, and
    the rest worked examples. Lists of objects pair by index with the page's
-   hrefs and dates. Official titles (the Bill, the sources) stay English. */
+   hrefs and dates. Source titles stay English. */
 
 const en = {
   meta: {
     title: "Irish Investment Account: how the 1% tax works",
     description:
-      "The Investment Account announced in Budget 2027 for 1 July 2027, in the Finance Bill and not yet law: who can open one, what can go in, how the 1% tax on value above {threshold} works, with a calculator that follows the Finance Bill day by day.",
+      "Now law, not open yet: who can open an Irish Investment Account, what can go in, how the 1% tax on value above {threshold} works, and a calculator that follows the Act day by day. The Government plans a start on 1 July 2027.",
   },
   home: "Home",
   crumb: "Investment Account",
   title: "Irish Investment Account",
-  lede: "A new account for shares, bonds and funds, due from 1 July 2027. Instead of CGT or exit tax, you pay 1% a year on whatever it is worth above {threshold}, and the provider deals with Revenue.",
-  status: "In the Finance Bill. Not law yet.",
+  lede: "A new account for shares, bonds and funds, planned for 1 July 2027. Instead of CGT or exit tax, you pay 1% a year on whatever it is worth above {threshold}, and the provider deals with Revenue.",
+  status: "Now law, not open yet.",
   statusBody:
-    "Finance (No. 2) Bill 2026 published 19 October 2026 and amended at Dáil Committee Stage on 12 November 2026. Becomes law with the Finance Act, then starts by ministerial order. Last checked {date}.",
+    "Now law in the Finance (No. 2) Act 2026, signed on 22 December 2026. It starts when the Minister for Finance makes an order; the Government plans 1 July 2027. Last checked {date}.",
   canOpen: "Can I open one?",
   workOut: "Work out the tax",
   rulesTitle: "The rules in short",
@@ -56,7 +56,7 @@ const en = {
     "The average covers only the days the account was open. If you close it partway through a year, that part of the year is taxed when it closes.",
   whoTitle: "Who can open one",
   whoBody:
-    "Anyone {age} or over who is resident in Ireland for tax and has a PPS number. You get one account, in your own name. If you close it during a year, you can't open another until the next year. Providers check all of this when you apply.",
+    "Anyone {age} or over who is resident in Ireland for tax and has a PPS number. You get one account, in your own name. If you close it during a year, you can't open another until the next year. You give the provider your name, address, PPS number and date of birth, and it can open the account only after Revenue confirms that these match and that you have no other account and closed none that year.",
   whatTitle: "What can go in",
   allowedTitle: "Allowed",
   allowed: [
@@ -71,11 +71,11 @@ const en = {
     "Funds that aren't UCITS, such as US-domiciled ETFs, and structured UCITS",
     "Personal portfolio funds and personal portfolio life policies",
     "Shares from an employee share scheme",
-    "Cash as savings: it can sit there only while waiting to be invested, and earns no interest",
+    "Cash as savings: what you pay in can only buy investments or cover the account's running costs, and cash earns no interest",
   ],
   calcTitle: "Calculator",
   calcIntro:
-    "Pick when you open it, what you pay in and a growth rate. It values the account every day it is open, averages those values and takes 1% of anything over {threshold}, as the Finance Bill sets out.",
+    "Pick when you open it, what you pay in and a growth rate. It values the account every day it is open, averages those values and takes 1% of anything over {threshold}, as the Act sets out.",
   notFitTitle: "When it may not suit you",
   notFit: [
     "Money you might need in the next few years. Investments can fall just when you need them, so an emergency fund belongs in a deposit account first, and investing generally suits goals five or more years away.",
@@ -83,19 +83,19 @@ const en = {
     "Unused pension room. Pension contributions get income tax relief, within age-related limits, and this account gets none on the way in. Pension money is locked away until retirement, though, and this account can be emptied at any time.",
   ],
   openTitle: "Not decided yet",
-  openIntro: "The Bill answers most questions, but not these, and the Bill itself can still change.",
+  openIntro: "The Act answers most questions, but not these.",
   openQs: [
     {
       q: "When will accounts open?",
-      said: "The Bill sets no start date: it starts by ministerial order. The Government says providers will begin offering accounts from 1 July 2027.",
+      said: "The Act sets no start date: the rules start when the Minister for Finance makes an order. The Government says providers will begin offering accounts from 1 July 2027.",
     },
     {
       q: "Will it count as savings for means-tested welfare payments?",
-      said: "The Finance Bill doesn't cover it and nothing has been said yet.",
+      said: "The Act doesn't cover it.",
     },
     {
       q: "What will it cost?",
-      said: "There is no fee cap. Industry sources expect about 0.5% a year all-in without advice and up to 1.5% with it. No provider has published prices.",
+      said: "The Act sets no fee cap. It says only that money you pay in can cover costs reasonably and necessarily incurred in running the account. The Irish Times reported on 8 October 2026 that industry sources expect about 0.5% a year all-in without advice and up to 1.5% with it. No provider has published prices.",
     },
     {
       q: "How will investments be valued each day?",
@@ -104,10 +104,6 @@ const en = {
     {
       q: "Will children's accounts be allowed?",
       said: "Not at launch. The Minister says they will be considered in future Finance Bills.",
-    },
-    {
-      q: "Will the Bill change?",
-      said: "The Dáil's Select Committee amended it on 12 November 2026, leaving the yearly limit, the 1% charge and the threshold unchanged. It can still change at Report Stage.",
     },
   ],
   timelineTitle: "Where it stands",
@@ -118,15 +114,15 @@ const en = {
     { what: "Budget 2027 sets {limit}, {threshold} and 1%" },
     { what: "Finance (No. 2) Bill published with the account's legal rules" },
     { what: "Dáil Second Stage debate; the Bill goes to Select Committee" },
-    { what: "Select Committee amends the Bill; Report Stage to follow" },
-    { what: "Finance Act signed into law (expected)" },
+    { what: "Select Committee amends the Bill" },
+    { what: "Finance (No. 2) Act 2026 signed into law" },
     { what: "Ministerial order starts the account rules" },
     { what: "Providers start offering accounts (Government plan; the start is set by ministerial order)" },
   ],
   afterAct: "After the Act",
   providersTitle: "Who can offer it",
   providersBody:
-    "Only regulated firms: investment firms and brokers authorised under MiFID, banks with investment permissions, and insurers for insurance-based products. Firms elsewhere in the EEA can offer it too, as long as they run the Irish tax for you. Each provider must register with Revenue, which will publish the list. Credit unions want to take part but aren't among the types named in the Bill.",
+    "Only regulated firms: investment firms authorised under MiFID, investment intermediaries, banks with investment permissions, and insurers for insurance-based products. Firms elsewhere in the EEA can offer it too, as long as they run the Irish tax for you. Each provider must register with Revenue, which will publish the list. Credit unions want to take part but aren't among the types named in the Act.",
   noBrands: "We don't name brands. None has published prices yet, and a list would read as a recommendation.",
   faqTitle: "Questions",
   faqs: [
@@ -136,7 +132,7 @@ const en = {
     },
     {
       q: "Can I take money out?",
-      a: "Yes, at any time, with no lock-in and no tax on withdrawal. Money taken out does not free up any of that year's {limit}: the limit counts everything paid in.",
+      a: "Yes, at any time except while the account is moving to another provider, with no lock-in and no tax on withdrawal. Only money can come out: investments are sold first, not handed over to you. Money taken out does not free up any of that year's {limit}: the limit counts everything paid in.",
     },
     {
       q: "Can I move shares or ETFs I already own into it?",
@@ -144,7 +140,7 @@ const en = {
     },
     {
       q: "What if I pay in more than {limit} in a year?",
-      a: "The excess is charged 1% a month until you take it out, even into later years, and the provider faces a penalty, so providers are likely to stop you going over.",
+      a: "Any excess still in the account at the end of a month is charged 1%, and again each month until it is gone. Within 30 days of that month end the provider must take the excess out and pay it to you, less the cost of any sale. The provider also faces a penalty if it accepted the payment without a reasonable excuse, so providers are likely to stop you going over.",
     },
     {
       q: "Can a couple share one?",
@@ -152,7 +148,7 @@ const en = {
     },
     {
       q: "What if I move abroad?",
-      a: "Tell your provider. The account stays open, but you cannot pay in or move it to another provider while you are not resident.",
+      a: "Tell your provider. The account stays open, but while you are not resident you cannot pay in, and you can move it to another provider only if yours stops offering the account.",
     },
     {
       q: "What happens when someone dies?",
@@ -173,7 +169,7 @@ const en = {
   ccpc: { label: "CCPC Investment Readiness Tool", body: "a short check on whether you are ready to invest" },
   sourcesTitle: "Sources",
   disclaimer:
-    "General information only, not financial, tax or legal advice. Rules are as set out in the Finance (No. 2) Bill 2026, as amended at Dáil Committee Stage on 12 November 2026, and may change before it becomes law. The account is not a State guarantee: investments can fall as well as rise.",
+    "General information only, not financial, tax or legal advice. Rules are as set out in the Finance (No. 2) Act 2026, which is law but needs a ministerial order before the account can start. The account is not a State guarantee: investments can fall as well as rise.",
   calc: {
     opens: "Account opens on",
     first: "Paid in when it opens",
@@ -186,7 +182,7 @@ const en = {
     growthHint:
       "Not a forecast. Growth of the investments after their own fund charges. Real returns go up and down, and can be negative.",
     fee: "Provider fee a year",
-    feeHint: "No provider has published prices. Industry sources expect about 0.5% without advice, up to 1.5% with it.",
+    feeHint: "No provider has published prices. Industry sources quoted by The Irish Times (8 October 2026) expect about 0.5% a year without advice, up to 1.5% with it.",
     paid: "You pay in",
     growthTile: "Growth",
     growthAfterFees: "Growth, after fees",
@@ -197,7 +193,7 @@ const en = {
     share: "Over the whole period the tax comes to {share} of the growth.",
     noWithdrawalTax: "Taking money out is not taxed.",
     refused:
-      "{refused} of what you planned to pay in is over the {limit} limit for its calendar year, so it is left out. Providers are expected to refuse it: money over the limit is charged 1% a month until it is taken out.",
+      "{refused} of what you planned to pay in is over the {limit} limit for its calendar year, so it is left out. Providers are expected to refuse it: money over the limit is charged 1% a month until it is out, and the provider must take it out.",
     cols: {
       year: "Year",
       days: "Days open",
@@ -214,12 +210,12 @@ const en = {
       "The tax is taken from the account on 31 December here. The law lets the provider take it from the account or another way you agree, and pay it to Revenue by 14 April (747Q(6), 747T).",
       "At most {limit} is paid in each calendar year, whatever is taken out (747H, 747L). Payments are made on the 1st of the month.",
       "Growth and the provider fee are spread evenly over the days, so a full year grows by exactly the rate you chose, less the fee. Growth is shown after fees and before this tax.",
-      "Nothing else is taxed: no exit tax, CGT, dividend withholding tax or deemed disposal inside the account, and nothing when you take money out (new section 747P, with related changes in Finance Bill section 28).",
+      "Nothing else is taxed: no exit tax, CGT, dividend withholding tax or deemed disposal inside the account, and nothing when you take money out (new section 747P, with related changes in section 32 of the Act).",
     ],
     source: "Source:",
-    sourceLink: "Finance (No. 2) Bill 2026, section 27, new Part 27A",
+    sourceLink: "Finance (No. 2) Act 2026, section 31, new Part 27A",
     illustration:
-      "Illustration only, not advice. It assumes one steady return every year; real returns vary and can be negative. Rules are as in the Finance (No. 2) Bill 2026 and may change before it becomes law.",
+      "Illustration only, not advice. It assumes one steady return every year; real returns vary and can be negative. Rules are as in the Finance (No. 2) Act 2026, which needs a ministerial order before the account can start.",
   },
 };
 
@@ -232,15 +228,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "Cuenta de inversión irlandesa: cómo funciona el impuesto del 1%",
       description:
-        "La cuenta de inversión anunciada en el Presupuesto 2027 para el 1 de julio de 2027, incluida en el Finance Bill y todavía no es ley: quién puede abrirla, qué puede contener, cómo funciona el impuesto del 1% sobre el valor que supera {threshold}, con una calculadora que sigue el Finance Bill día a día.",
+        "Ya es ley, pero aún no está abierta: quién puede abrir la cuenta de inversión irlandesa, qué puede contener, cómo funciona el impuesto del 1% sobre el valor que supera {threshold}, y una calculadora que sigue la ley día a día. El Gobierno prevé el inicio el 1 de julio de 2027.",
     },
     home: "Inicio",
     crumb: "Cuenta de inversión",
     title: "Cuenta de inversión irlandesa",
-    lede: "Una cuenta nueva para acciones, bonos y fondos, prevista a partir del 1 de julio de 2027. En lugar de CGT o impuesto de salida, pagas un 1% al año sobre lo que valga por encima de {threshold}, y el proveedor se ocupa de Revenue.",
-    status: "En el Finance Bill. Todavía no es ley.",
+    lede: "Una cuenta nueva para acciones, bonos y fondos, planeada para el 1 de julio de 2027. En lugar de CGT o impuesto de salida, pagas un 1% al año sobre lo que valga por encima de {threshold}, y el proveedor se ocupa de Revenue.",
+    status: "Ya es ley, pero aún no está abierta.",
     statusBody:
-      "El Finance (No. 2) Bill 2026 se publicó el 19 de octubre de 2026 y se enmendó en la fase de Committee del Dáil el 12 de noviembre de 2026. Se convierte en ley con la Finance Act y después entra en vigor por orden ministerial. Última comprobación: {date}.",
+      "Ya es ley en la Ley de Finanzas (n.º 2) de 2026, firmada el 22 de diciembre de 2026. Empieza cuando el ministro de Finanzas dicte una orden; el Gobierno prevé el 1 de julio de 2027. Última comprobación: {date}.",
     canOpen: "¿Puedo abrir una?",
     workOut: "Calcula el impuesto",
     rulesTitle: "Las reglas, en resumen",
@@ -276,7 +272,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "La media cubre solo los días en que la cuenta estuvo abierta. Si la cierras a mitad de año, esa parte del año tributa al cerrarla.",
     whoTitle: "Quién puede abrirla",
     whoBody:
-      "Cualquier persona de {age} años o más que sea residente fiscal en Irlanda y tenga número PPS. Tienes una sola cuenta, a tu nombre. Si la cierras durante un año, no puedes abrir otra hasta el año siguiente. Los proveedores lo comprueban todo cuando la solicitas.",
+      "Cualquier persona de {age} años o más que sea residente fiscal en Irlanda y tenga número PPS. Tienes una sola cuenta, a tu nombre. Si la cierras durante un año, no puedes abrir otra hasta el año siguiente. Das al proveedor tu nombre, dirección, número PPS y fecha de nacimiento, y solo puede abrir la cuenta después de que Revenue confirme que esos datos coinciden y que no tienes otra cuenta ni cerraste ninguna ese año.",
     whatTitle: "Qué puede contener",
     allowedTitle: "Permitido",
     allowed: [
@@ -291,11 +287,11 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "Fondos que no son UCITS, como los ETF domiciliados en EE. UU., y los UCITS estructurados",
       "Fondos de cartera personal y pólizas de vida de cartera personal",
       "Acciones de un plan de acciones para empleados",
-      "Efectivo como ahorro: solo puede estar ahí mientras espera a invertirse, y no genera intereses",
+      "Efectivo como ahorro: lo que aportas solo puede comprar inversiones o cubrir los gastos de funcionamiento de la cuenta, y el efectivo no genera intereses",
     ],
     calcTitle: "Calculadora",
     calcIntro:
-      "Elige cuándo la abres, cuánto aportas y una tasa de crecimiento. Valora la cuenta cada día que está abierta, calcula la media de esos valores y toma el 1% de lo que supere {threshold}, como establece el Finance Bill.",
+      "Elige cuándo la abres, cuánto aportas y una tasa de crecimiento. Valora la cuenta cada día que está abierta, calcula la media de esos valores y toma el 1% de lo que supere {threshold}, como establece la ley.",
     notFitTitle: "Cuándo puede no convenirte",
     notFit: [
       "Dinero que podrías necesitar en los próximos años. Las inversiones pueden bajar justo cuando las necesitas, así que un fondo de emergencia va primero en una cuenta de depósito, y la inversión suele convenir para objetivos a cinco años o más.",
@@ -303,19 +299,19 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "Margen de pensión sin usar. Las aportaciones a pensiones tienen deducción en el impuesto sobre la renta, dentro de límites según la edad, y esta cuenta no tiene ninguna al aportar. Eso sí, el dinero de la pensión queda bloqueado hasta la jubilación, y esta cuenta se puede vaciar en cualquier momento.",
     ],
     openTitle: "Aún sin decidir",
-    openIntro: "El proyecto de ley responde a la mayoría de las preguntas, pero no a estas, y el propio proyecto aún puede cambiar.",
+    openIntro: "La ley responde a la mayoría de las preguntas, pero no a estas.",
     openQs: [
       {
         q: "¿Cuándo se abrirán las cuentas?",
-        said: "El proyecto no fija una fecha de inicio: entra en vigor por orden ministerial. El Gobierno dice que los proveedores empezarán a ofrecer cuentas a partir del 1 de julio de 2027.",
+        said: "La ley no fija una fecha de inicio: las reglas empiezan cuando el ministro de Finanzas dicte una orden. El Gobierno dice que los proveedores empezarán a ofrecer cuentas a partir del 1 de julio de 2027.",
       },
       {
         q: "¿Contará como ahorro para las prestaciones sociales sujetas a prueba de recursos?",
-        said: "El Finance Bill no lo trata y todavía no se ha dicho nada.",
+        said: "La ley no lo trata.",
       },
       {
         q: "¿Cuánto costará?",
-        said: "No hay límite de comisiones. Fuentes del sector esperan alrededor de un 0,5% al año en total sin asesoramiento y hasta un 1,5% con él. Ningún proveedor ha publicado precios.",
+        said: "La ley no fija un límite de comisiones. Solo dice que el dinero que aportas puede cubrir los gastos razonables y necesarios de operar la cuenta. The Irish Times informó el 8 de octubre de 2026 de que fuentes del sector esperan alrededor de un 0,5% al año en total sin asesoramiento y hasta un 1,5% con él. Ningún proveedor ha publicado precios.",
       },
       {
         q: "¿Cómo se valorarán las inversiones cada día?",
@@ -324,10 +320,6 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       {
         q: "¿Se permitirán cuentas para menores?",
         said: "No al principio. El ministro dice que se estudiarán en futuros Finance Bills.",
-      },
-      {
-        q: "¿Cambiará el proyecto de ley?",
-        said: "La Select Committee del Dáil lo enmendó el 12 de noviembre de 2026, sin cambiar el límite anual, el 1% ni el umbral. Todavía puede cambiar en la fase de Report.",
       },
     ],
     timelineTitle: "En qué punto está",
@@ -338,15 +330,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       { what: "El Presupuesto 2027 fija {limit}, {threshold} y el 1%" },
       { what: "Se publica el Finance (No. 2) Bill con las reglas legales de la cuenta" },
       { what: "Debate de Second Stage en el Dáil; el proyecto pasa a la Select Committee" },
-      { what: "La Select Committee enmienda el proyecto; después sigue la fase de Report" },
-      { what: "La Finance Act se convierte en ley (previsto)" },
+      { what: "La Select Committee enmienda el proyecto" },
+      { what: "Se firma la Ley de Finanzas (n.º 2) de 2026" },
       { what: "Una orden ministerial pone en marcha las reglas de la cuenta" },
       { what: "Los proveedores empiezan a ofrecer cuentas (plan del Gobierno; el inicio lo fija una orden ministerial)" },
     ],
-    afterAct: "Tras la Finance Act",
+    afterAct: "Tras la ley",
     providersTitle: "Quién puede ofrecerla",
     providersBody:
-      "Solo empresas reguladas: empresas de inversión y brókers autorizados bajo MiFID, bancos con permisos de inversión y aseguradoras para los productos basados en seguros. Las empresas de otros países del EEE también pueden ofrecerla, siempre que gestionen por ti el impuesto irlandés. Cada proveedor debe registrarse en Revenue, que publicará la lista. Las credit unions quieren participar, pero no están entre los tipos que nombra el proyecto.",
+      "Solo empresas reguladas: empresas de inversión autorizadas bajo MiFID, intermediarios de inversión, bancos con permisos de inversión y aseguradoras para los productos basados en seguros. Las empresas de otros países del EEE también pueden ofrecerla, siempre que gestionen por ti el impuesto irlandés. Cada proveedor debe registrarse en Revenue, que publicará la lista. Las credit unions quieren participar, pero no están entre los tipos que nombra la ley.",
     noBrands: "No nombramos marcas. Ninguna ha publicado precios todavía, y una lista se leería como una recomendación.",
     faqTitle: "Preguntas",
     faqs: [
@@ -356,7 +348,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "¿Puedo sacar dinero?",
-        a: "Sí, en cualquier momento, sin permanencia ni impuesto al retirar. El dinero que sacas no libera nada de los {limit} de ese año: el límite cuenta todo lo aportado.",
+        a: "Sí, en cualquier momento salvo mientras la cuenta se traslada a otro proveedor, sin permanencia ni impuesto al retirar. Solo puede salir dinero: las inversiones se venden antes, no se te entregan. El dinero que sacas no libera nada de los {limit} de ese año: el límite cuenta todo lo aportado.",
       },
       {
         q: "¿Puedo pasar a la cuenta acciones o ETF que ya tengo?",
@@ -364,7 +356,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "¿Y si aporto más de {limit} en un año?",
-        a: "El exceso paga un 1% al mes hasta que lo saques, incluso en años posteriores, y el proveedor se expone a una sanción, así que es probable que los proveedores no te dejen pasarte.",
+        a: "El exceso que siga en la cuenta al final de un mes paga un 1%, y otra vez cada mes hasta que desaparezca. En los 30 días siguientes a ese fin de mes, el proveedor debe sacar el exceso y pagártelo, menos el coste de las ventas necesarias. El proveedor también se expone a una sanción si aceptó el pago sin una excusa razonable, así que es probable que los proveedores no te dejen pasarte.",
       },
       {
         q: "¿Puede compartirla una pareja?",
@@ -372,7 +364,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "¿Y si me mudo al extranjero?",
-        a: "Avisa a tu proveedor. La cuenta sigue abierta, pero no puedes aportar ni trasladarla a otro proveedor mientras no seas residente.",
+        a: "Avisa a tu proveedor. La cuenta sigue abierta, pero mientras no seas residente no puedes aportar, y solo puedes trasladarla a otro proveedor si el tuyo deja de ofrecer la cuenta.",
       },
       {
         q: "¿Qué pasa cuando alguien fallece?",
@@ -393,7 +385,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     ccpc: { label: "CCPC Investment Readiness Tool", body: "una comprobación breve de si estás preparado para invertir (en inglés)" },
     sourcesTitle: "Fuentes",
     disclaimer:
-      "Solo información general, no asesoramiento financiero, fiscal ni jurídico. Las reglas son las del Finance (No. 2) Bill 2026, tal como se enmendó en la fase de Committee del Dáil el 12 de noviembre de 2026, y pueden cambiar antes de que sea ley. La cuenta no tiene garantía del Estado: las inversiones pueden bajar además de subir.",
+      "Solo información general, no asesoramiento financiero, fiscal ni jurídico. Las reglas son las de la Ley de Finanzas (n.º 2) de 2026, que ya es ley pero necesita una orden ministerial para que la cuenta pueda empezar. La cuenta no tiene garantía del Estado: las inversiones pueden bajar además de subir.",
     calc: {
       opens: "La cuenta se abre el",
       first: "Aportación al abrirla",
@@ -406,7 +398,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       growthHint:
         "No es una previsión. Crecimiento de las inversiones después de sus propias comisiones de fondo. Las rentabilidades reales suben y bajan, y pueden ser negativas.",
       fee: "Comisión anual del proveedor",
-      feeHint: "Ningún proveedor ha publicado precios. Fuentes del sector esperan alrededor de un 0,5% sin asesoramiento y hasta un 1,5% con él.",
+      feeHint: "Ningún proveedor ha publicado precios. Fuentes del sector citadas por The Irish Times (8 de octubre de 2026) esperan alrededor de un 0,5% al año sin asesoramiento y hasta un 1,5% con él.",
       paid: "Aportas",
       growthTile: "Crecimiento",
       growthAfterFees: "Crecimiento, tras comisiones",
@@ -417,7 +409,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       share: "En todo el periodo, el impuesto equivale al {share} del crecimiento.",
       noWithdrawalTax: "Sacar dinero no tributa.",
       refused:
-        "{refused} de lo que pensabas aportar supera el límite de {limit} de su año natural, así que se deja fuera. Se espera que los proveedores lo rechacen: el dinero por encima del límite paga un 1% al mes hasta que se saca.",
+        "{refused} de lo que pensabas aportar supera el límite de {limit} de su año natural, así que se deja fuera. Se espera que los proveedores lo rechacen: el dinero por encima del límite paga un 1% al mes hasta que sale, y el proveedor debe sacarlo.",
       cols: {
         year: "Año",
         days: "Días abierta",
@@ -434,12 +426,12 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         "Aquí el impuesto se toma de la cuenta el 31 de diciembre. La ley permite al proveedor tomarlo de la cuenta o de otra forma que acordéis, y pagarlo a Revenue antes del 14 de abril (747Q(6), 747T).",
         "Se aportan como máximo {limit} cada año natural, se saque lo que se saque (747H, 747L). Las aportaciones se hacen el día 1 del mes.",
         "El crecimiento y la comisión del proveedor se reparten por igual entre los días, así que un año completo crece exactamente la tasa que elegiste, menos la comisión. El crecimiento se muestra después de comisiones y antes de este impuesto.",
-        "Nada más tributa: ni impuesto de salida, ni CGT, ni retención sobre dividendos, ni transmisión ficticia dentro de la cuenta, y nada al sacar dinero (nueva sección 747P, con cambios relacionados en la sección 28 del Finance Bill).",
+        "Nada más tributa: ni impuesto de salida, ni CGT, ni retención sobre dividendos, ni transmisión ficticia dentro de la cuenta, y nada al sacar dinero (nueva sección 747P, con cambios relacionados en la sección 32 de la ley).",
       ],
       source: "Fuente:",
-      sourceLink: "Finance (No. 2) Bill 2026, sección 27, nueva Part 27A",
+      sourceLink: "Finance (No. 2) Act 2026, sección 31, nueva Part 27A",
       illustration:
-        "Solo es una ilustración, no asesoramiento. Supone una rentabilidad constante cada año; las rentabilidades reales varían y pueden ser negativas. Las reglas son las del Finance (No. 2) Bill 2026 y pueden cambiar antes de que sea ley.",
+        "Solo es una ilustración, no asesoramiento. Supone una rentabilidad constante cada año; las rentabilidades reales varían y pueden ser negativas. Las reglas son las de la Ley de Finanzas (n.º 2) de 2026, que necesita una orden ministerial para que la cuenta pueda empezar.",
     },
   },
 
@@ -447,15 +439,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "Conta de investimento irlandesa: como funciona o imposto de 1%",
       description:
-        "A conta de investimento anunciada no Orçamento 2027 para 1 de julho de 2027, no Finance Bill e ainda não é lei: quem pode abrir, o que pode ter dentro, como funciona o imposto de 1% sobre o valor acima de {threshold}, com uma calculadora que segue o Finance Bill dia a dia.",
+        "Já é lei, mas ainda não está aberta: quem pode abrir a conta de investimento irlandesa, o que pode ter dentro, como funciona o imposto de 1% sobre o valor acima de {threshold}, e uma calculadora que segue a lei dia a dia. O Governo prevê o início em 1 de julho de 2027.",
     },
     home: "Início",
     crumb: "Conta de investimento",
     title: "Conta de investimento irlandesa",
-    lede: "Uma conta nova para ações, títulos e fundos, prevista a partir de 1 de julho de 2027. Em vez de CGT ou imposto de saída, você paga 1% ao ano sobre o que ela valer acima de {threshold}, e o provedor trata com a Revenue.",
-    status: "No Finance Bill. Ainda não é lei.",
+    lede: "Uma conta nova para ações, títulos e fundos, planejada para 1 de julho de 2027. Em vez de CGT ou imposto de saída, você paga 1% ao ano sobre o que ela valer acima de {threshold}, e o provedor trata com a Revenue.",
+    status: "Já é lei, mas ainda não está aberta.",
     statusBody:
-      "O Finance (No. 2) Bill 2026 foi publicado em 19 de outubro de 2026 e alterado na fase de Committee do Dáil em 12 de novembro de 2026. Torna-se lei com a Finance Act e depois entra em vigor por ordem ministerial. Última verificação: {date}.",
+      "Já é lei na Lei de Finanças (n.º 2) de 2026, assinada em 22 de dezembro de 2026. Começa quando o ministro das Finanças emitir uma ordem; o Governo prevê 1 de julho de 2027. Última verificação: {date}.",
     canOpen: "Posso abrir uma?",
     workOut: "Calcule o imposto",
     rulesTitle: "As regras, em resumo",
@@ -491,7 +483,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "A média cobre só os dias em que a conta esteve aberta. Se a fechar a meio do ano, essa parte do ano é tributada quando ela fecha.",
     whoTitle: "Quem pode abrir",
     whoBody:
-      "Qualquer pessoa com {age} anos ou mais que seja residente fiscal na Irlanda e tenha número PPS. Você tem uma única conta, em seu nome. Se a fechar durante um ano, não pode abrir outra até o ano seguinte. Os provedores verificam tudo isto quando você se candidata.",
+      "Qualquer pessoa com {age} anos ou mais que seja residente fiscal na Irlanda e tenha número PPS. Você tem uma única conta, em seu nome. Se a fechar durante um ano, não pode abrir outra até o ano seguinte. Você dá ao provedor o seu nome, endereço, número PPS e data de nascimento, e ele só pode abrir a conta depois de a Revenue confirmar que esses dados coincidem e que você não tem outra conta nem fechou nenhuma nesse ano.",
     whatTitle: "O que pode ter dentro",
     allowedTitle: "Permitido",
     allowed: [
@@ -506,11 +498,11 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "Fundos que não são UCITS, como ETFs domiciliados nos EUA, e UCITS estruturados",
       "Fundos de carteira pessoal e apólices de vida de carteira pessoal",
       "Ações de um plano de ações para funcionários",
-      "Dinheiro como poupança: só pode ficar lá enquanto espera para ser investido, e não rende juros",
+      "Dinheiro como poupança: o que você aporta só pode comprar investimentos ou cobrir os custos de funcionamento da conta, e o dinheiro parado não rende juros",
     ],
     calcTitle: "Calculadora",
     calcIntro:
-      "Escolha quando a abre, quanto aporta e uma taxa de crescimento. Ela avalia a conta em cada dia em que está aberta, calcula a média desses valores e tira 1% do que passar de {threshold}, como define o Finance Bill.",
+      "Escolha quando a abre, quanto aporta e uma taxa de crescimento. Ela avalia a conta em cada dia em que está aberta, calcula a média desses valores e tira 1% do que passar de {threshold}, como define a lei.",
     notFitTitle: "Quando pode não ser para você",
     notFit: [
       "Dinheiro de que pode precisar nos próximos anos. Os investimentos podem cair justamente quando precisa deles, por isso um fundo de emergência vai primeiro para uma conta de depósito, e investir costuma servir para objetivos a cinco anos ou mais.",
@@ -518,19 +510,19 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "Margem de previdência por usar. As contribuições para a previdência têm alívio no imposto de renda, dentro de limites por idade, e esta conta não tem nenhum na entrada. Por outro lado, o dinheiro da previdência fica preso até a reforma, e esta conta pode ser esvaziada a qualquer momento.",
     ],
     openTitle: "Ainda por decidir",
-    openIntro: "O projeto de lei responde à maioria das perguntas, mas não a estas, e o próprio projeto ainda pode mudar.",
+    openIntro: "A lei responde à maioria das perguntas, mas não a estas.",
     openQs: [
       {
         q: "Quando as contas vão abrir?",
-        said: "O projeto não fixa data de início: entra em vigor por ordem ministerial. O Governo diz que os provedores começarão a oferecer contas a partir de 1 de julho de 2027.",
+        said: "A lei não fixa data de início: as regras começam quando o ministro das Finanças emitir uma ordem. O Governo diz que os provedores começarão a oferecer contas a partir de 1 de julho de 2027.",
       },
       {
         q: "Vai contar como poupança para os benefícios sociais sujeitos a prova de rendimentos?",
-        said: "O Finance Bill não trata disso e nada foi dito ainda.",
+        said: "A lei não trata disso.",
       },
       {
         q: "Quanto vai custar?",
-        said: "Não há teto para as comissões. Fontes do setor esperam cerca de 0,5% ao ano no total sem aconselhamento e até 1,5% com ele. Nenhum provedor publicou preços.",
+        said: "A lei não fixa um teto para as comissões. Diz apenas que o dinheiro aportado pode cobrir os custos razoáveis e necessários de operar a conta. O Irish Times noticiou em 8 de outubro de 2026 que fontes do setor esperam cerca de 0,5% ao ano no total sem aconselhamento e até 1,5% com ele. Nenhum provedor publicou preços.",
       },
       {
         q: "Como os investimentos serão avaliados todos os dias?",
@@ -539,10 +531,6 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       {
         q: "Serão permitidas contas para crianças?",
         said: "Não no lançamento. O ministro diz que serão consideradas em futuros Finance Bills.",
-      },
-      {
-        q: "O projeto de lei vai mudar?",
-        said: "A Select Committee do Dáil alterou-o em 12 de novembro de 2026, sem mudar o limite anual, o 1% nem o limite de isenção. Ainda pode mudar na fase de Report.",
       },
     ],
     timelineTitle: "Em que ponto está",
@@ -553,15 +541,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       { what: "O Orçamento 2027 fixa {limit}, {threshold} e 1%" },
       { what: "Publicado o Finance (No. 2) Bill com as regras legais da conta" },
       { what: "Debate de Second Stage no Dáil; o projeto segue para a Select Committee" },
-      { what: "A Select Committee altera o projeto; segue-se a fase de Report" },
-      { what: "A Finance Act torna-se lei (previsto)" },
+      { what: "A Select Committee altera o projeto" },
+      { what: "Assinada a Lei de Finanças (n.º 2) de 2026" },
       { what: "Uma ordem ministerial põe em vigor as regras da conta" },
       { what: "Os provedores começam a oferecer contas (plano do Governo; o início é fixado por ordem ministerial)" },
     ],
-    afterAct: "Depois da Finance Act",
+    afterAct: "Depois da lei",
     providersTitle: "Quem pode oferecer",
     providersBody:
-      "Só empresas regulamentadas: empresas de investimento e corretoras autorizadas ao abrigo da MiFID, bancos com autorização para investimentos e seguradoras para os produtos baseados em seguros. Empresas de outros países do EEE também podem oferecer, desde que tratem do imposto irlandês por você. Cada provedor tem de se registar na Revenue, que vai publicar a lista. As credit unions querem participar, mas não estão entre os tipos nomeados no projeto.",
+      "Só empresas regulamentadas: empresas de investimento autorizadas ao abrigo da MiFID, intermediários de investimento, bancos com autorização para investimentos e seguradoras para os produtos baseados em seguros. Empresas de outros países do EEE também podem oferecer, desde que tratem do imposto irlandês por você. Cada provedor tem de se registar na Revenue, que vai publicar a lista. As credit unions querem participar, mas não estão entre os tipos nomeados na lei.",
     noBrands: "Não nomeamos marcas. Nenhuma publicou preços ainda, e uma lista seria lida como uma recomendação.",
     faqTitle: "Perguntas",
     faqs: [
@@ -571,7 +559,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "Posso retirar dinheiro?",
-        a: "Sim, a qualquer momento, sem prazo mínimo e sem imposto na retirada. O dinheiro retirado não liberta nada dos {limit} daquele ano: o limite conta tudo o que foi aportado.",
+        a: "Sim, a qualquer momento exceto enquanto a conta está sendo transferida para outro provedor, sem prazo mínimo e sem imposto na retirada. Só pode sair dinheiro: os investimentos são vendidos antes, não entregues a você. O dinheiro retirado não liberta nada dos {limit} daquele ano: o limite conta tudo o que foi aportado.",
       },
       {
         q: "Posso passar para a conta ações ou ETFs que já tenho?",
@@ -579,7 +567,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "E se eu aportar mais de {limit} num ano?",
-        a: "O excesso paga 1% ao mês até ser retirado, mesmo em anos seguintes, e o provedor sofre uma penalização, por isso é provável que os provedores não deixem passar do limite.",
+        a: "O excesso que ainda estiver na conta no fim de um mês paga 1%, e de novo a cada mês até desaparecer. Nos 30 dias seguintes a esse fim de mês, o provedor tem de retirar o excesso e pagá-lo a você, menos o custo das vendas necessárias. O provedor também sofre uma penalização se aceitou o pagamento sem uma justificação razoável, por isso é provável que os provedores não deixem passar do limite.",
       },
       {
         q: "Um casal pode partilhar uma?",
@@ -587,7 +575,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "E se eu me mudar para o estrangeiro?",
-        a: "Avise o seu provedor. A conta continua aberta, mas não pode aportar nem transferi-la para outro provedor enquanto não for residente.",
+        a: "Avise o seu provedor. A conta continua aberta, mas enquanto não for residente não pode aportar, e só pode transferi-la para outro provedor se o seu deixar de oferecer a conta.",
       },
       {
         q: "O que acontece quando alguém morre?",
@@ -608,7 +596,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     ccpc: { label: "CCPC Investment Readiness Tool", body: "uma verificação rápida de se está pronto para investir (em inglês)" },
     sourcesTitle: "Fontes",
     disclaimer:
-      "Apenas informação geral, não aconselhamento financeiro, fiscal ou jurídico. As regras são as do Finance (No. 2) Bill 2026, com as alterações da fase de Committee do Dáil em 12 de novembro de 2026, e podem mudar antes de se tornar lei. A conta não tem garantia do Estado: os investimentos podem cair, além de subir.",
+      "Apenas informação geral, não aconselhamento financeiro, fiscal ou jurídico. As regras são as da Lei de Finanças (n.º 2) de 2026, que já é lei mas precisa de uma ordem ministerial para a conta poder começar. A conta não tem garantia do Estado: os investimentos podem cair, além de subir.",
     calc: {
       opens: "A conta abre em",
       first: "Aporte na abertura",
@@ -621,7 +609,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       growthHint:
         "Não é uma previsão. Crescimento dos investimentos depois das comissões dos próprios fundos. Os retornos reais sobem e descem, e podem ser negativos.",
       fee: "Comissão anual do provedor",
-      feeHint: "Nenhum provedor publicou preços. Fontes do setor esperam cerca de 0,5% sem aconselhamento e até 1,5% com ele.",
+      feeHint: "Nenhum provedor publicou preços. Fontes do setor citadas pelo Irish Times (8 de outubro de 2026) esperam cerca de 0,5% ao ano sem aconselhamento e até 1,5% com ele.",
       paid: "Você aporta",
       growthTile: "Crescimento",
       growthAfterFees: "Crescimento, após comissões",
@@ -632,7 +620,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       share: "No período todo, o imposto equivale a {share} do crescimento.",
       noWithdrawalTax: "Retirar dinheiro não é tributado.",
       refused:
-        "{refused} do que planejava aportar passa do limite de {limit} do seu ano civil, por isso fica de fora. Espera-se que os provedores o recusem: o dinheiro acima do limite paga 1% ao mês até ser retirado.",
+        "{refused} do que planejava aportar passa do limite de {limit} do seu ano civil, por isso fica de fora. Espera-se que os provedores o recusem: o dinheiro acima do limite paga 1% ao mês até sair, e o provedor tem de o retirar.",
       cols: {
         year: "Ano",
         days: "Dias aberta",
@@ -649,12 +637,12 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         "Aqui o imposto é tirado da conta em 31 de dezembro. A lei deixa o provedor tirá-lo da conta ou de outra forma que combinem, e pagá-lo à Revenue até 14 de abril (747Q(6), 747T).",
         "No máximo {limit} são aportados em cada ano civil, seja o que for retirado (747H, 747L). Os aportes são feitos no dia 1 do mês.",
         "O crescimento e a comissão do provedor são distribuídos por igual pelos dias, então um ano completo cresce exatamente a taxa que escolheu, menos a comissão. O crescimento é mostrado depois das comissões e antes deste imposto.",
-        "Nada mais é tributado: nem imposto de saída, nem CGT, nem retenção sobre dividendos, nem alienação presumida dentro da conta, e nada ao retirar dinheiro (nova secção 747P, com alterações relacionadas na secção 28 do Finance Bill).",
+        "Nada mais é tributado: nem imposto de saída, nem CGT, nem retenção sobre dividendos, nem alienação presumida dentro da conta, e nada ao retirar dinheiro (nova secção 747P, com alterações relacionadas na secção 32 da lei).",
       ],
       source: "Fonte:",
-      sourceLink: "Finance (No. 2) Bill 2026, secção 27, nova Part 27A",
+      sourceLink: "Finance (No. 2) Act 2026, secção 31, nova Part 27A",
       illustration:
-        "Apenas uma ilustração, não aconselhamento. Supõe um retorno constante todos os anos; os retornos reais variam e podem ser negativos. As regras são as do Finance (No. 2) Bill 2026 e podem mudar antes de se tornar lei.",
+        "Apenas uma ilustração, não aconselhamento. Supõe um retorno constante todos os anos; os retornos reais variam e podem ser negativos. As regras são as da Lei de Finanças (n.º 2) de 2026, que precisa de uma ordem ministerial para a conta poder começar.",
     },
   },
 
@@ -662,15 +650,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "Cuntas Infheistíochta na hÉireann: conas a oibríonn an cháin 1%",
       description:
-        "An Cuntas Infheistíochta a fógraíodh i mBuiséad 2027 do 1 Iúil 2027, sa Bhille Airgeadais agus nach dlí fós é: cé a fhéadfaidh ceann a oscailt, cad is féidir a chur ann, conas a oibríonn an cháin 1% ar luach os cionn {threshold}, le háireamhán a leanann an Bille Airgeadais lá ar lá.",
+        "Ina dhlí anois, ach gan a bheith oscailte fós: cé a fhéadfaidh Cuntas Infheistíochta Éireannach a oscailt, cad is féidir a chur ann, conas a oibríonn an cháin 1% ar luach os cionn {threshold}, agus áireamhán a leanann an tAcht lá ar lá. Tá an Rialtas ag beartú tosú ar 1 Iúil 2027.",
     },
     home: "Baile",
     crumb: "Cuntas Infheistíochta",
     title: "Cuntas Infheistíochta na hÉireann",
-    lede: "Cuntas nua do scaireanna, bannaí agus cistí, le teacht ó 1 Iúil 2027. In ionad CGT nó cáin imeachta, íocann tú 1% sa bhliain ar a luach os cionn {threshold}, agus déileálann an soláthraí le Revenue.",
-    status: "Sa Bhille Airgeadais. Ní dlí fós é.",
+    lede: "Cuntas nua do scaireanna, bannaí agus cistí, beartaithe do 1 Iúil 2027. In ionad CGT nó cáin imeachta, íocann tú 1% sa bhliain ar a luach os cionn {threshold}, agus déileálann an soláthraí le Revenue.",
+    status: "Ina dhlí anois, ach gan a bheith oscailte fós.",
     statusBody:
-      "Foilsíodh Finance (No. 2) Bill 2026 ar 19 Deireadh Fómhair 2026 agus leasaíodh é ag Céim an Choiste sa Dáil ar 12 Samhain 2026. Beidh sé ina dhlí leis an Acht Airgeadais, agus ansin tosóidh sé le hordú aire. Seiceáilte go deireanach {date}.",
+      "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026, a síníodh ar 22 Nollaig 2026. Tosóidh sé nuair a dhéanfaidh an tAire Airgeadais ordú; tá 1 Iúil 2027 beartaithe ag an Rialtas. Seiceáilte go deireanach {date}.",
     canOpen: "An féidir liom ceann a oscailt?",
     workOut: "Oibrigh amach an cháin",
     rulesTitle: "Na rialacha go hachomair",
@@ -706,7 +694,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "Ní chlúdaíonn an meán ach na laethanta a raibh an cuntas oscailte. Má dhúnann tú é i lár na bliana, gearrtar cáin ar an gcuid sin den bhliain nuair a dhúntar é.",
     whoTitle: "Cé a fhéadfaidh ceann a oscailt",
     whoBody:
-      "Aon duine {age} bliain d’aois nó níos sine atá cónaitheach in Éirinn chun críocha cánach agus a bhfuil uimhir PSP aige nó aici. Faigheann tú cuntas amháin, i d’ainm féin. Má dhúnann tú é i rith bliana, ní féidir leat ceann eile a oscailt go dtí an bhliain dar gcionn. Seiceálann soláthraithe é seo go léir nuair a dhéanann tú iarratas.",
+      "Aon duine {age} bliain d’aois nó níos sine atá cónaitheach in Éirinn chun críocha cánach agus a bhfuil uimhir PSP aige nó aici. Faigheann tú cuntas amháin, i d’ainm féin. Má dhúnann tú é i rith bliana, ní féidir leat ceann eile a oscailt go dtí an bhliain dar gcionn. Tugann tú d’ainm, do sheoladh, d’uimhir PSP agus do dháta breithe don soláthraí, agus ní féidir leis an cuntas a oscailt go dtí go ndeimhníonn Revenue go bhfuil na sonraí sin ag teacht le chéile, nach bhfuil cuntas eile agat agus nár dhún tú ceann an bhliain sin.",
     whatTitle: "Cad is féidir a chur ann",
     allowedTitle: "Ceadaithe",
     allowed: [
@@ -721,11 +709,11 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "Cistí nach UCITS iad, ar nós ETFanna sainchónaithe sna Stáit Aontaithe, agus UCITS struchtúrtha",
       "Cistí punainne pearsanta agus polasaithe saoil punainne pearsanta",
       "Scaireanna ó scéim scaireanna fostaithe",
-      "Airgead tirim mar choigilteas: ní féidir leis fanacht ann ach fad is atá sé ag fanacht le hinfheistiú, agus ní thuilleann sé ús",
+      "Airgead tirim mar choigilteas: ní féidir an t-airgead a íocann tú isteach a úsáid ach chun infheistíochtaí a cheannach nó costais reatha an chuntais a chlúdach, agus ní thuilleann airgead tirim ús",
     ],
     calcTitle: "Áireamhán",
     calcIntro:
-      "Roghnaigh cathain a osclaíonn tú é, cad a íocann tú isteach agus ráta fáis. Luacháileann sé an cuntas gach lá a bhíonn sé oscailte, faigheann sé meán na luachanna sin agus tógann sé 1% d’aon rud os cionn {threshold}, mar a leagann an Bille Airgeadais amach.",
+      "Roghnaigh cathain a osclaíonn tú é, cad a íocann tú isteach agus ráta fáis. Luacháileann sé an cuntas gach lá a bhíonn sé oscailte, faigheann sé meán na luachanna sin agus tógann sé 1% d’aon rud os cionn {threshold}, mar a leagann an tAcht amach.",
     notFitTitle: "Nuair nach n-oirfeadh sé duit",
     notFit: [
       "Airgead a d’fhéadfadh a bheith de dhíth ort sna blianta beaga amach romhainn. Is féidir le hinfheistíochtaí titim díreach nuair a bhíonn siad uait, mar sin is i gcuntas taisce is fearr ciste éigeandála ar dtús, agus is gnách go n-oireann infheistíocht do spriocanna cúig bliana nó níos faide uainn.",
@@ -733,19 +721,19 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "Spás pinsin nár úsáideadh. Faigheann ranníocaíochtaí pinsin faoiseamh ó cháin ioncaim, laistigh de theorainneacha a bhraitheann ar aois, agus ní fhaigheann an cuntas seo aon cheann ag dul isteach. Bíonn airgead pinsin faoi ghlas go dtí an scor, áfach, agus is féidir an cuntas seo a fholmhú am ar bith.",
     ],
     openTitle: "Gan socrú fós",
-    openIntro: "Freagraíonn an Bille formhór na gceisteanna, ach ní na cinn seo, agus is féidir leis an mBille féin athrú fós.",
+    openIntro: "Freagraíonn an tAcht formhór na gceisteanna, ach ní na cinn seo.",
     openQs: [
       {
         q: "Cathain a osclófar cuntais?",
-        said: "Ní shocraíonn an Bille dáta tosaithe: tosaíonn sé le hordú aire. Deir an Rialtas go dtosóidh soláthraithe ag tairiscint cuntas ó 1 Iúil 2027.",
+        said: "Ní shocraíonn an tAcht dáta tosaithe: tosóidh na rialacha nuair a dhéanfaidh an tAire Airgeadais ordú. Deir an Rialtas go dtosóidh soláthraithe ag tairiscint cuntas ó 1 Iúil 2027.",
       },
       {
         q: "An gcomhaireofar é mar choigilteas d’íocaíochtaí leasa shóisialaigh faoi thástáil acmhainne?",
-        said: "Ní phléann an Bille Airgeadais é agus níl aon rud ráite fós.",
+        said: "Ní phléann an tAcht é.",
       },
       {
         q: "Cé mhéad a chosnóidh sé?",
-        said: "Níl aon uasteorainn ar tháillí. Tá foinsí sa tionscal ag súil le thart ar 0.5% sa bhliain san iomlán gan chomhairle agus suas le 1.5% le comhairle. Níl praghsanna foilsithe ag aon soláthraí.",
+        said: "Ní shocraíonn an tAcht aon uasteorainn ar tháillí. Ní deir sé ach gur féidir leis an airgead a íocann tú isteach costais réasúnacha riachtanacha reáchtáil an chuntais a chlúdach. Thuairiscigh The Irish Times ar 8 Deireadh Fómhair 2026 go bhfuil foinsí sa tionscal ag súil le thart ar 0.5% sa bhliain san iomlán gan chomhairle agus suas le 1.5% le comhairle. Níl praghsanna foilsithe ag aon soláthraí.",
       },
       {
         q: "Conas a luacháilfear infheistíochtaí gach lá?",
@@ -754,10 +742,6 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       {
         q: "An gceadófar cuntais do pháistí?",
         said: "Ní ag an tús. Deir an tAire go ndéanfar iad a mheas i mBillí Airgeadais amach anseo.",
-      },
-      {
-        q: "An athróidh an Bille?",
-        said: "Leasaigh Roghchoiste an Dáil é ar 12 Samhain 2026, gan an teorainn bhliantúil, an cháin 1% ná an tairseach a athrú. Is féidir leis athrú fós ag Céim na Tuarascála.",
       },
     ],
     timelineTitle: "Cá bhfuil sé anois",
@@ -768,15 +752,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       { what: "Socraíonn Buiséad 2027 {limit}, {threshold} agus 1%" },
       { what: "Foilsítear Finance (No. 2) Bill le rialacha dlí an chuntais" },
       { what: "Díospóireacht an Dara Céim sa Dáil; téann an Bille chuig Roghchoiste" },
-      { what: "Leasaíonn an Roghchoiste an Bille; leanfaidh Céim na Tuarascála" },
-      { what: "An tAcht Airgeadais sínithe ina dhlí (súil leis)" },
+      { what: "Leasaíonn an Roghchoiste an Bille" },
+      { what: "An tAcht Airgeadais (Uimh. 2) 2026 sínithe ina dhlí" },
       { what: "Cuireann ordú aire tús le rialacha an chuntais" },
       { what: "Tosaíonn soláthraithe ag tairiscint cuntas (plean an Rialtais; socraítear an tús le hordú aire)" },
     ],
     afterAct: "Tar éis an Achta",
     providersTitle: "Cé a fhéadfaidh é a thairiscint",
     providersBody:
-      "Gnólachtaí rialáilte amháin: gnólachtaí infheistíochta agus bróicéirí atá údaraithe faoi MiFID, bainc a bhfuil ceadanna infheistíochta acu, agus árachóirí do tháirgí bunaithe ar árachas. Is féidir le gnólachtaí in áiteanna eile sa LEE é a thairiscint freisin, fad is a reáchtálann siad an cháin Éireannach duit. Caithfidh gach soláthraí clárú le Revenue, a fhoilseoidh an liosta. Ba mhaith le comhar creidmheasa páirt a ghlacadh ach níl siad i measc na gcineálacha a ainmnítear sa Bhille.",
+      "Gnólachtaí rialáilte amháin: gnólachtaí infheistíochta atá údaraithe faoi MiFID, idirghabhálaithe infheistíochta, bainc a bhfuil ceadanna infheistíochta acu, agus árachóirí do tháirgí bunaithe ar árachas. Is féidir le gnólachtaí in áiteanna eile sa LEE é a thairiscint freisin, fad is a reáchtálann siad an cháin Éireannach duit. Caithfidh gach soláthraí clárú le Revenue, a fhoilseoidh an liosta. Ba mhaith le comhar creidmheasa páirt a ghlacadh ach níl siad i measc na gcineálacha a ainmnítear san Acht.",
     noBrands: "Ní ainmnímid brandaí. Níl praghsanna foilsithe ag aon cheann acu fós, agus léifí liosta mar mholadh.",
     faqTitle: "Ceisteanna",
     faqs: [
@@ -786,7 +770,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "An féidir liom airgead a bhaint amach?",
-        a: "Is féidir, am ar bith, gan ghlas agus gan cháin ar aistarraingt. Ní scaoileann airgead a bhaintear amach aon chuid de {limit} na bliana sin: áirítear gach rud a íocadh isteach sa teorainn.",
+        a: "Is féidir, am ar bith ach amháin fad is atá an cuntas á aistriú chuig soláthraí eile, gan ghlas agus gan cháin ar aistarraingt. Ní féidir ach airgead a thógáil amach: díoltar infheistíochtaí ar dtús, ní thugtar duit iad. Ní scaoileann airgead a bhaintear amach aon chuid de {limit} na bliana sin: áirítear gach rud a íocadh isteach sa teorainn.",
       },
       {
         q: "An féidir liom scaireanna nó ETFanna atá agam cheana a aistriú isteach ann?",
@@ -794,7 +778,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "Cad a tharlóidh má íocaim níos mó ná {limit} isteach i mbliain?",
-        a: "Gearrtar 1% sa mhí ar an mbreis go dtí go mbaineann tú amach í, fiú isteach i mblianta níos déanaí, agus gearrtar pionós ar an soláthraí, mar sin is dócha go stopfaidh soláthraithe thú ó dhul thar an teorainn.",
+        a: "Gearrtar 1% ar aon bhreis atá fós sa chuntas ag deireadh míosa, agus arís gach mí go dtí go mbíonn sí imithe. Laistigh de 30 lá ó dheireadh na míosa sin, caithfidh an soláthraí an bhreis a bhaint amach agus í a íoc leat, lúide costas aon díolacháin. Gearrtar pionós ar an soláthraí freisin má ghlac sé leis an íocaíocht gan leithscéal réasúnach, mar sin is dócha go stopfaidh soláthraithe thú ó dhul thar an teorainn.",
       },
       {
         q: "An féidir le lánúin ceann a roinnt?",
@@ -802,7 +786,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "Cad a tharlóidh má bhogaim thar lear?",
-        a: "Inis do do sholáthraí. Fanann an cuntas oscailte, ach ní féidir leat íoc isteach ann ná é a aistriú chuig soláthraí eile fad is nach bhfuil tú cónaitheach.",
+        a: "Inis do do sholáthraí. Fanann an cuntas oscailte, ach fad is nach bhfuil tú cónaitheach ní féidir leat íoc isteach ann, agus ní féidir leat é a aistriú chuig soláthraí eile ach amháin má stopann do sholáthraí féin den chuntas a thairiscint.",
       },
       {
         q: "Cad a tharlaíonn nuair a fhaigheann duine bás?",
@@ -823,7 +807,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     ccpc: { label: "CCPC Investment Readiness Tool", body: "seiceáil ghearr an bhfuil tú réidh le hinfheistiú (i mBéarla)" },
     sourcesTitle: "Foinsí",
     disclaimer:
-      "Faisnéis ghinearálta amháin, ní comhairle airgeadais, chánach ná dlí. Is iad na rialacha atá leagtha amach in Finance (No. 2) Bill 2026, mar a leasaíodh ag Céim an Choiste sa Dáil ar 12 Samhain 2026, agus d’fhéadfaidís athrú sula mbeidh sé ina dhlí. Níl ráthaíocht Stáit ar an gcuntas: is féidir le hinfheistíochtaí titim chomh maith le hardú.",
+      "Faisnéis ghinearálta amháin, ní comhairle airgeadais, chánach ná dlí. Is iad na rialacha atá leagtha amach san Acht Airgeadais (Uimh. 2) 2026, atá ina dhlí ach a dteastaíonn ordú aire uaidh sular féidir leis an gcuntas tosú. Níl ráthaíocht Stáit ar an gcuntas: is féidir le hinfheistíochtaí titim chomh maith le hardú.",
     calc: {
       opens: "Osclaíonn an cuntas ar",
       first: "Íoctha isteach nuair a osclaítear é",
@@ -836,7 +820,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       growthHint:
         "Ní réamhaisnéis é. Fás na n-infheistíochtaí tar éis a dtáillí ciste féin. Téann fíorthorthaí suas agus síos, agus is féidir leo a bheith diúltach.",
       fee: "Táille soláthraí sa bhliain",
-      feeHint: "Níl praghsanna foilsithe ag aon soláthraí. Tá foinsí sa tionscal ag súil le thart ar 0.5% gan chomhairle, suas le 1.5% le comhairle.",
+      feeHint: "Níl praghsanna foilsithe ag aon soláthraí. Tá foinsí sa tionscal a luaigh The Irish Times (8 Deireadh Fómhair 2026) ag súil le thart ar 0.5% sa bhliain gan chomhairle, suas le 1.5% le comhairle.",
       paid: "Íocann tú isteach",
       growthTile: "Fás",
       growthAfterFees: "Fás, tar éis táillí",
@@ -847,7 +831,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       share: "Thar an tréimhse ar fad, is ionann an cháin agus {share} den fhás.",
       noWithdrawalTax: "Ní ghearrtar cáin ar airgead a bhaint amach.",
       refused:
-        "Tá {refused} den mhéid a bhí beartaithe agat a íoc isteach os cionn na teorann {limit} dá bhliain féilire, mar sin fágtar amach é. Táthar ag súil go ndiúltóidh soláthraithe dó: gearrtar 1% sa mhí ar airgead os cionn na teorann go dtí go mbaintear amach é.",
+        "Tá {refused} den mhéid a bhí beartaithe agat a íoc isteach os cionn na teorann {limit} dá bhliain féilire, mar sin fágtar amach é. Táthar ag súil go ndiúltóidh soláthraithe dó: gearrtar 1% sa mhí ar airgead os cionn na teorann go dtí go mbíonn sé amuigh, agus caithfidh an soláthraí é a bhaint amach.",
       cols: {
         year: "Bliain",
         days: "Laethanta oscailte",
@@ -864,12 +848,12 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         "Tógtar an cháin ón gcuntas ar 31 Nollaig anseo. Ligeann an dlí don soláthraí í a thógáil ón gcuntas nó ar bhealach eile a aontaíonn sibh, agus í a íoc le Revenue faoin 14 Aibreán (747Q(6), 747T).",
         "Íoctar {limit} ar a mhéad isteach gach bliain féilire, is cuma cad a bhaintear amach (747H, 747L). Déantar íocaíochtaí ar an 1ú lá den mhí.",
         "Scaiptear an fás agus táille an tsoláthraí go cothrom thar na laethanta, mar sin fásann bliain iomlán go díreach de réir an ráta a roghnaigh tú, lúide an táille. Taispeántar an fás tar éis táillí agus roimh an gcáin seo.",
-        "Ní ghearrtar cáin ar aon rud eile: gan cháin imeachta, CGT, cáin choinneála ar dhíbhinní ná diúscairt mheasta taobh istigh den chuntas, agus dada nuair a bhaineann tú airgead amach (alt nua 747P, agus athruithe gaolmhara in alt 28 den Bhille Airgeadais).",
+        "Ní ghearrtar cáin ar aon rud eile: gan cháin imeachta, CGT, cáin choinneála ar dhíbhinní ná diúscairt mheasta taobh istigh den chuntas, agus dada nuair a bhaineann tú airgead amach (alt nua 747P, agus athruithe gaolmhara in alt 32 den Acht).",
       ],
       source: "Foinse:",
-      sourceLink: "Finance (No. 2) Bill 2026, alt 27, Part 27A nua",
+      sourceLink: "Finance (No. 2) Act 2026, alt 31, Part 27A nua",
       illustration:
-        "Léiriú amháin, ní comhairle. Glacann sé leis go bhfuil toradh seasta amháin gach bliain; athraíonn fíorthorthaí agus is féidir leo a bheith diúltach. Is iad na rialacha atá in Finance (No. 2) Bill 2026, agus d’fhéadfaidís athrú sula mbeidh sé ina dhlí.",
+        "Léiriú amháin, ní comhairle. Glacann sé leis go bhfuil toradh seasta amháin gach bliain; athraíonn fíorthorthaí agus is féidir leo a bheith diúltach. Is iad na rialacha atá san Acht Airgeadais (Uimh. 2) 2026, a dteastaíonn ordú aire uaidh sular féidir leis an gcuntas tosú.",
     },
   },
 
@@ -877,15 +861,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "حساب الاستثمار الأيرلندي: كيف تعمل ضريبة 1%",
       description:
-        "حساب الاستثمار المعلن في ميزانية 2027 ليبدأ في 1 يوليو 2027، وهو في مشروع قانون المالية ولم يصبح قانونًا بعد: من يمكنه فتح حساب، وما الذي يمكن وضعه فيه، وكيف تعمل ضريبة 1% على القيمة فوق {threshold}، مع حاسبة تتبع مشروع قانون المالية يومًا بيوم.",
+        "أصبح قانونًا الآن، لكنه لم يُفتح بعد: من يمكنه فتح حساب الاستثمار الأيرلندي، وما الذي يمكن وضعه فيه، وكيف تعمل ضريبة 1% على القيمة فوق {threshold}، مع حاسبة تتبع القانون يومًا بيوم. وتخطط الحكومة للبدء في 1 يوليو 2027.",
     },
     home: "الرئيسية",
     crumb: "حساب الاستثمار",
     title: "حساب الاستثمار الأيرلندي",
-    lede: "حساب جديد للأسهم والسندات والصناديق، متوقع اعتبارًا من 1 يوليو 2027. بدلًا من CGT أو ضريبة الخروج، تدفع 1% سنويًا على قيمته فوق {threshold}، ويتولى المزوّد التعامل مع Revenue.",
-    status: "في مشروع قانون المالية. ليس قانونًا بعد.",
+    lede: "حساب جديد للأسهم والسندات والصناديق، من المخطط أن يبدأ في 1 يوليو 2027. بدلًا من CGT أو ضريبة الخروج، تدفع 1% سنويًا على قيمته فوق {threshold}، ويتولى المزوّد التعامل مع Revenue.",
+    status: "أصبح قانونًا الآن، لكنه لم يُفتح بعد.",
     statusBody:
-      "نُشر Finance (No. 2) Bill 2026 في 19 أكتوبر 2026 وعُدِّل في مرحلة اللجنة في الـDáil في 12 نوفمبر 2026. يصبح قانونًا مع قانون المالية، ثم يبدأ العمل به بأمر وزاري. آخر تحقق: {date}.",
+      "أصبح قانونًا الآن في قانون المالية (رقم 2) لعام 2026، الموقّع في 22 ديسمبر 2026. يبدأ العمل به عندما يصدر وزير المالية أمرًا بذلك؛ وتخطط الحكومة ليوم 1 يوليو 2027. آخر تحقق: {date}.",
     canOpen: "هل يمكنني فتح حساب؟",
     workOut: "احسب الضريبة",
     rulesTitle: "القواعد باختصار",
@@ -921,7 +905,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "يغطي المتوسط الأيام التي كان فيها الحساب مفتوحًا فقط. وإذا أغلقته في منتصف السنة، يُفرض على ذلك الجزء من السنة ضريبة عند الإغلاق.",
     whoTitle: "من يمكنه فتح حساب",
     whoBody:
-      "أي شخص عمره {age} عامًا أو أكثر، مقيم في أيرلندا لأغراض الضريبة، ولديه رقم PPS. تحصل على حساب واحد باسمك. وإذا أغلقته خلال سنة، لا يمكنك فتح آخر حتى السنة التالية. يتحقق المزوّدون من كل ذلك عند التقديم.",
+      "أي شخص عمره {age} عامًا أو أكثر، مقيم في أيرلندا لأغراض الضريبة، ولديه رقم PPS. تحصل على حساب واحد باسمك. وإذا أغلقته خلال سنة، لا يمكنك فتح آخر حتى السنة التالية. تعطي المزوّد اسمك وعنوانك ورقم PPS وتاريخ ميلادك، ولا يمكنه فتح الحساب إلا بعد أن تؤكد Revenue أن هذه البيانات متطابقة وأنه ليس لديك حساب آخر ولم تغلق حسابًا في تلك السنة.",
     whatTitle: "ما الذي يمكن وضعه فيه",
     allowedTitle: "مسموح",
     allowed: [
@@ -936,11 +920,11 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "الصناديق غير الخاضعة لـ UCITS، مثل صناديق ETF المسجلة في الولايات المتحدة، وصناديق UCITS المهيكلة",
       "صناديق المحافظ الشخصية ووثائق التأمين على الحياة ذات المحافظ الشخصية",
       "أسهم من خطة أسهم للموظفين",
-      "النقد كادخار: لا يمكن أن يبقى فيه إلا وهو ينتظر الاستثمار، ولا يدرّ فائدة",
+      "النقد كادخار: ما تودعه لا يُستخدم إلا لشراء الاستثمارات أو تغطية تكاليف تشغيل الحساب، والنقد لا يدرّ فائدة",
     ],
     calcTitle: "الحاسبة",
     calcIntro:
-      "اختر متى تفتحه، وكم تودع، ومعدل نمو. تقيّم الحاسبة الحساب كل يوم يكون فيه مفتوحًا، وتأخذ متوسط تلك القيم، وتأخذ 1% من أي مبلغ فوق {threshold}، كما ينص مشروع قانون المالية.",
+      "اختر متى تفتحه، وكم تودع، ومعدل نمو. تقيّم الحاسبة الحساب كل يوم يكون فيه مفتوحًا، وتأخذ متوسط تلك القيم، وتأخذ 1% من أي مبلغ فوق {threshold}، كما ينص القانون.",
     notFitTitle: "متى قد لا يناسبك",
     notFit: [
       "مال قد تحتاجه في السنوات القليلة القادمة. قد تنخفض الاستثمارات تمامًا حين تحتاجها، لذا مكان صندوق الطوارئ أولًا هو حساب ودائع، والاستثمار يناسب عمومًا الأهداف التي تبعد خمس سنوات أو أكثر.",
@@ -948,19 +932,19 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "حيز تقاعدي غير مستخدم. مساهمات التقاعد تحصل على إعفاء من ضريبة الدخل، ضمن حدود تتعلق بالعمر، وهذا الحساب لا يحصل على أي إعفاء عند الإيداع. لكن أموال التقاعد تبقى مقفلة حتى التقاعد، بينما يمكن إفراغ هذا الحساب في أي وقت.",
     ],
     openTitle: "لم يُحسم بعد",
-    openIntro: "يجيب مشروع القانون عن معظم الأسئلة، لكن ليس عن هذه، ويمكن أن يتغير مشروع القانون نفسه.",
+    openIntro: "يجيب القانون عن معظم الأسئلة، لكن ليس عن هذه.",
     openQs: [
       {
         q: "متى ستُفتح الحسابات؟",
-        said: "لا يحدد مشروع القانون تاريخًا للبدء: يبدأ العمل به بأمر وزاري. وتقول الحكومة إن المزوّدين سيبدؤون تقديم الحسابات اعتبارًا من 1 يوليو 2027.",
+        said: "لا يحدد القانون تاريخًا للبدء: تبدأ القواعد عندما يصدر وزير المالية أمرًا بذلك. وتقول الحكومة إن المزوّدين سيبدؤون تقديم الحسابات اعتبارًا من 1 يوليو 2027.",
       },
       {
         q: "هل سيُحتسب ادخارًا في مدفوعات الرعاية الاجتماعية الخاضعة لاختبار الدخل؟",
-        said: "لا يتناول مشروع قانون المالية ذلك، ولم يُقل شيء بعد.",
+        said: "لا يتناول القانون ذلك.",
       },
       {
         q: "كم سيكلّف؟",
-        said: "لا يوجد سقف للرسوم. تتوقع مصادر في القطاع نحو 0.5% سنويًا إجمالًا دون مشورة وحتى 1.5% معها. لم ينشر أي مزوّد أسعارًا.",
+        said: "لا يضع القانون سقفًا للرسوم. ويكتفي بالنص على أن المال الذي تودعه يمكن أن يغطي التكاليف المعقولة والضرورية لتشغيل الحساب. ذكرت صحيفة The Irish Times في 8 أكتوبر 2026 أن مصادر في القطاع تتوقع نحو 0.5% سنويًا إجمالًا دون مشورة وحتى 1.5% معها. لم ينشر أي مزوّد أسعارًا.",
       },
       {
         q: "كيف ستُقيَّم الاستثمارات كل يوم؟",
@@ -969,10 +953,6 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       {
         q: "هل ستُسمح حسابات للأطفال؟",
         said: "ليس عند الإطلاق. ويقول الوزير إنها ستُدرس في مشاريع قوانين مالية مستقبلية.",
-      },
-      {
-        q: "هل سيتغير مشروع القانون؟",
-        said: "عدّلته اللجنة المختارة في الـDáil في 12 نوفمبر 2026، دون تغيير الحد السنوي ولا نسبة 1% ولا الحد المعفى. ويمكن أن يتغير بعد في مرحلة التقرير.",
       },
     ],
     timelineTitle: "أين وصل",
@@ -983,15 +963,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       { what: "ميزانية 2027 تحدد {limit} و{threshold} و1%" },
       { what: "نشر Finance (No. 2) Bill بالقواعد القانونية للحساب" },
       { what: "نقاش المرحلة الثانية في الـDáil؛ يُحال مشروع القانون إلى لجنة مختارة" },
-      { what: "اللجنة المختارة تعدّل مشروع القانون؛ وتليها مرحلة التقرير" },
-      { what: "توقيع قانون المالية ليصبح قانونًا (متوقع)" },
+      { what: "اللجنة المختارة تعدّل مشروع القانون" },
+      { what: "توقيع قانون المالية (رقم 2) لعام 2026" },
       { what: "أمر وزاري يبدأ العمل بقواعد الحساب" },
       { what: "المزوّدون يبدؤون تقديم الحسابات (خطة الحكومة؛ ويُحدَّد البدء بأمر وزاري)" },
     ],
     afterAct: "بعد صدور القانون",
     providersTitle: "من يمكنه تقديمه",
     providersBody:
-      "الشركات المنظمة فقط: شركات الاستثمار والوسطاء المرخّصون بموجب MiFID، والبنوك التي لديها تراخيص استثمار، وشركات التأمين للمنتجات القائمة على التأمين. ويمكن لشركات في دول أخرى من المنطقة الاقتصادية الأوروبية تقديمه أيضًا، ما دامت تتولى الضريبة الأيرلندية عنك. على كل مزوّد التسجيل لدى Revenue، التي ستنشر القائمة. وتريد الاتحادات الائتمانية المشاركة، لكنها ليست من الأنواع المذكورة في مشروع القانون.",
+      "الشركات المنظمة فقط: شركات الاستثمار المرخّصة بموجب MiFID، ووسطاء الاستثمار، والبنوك التي لديها تراخيص استثمار، وشركات التأمين للمنتجات القائمة على التأمين. ويمكن لشركات في دول أخرى من المنطقة الاقتصادية الأوروبية تقديمه أيضًا، ما دامت تتولى الضريبة الأيرلندية عنك. على كل مزوّد التسجيل لدى Revenue، التي ستنشر القائمة. وتريد الاتحادات الائتمانية المشاركة، لكنها ليست من الأنواع المذكورة في القانون.",
     noBrands: "لا نذكر أسماء شركات. لم تنشر أي منها أسعارًا بعد، وستُقرأ القائمة على أنها توصية.",
     faqTitle: "أسئلة",
     faqs: [
@@ -1001,7 +981,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "هل يمكنني سحب المال؟",
-        a: "نعم، في أي وقت، دون تقييد ودون ضريبة على السحب. المال المسحوب لا يحرر أي جزء من {limit} لتلك السنة: الحد يحتسب كل ما أُودع.",
+        a: "نعم، في أي وقت باستثناء فترة نقل الحساب إلى مزوّد آخر، دون تقييد ودون ضريبة على السحب. لا يمكن سحب شيء سوى المال: تُباع الاستثمارات أولًا ولا تُسلَّم إليك. المال المسحوب لا يحرر أي جزء من {limit} لتلك السنة: الحد يحتسب كل ما أُودع.",
       },
       {
         q: "هل يمكنني نقل أسهم أو صناديق ETF أملكها بالفعل إليه؟",
@@ -1009,7 +989,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "ماذا لو أودعت أكثر من {limit} في سنة؟",
-        a: "يُفرض على الزيادة 1% شهريًا حتى تسحبها، حتى في السنوات اللاحقة، ويتعرض المزوّد لعقوبة، لذا من المرجح أن يمنعك المزوّدون من تجاوز الحد.",
+        a: "تُفرض 1% على أي زيادة تبقى في الحساب في نهاية الشهر، ثم مرة أخرى كل شهر حتى تزول. وخلال 30 يومًا من نهاية ذلك الشهر، يجب على المزوّد إخراج الزيادة ودفعها إليك، بعد خصم تكلفة أي بيع. كما يتعرض المزوّد لعقوبة إذا قبل الدفعة دون عذر معقول، لذا من المرجح أن يمنعك المزوّدون من تجاوز الحد.",
       },
       {
         q: "هل يمكن لزوجين مشاركة حساب واحد؟",
@@ -1017,7 +997,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "ماذا لو انتقلت إلى الخارج؟",
-        a: "أخبر مزوّدك. يبقى الحساب مفتوحًا، لكن لا يمكنك الإيداع فيه أو نقله إلى مزوّد آخر ما دمت غير مقيم.",
+        a: "أخبر مزوّدك. يبقى الحساب مفتوحًا، لكن ما دمت غير مقيم لا يمكنك الإيداع فيه، ولا يمكنك نقله إلى مزوّد آخر إلا إذا توقف مزوّدك عن تقديم الحساب.",
       },
       {
         q: "ماذا يحدث عند وفاة صاحبه؟",
@@ -1038,7 +1018,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     ccpc: { label: "CCPC Investment Readiness Tool", body: "اختبار قصير لمعرفة ما إذا كنت مستعدًا للاستثمار (بالإنجليزية)" },
     sourcesTitle: "المصادر",
     disclaimer:
-      "معلومات عامة فقط، وليست نصيحة مالية أو ضريبية أو قانونية. القواعد كما وردت في Finance (No. 2) Bill 2026، بصيغته المعدلة في مرحلة اللجنة في الـDáil في 12 نوفمبر 2026، وقد تتغير قبل أن يصبح قانونًا. الحساب ليس مضمونًا من الدولة: يمكن أن تنخفض الاستثمارات كما يمكن أن ترتفع.",
+      "معلومات عامة فقط، وليست نصيحة مالية أو ضريبية أو قانونية. القواعد كما وردت في قانون المالية (رقم 2) لعام 2026، وهو قانون صادر لكنه يحتاج إلى أمر وزاري قبل أن يبدأ الحساب. الحساب ليس مضمونًا من الدولة: يمكن أن تنخفض الاستثمارات كما يمكن أن ترتفع.",
     calc: {
       opens: "يُفتح الحساب في",
       first: "المبلغ المودَع عند الفتح",
@@ -1051,7 +1031,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       growthHint:
         "ليس توقعًا. نمو الاستثمارات بعد رسوم صناديقها. العوائد الفعلية ترتفع وتنخفض، ويمكن أن تكون سالبة.",
       fee: "رسوم المزوّد السنوية",
-      feeHint: "لم ينشر أي مزوّد أسعارًا. تتوقع مصادر في القطاع نحو 0.5% دون مشورة، وحتى 1.5% معها.",
+      feeHint: "لم ينشر أي مزوّد أسعارًا. تتوقع مصادر في القطاع نقلت عنها The Irish Times (8 أكتوبر 2026) نحو 0.5% سنويًا دون مشورة، وحتى 1.5% معها.",
       paid: "ما تودعه",
       growthTile: "النمو",
       growthAfterFees: "النمو بعد الرسوم",
@@ -1062,7 +1042,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       share: "على مدى الفترة كلها، تبلغ الضريبة {share} من النمو.",
       noWithdrawalTax: "سحب المال لا تُفرض عليه ضريبة.",
       refused:
-        "{refused} مما خططت لإيداعه يتجاوز حد {limit} لسنته الميلادية، لذا يُستبعد. ويُتوقع أن يرفضه المزوّدون: المال فوق الحد تُفرض عليه 1% شهريًا حتى يُسحب.",
+        "{refused} مما خططت لإيداعه يتجاوز حد {limit} لسنته الميلادية، لذا يُستبعد. ويُتوقع أن يرفضه المزوّدون: المال فوق الحد تُفرض عليه 1% شهريًا حتى يخرج، ويجب على المزوّد إخراجه.",
       cols: {
         year: "السنة",
         days: "أيام الفتح",
@@ -1079,12 +1059,12 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         "هنا تؤخذ الضريبة من الحساب في 31 ديسمبر. ويسمح القانون للمزوّد بأخذها من الحساب أو بطريقة أخرى تتفقان عليها، ودفعها إلى Revenue بحلول 14 أبريل (747Q(6)، 747T).",
         "يُودع {limit} كحد أقصى في كل سنة ميلادية، أيًا كان ما يُسحب (747H، 747L). وتُدفع المبالغ في اليوم الأول من الشهر.",
         "يُوزَّع النمو ورسوم المزوّد بالتساوي على الأيام، فتنمو السنة الكاملة بالمعدل الذي اخترته تمامًا ناقص الرسوم. ويُعرض النمو بعد الرسوم وقبل هذه الضريبة.",
-        "لا تُفرض ضريبة على أي شيء آخر: لا ضريبة خروج ولا CGT ولا ضريبة استقطاع على الأرباح الموزعة ولا تصرف افتراضي داخل الحساب، ولا شيء عند سحب المال (المادة الجديدة 747P، مع تغييرات ذات صلة في المادة 28 من Finance Bill).",
+        "لا تُفرض ضريبة على أي شيء آخر: لا ضريبة خروج ولا CGT ولا ضريبة استقطاع على الأرباح الموزعة ولا تصرف افتراضي داخل الحساب، ولا شيء عند سحب المال (المادة الجديدة 747P، مع تغييرات ذات صلة في المادة 32 من القانون).",
       ],
       source: "المصدر:",
-      sourceLink: "Finance (No. 2) Bill 2026، المادة 27، الجزء الجديد Part 27A",
+      sourceLink: "Finance (No. 2) Act 2026، المادة 31، الجزء الجديد Part 27A",
       illustration:
-        "توضيح فقط، وليس نصيحة. يفترض عائدًا ثابتًا واحدًا كل سنة؛ العوائد الفعلية تتغير ويمكن أن تكون سالبة. القواعد كما في Finance (No. 2) Bill 2026 وقد تتغير قبل أن يصبح قانونًا.",
+        "توضيح فقط، وليس نصيحة. يفترض عائدًا ثابتًا واحدًا كل سنة؛ العوائد الفعلية تتغير ويمكن أن تكون سالبة. القواعد كما في قانون المالية (رقم 2) لعام 2026، الذي يحتاج إلى أمر وزاري قبل أن يبدأ الحساب.",
     },
   },
 
@@ -1092,15 +1072,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "আয়ারল্যান্ডের Investment Account: 1% কর কীভাবে কাজ করে",
       description:
-        "বাজেট 2027-এ 1 জুলাই 2027 থেকে চালুর ঘোষিত Investment Account, যা Finance Bill-এ রয়েছে এবং এখনও আইন হয়নি: কে খুলতে পারবেন, কী রাখা যাবে, {threshold}-এর ওপর 1% কর কীভাবে কাজ করে, সাথে Finance Bill-এর নিয়ম অনুযায়ী তৈরি ক্যালকুলেটর।",
+        "এখন আইন, তবে এখনও চালু হয়নি: আয়ারল্যান্ডের Investment Account কে খুলতে পারবেন, কী রাখা যাবে, {threshold}-এর ওপর 1% কর কীভাবে কাজ করে, সাথে আইনের নিয়ম অনুযায়ী দিন ধরে হিসাব করা ক্যালকুলেটর। সরকারের পরিকল্পনা 1 জুলাই 2027 থেকে শুরু করা।",
     },
     home: "হোম",
     crumb: "Investment Account",
     title: "আয়ারল্যান্ডের Investment Account",
-    lede: "শেয়ার, বন্ড ও ফান্ডের জন্য একটি নতুন অ্যাকাউন্ট, যা 1 জুলাই 2027 থেকে কার্যকর হতে যাচ্ছে। CGT বা এক্সিট ট্যাক্সের পরিবর্তে, {threshold}-এর বেশি অংশের ওপর আপনি বছরে 1% কর দেবেন, আর সেবাদাতা প্রতিষ্ঠান সরাসরি Revenue-র সাথে এটি নিষ্পত্তি করবে।",
-    status: "Finance Bill-এ প্রস্তাবিত। এখনও আইন হিসেবে পাস হয়নি।",
+    lede: "শেয়ার, বন্ড ও ফান্ডের জন্য একটি নতুন অ্যাকাউন্ট, যা 1 জুলাই 2027 থেকে চালুর পরিকল্পনা রয়েছে। CGT বা এক্সিট ট্যাক্সের পরিবর্তে, {threshold}-এর বেশি অংশের ওপর আপনি বছরে 1% কর দেবেন, আর সেবাদাতা প্রতিষ্ঠান সরাসরি Revenue-র সাথে এটি নিষ্পত্তি করবে।",
+    status: "এখন আইন, তবে এখনও চালু হয়নি।",
     statusBody:
-      "Finance (No. 2) Bill 2026 19 অক্টোবর 2026-এ প্রকাশিত হয়েছে এবং 12 নভেম্বর 2026-এ Dáil-এর কমিটি পর্যায়ে সংশোধিত হয়েছে। Finance Act পাসের মাধ্যমে এটি আইনে পরিণত হবে, তারপর মন্ত্রণালয়ের আদেশে কার্যকর হবে। সর্বশেষ যাচাই {date}।",
+      "এটি এখন Finance (No. 2) Act 2026-এর অধীনে আইন, যা 22 ডিসেম্বর 2026-এ স্বাক্ষরিত হয়েছে। অর্থমন্ত্রী আদেশ জারি করলে এটি শুরু হবে; সরকারের পরিকল্পনা 1 জুলাই 2027। সর্বশেষ যাচাই {date}।",
     canOpen: "আমি কি অ্যাকাউন্ট খুলতে পারব?",
     workOut: "কর হিসাব করুন",
     rulesTitle: "নিয়মাবলী সংক্ষেপে",
@@ -1136,7 +1116,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "গড় হিসাব কেবল অ্যাকাউন্ট চালু থাকার দিনগুলোর জন্য প্রযোজ্য। আপনি যদি বছরের মাঝামাঝি এটি বন্ধ করেন, তবে বন্ধ করার সময় সেই আংশিক বছরের কর ধার্য হবে।",
     whoTitle: "কারা অ্যাকাউন্ট খুলতে পারবেন",
     whoBody:
-      "{age} বা তদূর্ধ্ব বয়সী যেকোনো ব্যক্তি যিনি আয়ারল্যান্ডের কর বাসিন্দা এবং যাঁর একটি PPS নম্বর রয়েছে। আপনি নিজের নামে একটিমাত্র অ্যাকাউন্ট খুলতে পারবেন। কোনো বছরে অ্যাকাউন্ট বন্ধ করলে পরবর্তী বছরের আগে আরেকটি অ্যাকাউন্ট খুলতে পারবেন না। আবেদনের সময় সেবাদাতারা এগুলো যাচাই করবেন।",
+      "{age} বা তদূর্ধ্ব বয়সী যেকোনো ব্যক্তি যিনি আয়ারল্যান্ডের কর বাসিন্দা এবং যাঁর একটি PPS নম্বর রয়েছে। আপনি নিজের নামে একটিমাত্র অ্যাকাউন্ট খুলতে পারবেন। কোনো বছরে অ্যাকাউন্ট বন্ধ করলে পরবর্তী বছরের আগে আরেকটি অ্যাকাউন্ট খুলতে পারবেন না। আপনি সেবাদাতাকে নাম, ঠিকানা, PPS নম্বর ও জন্মতারিখ দেবেন। এই তথ্যগুলো মেলে এবং আপনার অন্য কোনো অ্যাকাউন্ট নেই ও সেই বছরে কোনোটি বন্ধ করেননি, Revenue এটি নিশ্চিত করার পরেই সেবাদাতা অ্যাকাউন্ট খুলতে পারবে।",
     whatTitle: "কী কী রাখা যাবে",
     allowedTitle: "অনুমোদিত",
     allowed: [
@@ -1151,11 +1131,11 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "যে ফান্ডগুলো UCITS নয়, যেমন যুক্তরাষ্ট্রে নথিভুক্ত ETF এবং স্ট্রাকচার্ড UCITS",
       "ব্যক্তিগত পোর্টফোলিও ফান্ড এবং ব্যক্তিগত পোর্টফোলিও লাইফ পলিসি",
       "কর্মচারী শেয়ার স্কিম থেকে প্রাপ্ত শেয়ার",
-      "সঞ্চয় হিসেবে নগদ টাকা: এটি কেবল বিনিয়োগের অপেক্ষায় থাকা অবস্থায় রাখা যাবে এবং এতে কোনো সুদ পাওয়া যাবে না",
+      "সঞ্চয় হিসেবে নগদ টাকা: আপনার জমা করা টাকা কেবল বিনিয়োগ কিনতে বা অ্যাকাউন্ট চালানোর খরচ মেটাতে ব্যবহার করা যাবে, আর নগদ টাকায় কোনো সুদ পাওয়া যাবে না",
     ],
     calcTitle: "ক্যালকুলেটর",
     calcIntro:
-      "কখন অ্যাকাউন্ট খুলবেন, কত জমা দেবেন এবং একটি আনুমানিক প্রবৃদ্ধির হার বেছে নিন। Finance Bill-এর নিয়ম অনুযায়ী এটি অ্যাকাউন্ট চালু থাকার প্রতিটি দিনের মূল্যায়ন করে, তার গড় হিসাব করে এবং {threshold}-এর অতিরিক্ত মূল্যের ওপর 1% কর নির্ধারণ করে।",
+      "কখন অ্যাকাউন্ট খুলবেন, কত জমা দেবেন এবং একটি আনুমানিক প্রবৃদ্ধির হার বেছে নিন। আইনের নিয়ম অনুযায়ী এটি অ্যাকাউন্ট চালু থাকার প্রতিটি দিনের মূল্যায়ন করে, তার গড় হিসাব করে এবং {threshold}-এর অতিরিক্ত মূল্যের ওপর 1% কর নির্ধারণ করে।",
     notFitTitle: "কখন এটি আপনার জন্য উপযোগী নাও হতে পারে",
     notFit: [
       "যে অর্থ আগামী কয়েক বছরের মধ্যে প্রয়োজন হতে পারে। ঠিক যখন প্রয়োজন তখনই বিনিয়োগের মূল্য কমে যেতে পারে, তাই জরুরি তহবিল প্রথমে ডিপোজিট অ্যাকাউন্টে রাখা উচিত এবং বিনিয়োগ সাধারণত পাঁচ বা তদূর্ধ্ব বছরের লক্ষ্যের জন্য উপযুক্ত।",
@@ -1163,19 +1143,19 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "অব্যবহৃত পেনশনের সুযোগ থাকলে। পেনশনে জমার ওপর বয়সভিত্তিক সীমার মধ্যে আয়কর ছাড় পাওয়া যায়, আর এই অ্যাকাউন্টে জমার সময় কোনো কর ছাড় নেই। তবে পেনশনের অর্থ অবসর পর্যন্ত লকড থাকে, আর এই অ্যাকাউন্ট যেকোনো সময় খালি করা যায়।",
     ],
     openTitle: "এখনও যা চূড়ান্ত হয়নি",
-    openIntro: "বিলটিতে বেশিরভাগ প্রশ্নের উত্তর রয়েছে, তবে এগুলোর নিষ্পত্তি এখনও হয়নি এবং বিলটি এখনও পরিবর্তিত হতে পারে।",
+    openIntro: "আইনটিতে বেশিরভাগ প্রশ্নের উত্তর রয়েছে, তবে এগুলোর নেই।",
     openQs: [
       {
         q: "অ্যাকাউন্ট কখন চালু হবে?",
-        said: "বিলে শুরুর কোনো তারিখ ঠিক করা নেই: এটি মন্ত্রণালয়ের আদেশের মাধ্যমে কার্যকর হবে। সরকার জানিয়েছে যে সেবাদাতা প্রতিষ্ঠানগুলো 1 জুলাই 2027 থেকে অ্যাকাউন্ট দেওয়া শুরু করবে।",
+        said: "আইনে শুরুর কোনো তারিখ ঠিক করা নেই: অর্থমন্ত্রী আদেশ জারি করলে নিয়মগুলো শুরু হবে। সরকার জানিয়েছে যে সেবাদাতা প্রতিষ্ঠানগুলো 1 জুলাই 2027 থেকে অ্যাকাউন্ট দেওয়া শুরু করবে।",
       },
       {
         q: "এটি কি সরকারি সমাজকল্যাণ ভাতার জন্য সঞ্চয় হিসেবে গণ্য হবে?",
-        said: "Finance Bill-এ এটি অন্তর্ভুক্ত নেই এবং এ বিষয়ে এখনও কিছু জানানো হয়নি।",
+        said: "আইনে এ বিষয়ে কিছু বলা নেই।",
       },
       {
         q: "এতে খরচ কেমন হবে?",
-        said: "কোনো নির্দিষ্ট ফি ক্যাপ বা সর্বোচ্চ সীমা নেই। শিল্প সূত্রের ধারণা, পরামর্শ ছাড়া বছরে প্রায় 0.5% এবং পরামর্শসহ সর্বোচ্চ 1.5% হতে পারে। কোনো প্রতিষ্ঠান এখনও মূল্যতালিকা প্রকাশ করেনি।",
+        said: "আইনে ফি-এর কোনো সর্বোচ্চ সীমা নেই। শুধু বলা আছে যে আপনার জমা করা টাকা দিয়ে অ্যাকাউন্ট চালানোর যুক্তিসঙ্গত ও প্রয়োজনীয় খরচ মেটানো যাবে। The Irish Times 8 অক্টোবর 2026-এ জানিয়েছে, শিল্প সূত্রের ধারণা, পরামর্শ ছাড়া বছরে প্রায় 0.5% এবং পরামর্শসহ সর্বোচ্চ 1.5% হতে পারে। কোনো প্রতিষ্ঠান এখনও মূল্যতালিকা প্রকাশ করেনি।",
       },
       {
         q: "প্রতিদিন বিনিয়োগের মূল্যায়ন কীভাবে হবে?",
@@ -1184,10 +1164,6 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       {
         q: "শিশুদের অ্যাকাউন্ট কি অনুমোদিত হবে?",
         said: "শুরুতে নয়। অর্থমন্ত্রী জানিয়েছেন যে ভবিষ্যতের Finance Bill-এ এটি বিবেচনা করা হবে।",
-      },
-      {
-        q: "বিলটিতে কি কোনো পরিবর্তন আসতে পারে?",
-        said: "12 নভেম্বর 2026-এ Dáil-এর সিলেক্ট কমিটি বিলটি সংশোধন করেছে, তবে বছরের জমার সীমা, 1% কর আর করমুক্ত সীমা বদলায়নি। রিপোর্ট পর্যায়ে এটি এখনও বদলাতে পারে।",
       },
     ],
     timelineTitle: "বর্তমান অগ্রগতি",
@@ -1198,15 +1174,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       { what: "বাজেট 2027-এ {limit}, {threshold} এবং 1% কর নির্ধারণ করা হয়" },
       { what: "অ্যাকাউন্টের আইনি নিয়মাবলীসহ Finance (No. 2) Bill প্রকাশিত হয়" },
       { what: "Dáil-এ দ্বিতীয় পর্যায়ের বিতর্ক; বিলটি সিলেক্ট কমিটিতে পাঠানো হয়" },
-      { what: "সিলেক্ট কমিটি বিলটি সংশোধন করে; এরপর রিপোর্ট পর্যায়" },
-      { what: "Finance Act স্বাক্ষরিত হয়ে আইনে পরিণত হওয়া (প্রত্যাশিত)" },
+      { what: "সিলেক্ট কমিটি বিলটি সংশোধন করে" },
+      { what: "Finance (No. 2) Act 2026 স্বাক্ষরিত হয়ে আইনে পরিণত হয়" },
       { what: "মন্ত্রণালয়ের আদেশে অ্যাকাউন্টের নিয়মাবলী কার্যকর হওয়া" },
       { what: "সেবাদাতারা অ্যাকাউন্ট অফার করা শুরু করবেন (সরকারি পরিকল্পনা; শুরুর সময় মন্ত্রণালয়ের আদেশে ঠিক হবে)" },
     ],
     afterAct: "আইন পাসের পর",
     providersTitle: "কারা এটি অফার করতে পারবে",
     providersBody:
-      "কেবলমাত্র নিয়ন্ত্রিত প্রতিষ্ঠান: MiFID-এর অধীনে অনুমোদিত বিনিয়োগ প্রতিষ্ঠান ও ব্রোকার, বিনিয়োগের অনুমতিপ্রাপ্ত ব্যাংক এবং বীমাভিত্তিক প্রোডাক্টের জন্য বীমাকারী প্রতিষ্ঠান। EEA-এর অন্যান্য প্রতিষ্ঠানও এটি অফার করতে পারবে, যদি তারা আপনার পক্ষে আইরিশ কর পরিচালনা করে। প্রতিটি সেবাদাতাকে Revenue-তে নিবন্ধিত হতে হবে, যারা তালিকা প্রকাশ করবে। ক্রেডিট ইউনিয়ন অংশ নিতে চাইলেও বিলে তাদের নাম উল্লেখ নেই।",
+      "কেবলমাত্র নিয়ন্ত্রিত প্রতিষ্ঠান: MiFID-এর অধীনে অনুমোদিত বিনিয়োগ প্রতিষ্ঠান, বিনিয়োগ মধ্যস্থতাকারী, বিনিয়োগের অনুমতিপ্রাপ্ত ব্যাংক এবং বীমাভিত্তিক প্রোডাক্টের জন্য বীমাকারী প্রতিষ্ঠান। EEA-এর অন্যান্য প্রতিষ্ঠানও এটি অফার করতে পারবে, যদি তারা আপনার পক্ষে আইরিশ কর পরিচালনা করে। প্রতিটি সেবাদাতাকে Revenue-তে নিবন্ধিত হতে হবে, যারা তালিকা প্রকাশ করবে। ক্রেডিট ইউনিয়ন অংশ নিতে চাইলেও আইনে উল্লিখিত ধরনগুলোর মধ্যে তারা নেই।",
     noBrands: "আমরা কোনো ব্র্যান্ডের নাম উল্লেখ করি না। কেউই এখনও মূল্য প্রকাশ করেনি এবং এমন কোনো তালিকা সুপারিশ হিসেবে বিবেচিত হতে পারে।",
     faqTitle: "সাধারণ জিজ্ঞাসা",
     faqs: [
@@ -1216,7 +1192,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "আমি কি যেকোনো সময় টাকা তুলতে পারব?",
-        a: "হ্যাঁ, যেকোনো সময়, কোনো লক-ইন নেই এবং টাকা তোলার ওপর কোনো কর নেই। টাকা তুলে নিলেও সেই বছরের {limit} সীমার কোনো অংশ খালি হয় না: সীমাটি জমা করা মোট অর্থের ওপর হিসাব করা হয়।",
+        a: "হ্যাঁ, যেকোনো সময়, শুধু অ্যাকাউন্টটি অন্য সেবাদাতার কাছে স্থানান্তরের সময় ছাড়া। কোনো লক-ইন নেই এবং টাকা তোলার ওপর কোনো কর নেই। কেবল টাকাই তোলা যাবে: বিনিয়োগ আগে বিক্রি করা হয়, সরাসরি আপনাকে হস্তান্তর করা হয় না। টাকা তুলে নিলেও সেই বছরের {limit} সীমার কোনো অংশ খালি হয় না: সীমাটি জমা করা মোট অর্থের ওপর হিসাব করা হয়।",
       },
       {
         q: "আমার বর্তমান শেয়ার বা ETF কি এতে স্থানান্তর করতে পারব?",
@@ -1224,7 +1200,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "বছরে {limit}-এর বেশি জমা দিলে কী হবে?",
-        a: "টাকা তুলে না নেওয়া পর্যন্ত অতিরিক্ত অংশের ওপর প্রতি মাসে 1% হারে কর ধার্য হবে, এমনকি পরবর্তী বছরগুলোতেও; সাথে সেবাদাতার ওপর জরিমানা প্রযোজ্য হবে, ফলে সেবাদাতারা আপনাকে সীমার বেশি জমা দিতে বাধা দেবে।",
+        a: "মাসের শেষে অ্যাকাউন্টে থাকা অতিরিক্ত অংশের ওপর 1% কর ধার্য হবে, এবং তা না সরা পর্যন্ত প্রতি মাসে আবার হবে। সেই মাস শেষ হওয়ার 30 দিনের মধ্যে সেবাদাতাকে অতিরিক্ত অংশ বের করে, বিক্রির খরচ বাদ দিয়ে, আপনাকে দিতে হবে। যুক্তিসঙ্গত কারণ ছাড়া জমা গ্রহণ করলে সেবাদাতার ওপর জরিমানাও প্রযোজ্য হবে, ফলে সেবাদাতারা সম্ভবত আপনাকে সীমার বেশি জমা দিতে বাধা দেবে।",
       },
       {
         q: "দম্পতিরা কি যৌথ অ্যাকাউন্ট খুলতে পারবেন?",
@@ -1232,7 +1208,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "আমি বিদেশে চলে গেলে কী হবে?",
-        a: "আপনার সেবাদাতাকে জানান। অ্যাকাউন্টটি চালু থাকবে, তবে অনাবাসী থাকা অবস্থায় আপনি এতে নতুন অর্থ জমা করতে বা অন্য সেবাদাতায় স্থানান্তর করতে পারবেন না।",
+        a: "আপনার সেবাদাতাকে জানান। অ্যাকাউন্টটি চালু থাকবে, তবে অনাবাসী থাকা অবস্থায় আপনি এতে নতুন অর্থ জমা করতে পারবেন না, আর অন্য সেবাদাতায় স্থানান্তর করতে পারবেন কেবল আপনার সেবাদাতা এই অ্যাকাউন্ট দেওয়া বন্ধ করলে।",
       },
       {
         q: "অ্যাকাউন্টধারী মারা গেলে কী হবে?",
@@ -1253,7 +1229,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     ccpc: { label: "CCPC Investment Readiness Tool", body: "আপনি বিনিয়োগের জন্য প্রস্তুত কি না তা যাচাই করার একটি সংক্ষিপ্ত পরীক্ষা" },
     sourcesTitle: "উৎস",
     disclaimer:
-      "শুধুমাত্র সাধারণ তথ্য, কোনো আর্থিক, কর বা আইনি পরামর্শ নয়। নিয়মাবলী 12 নভেম্বর 2026-এ Dáil-এর কমিটি পর্যায়ে সংশোধিত Finance (No. 2) Bill 2026 অনুযায়ী এবং আইনে পরিণত হওয়ার আগে পরিবর্তিত হতে পারে। অ্যাকাউন্টটি কোনো রাষ্ট্রীয় গ্যারান্টি নয়: বিনিয়োগের মূল্য বাড়ার পাশাপাশি কমতেও পারে।",
+      "শুধুমাত্র সাধারণ তথ্য, কোনো আর্থিক, কর বা আইনি পরামর্শ নয়। নিয়মাবলী Finance (No. 2) Act 2026 অনুযায়ী, যা এখন আইন, তবে অ্যাকাউন্টটি শুরু হতে মন্ত্রীর আদেশ লাগবে। অ্যাকাউন্টটি কোনো রাষ্ট্রীয় গ্যারান্টি নয়: বিনিয়োগের মূল্য বাড়ার পাশাপাশি কমতেও পারে।",
     calc: {
       opens: "অ্যাকাউন্ট খোলার তারিখ",
       first: "খোলার সময় জমা",
@@ -1266,7 +1242,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       growthHint:
         "কোনো পূর্বাভাস নয়। ফান্ডের নিজস্ব চার্জ বাদ দেওয়ার পর বিনিয়োগের প্রবৃদ্ধি। প্রকৃত রিটার্ন ওঠানামা করে এবং নেতিবাচকও হতে পারে।",
       fee: "সেবাদাতার বার্ষিক ফি",
-      feeHint: "কোনো সেবাদাতা এখনও মূল্য প্রকাশ করেনি। শিল্পের ধারণা, পরামর্শ ছাড়া প্রায় 0.5% এবং পরামর্শসহ সর্বোচ্চ 1.5%।",
+      feeHint: "কোনো সেবাদাতা এখনও মূল্য প্রকাশ করেনি। The Irish Times (8 অক্টোবর 2026)-এ উদ্ধৃত শিল্প সূত্রের ধারণা, পরামর্শ ছাড়া বছরে প্রায় 0.5% এবং পরামর্শসহ সর্বোচ্চ 1.5%।",
       paid: "আপনার মোট জমা",
       growthTile: "প্রবৃদ্ধি",
       growthAfterFees: "ফি কাটার পর প্রবৃদ্ধি",
@@ -1277,7 +1253,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       share: "সমগ্র মেয়াদের মোট কর অর্জিত প্রবৃদ্ধির {share} অংশ।",
       noWithdrawalTax: "টাকা তোলার ওপর কোনো কর নেই।",
       refused:
-        "আপনি যা জমা দিতে চেয়েছিলেন তার মধ্যে {refused} ক্যালেন্ডার বছরের {limit} সীমা অতিক্রম করে, তাই তা বাদ দেওয়া হয়েছে। সেবাদাতারা এটি প্রত্যাখ্যান করবে বলে প্রত্যাশিত: সীমার অতিরিক্ত অর্থের ওপর অর্থ তুলে না নেওয়া পর্যন্ত প্রতি মাসে 1% কর ধার্য হয়।",
+        "আপনি যা জমা দিতে চেয়েছিলেন তার মধ্যে {refused} ক্যালেন্ডার বছরের {limit} সীমা অতিক্রম করে, তাই তা বাদ দেওয়া হয়েছে। সেবাদাতারা এটি প্রত্যাখ্যান করবে বলে প্রত্যাশিত: সীমার অতিরিক্ত অর্থ বের না হওয়া পর্যন্ত তার ওপর প্রতি মাসে 1% কর ধার্য হয়, এবং সেবাদাতাকে তা বের করতে হবে।",
       cols: {
         year: "বছর",
         days: "চালু দিন",
@@ -1294,12 +1270,12 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         "এখানে 31 ডিসেম্বরে অ্যাকাউন্ট থেকে কর কেটে নেওয়া হয়। আইন সেবাদাতাকে অ্যাকাউন্ট থেকে বা আপনার সম্মতিতে অন্য উপায়ে কর কেটে 14 এপ্রিলের মধ্যে Revenue-কে পরিশোধ করার অনুমতি দেয় (747Q(6), 747T)।",
         "টাকা তুলে নেওয়া নির্বিশেষে প্রতিটি ক্যালেন্ডার বছরে সর্বোচ্চ {limit} জমা দেওয়া যায় (747H, 747L)। প্রতি মাসের 1 তারিখে জমা সম্পন্ন হয়।",
         "প্রবৃদ্ধি এবং সেবাদাতার ফি দিনগুলোতে সমানভাবে বণ্টন করা হয়, ফলে একটি পূর্ণ বছরে ঠিক আপনার নির্বাচিত হারে ফি বাদ দিয়ে প্রবৃদ্ধি ঘটে। প্রবৃদ্ধি ফি কাটার পর এবং এই করের পূর্বে দেখানো হয়েছে।",
-        "অন্য কোনো কর নেই: অ্যাকাউন্টের ভেতরে কোনো এক্সিট ট্যাক্স, CGT, লভ্যাংশ কর কর্তন বা ডিমড ডিসপোজাল নেই এবং টাকা তোলার সময়ও কোনো কর নেই (নতুন ধারা 747P, সাথে Finance Bill-এর ধারা 28-এ সংশ্লিষ্ট পরিবর্তন)।",
+        "অন্য কোনো কর নেই: অ্যাকাউন্টের ভেতরে কোনো এক্সিট ট্যাক্স, CGT, লভ্যাংশ কর কর্তন বা ডিমড ডিসপোজাল নেই এবং টাকা তোলার সময়ও কোনো কর নেই (নতুন ধারা 747P, সাথে আইনটির ধারা 32-এ সংশ্লিষ্ট পরিবর্তন)।",
       ],
       source: "উৎস:",
-      sourceLink: "Finance (No. 2) Bill 2026, ধারা 27, নতুন Part 27A",
+      sourceLink: "Finance (No. 2) Act 2026, ধারা 31, নতুন Part 27A",
       illustration:
-        "শুধুমাত্র দৃষ্টান্তমূলক হিসাব, কোনো পরামর্শ নয়। এটি প্রতি বছর একটি নির্দিষ্ট রিটার্ন ধরে হিসাব করে; কিন্তু প্রকৃত রিটার্ন পরিবর্তিত হয় এবং নেতিবাচক হতে পারে। নিয়মাবলী Finance (No. 2) Bill 2026 অনুযায়ী এবং আইনে পরিণত হওয়ার আগে পরিবর্তিত হতে পারে।",
+        "শুধুমাত্র দৃষ্টান্তমূলক হিসাব, কোনো পরামর্শ নয়। এটি প্রতি বছর একটি নির্দিষ্ট রিটার্ন ধরে হিসাব করে; কিন্তু প্রকৃত রিটার্ন পরিবর্তিত হয় এবং নেতিবাচক হতে পারে। নিয়মাবলী Finance (No. 2) Act 2026 অনুযায়ী, তবে অ্যাকাউন্টটি শুরু হতে মন্ত্রীর আদেশ লাগবে।",
     },
   },
 
@@ -1307,15 +1283,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     meta: {
       title: "आयरिश इन्वेस्टमेंट अकाउंट: 1% टैक्स कैसे काम करता है",
       description:
-        "बजट 2027 में 1 जुलाई 2027 से शुरू करने के लिए घोषित इन्वेस्टमेंट अकाउंट, जो Finance Bill में है पर अभी क़ानून नहीं है: कौन खोल सकता है, इसमें क्या रखा जा सकता है, {threshold} से ऊपर के मूल्य पर 1% टैक्स कैसे काम करता है, और एक कैलकुलेटर जो दिन-ब-दिन Finance Bill का पालन करता है।",
+        "अब क़ानून है, पर अभी खुला नहीं: आयरिश इन्वेस्टमेंट अकाउंट कौन खोल सकता है, इसमें क्या रखा जा सकता है, {threshold} से ऊपर के मूल्य पर 1% टैक्स कैसे काम करता है, और एक कैलकुलेटर जो दिन-ब-दिन क़ानून का पालन करता है। सरकार की योजना 1 जुलाई 2027 से शुरू करने की है।",
     },
     home: "होम",
     crumb: "इन्वेस्टमेंट अकाउंट",
     title: "आयरिश इन्वेस्टमेंट अकाउंट",
-    lede: "शेयर, बॉन्ड और फ़ंड के लिए एक नया अकाउंट, 1 जुलाई 2027 से आने वाला। CGT या एग्ज़िट टैक्स की जगह आप इसके मूल्य के {threshold} से ऊपर के हिस्से पर साल में 1% देते हैं, और Revenue से जुड़ा काम प्रदाता सँभालता है।",
-    status: "Finance Bill में है। अभी क़ानून नहीं।",
+    lede: "शेयर, बॉन्ड और फ़ंड के लिए एक नया अकाउंट, जिसकी योजना 1 जुलाई 2027 के लिए है। CGT या एग्ज़िट टैक्स की जगह आप इसके मूल्य के {threshold} से ऊपर के हिस्से पर साल में 1% देते हैं, और Revenue से जुड़ा काम प्रदाता सँभालता है।",
+    status: "अब क़ानून है, पर अभी खुला नहीं।",
     statusBody:
-      "Finance (No. 2) Bill 2026 19 अक्टूबर 2026 को प्रकाशित हुआ और 12 नवंबर 2026 को Dáil के Committee Stage में संशोधित हुआ। Finance Act के साथ यह क़ानून बनेगा, फिर मंत्री के आदेश से शुरू होगा। पिछली जाँच: {date}।",
+      "यह अब Finance (No. 2) Act 2026 में क़ानून है, जिस पर 22 दिसंबर 2026 को हस्ताक्षर हुए। यह तब शुरू होगा जब वित्त मंत्री आदेश जारी करेंगे; सरकार की योजना 1 जुलाई 2027 की है। पिछली जाँच: {date}।",
     canOpen: "क्या मैं खोल सकता हूँ?",
     workOut: "टैक्स निकालें",
     rulesTitle: "नियम संक्षेप में",
@@ -1351,7 +1327,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "औसत में सिर्फ़ वे दिन आते हैं जब अकाउंट खुला था। अगर आप साल के बीच में इसे बंद करते हैं, तो साल के उस हिस्से पर टैक्स बंद होने पर लगता है।",
     whoTitle: "कौन खोल सकता है",
     whoBody:
-      "{age} साल या उससे ज़्यादा उम्र का कोई भी व्यक्ति जो टैक्स के लिए आयरलैंड का निवासी है और जिसके पास PPS नंबर है। आपको अपने नाम पर एक ही अकाउंट मिलता है। अगर आप साल के दौरान इसे बंद करते हैं, तो अगले साल तक दूसरा नहीं खोल सकते। आवेदन के समय प्रदाता यह सब जाँचते हैं।",
+      "{age} साल या उससे ज़्यादा उम्र का कोई भी व्यक्ति जो टैक्स के लिए आयरलैंड का निवासी है और जिसके पास PPS नंबर है। आपको अपने नाम पर एक ही अकाउंट मिलता है। अगर आप साल के दौरान इसे बंद करते हैं, तो अगले साल तक दूसरा नहीं खोल सकते। आप प्रदाता को अपना नाम, पता, PPS नंबर और जन्मतिथि देते हैं, और वह अकाउंट तभी खोल सकता है जब Revenue पुष्टि कर दे कि ये जानकारियाँ मेल खाती हैं, आपके पास कोई दूसरा अकाउंट नहीं है और आपने उस साल कोई अकाउंट बंद नहीं किया।",
     whatTitle: "इसमें क्या रखा जा सकता है",
     allowedTitle: "अनुमति है",
     allowed: [
@@ -1366,11 +1342,11 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "जो फ़ंड UCITS नहीं हैं, जैसे अमेरिका में पंजीकृत ETF, और स्ट्रक्चर्ड UCITS",
       "पर्सनल पोर्टफ़ोलियो फ़ंड और पर्सनल पोर्टफ़ोलियो लाइफ़ पॉलिसी",
       "कर्मचारी शेयर योजना से मिले शेयर",
-      "बचत के रूप में नक़द: यह सिर्फ़ निवेश होने के इंतज़ार में वहाँ रह सकता है, और इस पर ब्याज नहीं मिलता",
+      "बचत के रूप में नक़द: आपका जमा किया पैसा सिर्फ़ निवेश ख़रीदने या अकाउंट चलाने का ख़र्च भरने में लग सकता है, और नक़द पर ब्याज नहीं मिलता",
     ],
     calcTitle: "कैलकुलेटर",
     calcIntro:
-      "चुनें कि कब खोलेंगे, कितना जमा करेंगे और बढ़त की दर। यह अकाउंट के खुले रहने के हर दिन उसका मूल्य लगाता है, उन मूल्यों का औसत निकालता है और {threshold} से ऊपर की राशि का 1% लेता है, जैसा Finance Bill में तय है।",
+      "चुनें कि कब खोलेंगे, कितना जमा करेंगे और बढ़त की दर। यह अकाउंट के खुले रहने के हर दिन उसका मूल्य लगाता है, उन मूल्यों का औसत निकालता है और {threshold} से ऊपर की राशि का 1% लेता है, जैसा क़ानून में तय है।",
     notFitTitle: "कब यह आपके लिए ठीक न हो",
     notFit: [
       "वह पैसा जिसकी अगले कुछ सालों में ज़रूरत पड़ सकती है। ठीक ज़रूरत के समय निवेश गिर सकते हैं, इसलिए आपातकालीन फ़ंड पहले डिपॉज़िट अकाउंट में रखें, और निवेश आम तौर पर पाँच या ज़्यादा साल दूर के लक्ष्यों के लिए ठीक रहता है।",
@@ -1378,19 +1354,19 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       "पेंशन में बची गुंजाइश। पेंशन योगदान पर उम्र के हिसाब से तय सीमा में इनकम टैक्स राहत मिलती है, और इस अकाउंट में जमा पर कोई राहत नहीं। हालाँकि पेंशन का पैसा रिटायरमेंट तक बंद रहता है, और यह अकाउंट कभी भी ख़ाली किया जा सकता है।",
     ],
     openTitle: "अभी तय नहीं",
-    openIntro: "बिल ज़्यादातर सवालों के जवाब देता है, पर इनके नहीं, और बिल ख़ुद भी अभी बदल सकता है।",
+    openIntro: "क़ानून ज़्यादातर सवालों के जवाब देता है, पर इनके नहीं।",
     openQs: [
       {
         q: "अकाउंट कब खुलेंगे?",
-        said: "बिल में शुरू होने की कोई तारीख़ तय नहीं है: यह मंत्री के आदेश से शुरू होगा। सरकार का कहना है कि प्रदाता 1 जुलाई 2027 से अकाउंट देना शुरू करेंगे।",
+        said: "क़ानून में शुरू होने की कोई तारीख़ तय नहीं है: नियम तब शुरू होंगे जब वित्त मंत्री आदेश जारी करेंगे। सरकार का कहना है कि प्रदाता 1 जुलाई 2027 से अकाउंट देना शुरू करेंगे।",
       },
       {
         q: "क्या आय-जाँच वाले सरकारी भुगतानों में इसे बचत माना जाएगा?",
-        said: "Finance Bill में इसका ज़िक्र नहीं है और अभी कुछ कहा नहीं गया है।",
+        said: "क़ानून में इसका ज़िक्र नहीं है।",
       },
       {
         q: "इसकी लागत कितनी होगी?",
-        said: "फ़ीस की कोई ऊपरी सीमा नहीं है। उद्योग के सूत्र बिना सलाह के कुल मिलाकर साल में लगभग 0.5% और सलाह के साथ 1.5% तक की उम्मीद करते हैं। किसी प्रदाता ने क़ीमतें प्रकाशित नहीं की हैं।",
+        said: "क़ानून में फ़ीस की कोई ऊपरी सीमा नहीं है। उसमें सिर्फ़ इतना है कि आपका जमा किया पैसा अकाउंट चलाने के उचित और ज़रूरी ख़र्च भर सकता है। The Irish Times ने 8 अक्टूबर 2026 को बताया कि उद्योग के सूत्र बिना सलाह के कुल मिलाकर साल में लगभग 0.5% और सलाह के साथ 1.5% तक की उम्मीद करते हैं। किसी प्रदाता ने क़ीमतें प्रकाशित नहीं की हैं।",
       },
       {
         q: "हर दिन निवेश का मूल्य कैसे लगाया जाएगा?",
@@ -1399,10 +1375,6 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       {
         q: "क्या बच्चों के अकाउंट की अनुमति होगी?",
         said: "शुरुआत में नहीं। मंत्री का कहना है कि आगे के Finance Bill में इस पर विचार किया जाएगा।",
-      },
-      {
-        q: "क्या बिल बदलेगा?",
-        said: "Dáil की Select Committee ने 12 नवंबर 2026 को इसमें संशोधन किया, और सालाना सीमा, 1% और टैक्स-मुक्त सीमा वैसे ही रहे। Report Stage में यह अभी भी बदल सकता है।",
       },
     ],
     timelineTitle: "अभी कहाँ है",
@@ -1413,15 +1385,15 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       { what: "बजट 2027 ने {limit}, {threshold} और 1% तय किया" },
       { what: "अकाउंट के क़ानूनी नियमों के साथ Finance (No. 2) Bill प्रकाशित" },
       { what: "Dáil में Second Stage बहस; बिल Select Committee को गया" },
-      { what: "Select Committee बिल में संशोधन करती है; आगे Report Stage" },
-      { what: "Finance Act पर हस्ताक्षर होकर क़ानून बनेगा (अपेक्षित)" },
+      { what: "Select Committee बिल में संशोधन करती है" },
+      { what: "Finance (No. 2) Act 2026 पर हस्ताक्षर होकर क़ानून बना" },
       { what: "मंत्री का आदेश अकाउंट के नियम शुरू करेगा" },
       { what: "प्रदाता अकाउंट देना शुरू करेंगे (सरकार की योजना; शुरुआत मंत्री के आदेश से तय होगी)" },
     ],
     afterAct: "Act के बाद",
     providersTitle: "कौन इसे दे सकता है",
     providersBody:
-      "सिर्फ़ विनियमित कंपनियाँ: MiFID के तहत अधिकृत निवेश कंपनियाँ और ब्रोकर, निवेश की अनुमति वाले बैंक, और बीमा-आधारित प्रोडक्ट के लिए बीमा कंपनियाँ। EEA के दूसरे देशों की कंपनियाँ भी इसे दे सकती हैं, बशर्ते वे आपके लिए आयरिश टैक्स सँभालें। हर प्रदाता को Revenue में पंजीकरण कराना होगा, जो सूची प्रकाशित करेगा। क्रेडिट यूनियन इसमें शामिल होना चाहती हैं, पर बिल में बताए गए प्रकारों में वे नहीं हैं।",
+      "सिर्फ़ विनियमित कंपनियाँ: MiFID के तहत अधिकृत निवेश कंपनियाँ, निवेश मध्यस्थ, निवेश की अनुमति वाले बैंक, और बीमा-आधारित प्रोडक्ट के लिए बीमा कंपनियाँ। EEA के दूसरे देशों की कंपनियाँ भी इसे दे सकती हैं, बशर्ते वे आपके लिए आयरिश टैक्स सँभालें। हर प्रदाता को Revenue में पंजीकरण कराना होगा, जो सूची प्रकाशित करेगा। क्रेडिट यूनियन इसमें शामिल होना चाहती हैं, पर क़ानून में बताए गए प्रकारों में वे नहीं हैं।",
     noBrands: "हम किसी ब्रांड का नाम नहीं लेते। अभी किसी ने क़ीमतें प्रकाशित नहीं की हैं, और सूची सिफ़ारिश जैसी लगेगी।",
     faqTitle: "सवाल",
     faqs: [
@@ -1431,7 +1403,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "क्या मैं पैसा निकाल सकता हूँ?",
-        a: "हाँ, कभी भी, बिना लॉक-इन और बिना निकासी पर टैक्स के। निकाला गया पैसा उस साल के {limit} में से कुछ भी ख़ाली नहीं करता: सीमा में सारा जमा गिना जाता है।",
+        a: "हाँ, कभी भी, सिवाय उस समय के जब अकाउंट दूसरे प्रदाता के पास जा रहा हो, बिना लॉक-इन और बिना निकासी पर टैक्स के। सिर्फ़ पैसा निकल सकता है: निवेश पहले बेचे जाते हैं, आपको सीधे नहीं सौंपे जाते। निकाला गया पैसा उस साल के {limit} में से कुछ भी ख़ाली नहीं करता: सीमा में सारा जमा गिना जाता है।",
       },
       {
         q: "क्या मैं अपने मौजूदा शेयर या ETF इसमें डाल सकता हूँ?",
@@ -1439,7 +1411,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "अगर मैं एक साल में {limit} से ज़्यादा जमा कर दूँ तो?",
-        a: "अतिरिक्त राशि पर निकालने तक, आगे के सालों में भी, हर महीने 1% लगता है, और प्रदाता पर जुर्माना लगता है, इसलिए प्रदाता शायद आपको सीमा पार नहीं करने देंगे।",
+        a: "महीने के अंत में अकाउंट में बची अतिरिक्त राशि पर 1% लगता है, और उसके निकल जाने तक हर महीने फिर लगता है। उस महीने के अंत से 30 दिनों के अंदर प्रदाता को अतिरिक्त राशि निकालकर, बिक्री का ख़र्च घटाकर, आपको देनी होगी। अगर प्रदाता ने बिना उचित कारण के जमा स्वीकार किया तो उस पर जुर्माना भी लगता है, इसलिए प्रदाता शायद आपको सीमा पार नहीं करने देंगे।",
       },
       {
         q: "क्या कोई दंपती एक अकाउंट साझा कर सकता है?",
@@ -1447,7 +1419,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       },
       {
         q: "अगर मैं विदेश चला जाऊँ तो?",
-        a: "अपने प्रदाता को बताएँ। अकाउंट खुला रहता है, पर निवासी न रहने तक आप इसमें जमा नहीं कर सकते या इसे दूसरे प्रदाता के पास नहीं ले जा सकते।",
+        a: "अपने प्रदाता को बताएँ। अकाउंट खुला रहता है, पर जब तक आप निवासी नहीं हैं, आप इसमें जमा नहीं कर सकते, और इसे दूसरे प्रदाता के पास तभी ले जा सकते हैं जब आपका प्रदाता यह अकाउंट देना बंद करे।",
       },
       {
         q: "किसी की मृत्यु होने पर क्या होता है?",
@@ -1468,7 +1440,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
     ccpc: { label: "CCPC Investment Readiness Tool", body: "आप निवेश के लिए तैयार हैं या नहीं, इसकी छोटी जाँच (अंग्रेज़ी में)" },
     sourcesTitle: "स्रोत",
     disclaimer:
-      "केवल सामान्य जानकारी, वित्तीय, टैक्स या क़ानूनी सलाह नहीं। नियम Finance (No. 2) Bill 2026 के अनुसार हैं, जैसा 12 नवंबर 2026 को Dáil के Committee Stage में संशोधित हुआ, और क़ानून बनने से पहले बदल सकते हैं। यह अकाउंट सरकारी गारंटी नहीं है: निवेश बढ़ भी सकते हैं और घट भी सकते हैं।",
+      "केवल सामान्य जानकारी, वित्तीय, टैक्स या क़ानूनी सलाह नहीं। नियम Finance (No. 2) Act 2026 के अनुसार हैं, जो क़ानून है पर अकाउंट शुरू होने के लिए मंत्री का आदेश ज़रूरी है। यह अकाउंट सरकारी गारंटी नहीं है: निवेश बढ़ भी सकते हैं और घट भी सकते हैं।",
     calc: {
       opens: "अकाउंट खुलने की तारीख़",
       first: "खुलते समय जमा",
@@ -1481,7 +1453,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       growthHint:
         "यह पूर्वानुमान नहीं है। फ़ंड के अपने शुल्क के बाद निवेश की बढ़त। असली रिटर्न ऊपर-नीचे होते हैं, और नकारात्मक भी हो सकते हैं।",
       fee: "प्रदाता की सालाना फ़ीस",
-      feeHint: "किसी प्रदाता ने क़ीमतें प्रकाशित नहीं की हैं। उद्योग के सूत्र बिना सलाह के लगभग 0.5% और सलाह के साथ 1.5% तक की उम्मीद करते हैं।",
+      feeHint: "किसी प्रदाता ने क़ीमतें प्रकाशित नहीं की हैं। The Irish Times (8 अक्टूबर 2026) के हवाले से उद्योग के सूत्र बिना सलाह के साल में लगभग 0.5% और सलाह के साथ 1.5% तक की उम्मीद करते हैं।",
       paid: "आपकी जमा",
       growthTile: "बढ़त",
       growthAfterFees: "बढ़त, फ़ीस के बाद",
@@ -1492,7 +1464,7 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
       share: "पूरी अवधि में टैक्स बढ़त का {share} बनता है।",
       noWithdrawalTax: "पैसा निकालने पर टैक्स नहीं लगता।",
       refused:
-        "आपकी योजना की जमा में से {refused} अपने कैलेंडर साल की {limit} सीमा से ऊपर है, इसलिए छोड़ दिया गया है। उम्मीद है कि प्रदाता इसे लौटा देंगे: सीमा से ऊपर के पैसे पर निकालने तक हर महीने 1% लगता है।",
+        "आपकी योजना की जमा में से {refused} अपने कैलेंडर साल की {limit} सीमा से ऊपर है, इसलिए छोड़ दिया गया है। उम्मीद है कि प्रदाता इसे लौटा देंगे: सीमा से ऊपर के पैसे पर उसके निकलने तक हर महीने 1% लगता है, और प्रदाता को उसे निकालना होगा।",
       cols: {
         year: "साल",
         days: "खुले दिन",
@@ -1509,12 +1481,12 @@ export const investmentAccountMessages: Translations<InvestmentAccountMessages> 
         "यहाँ टैक्स 31 दिसंबर को अकाउंट से काटा जाता है। क़ानून प्रदाता को इसे अकाउंट से या आपकी सहमति से किसी और तरीक़े से लेने और 14 अप्रैल तक Revenue को चुकाने देता है (747Q(6), 747T)।",
         "हर कैलेंडर साल में अधिकतम {limit} जमा होता है, चाहे जितना निकाला जाए (747H, 747L)। जमा महीने की 1 तारीख़ को होती है।",
         "बढ़त और प्रदाता की फ़ीस दिनों में बराबर बाँटी जाती है, इसलिए पूरे साल में ठीक आपकी चुनी दर से बढ़त होती है, फ़ीस घटाकर। बढ़त फ़ीस के बाद और इस टैक्स से पहले दिखाई जाती है।",
-        "और किसी चीज़ पर टैक्स नहीं: अकाउंट के अंदर एग्ज़िट टैक्स, CGT, डिविडेंड विदहोल्डिंग टैक्स या डीम्ड डिस्पोज़ल नहीं, और पैसा निकालने पर भी कुछ नहीं (नई धारा 747P, और Finance Bill की धारा 28 में जुड़े बदलाव)।",
+        "और किसी चीज़ पर टैक्स नहीं: अकाउंट के अंदर एग्ज़िट टैक्स, CGT, डिविडेंड विदहोल्डिंग टैक्स या डीम्ड डिस्पोज़ल नहीं, और पैसा निकालने पर भी कुछ नहीं (नई धारा 747P, और इस Act की धारा 32 में जुड़े बदलाव)।",
       ],
       source: "स्रोत:",
-      sourceLink: "Finance (No. 2) Bill 2026, धारा 27, नया Part 27A",
+      sourceLink: "Finance (No. 2) Act 2026, धारा 31, नया Part 27A",
       illustration:
-        "सिर्फ़ उदाहरण, सलाह नहीं। यह हर साल एक ही स्थिर रिटर्न मानता है; असली रिटर्न बदलते हैं और नकारात्मक हो सकते हैं। नियम Finance (No. 2) Bill 2026 के अनुसार हैं और क़ानून बनने से पहले बदल सकते हैं।",
+        "सिर्फ़ उदाहरण, सलाह नहीं। यह हर साल एक ही स्थिर रिटर्न मानता है; असली रिटर्न बदलते हैं और नकारात्मक हो सकते हैं। नियम Finance (No. 2) Act 2026 के अनुसार हैं, और अकाउंट शुरू होने के लिए मंत्री का आदेश ज़रूरी है।",
     },
   },
 };

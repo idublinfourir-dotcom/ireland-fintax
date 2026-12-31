@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { LocaleLink, useT } from "./locale-link";
+import { TOOLKIT_MENU_CATEGORIES, toolkitCategoryHref } from "../lib/toolkit-types";
 import { LanguageMenu } from "./language-menu";
 import { calcMessages } from "../lib/messages/calc";
 import { usePathname } from "next/navigation";
@@ -23,8 +24,7 @@ import type { Messages } from "../lib/messages/en";
 const secondaryHrefs = ["/investment-account", "/blog"] as const;
 
 /* Founders Hub resource categories (t.founderResources), shown in the nav
-   dropdown. Each links to the single /toolkits page (which carries its own
-   category tabs). */
+   dropdown. Each opens its own tab on the single /toolkits page. */
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -213,7 +213,10 @@ export function SiteHeader({
     href: h,
     label: h === "/blog" ? t.blog : t.investmentAccount,
   }));
-  const FOUNDER_RESOURCES = t.founderResources;
+  const FOUNDER_RESOURCES = t.founderResources.map((res, i) => ({
+    ...res,
+    href: toolkitCategoryHref(TOOLKIT_MENU_CATEGORIES[i]),
+  }));
   const nav = useT(calcMessages);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
@@ -365,7 +368,7 @@ export function SiteHeader({
                       <LocaleLink
                         locale={locale}
                         key={res.label}
-                        href="/toolkits"
+                        href={res.href}
                         onClick={close}
                         className="group/item block"
                       >
@@ -636,7 +639,7 @@ export function SiteHeader({
                     <LocaleLink
                       locale={locale}
                       key={res.label}
-                      href="/toolkits"
+                      href={res.href}
                       onClick={closeMobile}
                       className="rounded-none px-3 py-2 text-sm text-muted transition-colors duration-200 hover:bg-secondary-50 hover:text-primary-500"
                     >

@@ -15,6 +15,7 @@ import {
   VAT_CONFIG_DEFAULT,
   getVatRate,
   parseVatConfig,
+  VAT_CATEGORIES,
   type VatBreakdown,
 } from "./ireland-vat.ts";
 
@@ -161,4 +162,19 @@ test("parseVatConfig: rejects bad blobs", () => {
   const badPct = structuredClone(VAT_CONFIG_DEFAULT);
   badPct.rates[0].percent = 250;
   assert.equal(parseVatConfig(badPct), null);
+});
+
+test("Categories: apartments, heat pumps and live shows resolve to the right rate", () => {
+  const percentOf = (label: string) => {
+    const c = VAT_CATEGORIES.find((x) => x.label === label);
+    assert.ok(c, `missing category: ${label}`);
+    return getVatRate(c.rateKey).percent;
+  };
+  assert.equal(percentOf("Building & construction (houses and other work, not apartment blocks)"), 13.5);
+  assert.equal(percentOf("Cinema, and live shows with food or drink"), 13.5);
+  assert.equal(percentOf("New apartments, sale or building (blocks of 3+, not houses)"), 9);
+  assert.equal(percentOf("Heat pump heating, low emissions: supply and installation"), 9);
+  // Other live theatre and concerts are exempt: no category may offer them a rate.
+  assert.ok(!VAT_CATEGORIES.some((c) => /theatre|concert/i.test(c.label)));
+  assert.match(getVatRate("reduced").note ?? "", /theatre and concerts are VAT exempt/);
 });

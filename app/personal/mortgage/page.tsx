@@ -13,6 +13,9 @@ import { toolNames } from "../../lib/messages/tool-names";
 import { LocaleLink } from "../../components/locale-link";
 import { localDate } from "../../lib/i18n";
 
+/* Same order as t.outside.items. */
+const OUTSIDE_LINKS = ["https://localauthorityhomeloan.ie/", "https://creditunionmortgage.ie/our-mortgage/"];
+
 export async function generateMetadata(): Promise<Metadata> {
   return (await getT(mortgageMessages)).meta;
 }
@@ -52,6 +55,28 @@ export default async function IrelandMortgagePage() {
             ratesAsOf={ratesAsOf}
           />
         </div>
+
+        <section className="mt-6 rounded-none border border-line bg-surface p-6">
+          <h2 className="font-display text-base font-medium tracking-tight text-ink">{t.outside.title}</h2>
+          <ul className="mt-3 space-y-3 text-sm leading-6 text-muted">
+            {t.outside.items.map((item, i) => (
+              <li key={item.title}>
+                <a
+                  href={OUTSIDE_LINKS[i]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary-600 transition-colors duration-200 hover:text-primary-500"
+                >
+                  {item.title}
+                </a>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-muted">
+            {t.outside.checked.replace("{date}", localDate(locale, "December 2026"))}
+          </p>
+        </section>
 
         <p className="mt-6 text-sm leading-6">
           <LocaleLink

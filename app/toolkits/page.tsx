@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ReviewedBy } from "../components/reviewed-by";
 import { Breadcrumbs, Container, PageHero } from "../components/ui";
 import { ContactCta } from "../components/sections";
@@ -27,7 +28,10 @@ export default async function FoundersHubPage() {
 
       <Container className="py-16 sm:py-20">
         <div className="rounded-none border border-line bg-canvas p-6 sm:p-8 lg:p-10">
-          <ToolkitBrowser />
+          {/* useSearchParams inside */}
+          <Suspense>
+            <ToolkitBrowser />
+          </Suspense>
         </div>
         <ReviewedBy className="mt-6" />
 

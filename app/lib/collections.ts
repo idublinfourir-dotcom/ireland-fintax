@@ -3,6 +3,7 @@ import type { Binary, Collection } from "mongodb";
 import { getDb } from "./mongodb";
 import type { Block } from "./post-blocks";
 import type { ImageType } from "./image-info";
+import type { RateBand } from "./ireland-mortgage";
 import type { PostCategory, PostImage, PostStatus } from "./post-types";
 
 /* Typed collection accessors and document shapes. SERVER ONLY.
@@ -227,6 +228,12 @@ export interface MortgageProductDoc {
   cashbackFlat: number | null;
   /** Smallest loan the rate is offered on; absent or null = no minimum. */
   minLoan?: number | null;
+  /** Smallest loan `cashbackFlat` is paid on; absent or null = any loan. */
+  cashbackMinLoan?: number | null;
+  /** Euro paid to switchers when it beats the other cashback. */
+  switcherCash?: number | null;
+  /** Rates by loan-to-value or BER, lowest LTV first; absent or null = one rate for everyone. */
+  bands?: RateBand[] | null;
   details: string | null;
   audience: ProductAudience[];
   active: boolean;

@@ -503,3 +503,93 @@ test("full medical card: reduced USC bands at €60,000 or less, you only, both 
     assert.deepEqual(m.spouseUsc, computeIrishTax(married, year).spouseUsc);
   }
 });
+
+/* ---------- age exemption and marginal relief, TCA 1997 s.188 ---------- */
+
+const aged = (over: Partial<IncomeTaxInput> = {}): IncomeTaxInput => ({
+  maritalStatus: "single",
+  hasChildOnChildBenefit: false,
+  isPrincipalCarerOfDependentChild: false,
+  age: 66,
+  employmentIncome: 0,
+  selfEmploymentOrOtherIncome: 0,
+  pensionContribution: 0,
+  ...over,
+});
+const couple = (employmentIncome: number, over: Partial<IncomeTaxInput> = {}) =>
+  aged({ maritalStatus: "married", employmentIncome, ...over });
+const near = (a: number, b: number, what = "") => assert.ok(Math.abs(a - b) < 1e-6, `${what} ${a} ≠ ${b}`);
+
+test("s.188: exempt at the limit, 40% of the excess one euro over, every year", () => {
+  for (const year of [2025, 2026, 2027]) {
+    const at = computeIrishTax(aged({ unearnedIncome: 18_000 }), year).incomeTax;
+    assert.equal(at.netTax, 0);
+    assert.equal(at.ageRelief?.kind, "exemption");
+    const over = computeIrishTax(aged({ unearnedIncome: 18_001 }), year).incomeTax;
+    near(over.netTax, 0.4);
+    assert.equal(over.ageRelief?.kind, "marginal");
+
+    assert.equal(computeIrishTax(couple(36_000), year).incomeTax.netTax, 0);
+    near(computeIrishTax(couple(36_001), year).incomeTax.netTax, 0.4);
+    // Both incomes count towards the one joint limit.
+    near(computeIrishTax(couple(35_001, { spouseEmploymentIncome: 1_000 }), year).incomeTax.netTax, 0.4);
+  }
+  near(computeIrishTax(couple(38_000), 2026).incomeTax.netTax, 800);
+});
+
+test("s.188: Revenue's John (TDM Part 07-01-18, Example 3): credits beat marginal relief", () => {
+  // €50,000, no children, 2025: €3,510 under the credits, €5,600 under marginal relief.
+  const r = computeIrishTax(couple(50_000, { age: 69 }), 2025).incomeTax;
+  assert.equal(r.totalCredits, 6_490);
+  assert.equal(r.netTax, 3_510);
+  assert.equal(r.ageRelief, null);
+});
+
+test("s.188: Revenue's Paddy (Example 2) without the child increase the form cannot know", () => {
+  // Revenue: €1,110 after credits, both here and there. Its €340 uses a
+  // €37,150 limit for two children; on €36,000 the 40% is of €2,000.
+  const r = computeIrishTax(couple(38_000, { age: 68 }), 2025).incomeTax;
+  assert.equal(r.grossTax - r.totalCredits, 1_110);
+  near(r.netTax, 800);
+  near(r.ageRelief!.amount, 310);
+});
+
+test("s.188: at and above twice the limit the normal tax applies", () => {
+  for (const [limit, input] of [[18_000, aged()], [36_000, aged({ maritalStatus: "married" })]] as const) {
+    for (const income of [2 * limit, 2 * limit + 1]) {
+      const r = computeIrishTax({ ...input, unearnedIncome: income }, 2026).incomeTax;
+      assert.equal(r.ageRelief, null);
+      assert.equal(r.netTax, r.grossTax - r.totalCredits);
+    }
+  }
+});
+
+test("s.188: from the year you reach 65, and nobody younger changes", () => {
+  assert.equal(computeIrishTax(aged({ age: 65, unearnedIncome: 18_000 }), 2026).incomeTax.netTax, 0);
+  assert.equal(computeIrishTax(aged({ age: 64, unearnedIncome: 18_000 }), 2026).incomeTax.netTax, 1_600);
+  for (const maritalStatus of ["single", "married", "widowed"] as const)
+    for (let age = 0; age < 65; age += 8)
+      for (let income = 0; income <= 80_000; income += 4_000) {
+        const r = computeIrishTax(aged({ maritalStatus, age, employmentIncome: income }), 2026).incomeTax;
+        assert.equal(r.ageRelief, null);
+        assert.equal(r.netTax, Math.max(0, r.grossTax - r.totalCredits));
+      }
+});
+
+test("s.188: income tax only, and relieved pension contributions come off total income", () => {
+  const r = computeIrishTax(aged({ selfEmploymentOrOtherIncome: 20_000, age: 65 }), 2026);
+  assert.ok(r.usc.total > 0 && r.prsi.total > 0);
+  near(r.incomeTax.netTax, 0); // €4,000 less €4,245 of credits: no relief needed
+  assert.equal(r.incomeTax.ageRelief, null);
+  const paid = computeIrishTax(couple(40_000, { pensionContribution: 4_000 }), 2026).incomeTax;
+  assert.equal(paid.taxableIncome, 36_000);
+  assert.equal(paid.netTax, 0);
+});
+
+test("s.188: the lines on the page add up to the net tax", () => {
+  for (let income = 0; income <= 80_000; income += 500)
+    for (const input of [aged({ unearnedIncome: income }), couple(income)]) {
+      const r = computeIrishTax(input, 2027).incomeTax;
+      near(Math.max(0, r.grossTax - r.totalCredits) - (r.ageRelief?.amount ?? 0), r.netTax, `€${income}`);
+    }
+});

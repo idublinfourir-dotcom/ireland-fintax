@@ -10,7 +10,7 @@ import { localDate, MONTHS, numberFormat, shortMonth, type Locale } from "../lib
 import { getLocale, getT } from "../lib/messages";
 import { investmentAccountMessages } from "../lib/messages/investment-account";
 
-/* The Irish Investment Account (Budget 2027, Finance (No. 2) Bill 2026).
+/* The Irish Investment Account (Budget 2027, Finance (No. 2) Act 2026).
  *
  * In every language; copy in messages/investment-account.ts, figures from
  * lib/ireland-investment-account.ts, filled in as {placeholders} so each
@@ -20,7 +20,7 @@ import { investmentAccountMessages } from "../lib/messages/investment-account";
  * than repeating it. Source titles stay English: they name the documents. */
 
 const { annualLimit, taxFreeThreshold } = INVESTMENT_ACCOUNT;
-const BILL = "https://data.oireachtas.ie/ie/oireachtas/bill/2026/98/eng/ver_a/b98a26d.pdf";
+const ACT = "https://data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf";
 const SPEECH = "https://www.gov.ie/en/department-of-finance/speeches/statement-by-minister-harris-on-budget-2027/";
 
 const euros = (locale: Locale) =>
@@ -44,7 +44,7 @@ const TIMELINE: (string | null)[] = [
   "2026-10-19",
   "2026-10-20",
   "2026-11",
-  "2026-12",
+  "2026-12-22",
   null,
   "2027-07-01",
 ];
@@ -60,7 +60,7 @@ function when(locale: Locale, iso: string): string {
 const RELATED = ["/personal/investment", "/tools/ireland-cgt", "/budget/2027", "/blog/how-savings-and-investments-are-taxed"];
 
 const sources = [
-  { href: BILL, label: "Finance (No. 2) Bill 2026 as amended in Dáil Select Committee, section 27: new Part 27A, Individual Investment Account (12 November 2026)" },
+  { href: ACT, label: "Finance (No. 2) Act 2026, section 31: new Part 27A, Individual Investment Account (signed 22 December 2026)" },
   { href: "https://data.oireachtas.ie/ie/oireachtas/bill/2026/98/eng/memo/b9826d-memo.pdf", label: "Finance (No. 2) Bill 2026, Explanatory Memorandum" },
   { href: "https://assets.gov.ie/static/documents/c6792805/20261012_Budget_2027_Tax_Policy_Changes_Book.pdf", label: "Department of Finance, Budget 2027 Tax Policy Changes, chapter 9 (12 October 2026)" },
   { href: SPEECH, label: "Statement by the Tánaiste and Minister for Finance on Budget 2027 (6 October 2026)" },

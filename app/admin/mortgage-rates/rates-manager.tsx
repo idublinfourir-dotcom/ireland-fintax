@@ -32,6 +32,10 @@ export interface AdminProduct {
   cashbackPercent: number | null;
   cashbackFlat: number | null;
   minLoan: number | null;
+  cashbackMinLoan: number | null;
+  switcherCash: number | null;
+  /** One band a line, as parseBands reads it. */
+  bands: string;
   details: string;
   audience: string[];
   active: boolean;
@@ -214,6 +218,12 @@ function ProductForm({ product }: { product?: AdminProduct }) {
           <Field label="Minimum loan (€)">
             <input name="min_loan" type="number" step="1000" min="1000" defaultValue={product?.minLoan ?? ""} placeholder="none" className={inputClass} />
           </Field>
+          <Field label="Cashback minimum loan (€)">
+            <input name="cashback_min_loan" type="number" step="1" min="1" defaultValue={product?.cashbackMinLoan ?? ""} placeholder="none: flat cashback on any loan" className={inputClass} />
+          </Field>
+          <Field label="Switcher cash (€)">
+            <input name="switcher_cash" type="number" step="1" min="1" defaultValue={product?.switcherCash ?? ""} placeholder="none" className={inputClass} />
+          </Field>
           <div className="flex items-end gap-4 pb-1">
             <label className="flex items-center gap-1.5 text-sm text-ink">
               <input type="checkbox" name="green" defaultChecked={product?.green ?? false} className="h-4 w-4 accent-primary-500" />
@@ -224,6 +234,13 @@ function ProductForm({ product }: { product?: AdminProduct }) {
               Active
             </label>
           </div>
+          <Field label="Rates by loan-to-value or BER (optional)" className="sm:col-span-2 lg:col-span-4">
+            <textarea name="bands" rows={4} defaultValue={product?.bands ?? ""} placeholder={"up to LTV % | rate | APRC | rate after fixed | BER letter\n80 | 3.45 | 4.21 | 4.5\n90 | 3.7 | 4.43 | 4.7"} className={`${inputClass} h-auto py-2 font-mono`} />
+            <span className="mt-1 block text-xs text-muted">
+              One line each: up to LTV % | rate | APRC | rate after fixed | BER letter. The last two are optional; X means
+              exempt or not known. The interest rate above must be one of the lines.
+            </span>
+          </Field>
           <Field label="Offer details (shown under “See details”)" className="sm:col-span-2 lg:col-span-4">
             <textarea name="details" rows={2} defaultValue={product?.details ?? ""} placeholder="e.g. 2% of the mortgage paid in cashback shortly after closing, and a further 1% at the end of year 5." className={`${inputClass} h-auto py-2`} />
           </Field>

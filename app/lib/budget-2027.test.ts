@@ -7,7 +7,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compareYears } from "./ireland-income-tax.ts";
+import { compareYears, computeIrishTax } from "./ireland-income-tax.ts";
 import {
   EMPTY_PROFILE,
   allMeasures,
@@ -17,6 +17,8 @@ import {
   type BudgetProfile,
   type PersonalLine,
 } from "./budget-2027.ts";
+import { budgetMessages } from "./messages/budget.ts";
+import { calcMessages } from "./messages/calc.ts";
 
 const profile = (over: Partial<BudgetProfile>): BudgetProfile => ({ ...EMPTY_PROFILE, ...over });
 
@@ -164,13 +166,12 @@ test("only what applies: a renter sees nothing about farms, companies or pension
   }
 });
 
-test("timeline: dated lines in order, unannounced ones last", () => {
-  // Heating oil is dated now (14 Oct 2026); the student contribution is the
-  // one measure still without a start date.
+test("timeline: dated lines in order, undated ones last", () => {
+  // The student contribution names an academic year, not a date.
   const r = personalise(profile({ smoker: true, heatingOil: true, funds: true, welfarePayment: true, college: true, studentsInCollege: 1 }));
   const dates = r.timeline.filter((t) => t.starts.date).map((t) => t.starts.date as string);
   assert.deepEqual(dates, [...dates].sort());
-  assert.equal(r.timeline.at(-1)?.starts.label, "Not announced yet");
+  assert.equal(r.timeline.at(-1)?.starts.label, "2026/27 academic year");
 });
 
 test("every measure has a status and a start label; ids are unique", () => {
@@ -181,6 +182,44 @@ test("every measure has a status and a start label; ids are unique", () => {
     assert.ok(m.starts.label.length > 0, m.id);
     assert.ok(m.summary.length > 0, m.id);
     assert.ok(m.source.url.startsWith("https://"), m.id);
+  }
+});
+
+/* The planner leaves age blank under 66. Auto-enrolment is the same 1.5% in both
+   years, so only take-home moves with age, never the year on year tax lines. */
+test("a blank age leaves the income tax, USC and PRSI lines right", () => {
+  for (const employmentIncome of [15_000, 20_000, 60_000, 120_000]) {
+    const input = incomeTaxInputFor(profile({ employee: true, employmentIncome, renting: true, rentMonthly: 1_000 }));
+    const aged = { ...input, age: 35 };
+    for (const year of [2026, 2027]) {
+      const [a, b] = [computeIrishTax(input, year), computeIrishTax(aged, year)];
+      assert.deepEqual([a.incomeTax.netTax, a.usc.total, a.prsi.total], [b.incomeTax.netTax, b.usc.total, b.prsi.total]);
+    }
+    const annual = (i: typeof input) => compareYears(i, 2027, 2026).delta.annual;
+    assert.ok(Math.abs(annual(input) - annual(aged)) < 0.01, String(employmentIncome));
+  }
+  // Take-home itself does need the age, so the calculator asks for it.
+  const sixty = incomeTaxInputFor(profile({ employee: true, employmentIncome: 60_000 }));
+  assert.equal(sixty.age, 0);
+  assert.equal(Math.round(computeIrishTax({ ...sixty, age: 35 }, 2027).netIncome), 44_701);
+});
+
+/* Finance (No. 2) Act 2026 s.31(2) and s.83(24): law, but nothing starts until
+   the Minister for Finance makes an order. */
+test("only the measures waiting for a ministerial order say so", () => {
+  const waiting = allMeasures().filter((m) => m.status === "awaiting-order").map((m) => m.id);
+  assert.deepEqual(waiting, ["derelict-property", "investment-account"]);
+});
+
+test("no Budget line calls the signed Act a Bill or not yet law, in any language", () => {
+  const stale = /\bbill\b|proyecto de ley|projeto de lei|bhille airgeadais|مشروع قانون|not yet law/i;
+  for (const [locale, t] of Object.entries(budgetMessages)) {
+    assert.deepEqual(Object.keys(t.statuses), Object.keys(budgetMessages.en.statuses), locale);
+    assert.ok(!/undefined/.test(allMeasures().map((m) => String(t.statuses[m.status])).join()), locale);
+    const { everythingLede, planner, ...rest } = t; // the lede and the gas bill hint use the words correctly
+    assert.ok(everythingLede && planner);
+    assert.doesNotMatch(JSON.stringify(rest), stale, locale);
+    assert.doesNotMatch(calcMessages[locale as keyof typeof calcMessages].budgetStatus, stale, locale);
   }
 });
 

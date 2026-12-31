@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ReviewedBy } from "../../components/reviewed-by";
-import { Breadcrumbs, BudgetNote, Container, PageHero } from "../../components/ui";
+import { Breadcrumbs, Container, PageHero } from "../../components/ui";
+import { BudgetNoteLink } from "../../components/calculator-fields";
 import { ContactCta } from "../../components/sections";
 import { CalculatorTabs } from "../../components/tool-tabs";
 import { IrelandRdTaxCreditCalculator } from "../../components/ireland-rd-tax-credit-calculator";
@@ -48,7 +49,9 @@ export default async function IrelandRdTaxCreditPage() {
           <IrelandRdTaxCreditCalculator config={config} />
         </div>
 
-        <BudgetNote>{t.budgetNote}</BudgetNote>
+        <p className="mt-6 text-sm leading-6 text-muted">
+          {t.budgetNote} <BudgetNoteLink />
+        </p>
         <ReviewedBy className="mt-2" />
 
         <div className="mt-12 grid gap-6 sm:grid-cols-3">

@@ -67,13 +67,13 @@ test("reproduces the workbook's net returns", () => {
   // 10-yr Solidarity Bond is tax-free, so net === gross
   assert.ok(Math.abs(netReturn(byId("state-savings-10yr-solidarity"), m) - 0.0266) < 1e-9);
   // Global equity ETF 6.5% mid less 35% exit tax = 4.225%. The workbook had
-  // 4.03% at 38%; exit tax falls to 35% on 1 January 2027 (Budget 2027).
+  // 4.03% at 38%; exit tax is 35% from 1 January 2027 (Finance (No. 2) Act 2026).
   assert.ok(Math.abs(netReturn(byId("global-equity-etf"), m) - 0.04225) < 1e-9);
   // Investment trust 6.5% mid less 31% CGT = 4.485%. The workbook had 4.355%
   // at 33%; CGT fell to 31% on 7 October 2026 (Budget 2027).
   assert.ok(Math.abs(netReturn(byId("investment-trusts"), m) - 0.04485) < 1e-9);
-  // Raisin 3.365% mid less 33% DIRT = 2.25455% (rates of 16 November 2026)
-  assert.ok(Math.abs(netReturn(byId("raisin-fixed-term"), m) - 0.0225455) < 1e-9);
+  // Raisin 3.625% mid less 33% DIRT = 2.42875% (rates of 31 December 2026)
+  assert.ok(Math.abs(netReturn(byId("raisin-fixed-term"), m) - 0.0242875) < 1e-9);
 });
 
 test("marginal-rate options follow the investor's own rate", () => {
@@ -81,8 +81,8 @@ test("marginal-rate options follow the investor's own rate", () => {
   assert.equal(bond.effectiveTax, "marginal");
   assert.equal(effectiveTaxRate(bond, 0.52), 0.52);
   assert.equal(effectiveTaxRate(bond, 0.2), 0.2);
-  // 3.52% yield (28 October 2026) less 52% = 1.6896%
-  assert.ok(Math.abs(netReturn(bond, 0.52) - 0.016896) < 1e-9);
+  // 3.44% yield (31 December 2026) less 52% = 1.6512%
+  assert.ok(Math.abs(netReturn(bond, 0.52) - 0.016512) < 1e-9);
   // A standard-rate taxpayer keeps more of the same coupon.
   assert.ok(netReturn(bond, 0.2) > netReturn(bond, 0.52));
 });
@@ -360,4 +360,13 @@ test("the plan carries the link through to each result", () => {
   for (const r of plan.results) {
     assert.equal(r.option.link.url, byId(r.option.id).link.url);
   }
+});
+
+test("pension routes flag money above the 2027 Standard Fund Threshold", () => {
+  const caps = (amount: number) =>
+    planInvestments(inputs({ amount, risk: 5, horizon: "long" }))
+      .results.find((r) => r.option.id === "executive-pension")
+      ?.flagCodes.filter((f) => f.kind === "cap");
+  assert.deepEqual(caps(2_400_000), []);
+  assert.deepEqual(caps(2_400_001), [{ kind: "cap", cap: 2_400_000 }]);
 });

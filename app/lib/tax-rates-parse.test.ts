@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { TAX_YEARS, parseYearRates, yearRatesToJson } from "./tax-rates-parse.ts";
-import { RATES_BY_YEAR } from "./ireland-income-tax.ts";
+import { RATES_BY_YEAR, computeIrishTax } from "./ireland-income-tax.ts";
 
 /** What a document looks like after a trip through MongoDB: plain JSON. */
 const stored = (year: number) => JSON.parse(JSON.stringify(yearRatesToJson(RATES_BY_YEAR[year])));
@@ -83,4 +83,19 @@ test("bad data fails the whole year, so the caller falls back to code", () => {
 
 test("a year with no coded config can't borrow fallbacks, so missing fields fail it", () => {
   assert.equal(parseYearRates(2030, withoutNewerFields(2027)), null);
+});
+
+test("rates read from an old document still give the age 65 exemption", () => {
+  const input = {
+    maritalStatus: "single" as const,
+    hasChildOnChildBenefit: false,
+    isPrincipalCarerOfDependentChild: false,
+    age: 66,
+    employmentIncome: 0,
+    selfEmploymentOrOtherIncome: 0,
+    unearnedIncome: 18_000,
+    pensionContribution: 0,
+  };
+  for (const year of TAX_YEARS)
+    assert.equal(computeIrishTax(input, year, parseYearRates(year, withoutNewerFields(year))!).incomeTax.netTax, 0, String(year));
 });
