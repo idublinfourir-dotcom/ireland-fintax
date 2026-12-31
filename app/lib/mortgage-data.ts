@@ -66,6 +66,9 @@ export async function getMortgageData(): Promise<MortgageData> {
       cashbackPercent: r.cashbackPercent ?? undefined,
       cashbackFlat: r.cashbackFlat ?? undefined,
       minLoan: r.minLoan ?? undefined,
+      cashbackMinLoan: r.cashbackMinLoan ?? undefined,
+      switcherCash: r.switcherCash ?? undefined,
+      bands: r.bands ?? undefined,
       details: r.details ?? undefined,
       audience: r.audience,
     }));

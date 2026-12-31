@@ -5,7 +5,7 @@ import {
 } from "../../lib/collections";
 import { requireAdmin } from "../../lib/auth/guards";
 import { getRecentAudit } from "../../lib/rate-audit";
-import { DEFAULT_POLICY, RATES_AS_OF } from "../../lib/ireland-mortgage";
+import { DEFAULT_POLICY, RATES_AS_OF, formatBands } from "../../lib/ireland-mortgage";
 import { RatesManager, type AdminProduct, type AdminSettings } from "./rates-manager";
 
 export const metadata: Metadata = {
@@ -43,6 +43,9 @@ export default async function MortgageRatesPage() {
     cashbackPercent: r.cashbackPercent,
     cashbackFlat: r.cashbackFlat,
     minLoan: r.minLoan ?? null,
+    cashbackMinLoan: r.cashbackMinLoan ?? null,
+    switcherCash: r.switcherCash ?? null,
+    bands: formatBands(r.bands ?? []),
     details: r.details ?? "",
     audience: r.audience,
     active: r.active,

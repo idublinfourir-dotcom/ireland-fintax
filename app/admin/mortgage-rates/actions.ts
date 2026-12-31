@@ -6,31 +6,16 @@ import {
   mortgageProductsCollection,
   mortgageSettingsCollection,
   toObjectId,
-  type ProductAudience,
-  type RateType,
 } from "../../lib/collections";
 import { requireAdmin } from "../../lib/auth/guards";
 import { formNumber } from "../../lib/form-number";
 import { recordAudit } from "../../lib/rate-audit";
+import { changes, parseProduct } from "./parse-product";
 
 export interface ActionState {
   status: "idle" | "saved" | "error";
   message?: string;
 }
-
-const RATE_TYPES = [
-  "variable",
-  "fixed-1",
-  "fixed-2",
-  "fixed-3",
-  "fixed-4",
-  "fixed-5",
-  "fixed-7",
-  "fixed-10",
-  "fixed-full",
-] as const;
-
-const AUDIENCES = ["first-time", "trading-up", "switch", "investment"] as const;
 
 function revalidate() {
   revalidatePath("/personal/mortgage");
@@ -38,117 +23,6 @@ function revalidate() {
 }
 
 const num = formNumber;
-
-/** The fields of `after` whose value differs from `before`, for the change
-    log. Compared as JSON so arrays (the buyer types) compare by content. */
-function changes(
-  before: Record<string, unknown> | null,
-  after: Record<string, unknown>,
-): { field: string; from: unknown; to: unknown }[] {
-  return Object.keys(after)
-    .filter((k) => JSON.stringify(before?.[k] ?? null) !== JSON.stringify(after[k] ?? null))
-    .map((k) => ({ field: k, from: before?.[k] ?? null, to: after[k] }));
-}
-
-/** Optional numeric field: empty input → null, otherwise the parsed number. */
-const optNum = (v: FormDataEntryValue | null): number | null => {
-  const s = String(v ?? "").trim();
-  return s === "" ? null : Number(s);
-};
-
-interface ParsedProduct {
-  lender: string;
-  name: string;
-  rateType: RateType;
-  ratePercent: number;
-  aprcPercent: number;
-  maxLtv: number;
-  green: boolean;
-  cashback: string | null;
-  revertRatePercent: number | null;
-  cashbackPercent: number | null;
-  cashbackFlat: number | null;
-  minLoan: number | null;
-  details: string | null;
-  audience: ProductAudience[];
-  active: boolean;
-}
-
-function parseProduct(formData: FormData): ParsedProduct | string {
-  const lender = String(formData.get("lender") ?? "").trim();
-  const name = String(formData.get("name") ?? "").trim();
-  const rateType = String(formData.get("rate_type") ?? "");
-  const ratePercent = num(formData.get("rate_percent"));
-  const aprcPercent = num(formData.get("aprc_percent"));
-  // Entered as a percentage (90), stored as a fraction (0.9).
-  const maxLtv = num(formData.get("max_ltv_percent")) / 100;
-  const cashback = String(formData.get("cashback") ?? "").trim();
-  const revertRatePercent = optNum(formData.get("revert_rate_percent"));
-  const cashbackPercent = optNum(formData.get("cashback_percent"));
-  const cashbackFlat = optNum(formData.get("cashback_flat"));
-  const minLoan = optNum(formData.get("min_loan"));
-  const details = String(formData.get("details") ?? "").trim();
-  const audience = formData
-    .getAll("audience")
-    .map(String)
-    .filter((a): a is (typeof AUDIENCES)[number] =>
-      (AUDIENCES as readonly string[]).includes(a),
-    );
-
-  if (!lender) return "Lender is required.";
-  if (!name) return "Product name is required.";
-  if (!(RATE_TYPES as readonly string[]).includes(rateType))
-    return "Pick a rate type.";
-  /* Plausibility ranges, not just possible ones: they catch a slipped decimal
-     point (35 for 3.5, 9 for 90) before it reaches the public table. Irish
-     mortgage rates have sat between about 2% and 8% for two decades. */
-  if (!Number.isFinite(ratePercent) || ratePercent < 0.5 || ratePercent > 15)
-    return "Interest rate looks wrong: expected 0.5 to 15 (%).";
-  if (!Number.isFinite(aprcPercent) || aprcPercent < 0.5 || aprcPercent > 20)
-    return "APRC looks wrong: expected 0.5 to 20 (%).";
-  if (!Number.isFinite(maxLtv) || maxLtv < 0.5 || maxLtv > 1)
-    return "Max LTV looks wrong: expected 50 to 100 (%).";
-  if (
-    revertRatePercent !== null &&
-    (!Number.isFinite(revertRatePercent) || revertRatePercent < 0.5 || revertRatePercent > 15)
-  )
-    return "Revert rate looks wrong: expected 0.5 to 15 (%), or leave it empty.";
-  if (
-    cashbackPercent !== null &&
-    (!Number.isFinite(cashbackPercent) || cashbackPercent <= 0 || cashbackPercent > 10)
-  )
-    return "Cashback % looks wrong: expected up to 10 (%), or leave it empty.";
-  if (
-    cashbackFlat !== null &&
-    (!Number.isFinite(cashbackFlat) || cashbackFlat <= 0 || cashbackFlat > 50_000)
-  )
-    return "Flat cashback looks wrong: expected up to €50,000, or leave it empty.";
-  if (
-    minLoan !== null &&
-    (!Number.isFinite(minLoan) || minLoan <= 0 || minLoan > 5_000_000)
-  )
-    return "Minimum loan looks wrong: expected up to €5,000,000, or leave it empty.";
-  if (audience.length === 0) return "Pick at least one buyer type.";
-
-  return {
-    lender,
-    name,
-    // Narrowed by the RATE_TYPES check above.
-    rateType: rateType as RateType,
-    ratePercent,
-    aprcPercent,
-    maxLtv,
-    green: formData.get("green") === "on",
-    cashback: cashback || null,
-    revertRatePercent,
-    cashbackPercent,
-    cashbackFlat,
-    minLoan,
-    details: details || null,
-    audience,
-    active: formData.get("active") === "on",
-  };
-}
 
 /** Insert (no id) or update (hidden id field) a lender product. */
 export async function saveProduct(
