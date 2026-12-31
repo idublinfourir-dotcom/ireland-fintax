@@ -25,7 +25,7 @@ const en = {
     lede: "{count} Irish tax calculators built on Revenue’s published rates, the Central Bank’s mortgage rules, and plain-English guides.",
     cta: "Start planning",
     budget: "{budget} hub",
-    checks: ["Budget 2027 changes included, subject to the Finance Bill"],
+    checks: ["Budget 2027 and Finance (No. 2) Act 2026 included"],
     stats: {
       tools: "Tax calculators",
       band: "Standard cut-off, {year}",
@@ -39,7 +39,7 @@ const en = {
     items: [
       { title: "Salary & Budget", note: "Take-home pay, the {band} standard band and tax credits." },
       { title: "Shares, property, crypto", note: "Capital gains tax and the {exemption} annual exemption." },
-      { title: "Buying a home", note: "The 4x borrowing limit and lender rates." },
+      { title: "Buying a home", note: "The 4x or 3.5x borrowing limit and lender rates." },
       { title: "Starting a business", note: "Sole trader vs Ltd, VAT registration and Form 11." },
     ],
   },
@@ -132,7 +132,7 @@ const en = {
       },
       {
         title: "Property & mortgages",
-        note: "The Central Bank 4x borrowing rule, lender rates, green mortgages and cashback.",
+        note: "The Central Bank 4x or 3.5x borrowing rule, lender rates, green mortgages and cashback.",
         tags: ["Mortgage calculator", "Lender rates", "Green mortgages"],
       },
       {
@@ -142,8 +142,8 @@ const en = {
       },
       {
         title: "Investment Account",
-        note: "Announced, in the Finance Bill and not yet law (status checked 16 November 2026). From 1 July 2027: 1% a year on value above €50,000, and no deemed disposal.",
-        tags: ["1% a year", "€12,000 a year in", "From July 2027"],
+        note: "Now law, not open yet: it needs a ministerial order. The Government plans 1 July 2027. 1% a year on value above €50,000, and no deemed disposal.",
+        tags: ["1% a year", "€12,000 a year in", "Not open yet"],
       },
       {
         title: "{budget} hub",
@@ -163,7 +163,7 @@ const en = {
     cardEyebrow: "Your life. Your questions.",
     topics: ["Home & renting", "Work & income", "Family", "Saving & pensions"],
     caption: "A clearer view of what changes.",
-    status: "Announced on 6 October 2026. Most changes become law with the Finance Act. Checked {date}.",
+    status: "Announced on 6 October 2026. Most changes are now law. Checked {date}.",
   },
 
   learn: {
@@ -171,7 +171,7 @@ const en = {
     title: "Learn. Calculate. *Take action.*",
     items: [
       { title: "Learn", note: "Read plain-English guides on income tax, USC bands, PRSI and investment tax rules.", link: "Browse guides" },
-      { title: "Calculate", note: "Simulate take-home pay, 4x Central Bank mortgage borrowing limits and capital gains tax.", link: "Open calculators" },
+      { title: "Calculate", note: "Simulate take-home pay, 4x or 3.5x Central Bank mortgage borrowing limits and capital gains tax.", link: "Open calculators" },
       { title: "Take action", note: "Execute Form 11 returns, claim rent tax credits, meet Revenue Pay & File deadlines and build tax-efficient wealth.", link: "View deadlines" },
     ],
   },
@@ -183,7 +183,7 @@ const en = {
     items: [
       {
         question: "How is an ETF taxed in Ireland?",
-        answer: "Most Irish-domiciled and European UCITS ETFs are taxed under exit tax, not capital gains tax (CGT): 38% in 2026, and 35% from 1 January 2027 under Budget 2027 (announced, subject to the Finance Bill). Tax is due when you sell, and every 8 years under the deemed disposal rule. Losses cannot be set against gains on ordinary shares.",
+        answer: "Most Irish-domiciled and European UCITS ETFs are taxed under exit tax, not capital gains tax (CGT): 35% from 1 January 2027 under the Finance (No. 2) Act 2026 (38% in 2026). Tax is due when you sell, and every 8 years under the deemed disposal rule. Losses cannot be set against gains on ordinary shares.",
         link: "Read the complete ETF guide",
       },
       {
@@ -246,7 +246,7 @@ const ga: HomeMessages = {
     lede: "Áireamháin chánach na hÉireann ({count}) bunaithe ar rátaí foilsithe Revenue, rialacha morgáiste an Bhainc Ceannais agus treoracha i dteanga shimplí.",
     cta: "Tosaigh ag pleanáil",
     budget: "Mol {budget}",
-    checks: ["Athruithe Bhuiséad 2027 san áireamh, faoi réir an Bhille Airgeadais"],
+    checks: ["Buiséad 2027 agus an tAcht Airgeadais (Uimh. 2) 2026 san áireamh"],
     stats: {
       tools: "Áireamháin chánach",
       band: "Banda caighdeánach, {year}",
@@ -260,7 +260,7 @@ const ga: HomeMessages = {
     items: [
       { title: "Tuarastal agus Buiséad", note: "Glanphá, an banda caighdeánach {band} agus creidmheasanna cánach." },
       { title: "Scaireanna, maoin, crypto", note: "Cáin ghnóchan caipitiúil agus an díolúine bhliantúil {exemption}." },
-      { title: "Teach a cheannach", note: "An teorainn iasachta 4x agus rátaí na n-iasachtóirí." },
+      { title: "Teach a cheannach", note: "An teorainn iasachta 4x nó 3.5x agus rátaí na n-iasachtóirí." },
       { title: "Gnó a bhunú", note: "Trádálaí aonair nó Teo, clárú CBL agus Foirm 11." },
     ],
   },
@@ -351,7 +351,7 @@ const ga: HomeMessages = {
       },
       {
         title: "Maoin agus morgáistí",
-        note: "Riail iasachta 4x an Bhainc Ceannais, rátaí na n-iasachtóirí, morgáistí glasa agus aisíoc airgid.",
+        note: "Riail iasachta 4x nó 3.5x an Bhainc Ceannais, rátaí na n-iasachtóirí, morgáistí glasa agus aisíoc airgid.",
         tags: ["Áireamhán morgáiste", "Rátaí iasachtóirí", "Morgáistí glasa"],
       },
       {
@@ -361,8 +361,8 @@ const ga: HomeMessages = {
       },
       {
         title: "Cuntas Infheistíochta",
-        note: "Fógartha, sa Bhille Airgeadais agus nach dlí fós (stádas seiceáilte 16 Samhain 2026). An cuntas nua ón 1 Iúil 2027: 1% sa bhliain ar luach os cionn €50,000, agus gan diúscairt mheasta.",
-        tags: ["1% sa bhliain", "€12,000 isteach sa bhliain", "Ó Iúil 2027"],
+        note: "Ina dhlí anois, gan oscailt fós: tá ordú ón Aire Airgeadais ag teastáil. Tá 1 Iúil 2027 beartaithe ag an Rialtas. 1% sa bhliain ar luach os cionn €50,000, agus gan diúscairt mheasta.",
+        tags: ["1% sa bhliain", "€12,000 isteach sa bhliain", "Gan oscailt fós"],
       },
       {
         title: "Mol {budget}",
@@ -381,7 +381,7 @@ const ga: HomeMessages = {
     cardEyebrow: "Do shaol. Do cheisteanna.",
     topics: ["Teach agus cíos", "Obair agus ioncam", "Teaghlach", "Coigilt agus pinsin"],
     caption: "Léargas níos soiléire ar a n-athraíonn.",
-    status: "Fógartha ar 6 Deireadh Fómhair 2026. Déantar dlí den chuid is mó de na hathruithe leis an Acht Airgeadais. Seiceáilte {date}.",
+    status: "Fógartha ar 6 Deireadh Fómhair 2026. Tá an chuid is mó de na hathruithe ina ndlí anois. Seiceáilte {date}.",
   },
 
   learn: {
@@ -389,7 +389,7 @@ const ga: HomeMessages = {
     title: "Foghlaim. Áirigh. *Gníomhaigh.*",
     items: [
       { title: "Foghlaim", note: "Léigh treoracha soiléire ar cháin ioncaim, bandaí MSU, ÁSPC agus rialacha cánach ar infheistíocht.", link: "Brabhsáil na treoracha" },
-      { title: "Áirigh", note: "Samhlaigh glanphá, teorainneacha iasachta morgáiste 4x an Bhainc Ceannais agus cáin ghnóchan caipitiúil.", link: "Oscail na háireamháin" },
+      { title: "Áirigh", note: "Samhlaigh glanphá, teorainneacha iasachta morgáiste 4x nó 3.5x an Bhainc Ceannais agus cáin ghnóchan caipitiúil.", link: "Oscail na háireamháin" },
       { title: "Gníomhaigh", note: "Comhdaigh tuairisceáin Fhoirm 11, éiligh creidmheasanna cánach cíosa, coinnigh spriocdhátaí Íoc agus Comhdaigh Revenue agus tóg saibhreas atá éifeachtach ó thaobh cánach de.", link: "Féach na spriocdhátaí" },
     ],
   },
@@ -400,7 +400,7 @@ const ga: HomeMessages = {
     items: [
       {
         question: "Conas a ghearrtar cáin ar ETF in Éirinn?",
-        answer: "Gearrtar cáin scoir, ní cáin ghnóchan caipitiúil (CGC), ar fhormhór na ETFanna atá lonnaithe in Éirinn agus ar ETFanna Eorpacha UCITS: 38% in 2026, agus 35% ón 1 Eanáir 2027 faoi Bhuiséad 2027 (fógartha, faoi réir an Bhille Airgeadais). Bíonn cáin dlite nuair a dhíolann tú, agus gach 8 mbliana faoin riail diúscartha measta. Ní féidir caillteanais a fhritháireamh in aghaidh gnóchan ar ghnáthscaireanna.",
+        answer: "Gearrtar cáin scoir, ní cáin ghnóchan caipitiúil (CGC), ar fhormhór na ETFanna atá lonnaithe in Éirinn agus ar ETFanna Eorpacha UCITS: 35% ón 1 Eanáir 2027 faoin Acht Airgeadais (Uimh. 2) 2026 (38% in 2026). Bíonn cáin dlite nuair a dhíolann tú, agus gach 8 mbliana faoin riail diúscartha measta. Ní féidir caillteanais a fhritháireamh in aghaidh gnóchan ar ghnáthscaireanna.",
         link: "Léigh an treoir iomlán ar ETFanna",
       },
       {
@@ -461,7 +461,7 @@ const es: HomeMessages = {
     lede: "{count} calculadoras fiscales irlandesas basadas en los tipos publicados por Revenue, las reglas hipotecarias del Banco Central y guías con palabras sencillas.",
     cta: "Empieza a planificar",
     budget: "Centro del {budget}",
-    checks: ["Incluye los cambios del Presupuesto 2027, sujetos al Proyecto de Ley de Finanzas"],
+    checks: ["Incluye el Presupuesto 2027 y la Ley de Finanzas (n.º 2) de 2026"],
     stats: {
       tools: "Calculadoras fiscales",
       band: "Banda estándar, {year}",
@@ -475,7 +475,7 @@ const es: HomeMessages = {
     items: [
       { title: "Salario y Presupuesto", note: "Sueldo neto, la banda estándar de {band} y los créditos fiscales." },
       { title: "Acciones, inmuebles, cripto", note: "El impuesto sobre ganancias de capital y la exención anual de {exemption}." },
-      { title: "Comprar vivienda", note: "El límite de préstamo de 4x y los tipos de los bancos." },
+      { title: "Comprar vivienda", note: "El límite de préstamo de 4x o 3,5x y los tipos de los bancos." },
       { title: "Crear un negocio", note: "Autónomo o sociedad (Ltd), alta en el IVA y el Form 11." },
     ],
   },
@@ -566,7 +566,7 @@ const es: HomeMessages = {
       },
       {
         title: "Vivienda e hipotecas",
-        note: "La regla de 4x del Banco Central, los tipos de los bancos, las hipotecas verdes y el cashback.",
+        note: "La regla de 4x o 3,5x del Banco Central, los tipos de los bancos, las hipotecas verdes y el cashback.",
         tags: ["Calculadora de hipotecas", "Tipos de los bancos", "Hipotecas verdes"],
       },
       {
@@ -576,8 +576,8 @@ const es: HomeMessages = {
       },
       {
         title: "Cuenta de Inversión",
-        note: "Anunciado, en el Proyecto de Ley de Finanzas y aún no es ley (estado revisado el 16 de noviembre de 2026). La nueva cuenta desde el 1 de julio de 2027: 1% al año sobre el valor que supere 50.000 €, sin transmisión ficticia.",
-        tags: ["1% al año", "12.000 € al año", "Desde julio de 2027"],
+        note: "Ya es ley, pero aún no está abierta: falta una orden ministerial. El Gobierno prevé el 1 de julio de 2027. 1% al año sobre el valor que supere 50.000 €, sin transmisión ficticia.",
+        tags: ["1% al año", "12.000 € al año", "Aún no abierta"],
       },
       {
         title: "Centro del {budget}",
@@ -596,7 +596,7 @@ const es: HomeMessages = {
     cardEyebrow: "Tu vida. Tus preguntas.",
     topics: ["Vivienda y alquiler", "Trabajo e ingresos", "Familia", "Ahorro y pensiones"],
     caption: "Una visión más clara de lo que cambia.",
-    status: "Anunciado el 6 de octubre de 2026. La mayoría de los cambios serán ley con la Ley de Finanzas. Revisado el {date}.",
+    status: "Anunciado el 6 de octubre de 2026. La mayoría de los cambios ya son ley. Revisado el {date}.",
   },
 
   learn: {
@@ -604,7 +604,7 @@ const es: HomeMessages = {
     title: "Aprende. Calcula. *Actúa.*",
     items: [
       { title: "Aprende", note: "Lee guías fáciles de entender sobre el impuesto sobre la renta, los tramos del USC, el PRSI y la fiscalidad de las inversiones.", link: "Ver las guías" },
-      { title: "Calcula", note: "Simula tu sueldo neto, los límites hipotecarios de 4x del Banco Central y el impuesto sobre ganancias de capital.", link: "Abrir las calculadoras" },
+      { title: "Calcula", note: "Simula tu sueldo neto, los límites hipotecarios de 4x o 3,5x del Banco Central y el impuesto sobre ganancias de capital.", link: "Abrir las calculadoras" },
       { title: "Actúa", note: "Presenta el Form 11, solicita el crédito fiscal por alquiler, cumple los plazos de Pay & File de Revenue y construye un patrimonio eficiente en impuestos.", link: "Ver los plazos" },
     ],
   },
@@ -615,7 +615,7 @@ const es: HomeMessages = {
     items: [
       {
         question: "¿Cómo tributa un ETF en Irlanda?",
-        answer: "La mayoría de los ETF domiciliados en Irlanda y de los ETF UCITS europeos tributan por el impuesto de salida, no por el impuesto sobre ganancias de capital (CGT): 38% en 2026 y 35% desde el 1 de enero de 2027 según el Presupuesto 2027 (anunciado, sujeto al Proyecto de Ley de Finanzas). Se paga al vender y cada 8 años por la regla de la transmisión ficticia (deemed disposal). Las pérdidas no se pueden compensar con ganancias en acciones normales.",
+        answer: "La mayoría de los ETF domiciliados en Irlanda y de los ETF UCITS europeos tributan por el impuesto de salida, no por el impuesto sobre ganancias de capital (CGT): 35% desde el 1 de enero de 2027 según la Ley de Finanzas (n.º 2) de 2026 (38% en 2026). Se paga al vender y cada 8 años por la regla de la transmisión ficticia (deemed disposal). Las pérdidas no se pueden compensar con ganancias en acciones normales.",
         link: "Lee la guía completa sobre ETF",
       },
       {
@@ -676,7 +676,7 @@ const pt: HomeMessages = {
     lede: "{count} calculadoras de impostos irlandeses baseadas nas taxas publicadas pela Revenue, as regras de financiamento do Banco Central e guias em palavras simples.",
     cta: "Comece a planejar",
     budget: "Central do {budget}",
-    checks: ["Inclui as mudanças do Orçamento 2027, sujeitas ao Projeto de Lei de Finanças"],
+    checks: ["Inclui o Orçamento 2027 e a Lei de Finanças (n.º 2) de 2026"],
     stats: {
       tools: "Calculadoras de impostos",
       band: "Faixa padrão, {year}",
@@ -690,7 +690,7 @@ const pt: HomeMessages = {
     items: [
       { title: "Salário e Orçamento", note: "Salário líquido, a faixa padrão de {band} e os créditos fiscais." },
       { title: "Ações, imóveis, cripto", note: "O imposto sobre ganho de capital e a isenção anual de {exemption}." },
-      { title: "Comprar um imóvel", note: "O limite de empréstimo de 4x e as taxas dos bancos." },
+      { title: "Comprar um imóvel", note: "O limite de empréstimo de 4x ou 3,5x e as taxas dos bancos." },
       { title: "Abrir um negócio", note: "Autônomo ou empresa (Ltd), registro no IVA e o Form 11." },
     ],
   },
@@ -781,7 +781,7 @@ const pt: HomeMessages = {
       },
       {
         title: "Imóveis e financiamento",
-        note: "A regra de 4x do Banco Central, as taxas dos bancos, os financiamentos verdes e o cashback.",
+        note: "A regra de 4x ou 3,5x do Banco Central, as taxas dos bancos, os financiamentos verdes e o cashback.",
         tags: ["Calculadora de financiamento", "Taxas dos bancos", "Financiamento verde"],
       },
       {
@@ -791,8 +791,8 @@ const pt: HomeMessages = {
       },
       {
         title: "Conta de Investimento",
-        note: "Anunciado, no Projeto de Lei de Finanças e ainda não é lei (situação verificada em 16 de novembro de 2026). A nova conta a partir de 1º de julho de 2027: 1% ao ano sobre o valor acima de € 50.000, sem alienação presumida.",
-        tags: ["1% ao ano", "€ 12.000 por ano", "A partir de julho de 2027"],
+        note: "Já é lei, mas ainda não está aberta: falta uma ordem ministerial. O Governo planeja 1º de julho de 2027. 1% ao ano sobre o valor acima de € 50.000, sem alienação presumida.",
+        tags: ["1% ao ano", "€ 12.000 por ano", "Ainda não aberta"],
       },
       {
         title: "Central do {budget}",
@@ -811,7 +811,7 @@ const pt: HomeMessages = {
     cardEyebrow: "Sua vida. Suas perguntas.",
     topics: ["Moradia e aluguel", "Trabalho e renda", "Família", "Poupança e aposentadoria"],
     caption: "Uma visão mais clara do que muda.",
-    status: "Anunciado em 6 de outubro de 2026. A maioria das mudanças vira lei com a Lei de Finanças. Verificado em {date}.",
+    status: "Anunciado em 6 de outubro de 2026. A maioria das mudanças já é lei. Verificado em {date}.",
   },
 
   learn: {
@@ -819,7 +819,7 @@ const pt: HomeMessages = {
     title: "Aprenda. Calcule. *Aja.*",
     items: [
       { title: "Aprenda", note: "Leia guias fáceis de entender sobre imposto de renda, faixas do USC, PRSI e a tributação de investimentos.", link: "Ver os guias" },
-      { title: "Calcule", note: "Simule o salário líquido, os limites de financiamento de 4x do Banco Central e o imposto sobre ganho de capital.", link: "Abrir as calculadoras" },
+      { title: "Calcule", note: "Simule o salário líquido, os limites de financiamento de 4x ou 3,5x do Banco Central e o imposto sobre ganho de capital.", link: "Abrir as calculadoras" },
       { title: "Aja", note: "Entregue o Form 11, peça o crédito fiscal de aluguel, cumpra os prazos de Pay & File da Revenue e construa um patrimônio eficiente em impostos.", link: "Ver os prazos" },
     ],
   },
@@ -830,7 +830,7 @@ const pt: HomeMessages = {
     items: [
       {
         question: "Como um ETF é tributado na Irlanda?",
-        answer: "A maioria dos ETFs domiciliados na Irlanda e dos ETFs UCITS europeus paga imposto de saída, não o imposto sobre ganho de capital (CGT): 38% em 2026 e 35% a partir de 1º de janeiro de 2027, pelo Orçamento 2027 (anunciado, sujeito ao Projeto de Lei de Finanças). O imposto é devido quando você vende e a cada 8 anos pela regra da alienação presumida (deemed disposal). Perdas não podem ser compensadas com ganhos em ações comuns.",
+        answer: "A maioria dos ETFs domiciliados na Irlanda e dos ETFs UCITS europeus paga imposto de saída, não o imposto sobre ganho de capital (CGT): 35% a partir de 1º de janeiro de 2027, pela Lei de Finanças (n.º 2) de 2026 (38% em 2026). O imposto é devido quando você vende e a cada 8 anos pela regra da alienação presumida (deemed disposal). Perdas não podem ser compensadas com ganhos em ações comuns.",
         link: "Leia o guia completo sobre ETFs",
       },
       {
@@ -891,7 +891,7 @@ const ar: HomeMessages = {
     lede: "{count} حاسبات ضريبية أيرلندية مبنية على الأسعار التي تنشرها Revenue، وقواعد الرهن العقاري للبنك المركزي، وأدلة بلغة بسيطة.",
     cta: "ابدأ التخطيط",
     budget: "مركز {budget}",
-    checks: ["تشمل تغييرات ميزانية 2027، رهنًا بمشروع قانون المالية"],
+    checks: ["تشمل ميزانية 2027 وقانون المالية (رقم 2) لعام 2026"],
     stats: {
       tools: "حاسبات ضريبية",
       band: "الشريحة القياسية، {year}",
@@ -905,7 +905,7 @@ const ar: HomeMessages = {
     items: [
       { title: "الراتب والميزانية", note: "صافي الأجر، والشريحة القياسية {band}، والإعفاءات الضريبية." },
       { title: "الأسهم والعقارات والعملات المشفّرة", note: "ضريبة الأرباح الرأسمالية والإعفاء السنوي {exemption}." },
-      { title: "شراء منزل", note: "حدّ الاقتراض 4 أضعاف الدخل وأسعار المقرضين." },
+      { title: "شراء منزل", note: "حدّ الاقتراض 4 أو 3.5 أضعاف الدخل وأسعار المقرضين." },
       { title: "بدء نشاط تجاري", note: "تاجر فرد أم شركة محدودة، والتسجيل في ضريبة القيمة المضافة، ونموذج Form 11." },
     ],
   },
@@ -996,7 +996,7 @@ const ar: HomeMessages = {
       },
       {
         title: "العقارات والرهن العقاري",
-        note: "قاعدة الاقتراض 4 أضعاف الدخل من البنك المركزي، وأسعار المقرضين، والرهون الخضراء، والاسترداد النقدي.",
+        note: "قاعدة الاقتراض 4 أو 3.5 أضعاف الدخل من البنك المركزي، وأسعار المقرضين، والرهون الخضراء، والاسترداد النقدي.",
         tags: ["حاسبة الرهن العقاري", "أسعار المقرضين", "الرهون الخضراء"],
       },
       {
@@ -1006,8 +1006,8 @@ const ar: HomeMessages = {
       },
       {
         title: "حساب الاستثمار",
-        note: "معلن، ضمن مشروع قانون المالية ولم يصبح قانونًا بعد (تم التحقق من الوضع في 16 نوفمبر 2026). الحساب الجديد اعتبارًا من 1 يوليو 2027: 1% سنويًا على القيمة التي تتجاوز € 50,000، ودون بيع افتراضي.",
-        tags: ["1% سنويًا", "€ 12,000 في السنة", "من يوليو 2027"],
+        note: "أصبح قانونًا، ولم يُفتح بعد: يلزم أمر من وزير المالية. تخطط الحكومة لتاريخ 1 يوليو 2027. 1% سنويًا على القيمة التي تتجاوز € 50,000، ودون بيع افتراضي.",
+        tags: ["1% سنويًا", "€ 12,000 في السنة", "لم يُفتح بعد"],
       },
       {
         title: "مركز {budget}",
@@ -1026,7 +1026,7 @@ const ar: HomeMessages = {
     cardEyebrow: "حياتك. أسئلتك.",
     topics: ["السكن والإيجار", "العمل والدخل", "الأسرة", "الادخار والمعاشات"],
     caption: "رؤية أوضح لما يتغيّر.",
-    status: "أُعلن في 6 أكتوبر 2026. تصبح معظم التغييرات قانونًا مع قانون المالية. تم التحقق في {date}.",
+    status: "أُعلن في 6 أكتوبر 2026. أصبحت معظم التغييرات قانونًا. تم التحقق في {date}.",
   },
 
   learn: {
@@ -1034,7 +1034,7 @@ const ar: HomeMessages = {
     title: "تعلّم. احسب. *تصرّف.*",
     items: [
       { title: "تعلّم", note: "اقرأ أدلة سهلة الفهم عن ضريبة الدخل وشرائح USC وPRSI وقواعد ضرائب الاستثمار.", link: "تصفّح الأدلة" },
-      { title: "احسب", note: "احسب صافي الأجر، وحدود الاقتراض العقاري 4 أضعاف الدخل من البنك المركزي، وضريبة الأرباح الرأسمالية.", link: "افتح الحاسبات" },
+      { title: "احسب", note: "احسب صافي الأجر، وحدود الاقتراض العقاري 4 أو 3.5 أضعاف الدخل من البنك المركزي، وضريبة الأرباح الرأسمالية.", link: "افتح الحاسبات" },
       { title: "تصرّف", note: "قدّم إقرارات Form 11، واطلب الإعفاء الضريبي على الإيجار، والتزم بمواعيد Pay & File لدى Revenue، وابنِ ثروة بكفاءة ضريبية.", link: "عرض المواعيد" },
     ],
   },
@@ -1045,7 +1045,7 @@ const ar: HomeMessages = {
     items: [
       {
         question: "كيف تُفرض الضريبة على صناديق ETF في أيرلندا؟",
-        answer: "تخضع معظم صناديق ETF المسجّلة في أيرلندا وصناديق UCITS الأوروبية لضريبة الخروج، لا لضريبة الأرباح الرأسمالية (CGT): 38% في 2026، و35% اعتبارًا من 1 يناير 2027 بموجب ميزانية 2027 (معلن، رهنًا بمشروع قانون المالية). تُستحق الضريبة عند البيع، وكل 8 سنوات وفق قاعدة البيع الافتراضي. ولا يمكن مقاصّة الخسائر بأرباح الأسهم العادية.",
+        answer: "تخضع معظم صناديق ETF المسجّلة في أيرلندا وصناديق UCITS الأوروبية لضريبة الخروج، لا لضريبة الأرباح الرأسمالية (CGT): 35% اعتبارًا من 1 يناير 2027 بموجب قانون المالية (رقم 2) لعام 2026 (38% في 2026). تُستحق الضريبة عند البيع، وكل 8 سنوات وفق قاعدة البيع الافتراضي. ولا يمكن مقاصّة الخسائر بأرباح الأسهم العادية.",
         link: "اقرأ الدليل الكامل عن ETF",
       },
       {
@@ -1106,7 +1106,7 @@ const bn: HomeMessages = {
     lede: "Revenue-এর প্রকাশিত করহার, Central Bank-এর মর্টগেজ নীতিমালা এবং সহজ নির্দেশিকার ওপর ভিত্তি করে তৈরি {count}টি আইরিশ কর ক্যালকুলেটর।",
     cta: "পরিকল্পনা শুরু করুন",
     budget: "{budget} হাব",
-    checks: ["বাজেট 2027-এর পরিবর্তনগুলো অন্তর্ভুক্ত, Finance Bill পাসের ওপর নির্ভরশীল"],
+    checks: ["বাজেট 2027 ও Finance (No. 2) Act 2026 অন্তর্ভুক্ত"],
     stats: {
       tools: "কর ক্যালকুলেটর",
       band: "সাধারণ করহারের সর্বোচ্চ সীমা, {year}",
@@ -1120,7 +1120,7 @@ const bn: HomeMessages = {
     items: [
       { title: "বেতন ও বাজেট", note: "ঘরে নেওয়া আয়, {band} সাধারণ করের ধাপ এবং কর ক্রেডিট।" },
       { title: "শেয়ার, সম্পত্তি ও ক্রিপ্টো", note: "মূলধনি লাভ কর (CGT) এবং {exemption} বার্ষিক কর অব্যাহতি।" },
-      { title: "বাড়ি কেনা", note: "আয়ের 4 গুণ ঋণ নেওয়ার সীমা এবং ঋণদাতা প্রতিষ্ঠানের সুদের হার।" },
+      { title: "বাড়ি কেনা", note: "আয়ের 4 বা 3.5 গুণ ঋণ নেওয়ার সীমা এবং ঋণদাতা প্রতিষ্ঠানের সুদের হার।" },
       { title: "ব্যবসা শুরু করা", note: "সোল ট্রেডার বনাম Ltd, ভ্যাট নিবন্ধন এবং Form 11।" },
     ],
   },
@@ -1211,7 +1211,7 @@ const bn: HomeMessages = {
       },
       {
         title: "সম্পত্তি ও মর্টগেজ",
-        note: "Central Bank-এর 4 গুণ ঋণ নেওয়ার নিয়ম, ঋণদাতা প্রতিষ্ঠানের সুদের হার, গ্রিন মর্টগেজ এবং ক্যাশব্যাক অফার।",
+        note: "Central Bank-এর 4 বা 3.5 গুণ ঋণ নেওয়ার নিয়ম, ঋণদাতা প্রতিষ্ঠানের সুদের হার, গ্রিন মর্টগেজ এবং ক্যাশব্যাক অফার।",
         tags: ["মর্টগেজ ক্যালকুলেটর", "ঋণদাতার সুদের হার", "গ্রিন মর্টগেজ"],
       },
       {
@@ -1221,8 +1221,8 @@ const bn: HomeMessages = {
       },
       {
         title: "ইনভেস্টমেন্ট অ্যাকাউন্ট",
-        note: "ঘোষিত, Finance Bill-এ অন্তর্ভুক্ত কিন্তু এখনো আইন হয়নি (16 নভেম্বর 2026 তারিখ অনুযায়ী অবস্থা)। 1 জুলাই 2027 থেকে: €50,000-এর বেশি মূল্যের ওপর বছরে 1%, এবং কোনো ডিমড ডিসপোজাল নেই।",
-        tags: ["বছরে 1%", "বছরে জমা €12,000", "জুলাই 2027 থেকে"],
+        note: "এখন আইন, তবে এখনও চালু হয়নি: মন্ত্রীর আদেশ লাগবে। সরকারের পরিকল্পনা 1 জুলাই 2027। €50,000-এর বেশি মূল্যের ওপর বছরে 1%, এবং কোনো ডিমড ডিসপোজাল নেই।",
+        tags: ["বছরে 1%", "বছরে জমা €12,000", "এখনও চালু নয়"],
       },
       {
         title: "{budget} হাব",
@@ -1241,7 +1241,7 @@ const bn: HomeMessages = {
     cardEyebrow: "আপনার জীবন। আপনার প্রশ্ন।",
     topics: ["বাড়ি ও ভাড়া", "কাজ ও আয়", "পরিবার", "সঞ্চয় ও পেনশন"],
     caption: "কী বদলাচ্ছে তার একটি স্পষ্ট চিত্র।",
-    status: "6 অক্টোবর 2026 তারিখে ঘোষিত। অধিকাংশ পরিবর্তন Finance Act-এর মাধ্যমে আইনে পরিণত হয়। যাচাইকৃত {date}।",
+    status: "6 অক্টোবর 2026 তারিখে ঘোষিত। অধিকাংশ পরিবর্তন এখন আইন। যাচাইকৃত {date}।",
   },
 
   learn: {
@@ -1249,7 +1249,7 @@ const bn: HomeMessages = {
     title: "জানুন। হিসাব করুন। *পদক্ষেপ নিন।*",
     items: [
       { title: "জানুন", note: "আয়কর, USC-এর ধাপ, PRSI এবং বিনিয়োগ করের নিয়মের ওপর সহজ নির্দেশিকা পড়ুন।", link: "গাইডগুলো দেখুন" },
-      { title: "হিসাব করুন", note: "ঘরে নেওয়া আয়, Central Bank-এর 4 গুণ মর্টগেজ ঋণ গ্রহণের সীমা এবং মূলধনি লাভ করের হিসাব যাচাই করুন।", link: "ক্যালকুলেটর খুলুন" },
+      { title: "হিসাব করুন", note: "ঘরে নেওয়া আয়, Central Bank-এর 4 বা 3.5 গুণ মর্টগেজ ঋণ গ্রহণের সীমা এবং মূলধনি লাভ করের হিসাব যাচাই করুন।", link: "ক্যালকুলেটর খুলুন" },
       { title: "পদক্ষেপ নিন", note: "Form 11 রিটার্ন জমা দিন, Rent Tax Credit দাবি করুন, Revenue-এর Pay & File সময়সীমা মেনে চলুন এবং কর সাশ্রয়ী সম্পদ গড়ে তুলুন।", link: "সময়সীমা দেখুন" },
     ],
   },
@@ -1260,7 +1260,7 @@ const bn: HomeMessages = {
     items: [
       {
         question: "আয়ারল্যান্ডে ETF-এর ওপর কীভাবে কর ধার্য হয়?",
-        answer: "আয়ারল্যান্ডভিত্তিক ও ইউরোপীয় বেশিরভাগ UCITS ETF-এর ওপর মূলধনি লাভ কর (CGT)-এর বদলে এক্সিট ট্যাক্স (Exit Tax) প্রযোজ্য হয়: 2026 সালে 38%, এবং বাজেট 2027 অনুযায়ী 1 জানুয়ারি 2027 থেকে 35% (ঘোষিত, Finance Bill পাসের ওপর নির্ভরশীল)। বিক্রির সময় কর প্রদেয় হয়, এবং ডিমড ডিসপোজাল নিয়মের অধীনে প্রতি 8 বছর পর লাভ হিসাব করে কর দিতে হয়। এই ক্ষতি সাধারণ শেয়ারের লাভের সাথে সমন্বয় করা যায় না।",
+        answer: "আয়ারল্যান্ডভিত্তিক ও ইউরোপীয় বেশিরভাগ UCITS ETF-এর ওপর মূলধনি লাভ কর (CGT)-এর বদলে এক্সিট ট্যাক্স (Exit Tax) প্রযোজ্য হয়: Finance (No. 2) Act 2026 অনুযায়ী 1 জানুয়ারি 2027 থেকে 35% (2026 সালে 38%)। বিক্রির সময় কর প্রদেয় হয়, এবং ডিমড ডিসপোজাল নিয়মের অধীনে প্রতি 8 বছর পর লাভ হিসাব করে কর দিতে হয়। এই ক্ষতি সাধারণ শেয়ারের লাভের সাথে সমন্বয় করা যায় না।",
         link: "সম্পূর্ণ ETF গাইড পড়ুন",
       },
       {
@@ -1321,7 +1321,7 @@ const hi: HomeMessages = {
     lede: "Revenue की प्रकाशित दरों पर बने {count} आयरिश टैक्स कैलकुलेटर, सेंट्रल बैंक के मॉर्गेज नियम और आसान भाषा में गाइड।",
     cta: "योजना शुरू करें",
     budget: "{budget} हब",
-    checks: ["बजट 2027 के बदलाव शामिल, Finance Bill के अधीन"],
+    checks: ["बजट 2027 और Finance (No. 2) Act 2026 शामिल"],
     stats: {
       tools: "टैक्स कैलकुलेटर",
       band: "स्टैंडर्ड सीमा, {year}",
@@ -1335,7 +1335,7 @@ const hi: HomeMessages = {
     items: [
       { title: "वेतन और बजट", note: "हाथ में आने वाली तनख़्वाह, {band} का स्टैंडर्ड बैंड और टैक्स क्रेडिट।" },
       { title: "शेयर, प्रॉपर्टी, क्रिप्टो", note: "कैपिटल गेन्स टैक्स और सालाना {exemption} की छूट।" },
-      { title: "घर ख़रीदना", note: "4x उधार की सीमा और बैंकों की दरें।" },
+      { title: "घर ख़रीदना", note: "4x या 3.5x उधार की सीमा और बैंकों की दरें।" },
       { title: "कारोबार शुरू करना", note: "सोल ट्रेडर या Ltd, VAT रजिस्ट्रेशन और Form 11।" },
     ],
   },
@@ -1426,7 +1426,7 @@ const hi: HomeMessages = {
       },
       {
         title: "प्रॉपर्टी और मॉर्गेज",
-        note: "सेंट्रल बैंक का 4x उधार नियम, बैंकों की दरें, ग्रीन मॉर्गेज और कैशबैक।",
+        note: "सेंट्रल बैंक का 4x या 3.5x उधार नियम, बैंकों की दरें, ग्रीन मॉर्गेज और कैशबैक।",
         tags: ["मॉर्गेज कैलकुलेटर", "बैंकों की दरें", "ग्रीन मॉर्गेज"],
       },
       {
@@ -1436,8 +1436,8 @@ const hi: HomeMessages = {
       },
       {
         title: "इन्वेस्टमेंट अकाउंट",
-        note: "घोषित, Finance Bill में है और अभी कानून नहीं बना (स्थिति 16 नवंबर 2026 को जाँची गई)। 1 जुलाई 2027 से नया अकाउंट: €50,000 से ऊपर की वैल्यू पर सालाना 1%, और कोई डीम्ड डिस्पोज़ल नहीं।",
-        tags: ["सालाना 1%", "साल में €12,000 तक जमा", "जुलाई 2027 से"],
+        note: "अब कानून है, पर अभी शुरू नहीं: मंत्री का आदेश बाकी है। सरकार की योजना 1 जुलाई 2027 की है। €50,000 से ऊपर की वैल्यू पर सालाना 1%, और कोई डीम्ड डिस्पोज़ल नहीं।",
+        tags: ["सालाना 1%", "साल में €12,000 तक जमा", "अभी शुरू नहीं"],
       },
       {
         title: "{budget} हब",
@@ -1456,7 +1456,7 @@ const hi: HomeMessages = {
     cardEyebrow: "आपकी ज़िंदगी। आपके सवाल।",
     topics: ["घर और किराया", "काम और आय", "परिवार", "बचत और पेंशन"],
     caption: "क्या बदल रहा है, इसकी साफ़ तस्वीर।",
-    status: "6 अक्टूबर 2026 को घोषित। ज़्यादातर बदलाव Finance Act के साथ कानून बनेंगे। {date} को जाँचा गया।",
+    status: "6 अक्टूबर 2026 को घोषित। ज़्यादातर बदलाव अब कानून हैं। {date} को जाँचा गया।",
   },
 
   learn: {
@@ -1464,7 +1464,7 @@ const hi: HomeMessages = {
     title: "सीखें। हिसाब लगाएँ। *क़दम उठाएँ।*",
     items: [
       { title: "सीखें", note: "इनकम टैक्स, USC के स्लैब, PRSI और निवेश पर टैक्स के नियमों पर आसान गाइड पढ़ें।", link: "गाइड देखें" },
-      { title: "हिसाब लगाएँ", note: "हाथ में आने वाली तनख़्वाह, सेंट्रल बैंक की 4x मॉर्गेज सीमा और कैपिटल गेन्स टैक्स का हिसाब लगाएँ।", link: "कैलकुलेटर खोलें" },
+      { title: "हिसाब लगाएँ", note: "हाथ में आने वाली तनख़्वाह, सेंट्रल बैंक की 4x या 3.5x मॉर्गेज सीमा और कैपिटल गेन्स टैक्स का हिसाब लगाएँ।", link: "कैलकुलेटर खोलें" },
       { title: "क़दम उठाएँ", note: "Form 11 रिटर्न भरें, रेंट टैक्स क्रेडिट क्लेम करें, Revenue की पे एंड फ़ाइल समय-सीमाएँ निभाएँ और टैक्स-कुशल संपत्ति बनाएँ।", link: "समय-सीमाएँ देखें" },
     ],
   },
@@ -1475,7 +1475,7 @@ const hi: HomeMessages = {
     items: [
       {
         question: "आयरलैंड में ETF पर टैक्स कैसे लगता है?",
-        answer: "आयरलैंड में पंजीकृत ज़्यादातर ETF और यूरोपीय UCITS ETF पर एग्ज़िट टैक्स लगता है, कैपिटल गेन्स टैक्स (CGT) नहीं: 2026 में 38%, और बजट 2027 के तहत 1 जनवरी 2027 से 35% (घोषित, Finance Bill के अधीन)। टैक्स बेचने पर लगता है, और डीम्ड डिस्पोज़ल नियम के तहत हर 8 साल पर भी। घाटे को आम शेयरों के मुनाफ़े से नहीं घटाया जा सकता।",
+        answer: "आयरलैंड में पंजीकृत ज़्यादातर ETF और यूरोपीय UCITS ETF पर एग्ज़िट टैक्स लगता है, कैपिटल गेन्स टैक्स (CGT) नहीं: Finance (No. 2) Act 2026 के तहत 1 जनवरी 2027 से 35% (2026 में 38%)। टैक्स बेचने पर लगता है, और डीम्ड डिस्पोज़ल नियम के तहत हर 8 साल पर भी। घाटे को आम शेयरों के मुनाफ़े से नहीं घटाया जा सकता।",
         link: "ETF पर पूरी गाइड पढ़ें",
       },
       {

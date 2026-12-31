@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /* The rates are statute, in ireland-stamp-duty.ts: no database read. Budget
-   2027 left them alone, so the usual "announced, subject to the Finance Bill"
-   note does not apply; the page says so and links to the Budget page. */
+   2027 left them alone, so the usual "announced, now law" note does not
+   apply; the page says so and links to the Budget page. */
 export default async function IrelandStampDutyPage() {
   const t = await getT(stampDutyMessages);
   const m = await getT(mortgageMessages);

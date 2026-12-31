@@ -26,10 +26,11 @@
    - Rent Tax Credit (20%, maximums, capped at income tax due):
        revenue.ie/.../land-and-property/rent-credit/how-much-claim.aspx
    - 2027: Department of Finance, "Budget 2027 Tax Policy Changes" (6 Oct
-       2026), ch. 2 and 3, and Finance (No. 2) Bill 2026 as amended 12 Nov 2026
-       (s.2: USC bands €12,012 / €18,288 / €39,744, so the 3% band ends at
+       2026), ch. 2 and 3, and Finance (No. 2) Act 2026, signed 22 Dec 2026
+       (ss.2 to 4; s.2: USC bands €12,012 / €18,288 / €39,744, so the 3% band ends at
        €70,044). An early printing of the book said €70,444, a typo since
-       corrected. All 2025 to 2027 figures re-checked 16 November 2026.
+       corrected. All 2025 to 2027 figures re-checked 16 November 2026, and the
+       2027 changes again in the Act on 31 December 2026.
 
    These figures are ESTIMATES for guidance only. Known limitations are marked
    `TODO` inline and MUST stay TODOs until checked against the live Revenue
@@ -48,9 +49,17 @@ export const MORTGAGE_INTEREST_CREDIT: Record<number, { share: number; capReliev
   2026: { share: 0.5, capRelievable: 3_125 },
 };
 
+/** Age exemption and marginal relief, TCA 1997 s.188, from the age credit's
+    age (65). The same limits every year since 2020 and set in law, not by the
+    admin editor, so they are not in YearRates. The child increases (€575,
+    €830) are left out: the form does not ask how many children.
+    revenue.ie/.../exemption-and-marginal-relief/exemption-limits.aspx and
+    marginal-relief.aspx, TDM Part 07-01-18; checked 31 December 2026. */
+export const AGE_EXEMPTION = { single: 18_000, joint: 36_000, marginalRate: 0.4 };
+
 /** When the rates below were last checked against Revenue and the Budget
     book, and the page the calculator cites for them. */
-export const INCOME_TAX_LAST_REVIEWED = "November 2026";
+export const INCOME_TAX_LAST_REVIEWED = "December 2026";
 export const INCOME_TAX_SOURCE_URL =
   "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx";
 
@@ -391,7 +400,7 @@ export const RATES_2025: YearRates = {
 };
 
 /* 2027: Budget 2027 (6 Oct 2026), Department of Finance "Tax Policy Changes"
-   ch. 2.1 and 3.1. Announced, not yet law: the Finance Bill enacts it. */
+   ch. 2.1 and 3.1. Law since 22 Dec 2026: Finance (No. 2) Act 2026 ss.2 to 4. */
 export const RATES_2027: YearRates = {
   ...RATES_2026,
   year: 2027,
@@ -498,6 +507,9 @@ export interface IncomeTaxResult {
     grossTax: number;
     credits: AppliedCredit[];
     totalCredits: number;
+    /** s.188, only where it leaves less tax than the credits do: what it takes
+        off the tax after credits to reach netTax. */
+    ageRelief: { kind: "exemption" | "marginal"; amount: number } | null;
     netTax: number;
   };
 
@@ -799,7 +811,22 @@ export function computeIncomeTax(
   }
 
   const totalCredits = credits.reduce((s, c) => s + c.amount, 0);
-  const netTax = clampMin0(grossTax - totalCredits);
+  const taxAfterCredits = clampMin0(grossTax - totalCredits);
+
+  // s.188: no tax up to the limit, then at most 40% of the excess up to twice
+  // the limit, with no credits against it. "Total income" there is after
+  // deductions, so relieved pension contributions are already off it.
+  // Income tax only: USC and PRSI are not affected.
+  const limit = married ? AGE_EXEMPTION.joint : AGE_EXEMPTION.single;
+  const cappedTax =
+    input.age >= it.ageCreditThreshold && taxableIncome <= 2 * limit
+      ? clampMin0(taxableIncome - limit) * AGE_EXEMPTION.marginalRate
+      : Infinity;
+  const netTax = Math.min(taxAfterCredits, cappedTax);
+  const ageRelief: IncomeTaxResult["incomeTax"]["ageRelief"] =
+    netTax < taxAfterCredits
+      ? { kind: taxableIncome <= limit ? "exemption" : "marginal", amount: taxAfterCredits - netTax }
+      : null;
 
   return {
     taxableIncome,
@@ -811,6 +838,7 @@ export function computeIncomeTax(
     grossTax,
     credits,
     totalCredits,
+    ageRelief,
     netTax,
   };
 }

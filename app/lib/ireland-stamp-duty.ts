@@ -18,12 +18,12 @@
    - Each part's duty is "rounded down to the nearest €": the residential
      total (Finance Act 2024 s.90, Schedule 1 para (1)(b)(i)) and the
      non-residential amount (para (4), wording from Finance Act 2012).
-   - Finance (No. 2) Bill 2026 Part 4 (as initiated, 19 October 2026) leaves
-     these rates alone: it changes farm consolidation relief and adds a sports
-     body relief only.
+   - Finance (No. 2) Act 2026 Part 4 (signed 22 December 2026) leaves these
+     rates alone: it changes farm consolidation relief and two levies
+     on insurers and banks, and adds a sports body relief.
    ────────────────────────────────────────────────────────────────────────── */
 
-export const STAMP_DUTY_LAST_REVIEWED = "November 2026";
+export const STAMP_DUTY_LAST_REVIEWED = "December 2026";
 export const STAMP_DUTY_SOURCE_URL =
   "https://www.revenue.ie/en/tax-professionals/tdm/stamp-duty/stamp-duty-manual/schedules/schedule1-to-SDCA-1999.pdf";
 

@@ -40,7 +40,7 @@
 
 import { round2, standardRateFor, type CgtConfig } from "./ireland-cgt.ts";
 
-export const CRYPTO_LAST_REVIEWED = "November 2026";
+export const CRYPTO_LAST_REVIEWED = "December 2026";
 export const CRYPTO_SOURCE_URL =
   "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-02/02-01-03.pdf";
 

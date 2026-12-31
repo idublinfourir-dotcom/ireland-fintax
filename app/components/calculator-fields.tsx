@@ -292,7 +292,7 @@ export function BreadcrumbNav({ children }: { children: React.ReactNode }) {
 
 /* ---------- the newest Budget ---------- */
 
-/** BudgetNote's caveat (ui.tsx): the measures are announced, not yet law. */
+/** BudgetNote's status line (ui.tsx): the newest Budget and the date checked. */
 export function BudgetNoteStatus() {
   const t = useT(calcMessages);
   const locale = useLocale();

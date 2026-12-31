@@ -47,7 +47,7 @@
    ────────────────────────────────────────────────────────────────────────── */
 
 /** When the rates/limits below were last checked against Revenue. */
-export const CA_LAST_REVIEWED = "November 2026";
+export const CA_LAST_REVIEWED = "December 2026";
 export const CA_SOURCE_URL =
   "https://www.revenue.ie/en/companies-and-charities/corporation-tax-for-companies/corporation-tax/capital-allowances-and-deductions.aspx";
 

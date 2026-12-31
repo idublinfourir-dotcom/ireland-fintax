@@ -22,18 +22,20 @@ const en = {
   keyDates: [
     { date: "7 October 2026", what: "Capital gains tax, gift and inheritance tax, Help to Buy, cigarettes" },
     { date: "1 January 2027", what: "Tax bands and credits, USC, welfare rates, exit tax" },
-    { date: "1 July 2027", what: "Announced: the new Investment Account opens, subject to the Finance Bill" },
+    { date: "1 July 2027", what: "Planned: the new Investment Account opens, once the Minister for Finance makes an order" },
   ],
   everything: "Everything in Budget 2027",
-  everythingLede: "The changes for households and small businesses, by area. Most tax changes become law when the Finance Act passes later this year, and can change before then.",
+  everythingLede: "The changes for households and small businesses, by area. The tax changes are now law in the Finance (No. 2) Act 2026, signed on 22 December 2026, and the new weekly welfare rates in the Social Welfare Act 2026, signed on 23 December 2026. Each line shows its own status: a few are announced but not yet law.",
   sources: "Sources and how the figures were checked",
   sourcesBody: "Every figure was checked against these official publications on {date}. Where a start date has not been published yet, the page says so rather than guessing.",
   pageDisclaimer: "General information only, not financial, tax or legal advice. Figures are estimates for the Republic of Ireland. For a decision that depends on your own circumstances, speak to a regulated adviser.",
 
   groups: { "Tax and pay": "Tax and pay", Home: "Home", Family: "Family", Support: "Support", Money: "Money", Spending: "Spending", Business: "Business" } as M,
   statuses: {
-    "in-force": "In effect now, becomes final with the Finance Act",
-    "awaiting-finance-act": "Announced, becomes law with the Finance Act",
+    "in-force": "Now law in the Finance (No. 2) Act 2026, already in effect",
+    "finance-act": "Now law in the Finance (No. 2) Act 2026",
+    "awaiting-order": "Now law in the Finance (No. 2) Act 2026, starts when the Minister for Finance makes an order",
+    "welfare-act": "Now law in the Social Welfare Act 2026",
     announced: "Announced",
     "already-law": "Already law before this Budget",
     "made-law": "Now law, set by ministerial order",
@@ -67,7 +69,7 @@ const en = {
       title: "Minimum wage",
       summary: "Rises 79c to €14.94 an hour.",
       starts: "1 January 2027",
-      body: "{from} to {to} an hour: {rise} more gross pay at {hours} hours a week, shown after tax.",
+      body: "{from} to {to} an hour: {rise} more gross pay at {hours} hours a week, shown after tax and before any auto-enrolment pension.",
     },
     "rent-credit": {
       title: "Rent Tax Credit",
@@ -96,7 +98,7 @@ const en = {
       title: "Rent-a-room relief",
       summary: "Tax-free room income rises from €14,000 to €16,000 and covers certain garden units.",
       starts: "1 January 2027; garden units from 27 July 2026",
-      body: "Room income up to €16,000 a year is tax-free from 2027 (was €14,000). Under the Finance Bill it also covers rooms in certain garden units from 27 July 2026, once their planning notice has been given.",
+      body: "Room income up to €16,000 a year is tax-free from 2027 (was €14,000). It also covers rooms in certain garden units from 27 July 2026, once their planning notice has been given.",
     },
     solar: {
       title: "Selling solar power to the grid",
@@ -108,13 +110,13 @@ const en = {
       title: "Derelict Property Tax",
       summary: "A new tax of 7% of a derelict property's value a year, starting in towns of 4,000 people or more; first payment June 2028.",
       starts: "Preliminary registers 1 September 2027; first payment 23 June 2028",
-      body: "A new tax of 7% of the property's self-assessed value a year, on residential and commercial buildings the local authority records as derelict. It starts in 107 towns of 4,000 people or more, then 171 towns of 2,000 or more. Owners can ask for a review between 1 September and 30 November 2027; the final register is published on 1 March 2028 and the first payment is due on 23 June 2028. Fixing, clearing or selling the property takes it off the register.",
+      body: "A new tax of 7% of the property's self-assessed value a year, on residential and commercial buildings the local authority records as derelict. It starts in 107 towns of 4,000 people or more, then 171 towns of 2,000 or more. Owners can appeal until 31 October 2027; the final register is due by 28 February 2028 and the first payment is due on 23 June 2028. Fixing or clearing the property takes it off the register; if it is sold, whoever owns it on 1 March pays that year's tax.",
     },
     "student-contribution": {
       title: "Student contribution",
       summary: "Cut by €150 to €2,350 a year.",
-      starts: "Not announced yet",
-      body: "€150 less a year for each student (€2,500 to €2,350). Which academic year it starts from, and refunds for fees already paid, have not been announced.",
+      starts: "2026/27 academic year",
+      body: "€150 less a year for each student (€2,500 to €2,350), from the 2026/27 academic year. If you have already paid in full, ask your college about a refund.",
     },
     "childcare-subsidy": {
       title: "Childcare subsidy",
@@ -169,8 +171,8 @@ const en = {
     "cost-of-disability": {
       title: "Cost of Disability payment",
       summary: "A one-off €500 in 2027 for people on long-term disability payments.",
-      starts: "2027, date not announced",
-      body: "A one-off €500 for people getting a long-term disability payment, about 240,000 people: Blind Pension, Disability Allowance, Invalidity Pension or Partial Capacity Benefit. The payment date has not been announced.",
+      starts: "February 2027",
+      body: "A one-off €500 for people getting a long-term disability payment, about 240,000 people: Blind Pension, Disability Allowance, Invalidity Pension or Partial Capacity Benefit. It is added to the normal payment in the week starting 17 or 18 February 2027, depending on the payment.",
     },
     "carers-allowance": {
       title: "Carer's Allowance income limit",
@@ -182,7 +184,7 @@ const en = {
       title: "Christmas bonus",
       summary: "A 100% Christmas bonus in December 2026.",
       starts: "December 2026",
-      body: "A 100% Christmas bonus is paid in December 2026 to people on long-term social welfare payments.",
+      body: "A 100% Christmas bonus was paid in December 2026 to people on long-term social welfare payments.",
     },
     "medical-card-usc": {
       title: "USC with a medical card",
@@ -210,8 +212,8 @@ const en = {
     },
     "investment-account": {
       title: "New Investment Account",
-      summary: "A new account from 1 July 2027: 1% a year on value above €50,000, up to €12,000 paid in a year, no deemed disposal.",
-      starts: "1 July 2027",
+      summary: "A new account, planned for 1 July 2027: 1% a year on value above €50,000, up to €12,000 paid in a year, no deemed disposal.",
+      starts: "Not open yet; planned for 1 July 2027",
       body: "For people resident in Ireland, aged 18 or over, with a PPS number: 1% a year on the account's average value above €50,000, up to €12,000 paid in a year, no deemed disposal, and the provider handles the tax. Shares, bonds, UCITS funds (most European ETFs) and insurance-based investment products only; no crypto or derivatives.",
     },
     petrol: {
@@ -272,7 +274,7 @@ const en = {
       title: "Running a company",
       summary: "Employer PRSI threshold €600 a week, start-up relief to 2030, R&D first-year payment €105,000, preliminary tax small company limit €350,000.",
       starts: "Various",
-      body: "Employer PRSI's lower rate applies up to €600 a week of pay (was €552) from 1 January 2027. Start-up relief is extended to the end of 2030. The \"small company\" limit for preliminary tax rises from €200,000 to €350,000. The R&D credit paid in full in year one rises from €87,500 to €105,000, for accounting periods whose return is due on or after 23 September 2028.",
+      body: "Employer PRSI's lower rate applies up to €600 a week of pay (was €552) from 1 January 2027, under the Social Welfare Act 2026. Start-up relief is extended to the end of 2030. The \"small company\" limit for preliminary tax rises from €200,000 to €350,000, for accounting periods starting on or after 1 January 2027. The R&D credit paid in full in year one rises from €87,500 to €105,000, for accounting periods whose return is due on or after 23 September 2028.",
     },
     farm: {
       title: "Farming",
@@ -283,7 +285,7 @@ const en = {
   } as Record<string, M>,
 
   planner: {
-    loading: "Loading the breakdown…",
+    loading: "Loading the calculator…",
     steps: [
       { label: "Your situation", title: "Which of these apply to you?", sub: "Pick as many as you like. You can change them later." },
       { label: "Your figures", title: "A few figures", sub: "Only what’s needed to work out your amounts. Optional ones can stay at 0." },
@@ -334,8 +336,8 @@ const en = {
     nothing: "Nothing you picked is changed by Budget 2027. Go back and add more, or read the full list further down this page.",
     moneyTitle: "Your money, {after} against {before}",
     moneyNote: "Worked out from the published rules and your figures. Open a line to see why.",
-    hideBreakdown: "Hide the full income tax breakdown",
-    showBreakdown: "Show the full income tax breakdown",
+    hideBreakdown: "Hide the full income tax calculator",
+    showBreakdown: "Open the full income tax calculator",
     usageTitle: "Depends on how much you use",
     usageNote: "The official change per litre, pack or hour. Not added to your totals.",
     infoTitle: "Good to know",
@@ -370,17 +372,19 @@ export const budgetMessages: Translations<BudgetMessages> = {
     keyDates: [
       { date: "7 de octubre de 2026", what: "Impuesto sobre ganancias de capital, impuesto sobre donaciones y herencias, Help to Buy, cigarrillos" },
       { date: "1 de enero de 2027", what: "Tramos y créditos fiscales, USC, prestaciones sociales, impuesto de salida" },
-      { date: "1 de julio de 2027", what: "Anunciado: abre la nueva cuenta de inversión, sujeta al Proyecto de Ley de Finanzas" },
+      { date: "1 de julio de 2027", what: "Previsto: abre la nueva cuenta de inversión, cuando el ministro de Finanzas dicte una orden" },
     ],
     everything: "Todo lo que trae el Presupuesto 2027",
-    everythingLede: "Los cambios para hogares y pequeñas empresas, por áreas. La mayoría de los cambios fiscales serán ley cuando se apruebe la Ley de Finanzas a finales de este año, y pueden cambiar antes.",
+    everythingLede: "Los cambios para hogares y pequeñas empresas, por áreas. Los cambios fiscales ya son ley en la Ley de Finanzas (n.º 2) de 2026, firmada el 22 de diciembre de 2026, y las nuevas cuantías semanales de las prestaciones en la Ley de Bienestar Social de 2026, firmada el 23 de diciembre de 2026. Cada línea muestra su propio estado: algunas están anunciadas pero aún no son ley.",
     sources: "Fuentes y cómo se comprobaron las cifras",
     sourcesBody: "Cada cifra se comprobó con estas publicaciones oficiales el {date}. Cuando todavía no se ha publicado una fecha de inicio, la página lo dice en lugar de adivinarla.",
     pageDisclaimer: "Solo información general, no es asesoramiento financiero, fiscal ni legal. Las cifras son estimaciones para la República de Irlanda. Para una decisión que dependa de tus circunstancias, habla con un asesor regulado.",
     groups: { "Tax and pay": "Impuestos y sueldo", Home: "Vivienda", Family: "Familia", Support: "Prestaciones", Money: "Ahorro e inversión", Spending: "Gastos", Business: "Empresa" },
     statuses: {
-      "in-force": "Ya en vigor, definitivo con la Ley de Finanzas",
-      "awaiting-finance-act": "Anunciado; será ley con la Ley de Finanzas",
+      "in-force": "Ya es ley en la Ley de Finanzas (n.º 2) de 2026, ya en vigor",
+      "finance-act": "Ya es ley en la Ley de Finanzas (n.º 2) de 2026",
+      "awaiting-order": "Ya es ley en la Ley de Finanzas (n.º 2) de 2026; empieza cuando el ministro de Finanzas dicte una orden",
+      "welfare-act": "Ya es ley en la Ley de Bienestar Social de 2026",
       announced: "Anunciado",
       "already-law": "Ya era ley antes de este Presupuesto",
       "made-law": "Ya es ley, fijado por orden ministerial",
@@ -413,7 +417,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Salario mínimo",
         summary: "Sube 79 céntimos hasta 14,94 € la hora.",
         starts: "1 de enero de 2027",
-        body: "De {from} a {to} la hora: {rise} más de sueldo bruto con {hours} horas a la semana, mostrado después de impuestos.",
+        body: "De {from} a {to} la hora: {rise} más de sueldo bruto con {hours} horas a la semana, mostrado después de impuestos y antes de la pensión de inscripción automática, si te corresponde.",
       },
       "rent-credit": {
         title: "Crédito fiscal por alquiler",
@@ -442,7 +446,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Exención por alquilar una habitación",
         summary: "Los ingresos libres de impuestos por alquilar una habitación suben de 14.000 € a 16.000 € e incluyen algunas unidades en el jardín.",
         starts: "1 de enero de 2027; unidades en el jardín desde el 27 de julio de 2026",
-        body: "Los ingresos por alquilar una habitación están libres de impuestos hasta 16.000 € al año desde 2027 (antes 14.000 €). Según el Proyecto de Ley de Finanzas, también cubren habitaciones en algunas unidades en el jardín desde el 27 de julio de 2026, una vez comunicado su aviso de planificación.",
+        body: "Los ingresos por alquilar una habitación están libres de impuestos hasta 16.000 € al año desde 2027 (antes 14.000 €). También cubren habitaciones en algunas unidades en el jardín desde el 27 de julio de 2026, una vez comunicado su aviso de planificación.",
       },
       solar: {
         title: "Vender electricidad solar a la red",
@@ -454,13 +458,13 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Impuesto sobre inmuebles abandonados",
         summary: "Un nuevo impuesto del 7 % anual del valor de un inmueble abandonado, empezando en localidades de 4.000 habitantes o más; primer pago en junio de 2028.",
         starts: "Registros provisionales el 1 de septiembre de 2027; primer pago el 23 de junio de 2028",
-        body: "Un nuevo impuesto anual del 7 % del valor autodeclarado del inmueble, sobre edificios residenciales y comerciales que el ayuntamiento registre como abandonados. Empieza en 107 localidades de 4.000 habitantes o más y después en 171 de 2.000 o más. Los propietarios pueden pedir una revisión entre el 1 de septiembre y el 30 de noviembre de 2027; el registro definitivo se publica el 1 de marzo de 2028 y el primer pago vence el 23 de junio de 2028. Arreglar, despejar o vender el inmueble lo saca del registro.",
+        body: "Un nuevo impuesto anual del 7 % del valor autodeclarado del inmueble, sobre edificios residenciales y comerciales que el ayuntamiento registre como abandonados. Empieza en 107 localidades de 4.000 habitantes o más y después en 171 de 2.000 o más. Los propietarios pueden recurrir hasta el 31 de octubre de 2027; el registro definitivo debe publicarse a más tardar el 28 de febrero de 2028 y el primer pago vence el 23 de junio de 2028. Arreglar o despejar el inmueble lo saca del registro; si se vende, paga el impuesto de ese año quien sea propietario el 1 de marzo.",
       },
       "student-contribution": {
         title: "Contribución estudiantil",
         summary: "Baja 150 € hasta 2.350 € al año.",
-        starts: "Aún no anunciado",
-        body: "150 € menos al año por cada estudiante (de 2.500 € a 2.350 €). Aún no se ha anunciado desde qué curso se aplica ni si habrá reembolsos de tasas ya pagadas.",
+        starts: "Curso 2026/27",
+        body: "150 € menos al año por cada estudiante (de 2.500 € a 2.350 €), desde el curso 2026/27. Si ya has pagado el total, pregunta a tu centro por el reembolso.",
       },
       "childcare-subsidy": {
         title: "Ayuda para el cuidado infantil",
@@ -515,8 +519,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "cost-of-disability": {
         title: "Pago por coste de la discapacidad",
         summary: "Un pago único de 500 € en 2027 para quienes reciben prestaciones de discapacidad de larga duración.",
-        starts: "2027, fecha sin anunciar",
-        body: "Un pago único de 500 € para quienes reciben una prestación de discapacidad de larga duración, unas 240.000 personas: Blind Pension, Disability Allowance, Invalidity Pension o Partial Capacity Benefit. Aún no se ha anunciado la fecha del pago.",
+        starts: "Febrero de 2027",
+        body: "Un pago único de 500 € para quienes reciben una prestación de discapacidad de larga duración, unas 240.000 personas: Blind Pension, Disability Allowance, Invalidity Pension o Partial Capacity Benefit. Se suma al pago normal de la semana que empieza el 17 o el 18 de febrero de 2027, según la prestación.",
       },
       "carers-allowance": {
         title: "Límite de ingresos de la prestación por cuidador",
@@ -528,7 +532,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Paga de Navidad",
         summary: "Una paga de Navidad del 100 % en diciembre de 2026.",
         starts: "Diciembre de 2026",
-        body: "En diciembre de 2026 se paga una paga de Navidad del 100 % a quienes reciben prestaciones sociales de larga duración.",
+        body: "En diciembre de 2026 se pagó una paga de Navidad del 100 % a quienes reciben prestaciones sociales de larga duración.",
       },
       "medical-card-usc": {
         title: "USC con tarjeta médica",
@@ -556,8 +560,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
       "investment-account": {
         title: "Nueva cuenta de inversión",
-        summary: "Una nueva cuenta desde el 1 de julio de 2027: 1 % anual sobre el valor por encima de 50.000 €, hasta 12.000 € de aportación al año, sin transmisión ficticia.",
-        starts: "1 de julio de 2027",
+        summary: "Una nueva cuenta, prevista para el 1 de julio de 2027: 1 % anual sobre el valor por encima de 50.000 €, hasta 12.000 € de aportación al año, sin transmisión ficticia.",
+        starts: "Aún no está abierta; prevista para el 1 de julio de 2027",
         body: "Para residentes en Irlanda de 18 años o más con número PPS: 1 % anual sobre el valor medio de la cuenta por encima de 50.000 €, hasta 12.000 € de aportación al año, sin transmisión ficticia, y el proveedor se encarga del impuesto. Solo acciones, bonos, fondos UCITS (la mayoría de los ETF europeos) y productos de inversión basados en seguros; ni criptoactivos ni derivados.",
       },
       petrol: {
@@ -618,7 +622,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Dirigir una empresa",
         summary: "Umbral del PRSI de la empresa en 600 € a la semana, deducción para empresas nuevas hasta 2030, primer pago del crédito por I+D de 105.000 €, límite de pequeña empresa para el pago a cuenta de 350.000 €.",
         starts: "Varias",
-        body: "El tipo reducido del PRSI de la empresa se aplica hasta 600 € de sueldo a la semana (antes 552 €) desde el 1 de enero de 2027. La deducción para empresas nuevas se prorroga hasta finales de 2030. El límite de \"pequeña empresa\" para el pago a cuenta sube de 200.000 € a 350.000 €. El crédito por I+D que se paga entero el primer año sube de 87.500 € a 105.000 €, para ejercicios cuya declaración venza el 23 de septiembre de 2028 o después.",
+        body: "El tipo reducido del PRSI de la empresa se aplica hasta 600 € de sueldo a la semana (antes 552 €) desde el 1 de enero de 2027, por la Ley de Bienestar Social de 2026. La deducción para empresas nuevas se prorroga hasta finales de 2030. El límite de \"pequeña empresa\" para el pago a cuenta sube de 200.000 € a 350.000 €, para ejercicios que empiecen el 1 de enero de 2027 o después. El crédito por I+D que se paga entero el primer año sube de 87.500 € a 105.000 €, para ejercicios cuya declaración venza el 23 de septiembre de 2028 o después.",
       },
       farm: {
         title: "Agricultura",
@@ -628,7 +632,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
     },
     planner: {
-      loading: "Cargando el desglose…",
+      loading: "Cargando la calculadora…",
       steps: [
         { label: "Tu situación", title: "¿Cuáles de estas se aplican a ti?", sub: "Elige todas las que quieras. Puedes cambiarlas después." },
         { label: "Tus cifras", title: "Unas cuantas cifras", sub: "Solo lo necesario para calcular tus cantidades. Las opcionales pueden quedarse en 0." },
@@ -679,8 +683,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       nothing: "El Presupuesto 2027 no cambia nada de lo que has elegido. Vuelve atrás y añade más, o lee la lista completa más abajo en esta página.",
       moneyTitle: "Tu dinero, {after} frente a {before}",
       moneyNote: "Calculado con las normas publicadas y tus cifras. Abre una línea para ver el porqué.",
-      hideBreakdown: "Ocultar el desglose completo del impuesto sobre la renta",
-      showBreakdown: "Ver el desglose completo del impuesto sobre la renta",
+      hideBreakdown: "Ocultar la calculadora completa del impuesto sobre la renta",
+      showBreakdown: "Abrir la calculadora completa del impuesto sobre la renta",
       usageTitle: "Depende de cuánto consumas",
       usageNote: "El cambio oficial por litro, paquete u hora. No se suma a tus totales.",
       infoTitle: "Conviene saber",
@@ -710,17 +714,19 @@ export const budgetMessages: Translations<BudgetMessages> = {
     keyDates: [
       { date: "7 de outubro de 2026", what: "Imposto sobre ganho de capital, imposto sobre doações e heranças, Help to Buy, cigarros" },
       { date: "1º de janeiro de 2027", what: "Faixas e créditos fiscais, USC, benefícios sociais, imposto de saída" },
-      { date: "1º de julho de 2027", what: "Anunciado: a nova conta de investimento abre, sujeita ao Projeto de Lei de Finanças" },
+      { date: "1º de julho de 2027", what: "Previsto: a nova conta de investimento abre, quando o ministro das Finanças emitir uma ordem" },
     ],
     everything: "Tudo o que está no Orçamento 2027",
-    everythingLede: "As mudanças para famílias e pequenas empresas, por área. A maioria das mudanças fiscais vira lei quando a Lei de Finanças for aprovada no fim deste ano, e pode mudar antes disso.",
+    everythingLede: "As mudanças para famílias e pequenas empresas, por área. As mudanças fiscais já são lei na Lei de Finanças (n.º 2) de 2026, assinada em 22 de dezembro de 2026, e os novos valores semanais dos benefícios na Lei de Bem-Estar Social de 2026, assinada em 23 de dezembro de 2026. Cada linha mostra sua própria situação: algumas foram anunciadas, mas ainda não são lei.",
     sources: "Fontes e como os números foram conferidos",
     sourcesBody: "Cada número foi conferido com estas publicações oficiais em {date}. Quando uma data de início ainda não foi publicada, a página diz isso em vez de chutar.",
     pageDisclaimer: "Apenas informação geral, não é aconselhamento financeiro, fiscal ou jurídico. Os números são estimativas para a República da Irlanda. Para uma decisão que depende da sua situação, fale com um consultor regulamentado.",
     groups: { "Tax and pay": "Impostos e salário", Home: "Moradia", Family: "Família", Support: "Benefícios", Money: "Poupança e investimentos", Spending: "Gastos", Business: "Empresa" },
     statuses: {
-      "in-force": "Já em vigor, definitivo com a Lei de Finanças",
-      "awaiting-finance-act": "Anunciado; vira lei com a Lei de Finanças",
+      "in-force": "Já é lei na Lei de Finanças (n.º 2) de 2026, já em vigor",
+      "finance-act": "Já é lei na Lei de Finanças (n.º 2) de 2026",
+      "awaiting-order": "Já é lei na Lei de Finanças (n.º 2) de 2026; começa quando o ministro das Finanças emitir uma ordem",
+      "welfare-act": "Já é lei na Lei de Bem-Estar Social de 2026",
       announced: "Anunciado",
       "already-law": "Já era lei antes deste Orçamento",
       "made-law": "Já é lei, definido por ordem ministerial",
@@ -753,7 +759,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Salário mínimo",
         summary: "Sobe 79 centavos, para € 14,94 por hora.",
         starts: "1º de janeiro de 2027",
-        body: "De {from} para {to} por hora: {rise} a mais de salário bruto com {hours} horas por semana, mostrado depois dos impostos.",
+        body: "De {from} para {to} por hora: {rise} a mais de salário bruto com {hours} horas por semana, mostrado depois dos impostos e antes da pensão de adesão automática, se houver.",
       },
       "rent-credit": {
         title: "Crédito fiscal de aluguel",
@@ -782,7 +788,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Isenção por alugar um quarto",
         summary: "A renda isenta de impostos por alugar um quarto sobe de € 14.000 para € 16.000 e inclui algumas unidades no quintal.",
         starts: "1º de janeiro de 2027; unidades no quintal a partir de 27 de julho de 2026",
-        body: "A renda com aluguel de quarto é isenta até € 16.000 por ano a partir de 2027 (antes € 14.000). Pelo Projeto de Lei de Finanças, também cobre quartos em algumas unidades no quintal a partir de 27 de julho de 2026, depois que o aviso de planejamento for dado.",
+        body: "A renda com aluguel de quarto é isenta até € 16.000 por ano a partir de 2027 (antes € 14.000). Também cobre quartos em algumas unidades no quintal a partir de 27 de julho de 2026, depois que o aviso de planejamento for dado.",
       },
       solar: {
         title: "Vender energia solar para a rede",
@@ -794,13 +800,13 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Imposto sobre imóveis abandonados",
         summary: "Um novo imposto anual de 7% do valor de um imóvel abandonado, começando em cidades com 4.000 habitantes ou mais; primeiro pagamento em junho de 2028.",
         starts: "Registros preliminares em 1º de setembro de 2027; primeiro pagamento em 23 de junho de 2028",
-        body: "Um novo imposto anual de 7% do valor autodeclarado do imóvel, sobre prédios residenciais e comerciais que a prefeitura registra como abandonados. Começa em 107 cidades com 4.000 habitantes ou mais, depois em 171 com 2.000 ou mais. Os proprietários podem pedir revisão entre 1º de setembro e 30 de novembro de 2027; o registro final sai em 1º de março de 2028 e o primeiro pagamento vence em 23 de junho de 2028. Reformar, limpar ou vender o imóvel o tira do registro.",
+        body: "Um novo imposto anual de 7% do valor autodeclarado do imóvel, sobre prédios residenciais e comerciais que a prefeitura registra como abandonados. Começa em 107 cidades com 4.000 habitantes ou mais, depois em 171 com 2.000 ou mais. Os proprietários podem recorrer até 31 de outubro de 2027; o registro final deve sair até 28 de fevereiro de 2028 e o primeiro pagamento vence em 23 de junho de 2028. Reformar ou limpar o imóvel o tira do registro; se ele for vendido, quem for o dono em 1º de março paga o imposto daquele ano.",
       },
       "student-contribution": {
         title: "Contribuição estudantil",
         summary: "Cai € 150, para € 2.350 por ano.",
-        starts: "Ainda não anunciado",
-        body: "€ 150 a menos por ano para cada estudante (de € 2.500 para € 2.350). Ainda não foi anunciado a partir de qual ano letivo vale, nem se haverá reembolso de taxas já pagas.",
+        starts: "Ano letivo 2026/27",
+        body: "€ 150 a menos por ano para cada estudante (de € 2.500 para € 2.350), a partir do ano letivo 2026/27. Se você já pagou tudo, pergunte à sua faculdade sobre o reembolso.",
       },
       "childcare-subsidy": {
         title: "Subsídio para creche",
@@ -855,8 +861,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "cost-of-disability": {
         title: "Pagamento pelo custo da deficiência",
         summary: "Um pagamento único de € 500 em 2027 para quem recebe benefícios de deficiência de longa duração.",
-        starts: "2027, data não anunciada",
-        body: "Um pagamento único de € 500 para quem recebe um benefício de deficiência de longa duração, cerca de 240.000 pessoas: Blind Pension, Disability Allowance, Invalidity Pension ou Partial Capacity Benefit. A data do pagamento não foi anunciada.",
+        starts: "Fevereiro de 2027",
+        body: "Um pagamento único de € 500 para quem recebe um benefício de deficiência de longa duração, cerca de 240.000 pessoas: Blind Pension, Disability Allowance, Invalidity Pension ou Partial Capacity Benefit. É somado ao pagamento normal da semana que começa em 17 ou 18 de fevereiro de 2027, conforme o benefício.",
       },
       "carers-allowance": {
         title: "Limite de renda do auxílio-cuidador",
@@ -868,7 +874,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Bônus de Natal",
         summary: "Um bônus de Natal de 100% em dezembro de 2026.",
         starts: "Dezembro de 2026",
-        body: "Um bônus de Natal de 100% é pago em dezembro de 2026 a quem recebe benefícios sociais de longa duração.",
+        body: "Um bônus de Natal de 100% foi pago em dezembro de 2026 a quem recebe benefícios sociais de longa duração.",
       },
       "medical-card-usc": {
         title: "USC com cartão médico",
@@ -896,8 +902,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
       "investment-account": {
         title: "Nova conta de investimento",
-        summary: "Uma nova conta a partir de 1º de julho de 2027: 1% ao ano sobre o valor acima de € 50.000, até € 12.000 de aporte por ano, sem alienação presumida.",
-        starts: "1º de julho de 2027",
+        summary: "Uma nova conta, prevista para 1º de julho de 2027: 1% ao ano sobre o valor acima de € 50.000, até € 12.000 de aporte por ano, sem alienação presumida.",
+        starts: "Ainda não está aberta; prevista para 1º de julho de 2027",
         body: "Para residentes na Irlanda com 18 anos ou mais e número PPS: 1% ao ano sobre o valor médio da conta acima de € 50.000, até € 12.000 de aporte por ano, sem alienação presumida, e o fornecedor cuida do imposto. Só ações, títulos, fundos UCITS (a maioria dos ETFs europeus) e produtos de investimento de seguradoras; sem criptoativos nem derivativos.",
       },
       petrol: {
@@ -958,7 +964,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Administrar uma empresa",
         summary: "Limite do PRSI do empregador de € 600 por semana, alívio para empresas novas até 2030, primeiro pagamento do crédito de P&D de € 105.000, limite de pequena empresa para o imposto antecipado de € 350.000.",
         starts: "Várias",
-        body: "A alíquota menor do PRSI do empregador vale até € 600 de salário por semana (antes € 552) a partir de 1º de janeiro de 2027. O alívio para empresas novas vai até o fim de 2030. O limite de \"pequena empresa\" para o imposto antecipado sobe de € 200.000 para € 350.000. O crédito de P&D pago inteiro no primeiro ano sobe de € 87.500 para € 105.000, para exercícios cuja declaração vença em 23 de setembro de 2028 ou depois.",
+        body: "A alíquota menor do PRSI do empregador vale até € 600 de salário por semana (antes € 552) a partir de 1º de janeiro de 2027, pela Lei de Bem-Estar Social de 2026. O alívio para empresas novas vai até o fim de 2030. O limite de \"pequena empresa\" para o imposto antecipado sobe de € 200.000 para € 350.000, para exercícios que comecem em 1º de janeiro de 2027 ou depois. O crédito de P&D pago inteiro no primeiro ano sobe de € 87.500 para € 105.000, para exercícios cuja declaração vença em 23 de setembro de 2028 ou depois.",
       },
       farm: {
         title: "Agricultura",
@@ -968,7 +974,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
     },
     planner: {
-      loading: "Carregando o detalhamento…",
+      loading: "Carregando a calculadora…",
       steps: [
         { label: "Sua situação", title: "Quais destas se aplicam a você?", sub: "Escolha quantas quiser. Dá para mudar depois." },
         { label: "Seus números", title: "Alguns números", sub: "Só o necessário para calcular seus valores. Os opcionais podem ficar em 0." },
@@ -1019,8 +1025,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       nothing: "Nada do que você escolheu muda com o Orçamento 2027. Volte e acrescente mais, ou leia a lista completa mais abaixo nesta página.",
       moneyTitle: "Seu dinheiro, {after} x {before}",
       moneyNote: "Calculado com as regras publicadas e os seus números. Abra uma linha para ver o motivo.",
-      hideBreakdown: "Ocultar o detalhamento completo do imposto de renda",
-      showBreakdown: "Mostrar o detalhamento completo do imposto de renda",
+      hideBreakdown: "Ocultar a calculadora completa do imposto de renda",
+      showBreakdown: "Abrir a calculadora completa do imposto de renda",
       usageTitle: "Depende de quanto você usa",
       usageNote: "A mudança oficial por litro, maço ou hora. Não entra nos seus totais.",
       infoTitle: "Bom saber",
@@ -1050,17 +1056,19 @@ export const budgetMessages: Translations<BudgetMessages> = {
     keyDates: [
       { date: "7 Deireadh Fómhair 2026", what: "Cáin ghnóchan caipitiúil, cáin bhronntanais agus oidhreachta, Cabhair le Ceannach, toitíní" },
       { date: "1 Eanáir 2027", what: "Bandaí agus creidmheasanna cánach, MSU, rátaí leasa shóisialaigh, cáin imeachta" },
-      { date: "1 Iúil 2027", what: "Fógartha: osclaíonn an Cuntas Infheistíochta nua, faoi réir an Bhille Airgeadais" },
+      { date: "1 Iúil 2027", what: "Beartaithe: osclóidh an Cuntas Infheistíochta nua, nuair a dhéanfaidh an tAire Airgeadais ordú" },
     ],
     everything: "Gach rud i mBuiséad 2027",
-    everythingLede: "Na hathruithe do theaghlaigh agus do ghnólachtaí beaga, de réir réimse. Is dlí an chuid is mó de na hathruithe cánach nuair a ritear an tAcht Airgeadais níos déanaí i mbliana, agus is féidir leo athrú roimhe sin.",
+    everythingLede: "Na hathruithe do theaghlaigh agus do ghnólachtaí beaga, de réir réimse. Tá na hathruithe cánach ina ndlí anois san Acht Airgeadais (Uimh. 2) 2026, a síníodh ar 22 Nollaig 2026, agus na rátaí seachtainiúla nua leasa shóisialaigh san Acht Leasa Shóisialaigh 2026, a síníodh ar 23 Nollaig 2026. Taispeánann gach líne a stádas féin: tá cúpla ceann fógartha ach níl siad ina ndlí fós.",
     sources: "Foinsí agus conas a seiceáladh na figiúirí",
     sourcesBody: "Seiceáladh gach figiúr in aghaidh na bhfoilseachán oifigiúil seo ar {date}. Nuair nach bhfuil dáta tosaigh foilsithe fós, deir an leathanach é sin seachas buille faoi thuairim a thabhairt.",
     pageDisclaimer: "Eolas ginearálta amháin, ní comhairle airgeadais, chánach ná dlí. Is meastacháin iad na figiúirí do Phoblacht na hÉireann. Le haghaidh cinnidh a bhraitheann ar do chúinsí féin, labhair le comhairleoir rialáilte.",
     groups: { "Tax and pay": "Cáin agus pá", Home: "Teach", Family: "Teaghlach", Support: "Tacaíocht", Money: "Airgead", Spending: "Caiteachas", Business: "Gnó" },
     statuses: {
-      "in-force": "I bhfeidhm anois, buan leis an Acht Airgeadais",
-      "awaiting-finance-act": "Fógartha, beidh sé ina dhlí leis an Acht Airgeadais",
+      "in-force": "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026, i bhfeidhm cheana",
+      "finance-act": "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026",
+      "awaiting-order": "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026; tosóidh sé nuair a dhéanfaidh an tAire Airgeadais ordú",
+      "welfare-act": "Ina dhlí anois san Acht Leasa Shóisialaigh 2026",
       announced: "Fógartha",
       "already-law": "Ina dhlí cheana roimh an mBuiséad seo",
       "made-law": "Ina dhlí anois, socraithe le hordú aireachta",
@@ -1093,7 +1101,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Íosphá",
         summary: "Ardaíonn sé 79c go €14.94 san uair.",
         starts: "1 Eanáir 2027",
-        body: "{from} go {to} san uair: {rise} níos mó pá comhláin ag {hours} uair an chloig sa tseachtain, taispeánta tar éis cánach.",
+        body: "{from} go {to} san uair: {rise} níos mó pá comhláin ag {hours} uair an chloig sa tseachtain, taispeánta tar éis cánach agus roimh aon phinsean uathrollaithe.",
       },
       "rent-credit": {
         title: "Creidmheas Cánach Cíosa",
@@ -1122,7 +1130,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Faoiseamh seomra ar cíos",
         summary: "Ardaíonn ioncam seomra saor ó cháin ó €14,000 go €16,000 agus clúdaíonn sé aonaid áirithe gairdín.",
         starts: "1 Eanáir 2027; aonaid ghairdín ó 27 Iúil 2026",
-        body: "Tá ioncam seomra suas le €16,000 sa bhliain saor ó cháin ó 2027 (bhí €14,000). Faoin mBille Airgeadais, clúdaíonn sé freisin seomraí in aonaid áirithe gairdín ó 27 Iúil 2026, a luaithe a thugtar a bhfógra pleanála.",
+        body: "Tá ioncam seomra suas le €16,000 sa bhliain saor ó cháin ó 2027 (bhí €14,000). Clúdaíonn sé freisin seomraí in aonaid áirithe gairdín ó 27 Iúil 2026, a luaithe a thugtar a bhfógra pleanála.",
       },
       solar: {
         title: "Cumhacht ghréine a dhíol leis an eangach",
@@ -1134,13 +1142,13 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Cáin ar Mhaoin Thréigthe",
         summary: "Cáin nua de 7% de luach maoine tréigthe sa bhliain, ag tosú i mbailte de 4,000 duine nó níos mó; an chéad íocaíocht i Meitheamh 2028.",
         starts: "Cláir réamhrá 1 Meán Fómhair 2027; an chéad íocaíocht 23 Meitheamh 2028",
-        body: "Cáin nua de 7% de luach féinmheasúnaithe na maoine sa bhliain, ar fhoirgnimh chónaithe agus thráchtála a thaifeadann an t-údarás áitiúil mar thréigthe. Tosaíonn sé i 107 mbaile de 4,000 duine nó níos mó, ansin i 171 bhaile de 2,000 nó níos mó. Is féidir le húinéirí athbhreithniú a iarraidh idir 1 Meán Fómhair agus 30 Samhain 2027; foilsítear an clár deiridh ar 1 Márta 2028 agus tá an chéad íocaíocht dlite ar 23 Meitheamh 2028. Baineann deisiú, glanadh nó díol na maoine den chlár í.",
+        body: "Cáin nua de 7% de luach féinmheasúnaithe na maoine sa bhliain, ar fhoirgnimh chónaithe agus thráchtála a thaifeadann an t-údarás áitiúil mar thréigthe. Tosaíonn sé i 107 mbaile de 4,000 duine nó níos mó, ansin i 171 bhaile de 2,000 nó níos mó. Is féidir le húinéirí achomharc a dhéanamh go dtí 31 Deireadh Fómhair 2027; tá an clár deiridh le foilsiú faoi 28 Feabhra 2028 agus tá an chéad íocaíocht dlite ar 23 Meitheamh 2028. Baineann deisiú nó glanadh na maoine den chlár í; má dhíoltar í, íocann an té ar leis í ar 1 Márta cáin na bliana sin.",
       },
       "student-contribution": {
         title: "Ranníocaíocht na mac léinn",
         summary: "Gearrtha €150 go €2,350 sa bhliain.",
-        starts: "Níl sé fógartha fós",
-        body: "€150 níos lú sa bhliain do gach mac léinn (€2,500 go €2,350). Níl sé fógartha cén bhliain acadúil a dtosaíonn sé, ná aisíocaíochtaí ar tháillí atá íoctha cheana.",
+        starts: "Bliain acadúil 2026/27",
+        body: "€150 níos lú sa bhliain do gach mac léinn (€2,500 go €2,350), ón mbliain acadúil 2026/27. Má d’íoc tú an táille iomlán cheana, fiafraigh de do choláiste faoi aisíocaíocht.",
       },
       "childcare-subsidy": {
         title: "Fóirdheontas cúram leanaí",
@@ -1195,8 +1203,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "cost-of-disability": {
         title: "Íocaíocht Costas Míchumais",
         summary: "€500 aon uaire in 2027 do dhaoine ar íocaíochtaí míchumais fadtéarmacha.",
-        starts: "2027, dáta gan fógairt",
-        body: "€500 aon uaire do dhaoine a fhaigheann íocaíocht mhíchumais fhadtéarmach, thart ar 240,000 duine: Blind Pension, Disability Allowance, Invalidity Pension nó Partial Capacity Benefit. Níl dáta na híocaíochta fógartha.",
+        starts: "Feabhra 2027",
+        body: "€500 aon uaire do dhaoine a fhaigheann íocaíocht mhíchumais fhadtéarmach, thart ar 240,000 duine: Blind Pension, Disability Allowance, Invalidity Pension nó Partial Capacity Benefit. Cuirtear leis an ngnáthíocaíocht é sa tseachtain dar tús 17 nó 18 Feabhra 2027, ag brath ar an íocaíocht.",
       },
       "carers-allowance": {
         title: "Teorainn ioncaim Liúntas Cúramóra",
@@ -1208,7 +1216,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Bónas na Nollag",
         summary: "Bónas Nollag 100% i Nollaig 2026.",
         starts: "Nollaig 2026",
-        body: "Íoctar bónas Nollag 100% i Nollaig 2026 le daoine ar íocaíochtaí leasa shóisialaigh fhadtéarmacha.",
+        body: "Íocadh bónas Nollag 100% i Nollaig 2026 le daoine ar íocaíochtaí leasa shóisialaigh fhadtéarmacha.",
       },
       "medical-card-usc": {
         title: "MSU le cárta leighis",
@@ -1236,8 +1244,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
       "investment-account": {
         title: "Cuntas Infheistíochta Nua",
-        summary: "Cuntas nua ó 1 Iúil 2027: 1% sa bhliain ar luach os cionn €50,000, suas le €12,000 íoctha isteach sa bhliain, gan diúscairt mheasta.",
-        starts: "1 Iúil 2027",
+        summary: "Cuntas nua, beartaithe do 1 Iúil 2027: 1% sa bhliain ar luach os cionn €50,000, suas le €12,000 íoctha isteach sa bhliain, gan diúscairt mheasta.",
+        starts: "Níl sé oscailte fós; beartaithe do 1 Iúil 2027",
         body: "Do chónaitheoirí Éireannacha 18 mbliana d’aois agus níos sine a bhfuil uimhir PSP acu: 1% sa bhliain ar mheánluach an chuntais os cionn €50,000, suas le €12,000 íoctha isteach sa bhliain, gan diúscairt mheasta, agus láimhseálann an soláthraí an cháin. Scaireanna, bannaí, cistí UCITS (formhór na ETFanna Eorpacha) agus táirgí infheistíochta árachais amháin; gan cripte ná díorthaigh.",
       },
       petrol: {
@@ -1298,7 +1306,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Cuideachta a reáchtáil",
         summary: "Tairseach ÁSPC fostóra €600 sa tseachtain, faoiseamh nuathionscanta go 2030, íocaíocht T&F sa chéad bhliain €105,000, teorainn chomhlachta bhig réamhcánach €350,000.",
         starts: "Éagsúil",
-        body: "Baineann ráta níos ísle ÁSPC fostóra le suas le €600 sa tseachtain de phá (bhí €552) ó 1 Eanáir 2027. Leathnaítear faoiseamh nuathionscanta go deireadh 2030. Ardaíonn teorainn an \"chomhlachta bhig\" don réamhcháin ó €200,000 go €350,000. Ardaíonn an creidmheas T&F a íoctar ina iomláine sa chéad bhliain ó €87,500 go €105,000, do thréimhsí cuntasaíochta a bhfuil a dtuairisceán dlite ar 23 Meán Fómhair 2028 nó ina dhiaidh.",
+        body: "Baineann ráta níos ísle ÁSPC fostóra le suas le €600 sa tseachtain de phá (bhí €552) ó 1 Eanáir 2027, faoin Acht Leasa Shóisialaigh 2026. Leathnaítear faoiseamh nuathionscanta go deireadh 2030. Ardaíonn teorainn an \"chomhlachta bhig\" don réamhcháin ó €200,000 go €350,000, do thréimhsí cuntasaíochta a thosaíonn ar 1 Eanáir 2027 nó ina dhiaidh. Ardaíonn an creidmheas T&F a íoctar ina iomláine sa chéad bhliain ó €87,500 go €105,000, do thréimhsí cuntasaíochta a bhfuil a dtuairisceán dlite ar 23 Meán Fómhair 2028 nó ina dhiaidh.",
       },
       farm: {
         title: "Feirmeoireacht",
@@ -1308,7 +1316,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
     },
     planner: {
-      loading: "An miondealú á lódáil…",
+      loading: "An t-áireamhán á lódáil…",
       steps: [
         { label: "Do chás", title: "Cé acu díobh seo a bhaineann leat?", sub: "Roghnaigh oiread agus is mian leat. Is féidir leat iad a athrú níos déanaí." },
         { label: "D’fhigiúirí", title: "Cúpla figiúr", sub: "An méid atá ag teastáil chun do mhéideanna a oibriú amach amháin. Is féidir leis na cinn roghnacha fanacht ag 0." },
@@ -1359,8 +1367,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       nothing: "Níl aon rud a roghnaigh tú athraithe ag Buiséad 2027. Téigh siar agus cuir tuilleadh leis, nó léigh an liosta iomlán níos faide síos an leathanach seo.",
       moneyTitle: "D’airgead, {after} i gcomparáid le {before}",
       moneyNote: "Oibrithe amach ó na rialacha foilsithe agus d’fhigiúirí. Oscail líne chun an fáth a fheiceáil.",
-      hideBreakdown: "Folaigh miondealú iomlán na cánach ioncaim",
-      showBreakdown: "Taispeáin miondealú iomlán na cánach ioncaim",
+      hideBreakdown: "Folaigh áireamhán iomlán na cánach ioncaim",
+      showBreakdown: "Oscail áireamhán iomlán na cánach ioncaim",
       usageTitle: "Braitheann sé ar an méid a úsáideann tú",
       usageNote: "An t-athrú oifigiúil in aghaidh an lítir, an phaicéid nó na huaire. Ní chuirtear le d’iomláin é.",
       infoTitle: "Is maith a fhios",
@@ -1390,18 +1398,20 @@ export const budgetMessages: Translations<BudgetMessages> = {
     keyDates: [
       { date: "7 أكتوبر 2026", what: "ضريبة الأرباح الرأسمالية، ضريبة الهبات والمواريث، Help to Buy، السجائر" },
       { date: "1 يناير 2027", what: "الشرائح والائتمانات الضريبية، USC، معدلات الإعانات الاجتماعية، ضريبة الخروج" },
-      { date: "1 يوليو 2027", what: "معلن: يُفتح حساب الاستثمار الجديد، رهنًا بمشروع قانون المالية" },
+      { date: "1 يوليو 2027", what: "مخطط له: يُفتح حساب الاستثمار الجديد، عندما يصدر وزير المالية أمرًا بذلك" },
     ],
     everything: "كل ما في ميزانية 2027",
-    everythingLede: "التغييرات للأسر والأعمال الصغيرة، حسب المجال. تصبح معظم التغييرات الضريبية قانونًا عند إقرار قانون المالية في وقت لاحق من هذا العام، ويمكن أن تتغير قبل ذلك.",
+    everythingLede: "التغييرات للأسر والأعمال الصغيرة، حسب المجال. أصبحت التغييرات الضريبية قانونًا الآن في قانون المالية (رقم 2) لعام 2026، الموقّع في 22 ديسمبر 2026، وأصبحت معدلات الإعانات الأسبوعية الجديدة قانونًا في قانون الرعاية الاجتماعية لعام 2026، الموقّع في 23 ديسمبر 2026. يوضح كل بند حالته الخاصة: بعضها أُعلن ولم يصبح قانونًا بعد.",
     sources: "المصادر وكيف جرى التحقق من الأرقام",
     sourcesBody: "جرى التحقق من كل رقم مقابل هذه المنشورات الرسمية في {date}. وحيث لم يُنشر تاريخ البدء بعد، تذكر الصفحة ذلك بدلًا من التخمين.",
     pageDisclaimer: "معلومات عامة فقط، وليست نصيحة مالية أو ضريبية أو قانونية. الأرقام تقديرات لجمهورية أيرلندا. للقرار الذي يعتمد على ظروفك الخاصة، تحدّث إلى مستشار مرخّص.",
 
     groups: { "Tax and pay": "الضرائب والأجور", Home: "المنزل", Family: "العائلة", Support: "الدعم", Money: "المال", Spending: "الإنفاق", Business: "الأعمال" },
     statuses: {
-      "in-force": "سارٍ الآن، ويصبح نهائيًا مع قانون المالية",
-      "awaiting-finance-act": "مُعلن، يصبح قانونًا مع قانون المالية",
+      "in-force": "أصبح قانونًا الآن في قانون المالية (رقم 2) لعام 2026، وهو سارٍ بالفعل",
+      "finance-act": "أصبح قانونًا الآن في قانون المالية (رقم 2) لعام 2026",
+      "awaiting-order": "أصبح قانونًا الآن في قانون المالية (رقم 2) لعام 2026، ويبدأ عندما يصدر وزير المالية أمرًا بذلك",
+      "welfare-act": "أصبح قانونًا الآن في قانون الرعاية الاجتماعية لعام 2026",
       announced: "مُعلن",
       "already-law": "كان قانونًا قبل هذه الميزانية",
       "made-law": "أصبح قانونًا الآن، بأمر وزاري",
@@ -1435,7 +1445,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "الحد الأدنى للأجور",
         summary: "يرتفع 79 سنتًا إلى 14.94 يورو للساعة.",
         starts: "1 يناير 2027",
-        body: "من {from} إلى {to} للساعة: أجر إجمالي أعلى بمقدار {rise} عند {hours} ساعة أسبوعيًا، معروض بعد الضريبة.",
+        body: "من {from} إلى {to} للساعة: أجر إجمالي أعلى بمقدار {rise} عند {hours} ساعة أسبوعيًا، معروض بعد الضريبة وقبل أي معاش للتسجيل التلقائي.",
       },
       "rent-credit": {
         title: "ائتمان ضريبة الإيجار",
@@ -1464,7 +1474,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "إعفاء تأجير غرفة",
         summary: "يرتفع دخل الغرفة المعفى من الضريبة من 14,000 يورو إلى 16,000 يورو ويشمل بعض الوحدات في الحدائق.",
         starts: "1 يناير 2027؛ وحدات الحدائق اعتبارًا من 27 يوليو 2026",
-        body: "دخل الغرفة حتى 16,000 يورو سنويًا معفى من الضريبة اعتبارًا من 2027 (كان 14,000 يورو). وبموجب مشروع قانون المالية، يشمل أيضًا الغرف في بعض الوحدات في الحدائق اعتبارًا من 27 يوليو 2026، متى قُدِّم إشعار التخطيط الخاص بها.",
+        body: "دخل الغرفة حتى 16,000 يورو سنويًا معفى من الضريبة اعتبارًا من 2027 (كان 14,000 يورو). ويشمل أيضًا الغرف في بعض الوحدات في الحدائق اعتبارًا من 27 يوليو 2026، متى قُدِّم إشعار التخطيط الخاص بها.",
       },
       solar: {
         title: "بيع الطاقة الشمسية للشبكة",
@@ -1476,13 +1486,13 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "ضريبة العقارات المهجورة",
         summary: "ضريبة جديدة بنسبة 7% من قيمة العقار المهجور سنويًا، تبدأ في البلدات التي يبلغ سكانها 4,000 نسمة أو أكثر؛ أول دفعة في يونيو 2028.",
         starts: "السجلات الأولية 1 سبتمبر 2027؛ أول دفعة 23 يونيو 2028",
-        body: "ضريبة جديدة بنسبة 7% سنويًا من القيمة المقدّرة ذاتيًا للعقار، على المباني السكنية والتجارية التي تسجلها السلطة المحلية كمهجورة. تبدأ في 107 بلدات يبلغ سكانها 4,000 نسمة أو أكثر، ثم 171 بلدة يبلغ سكانها 2,000 أو أكثر. يمكن للمالكين طلب مراجعة بين 1 سبتمبر و30 نوفمبر 2027؛ ويُنشر السجل النهائي في 1 مارس 2028 وتُستحق أول دفعة في 23 يونيو 2028. إصلاح العقار أو إخلاؤه أو بيعه يُخرجه من السجل.",
+        body: "ضريبة جديدة بنسبة 7% سنويًا من القيمة المقدّرة ذاتيًا للعقار، على المباني السكنية والتجارية التي تسجلها السلطة المحلية كمهجورة. تبدأ في 107 بلدات يبلغ سكانها 4,000 نسمة أو أكثر، ثم 171 بلدة يبلغ سكانها 2,000 أو أكثر. يمكن للمالكين تقديم اعتراض حتى 31 أكتوبر 2027؛ ويجب نشر السجل النهائي في موعد أقصاه 28 فبراير 2028 وتُستحق أول دفعة في 23 يونيو 2028. إصلاح العقار أو إخلاؤه يُخرجه من السجل؛ وإذا بيع، يدفع ضريبة تلك السنة من يملكه في 1 مارس.",
       },
       "student-contribution": {
         title: "مساهمة الطالب",
         summary: "تُخفّض 150 يورو إلى 2,350 يورو سنويًا.",
-        starts: "لم يُعلن بعد",
-        body: "أقل بمقدار 150 يورو سنويًا لكل طالب (من 2,500 يورو إلى 2,350 يورو). لم يُعلن من أي سنة دراسية يبدأ، ولا الاستردادات للرسوم المدفوعة مسبقًا.",
+        starts: "السنة الدراسية 2026/27",
+        body: "أقل بمقدار 150 يورو سنويًا لكل طالب (من 2,500 يورو إلى 2,350 يورو)، اعتبارًا من السنة الدراسية 2026/27. إذا دفعت المبلغ كاملًا بالفعل، فاسأل كليتك عن الاسترداد.",
       },
       "childcare-subsidy": {
         title: "دعم رعاية الأطفال",
@@ -1537,8 +1547,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "cost-of-disability": {
         title: "دفعة تكلفة الإعاقة",
         summary: "دفعة لمرة واحدة بقيمة 500 يورو في 2027 للأشخاص الذين يتلقون إعانات إعاقة طويلة الأجل.",
-        starts: "2027، لم يُعلن التاريخ",
-        body: "دفعة لمرة واحدة بقيمة 500 يورو للأشخاص الذين يتلقون إعانة إعاقة طويلة الأجل، نحو 240,000 شخص: Blind Pension أو Disability Allowance أو Invalidity Pension أو Partial Capacity Benefit. لم يُعلن تاريخ الدفعة بعد.",
+        starts: "فبراير 2027",
+        body: "دفعة لمرة واحدة بقيمة 500 يورو للأشخاص الذين يتلقون إعانة إعاقة طويلة الأجل، نحو 240,000 شخص: Blind Pension أو Disability Allowance أو Invalidity Pension أو Partial Capacity Benefit. تُضاف إلى الدفعة المعتادة في الأسبوع الذي يبدأ في 17 أو 18 فبراير 2027، حسب نوع الإعانة.",
       },
       "carers-allowance": {
         title: "حد الدخل لبدل مقدم الرعاية",
@@ -1550,7 +1560,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "مكافأة عيد الميلاد",
         summary: "مكافأة عيد ميلاد بنسبة 100% في ديسمبر 2026.",
         starts: "ديسمبر 2026",
-        body: "تُدفع مكافأة عيد ميلاد بنسبة 100% في ديسمبر 2026 للأشخاص الذين يتلقون إعانات اجتماعية طويلة الأجل.",
+        body: "دُفعت مكافأة عيد ميلاد بنسبة 100% في ديسمبر 2026 للأشخاص الذين يتلقون إعانات اجتماعية طويلة الأجل.",
       },
       "medical-card-usc": {
         title: "USC مع البطاقة الطبية",
@@ -1578,8 +1588,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
       "investment-account": {
         title: "حساب الاستثمار الجديد",
-        summary: "حساب جديد اعتبارًا من 1 يوليو 2027: 1% سنويًا على القيمة فوق 50,000 يورو، وحتى 12,000 يورو تُودع في السنة، دون تصرف افتراضي.",
-        starts: "1 يوليو 2027",
+        summary: "حساب جديد، مخطط له في 1 يوليو 2027: 1% سنويًا على القيمة فوق 50,000 يورو، وحتى 12,000 يورو تُودع في السنة، دون تصرف افتراضي.",
+        starts: "لم يُفتح بعد؛ مخطط له في 1 يوليو 2027",
         body: "للمقيمين في أيرلندا، البالغين 18 عامًا أو أكثر، ولديهم رقم PPS: ‏1% سنويًا على متوسط قيمة الحساب فوق 50,000 يورو، وحتى 12,000 يورو تُودع في السنة، دون تصرف افتراضي، ويتولى المزوّد الضريبة. الأسهم والسندات وصناديق UCITS (معظم صناديق ETF الأوروبية) ومنتجات الاستثمار القائمة على التأمين فقط؛ لا أصول مشفرة ولا مشتقات.",
       },
       petrol: {
@@ -1640,7 +1650,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "إدارة شركة",
         summary: "حد PRSI لصاحب العمل 600 يورو أسبوعيًا، وإعفاء الشركات الناشئة حتى 2030، ودفعة السنة الأولى للبحث والتطوير 105,000 يورو، وحد الشركات الصغيرة للضريبة المبدئية 350,000 يورو.",
         starts: "متعددة",
-        body: "ينطبق المعدل الأدنى لـPRSI صاحب العمل حتى 600 يورو أسبوعيًا من الأجر (كان 552 يورو) اعتبارًا من 1 يناير 2027. ويُمدد إعفاء الشركات الناشئة حتى نهاية 2030. ويرتفع حد «الشركة الصغيرة» للضريبة المبدئية من 200,000 يورو إلى 350,000 يورو. ويرتفع ائتمان البحث والتطوير المدفوع كاملًا في السنة الأولى من 87,500 يورو إلى 105,000 يورو، للفترات المحاسبية التي يستحق إقرارها في 23 سبتمبر 2028 أو بعده.",
+        body: "ينطبق المعدل الأدنى لـPRSI صاحب العمل حتى 600 يورو أسبوعيًا من الأجر (كان 552 يورو) اعتبارًا من 1 يناير 2027، بموجب قانون الرعاية الاجتماعية لعام 2026. ويُمدد إعفاء الشركات الناشئة حتى نهاية 2030. ويرتفع حد «الشركة الصغيرة» للضريبة المبدئية من 200,000 يورو إلى 350,000 يورو، للفترات المحاسبية التي تبدأ في 1 يناير 2027 أو بعده. ويرتفع ائتمان البحث والتطوير المدفوع كاملًا في السنة الأولى من 87,500 يورو إلى 105,000 يورو، للفترات المحاسبية التي يستحق إقرارها في 23 سبتمبر 2028 أو بعده.",
       },
       farm: {
         title: "الزراعة",
@@ -1651,7 +1661,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
     },
 
     planner: {
-      loading: "جارٍ تحميل التفاصيل…",
+      loading: "جارٍ تحميل الحاسبة…",
       steps: [
         { label: "وضعك", title: "أيّ من هذه ينطبق عليك؟", sub: "اختر ما تشاء. يمكنك تغييرها لاحقًا." },
         { label: "أرقامك", title: "بعض الأرقام", sub: "فقط ما يلزم لحساب مبالغك. يمكن ترك الاختيارية عند 0." },
@@ -1702,8 +1712,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       nothing: "لا شيء مما اخترته تغيّره ميزانية 2027. ارجع وأضف المزيد، أو اقرأ القائمة الكاملة أسفل هذه الصفحة.",
       moneyTitle: "أموالك، {after} مقارنة بـ{before}",
       moneyNote: "محسوبة من القواعد المنشورة وأرقامك. افتح أي سطر لترى السبب.",
-      hideBreakdown: "إخفاء التفاصيل الكاملة لضريبة الدخل",
-      showBreakdown: "عرض التفاصيل الكاملة لضريبة الدخل",
+      hideBreakdown: "إخفاء حاسبة ضريبة الدخل الكاملة",
+      showBreakdown: "فتح حاسبة ضريبة الدخل الكاملة",
       usageTitle: "يعتمد على مقدار استخدامك",
       usageNote: "التغيير الرسمي لكل لتر أو علبة أو ساعة. لا يُضاف إلى إجمالياتك.",
       infoTitle: "من المفيد أن تعرف",
@@ -1733,18 +1743,20 @@ export const budgetMessages: Translations<BudgetMessages> = {
     keyDates: [
       { date: "7 অক্টোবর 2026", what: "মূলধনি লাভ কর, উপহার ও উত্তরাধিকার কর, Help to Buy, সিগারেট" },
       { date: "1 জানুয়ারি 2027", what: "করের ধাপ ও ক্রেডিট, USC, সমাজকল্যাণ ভাতার হার, এক্সিট ট্যাক্স" },
-      { date: "1 জুলাই 2027", what: "ঘোষিত: নতুন Investment Account চালু, Finance Bill পাসের ওপর নির্ভরশীল" },
+      { date: "1 জুলাই 2027", what: "পরিকল্পিত: নতুন Investment Account চালু হবে, অর্থমন্ত্রী আদেশ জারি করলে" },
     ],
     everything: "বাজেট 2027-এর সবকিছু",
-    everythingLede: "পরিবার ও ক্ষুদ্র ব্যবসার জন্য খাতভিত্তিক পরিবর্তনসমূহ। বেশিরভাগ কর পরিবর্তন চলতি বছরের শেষদিকে Finance Act পাসের মাধ্যমে আইনে পরিণত হবে, এবং তার আগে পরিবর্তিত হতে পারে।",
+    everythingLede: "পরিবার ও ক্ষুদ্র ব্যবসার জন্য খাতভিত্তিক পরিবর্তনসমূহ। কর পরিবর্তনগুলো এখন Finance (No. 2) Act 2026-এ আইন, যা 22 ডিসেম্বর 2026-এ স্বাক্ষরিত, আর সাপ্তাহিক সমাজকল্যাণ ভাতার নতুন হার Social Welfare Act 2026-এ আইন, যা 23 ডিসেম্বর 2026-এ স্বাক্ষরিত। প্রতিটি পরিবর্তনের পাশে তার নিজস্ব অবস্থা দেখানো আছে: কয়েকটি ঘোষিত হলেও এখনও আইন নয়।",
     sources: "উৎস এবং সংখ্যাগুলো যেভাবে যাচাই করা হয়েছে",
     sourcesBody: "{date} তারিখে এই সরকারি প্রকাশনাগুলোর সাথে প্রতিটি সংখ্যা যাচাই করা হয়েছে। যেখানে কোনো শুরুর তারিখ এখনও প্রকাশিত হয়নি, সেখানে অনুমানের বদলে পৃষ্ঠাটিতে তা স্পষ্ট উল্লেখ করা হয়েছে।",
     pageDisclaimer: "কেবলমাত্র সাধারণ তথ্য, কোনো আর্থিক, কর বা আইনি পরামর্শ নয়। সংখ্যাগুলো আয়ারল্যান্ড প্রজাতন্ত্রের জন্য আনুমানিক হিসাব। আপনার নিজস্ব পরিস্থিতির ওপর নির্ভরশীল কোনো সিদ্ধান্তের জন্য নিয়ন্ত্রিত উপদেষ্টার সাথে কথা বলুন।",
 
     groups: { "Tax and pay": "কর ও বেতন", Home: "বাসস্থান", Family: "পরিবার", Support: "সহায়তা", Money: "অর্থ", Spending: "ব্যয়", Business: "ব্যবসা" },
     statuses: {
-      "in-force": "বর্তমানে কার্যকর, Finance Act-এর মাধ্যমে চূড়ান্ত হবে",
-      "awaiting-finance-act": "ঘোষিত, Finance Act-এর মাধ্যমে আইনে পরিণত হবে",
+      "in-force": "Finance (No. 2) Act 2026-এ এখন আইন, ইতিমধ্যে কার্যকর",
+      "finance-act": "Finance (No. 2) Act 2026-এ এখন আইন",
+      "awaiting-order": "Finance (No. 2) Act 2026-এ এখন আইন, অর্থমন্ত্রী আদেশ জারি করলে শুরু হবে",
+      "welfare-act": "Social Welfare Act 2026-এ এখন আইন",
       announced: "ঘোষিত",
       "already-law": "এই বাজেটের পূর্বেই পাসকৃত আইন",
       "made-law": "এখন আইন, মন্ত্রীর আদেশে নির্ধারিত",
@@ -1778,7 +1790,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "ন্যূনতম মজুরি",
         summary: "ঘণ্টায় 79c বৃদ্ধি পেয়ে €14.94 হয়েছে।",
         starts: "1 জানুয়ারি 2027",
-        body: "ঘণ্টায় {from} থেকে {to}: সপ্তাহে {hours} ঘণ্টা কাজে {rise} বেশি মোট বেতন, কর কাটার পর প্রদর্শিত।",
+        body: "ঘণ্টায় {from} থেকে {to}: সপ্তাহে {hours} ঘণ্টা কাজে {rise} বেশি মোট বেতন, কর কাটার পর এবং স্বয়ংক্রিয় পেনশন অন্তর্ভুক্তি কাটার আগে প্রদর্শিত।",
       },
       "rent-credit": {
         title: "Rent Tax Credit",
@@ -1807,7 +1819,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Rent-a-room কর ছাড়",
         summary: "করমুক্ত রুম ভাড়ার আয় €14,000 থেকে বৃদ্ধি পেয়ে €16,000 হয়েছে এবং নির্দিষ্ট বাগান ইউনিট এর আওতাভুক্ত।",
         starts: "1 জানুয়ারি 2027; বাগান ইউনিট 27 জুলাই 2026 থেকে",
-        body: "বছরে €16,000 পর্যন্ত রুম ভাড়ার আয় 2027 থেকে করমুক্ত (পূর্বে €14,000 ছিল)। Finance Bill অনুযায়ী 27 জুলাই 2026 থেকে নির্দিষ্ট বাগান ইউনিটের রুমও এর আওতাভুক্ত, তবে এর জন্য পরিকল্পনা নোটিশ দেওয়া থাকতে হবে।",
+        body: "বছরে €16,000 পর্যন্ত রুম ভাড়ার আয় 2027 থেকে করমুক্ত (পূর্বে €14,000 ছিল)। 27 জুলাই 2026 থেকে নির্দিষ্ট বাগান ইউনিটের রুমও এর আওতাভুক্ত, তবে এর জন্য পরিকল্পনা নোটিশ দেওয়া থাকতে হবে।",
       },
       solar: {
         title: "গ্রিডে সৌরবিদ্যুৎ বিক্রি",
@@ -1819,13 +1831,13 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "পরিত্যক্ত সম্পত্তি কর (Derelict Property Tax)",
         summary: "পরিত্যক্ত সম্পত্তির মূল্যের ওপর বছরে 7% নতুন কর, 4,000 বা তদূর্ধ্ব জনসংখ্যার শহরে শুরু; প্রথম পরিশোধ জুন 2028।",
         starts: "প্রাথমিক নিবন্ধন 1 সেপ্টেম্বর 2027; প্রথম পরিশোধ 23 জুন 2028",
-        body: "স্থানীয় কর্তৃপক্ষের নথিতে পরিত্যক্ত হিসেবে তালিকাভুক্ত আবাসিক ও বাণিজ্যিক ভবনের স্ব-মূল্যায়িত মূল্যের ওপর বছরে 7% নতুন কর। এটি 4,000 বা তদূর্ধ্ব জনসংখ্যার 107টি শহরে শুরু হবে, পরবর্তীতে 2,000 বা তদূর্ধ্ব জনসংখ্যার 171টি শহরে। মালিকরা 1 সেপ্টেম্বর থেকে 30 নভেম্বর 2027-এর মধ্যে পর্যালোচনার আবেদন করতে পারবেন; চূড়ান্ত তালিকা 1 মার্চ 2028-এ প্রকাশিত হবে এবং প্রথম কর পরিশোধের তারিখ 23 জুন 2028। সম্পত্তি মেরামত, পরিষ্কার বা বিক্রি করলে তালিকা থেকে বাদ দেওয়া হবে।",
+        body: "স্থানীয় কর্তৃপক্ষের নথিতে পরিত্যক্ত হিসেবে তালিকাভুক্ত আবাসিক ও বাণিজ্যিক ভবনের স্ব-মূল্যায়িত মূল্যের ওপর বছরে 7% নতুন কর। এটি 4,000 বা তদূর্ধ্ব জনসংখ্যার 107টি শহরে শুরু হবে, পরবর্তীতে 2,000 বা তদূর্ধ্ব জনসংখ্যার 171টি শহরে। মালিকরা 31 অক্টোবর 2027 পর্যন্ত আপিল করতে পারবেন; চূড়ান্ত তালিকা 28 ফেব্রুয়ারি 2028-এর মধ্যে প্রকাশ করতে হবে এবং প্রথম কর পরিশোধের তারিখ 23 জুন 2028। সম্পত্তি মেরামত বা পরিষ্কার করলে তালিকা থেকে বাদ দেওয়া হবে; বিক্রি হলে, 1 মার্চ তারিখে যিনি মালিক তিনিই সেই বছরের কর দেবেন।",
       },
       "student-contribution": {
         title: "শিক্ষার্থী ফি অবদান (Student contribution)",
         summary: "বছরে €150 কমে €2,350 হয়েছে।",
-        starts: "এখনও ঘোষণা করা হয়নি",
-        body: "প্রতি শিক্ষার্থীর জন্য বছরে €150 কম (€2,500 থেকে কমে €2,350)। কোন শিক্ষাবর্ষ থেকে এটি কার্যকর হবে এবং ইতিমধ্যে পরিশোধিত ফির রিফান্ড সম্পর্কে এখনও ঘোষণা করা হয়নি।",
+        starts: "2026/27 শিক্ষাবর্ষ",
+        body: "প্রতি শিক্ষার্থীর জন্য বছরে €150 কম (€2,500 থেকে কমে €2,350), 2026/27 শিক্ষাবর্ষ থেকে। ইতিমধ্যে পুরো ফি পরিশোধ করে থাকলে রিফান্ড সম্পর্কে আপনার কলেজে জিজ্ঞাসা করুন।",
       },
       "childcare-subsidy": {
         title: "চাইল্ডকেয়ার ভর্তুকি",
@@ -1880,8 +1892,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "cost-of-disability": {
         title: "Cost of Disability এককালীন ভাতা",
         summary: "দীর্ঘমেয়াদী প্রতিবন্ধী ভাতা গ্রহণকারীদের জন্য 2027 সালে এককালীন €500।",
-        starts: "2027, তারিখ এখনও ঘোষণা করা হয়নি",
-        body: "দীর্ঘমেয়াদী প্রতিবন্ধী ভাতা পান এমন প্রায় 240,000 ব্যক্তির জন্য এককালীন €500: Blind Pension, Disability Allowance, Invalidity Pension বা Partial Capacity Benefit। এই টাকা কবে দেওয়া হবে তা এখনও ঘোষণা করা হয়নি।",
+        starts: "ফেব্রুয়ারি 2027",
+        body: "দীর্ঘমেয়াদী প্রতিবন্ধী ভাতা পান এমন প্রায় 240,000 ব্যক্তির জন্য এককালীন €500: Blind Pension, Disability Allowance, Invalidity Pension বা Partial Capacity Benefit। ভাতার ধরন অনুযায়ী 17 বা 18 ফেব্রুয়ারি 2027 থেকে শুরু হওয়া সপ্তাহের নিয়মিত ভাতার সাথে এটি যোগ হবে।",
       },
       "carers-allowance": {
         title: "Carer's Allowance আয়ের সীমা",
@@ -1893,7 +1905,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "ক্রিসমাস বোনাস",
         summary: "ডিসেম্বর 2026-এ 100% ক্রিসমাস বোনাস।",
         starts: "ডিসেম্বর 2026",
-        body: "দীর্ঘমেয়াদী সমাজকল্যাণ ভাতা গ্রহণকারী ব্যক্তিদের ডিসেম্বর 2026-এ একটি 100% ক্রিসমাস বোনাস প্রদান করা হবে।",
+        body: "দীর্ঘমেয়াদী সমাজকল্যাণ ভাতা গ্রহণকারী ব্যক্তিদের ডিসেম্বর 2026-এ একটি 100% ক্রিসমাস বোনাস প্রদান করা হয়েছে।",
       },
       "medical-card-usc": {
         title: "মেডিকেল কার্ডসহ USC",
@@ -1921,8 +1933,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
       "investment-account": {
         title: "নতুন Investment Account",
-        summary: "1 জুলাই 2027 থেকে একটি নতুন অ্যাকাউন্ট: €50,000-এর অতিরিক্ত মূল্যের ওপর বছরে 1%, বছরে সর্বোচ্চ €12,000 জমা, কোনো ডিমড ডিসপোজাল নেই।",
-        starts: "1 জুলাই 2027",
+        summary: "একটি নতুন অ্যাকাউন্ট, 1 জুলাই 2027-এ চালুর পরিকল্পনা: €50,000-এর অতিরিক্ত মূল্যের ওপর বছরে 1%, বছরে সর্বোচ্চ €12,000 জমা, কোনো ডিমড ডিসপোজাল নেই।",
+        starts: "এখনও চালু হয়নি; 1 জুলাই 2027-এর পরিকল্পনা",
         body: "আয়ারল্যান্ডের কর বাসিন্দা, 18 বছর বা তদূর্ধ্ব এবং PPS নম্বরধারীদের জন্য: অ্যাকাউন্টের €50,000-এর অতিরিক্ত গড় মূল্যের ওপর বছরে 1%, বছরে সর্বোচ্চ €12,000 জমা, কোনো ডিমড ডিসপোজাল নেই এবং সেবাদাতা কর পরিচালনা করবে। কেবল শেয়ার, বন্ড, UCITS ফান্ড (ইউরোপের বেশিরভাগ ETF) এবং বীমাভিত্তিক বিনিয়োগ প্রোডাক্ট; কোনো ক্রিপ্টো বা ডেরিভেটিভস নয়।",
       },
       petrol: {
@@ -1983,7 +1995,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "কোম্পানি পরিচালনা",
         summary: "নিয়োগকর্তার PRSI সীমা সপ্তাহে €600, স্টার্ট-আপ কর ছাড় 2030 পর্যন্ত, R&D প্রথম বছরের পরিশোধ €105,000, অগ্রিম করে ছোট কোম্পানির সীমা €350,000।",
         starts: "বিভিন্ন",
-        body: "1 জানুয়ারি 2027 থেকে নিয়োগকর্তার PRSI-এর নিম্ন হার সপ্তাহে সর্বোচ্চ €600 পর্যন্ত বেতনে প্রযোজ্য (পূর্বে €552 ছিল)। স্টার্ট-আপ কর ছাড় 2030 সালের শেষ পর্যন্ত বৃদ্ধি করা হয়েছে। অগ্রিম করের জন্য \"ছোট কোম্পানি\"-র সীমা €200,000 থেকে বৃদ্ধি পেয়ে €350,000 হয়েছে। প্রথম বছরে সম্পূর্ণ পরিশোধিত R&D ক্রেডিট €87,500 থেকে বেড়ে €105,000 হবে, সেই হিসাবকালের জন্য যার রিটার্ন 23 সেপ্টেম্বর 2028 বা তার পরে জমা দিতে হয়।",
+        body: "Social Welfare Act 2026 অনুযায়ী 1 জানুয়ারি 2027 থেকে নিয়োগকর্তার PRSI-এর নিম্ন হার সপ্তাহে সর্বোচ্চ €600 পর্যন্ত বেতনে প্রযোজ্য (পূর্বে €552 ছিল)। স্টার্ট-আপ কর ছাড় 2030 সালের শেষ পর্যন্ত বৃদ্ধি করা হয়েছে। 1 জানুয়ারি 2027 বা তার পরে শুরু হওয়া হিসাবকালের অগ্রিম করের জন্য \"ছোট কোম্পানি\"-র সীমা €200,000 থেকে বৃদ্ধি পেয়ে €350,000 হয়েছে। প্রথম বছরে সম্পূর্ণ পরিশোধিত R&D ক্রেডিট €87,500 থেকে বেড়ে €105,000 হবে, সেই হিসাবকালের জন্য যার রিটার্ন 23 সেপ্টেম্বর 2028 বা তার পরে জমা দিতে হয়।",
       },
       farm: {
         title: "কৃষিকাজ",
@@ -1994,7 +2006,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
     },
 
     planner: {
-      loading: "বিস্তারিত তথ্য লোড হচ্ছে...",
+      loading: "ক্যালকুলেটর লোড হচ্ছে...",
       steps: [
         { label: "আপনার পরিস্থিতি", title: "এর মধ্যে কোনটি আপনার ক্ষেত্রে প্রযোজ্য?", sub: "যতগুলো ইচ্ছা বেছে নিন। আপনি পরে এগুলো পরিবর্তন করতে পারবেন।" },
         { label: "আপনার পরিসংখ্যান", title: "কিছু আর্থিক তথ্য", sub: "আপনার হিসাব বের করার জন্য কেবল প্রয়োজনীয় তথ্য। ঐচ্ছিক ঘরগুলো 0 রাখতে পারেন।" },
@@ -2045,8 +2057,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       nothing: "আপনার নির্বাচিত কোনো বিষয়ের ওপর বাজেট 2027-এ পরিবর্তন আসেনি। পেছনে গিয়ে আরও বিষয় নির্বাচন করুন, অথবা এই পাতার নিচে সম্পূর্ণ তালিকাটি পড়ুন।",
       moneyTitle: "আপনার অর্থ, {before}-এর বিপরীতে {after}",
       moneyNote: "প্রকাশিত নিয়ম ও আপনার তথ্যের ভিত্তিতে হিসাব করা হয়েছে। কারণ দেখতে যেকোনো লাইন খুলুন।",
-      hideBreakdown: "সম্পূর্ণ আয়করের হিসাব লুকান",
-      showBreakdown: "সম্পূর্ণ আয়করের হিসাব দেখুন",
+      hideBreakdown: "সম্পূর্ণ আয়কর ক্যালকুলেটর লুকান",
+      showBreakdown: "সম্পূর্ণ আয়কর ক্যালকুলেটর খুলুন",
       usageTitle: "ব্যবহারের পরিমাণের ওপর নির্ভর করে",
       usageNote: "লিটার, প্যাকেট বা ঘণ্টা প্রতি সরকারি পরিবর্তন। আপনার মোট হিসেবে যোগ করা হয়নি।",
       infoTitle: "জেনে রাখা ভালো",
@@ -2076,18 +2088,20 @@ export const budgetMessages: Translations<BudgetMessages> = {
     keyDates: [
       { date: "7 अक्टूबर 2026", what: "पूंजीगत लाभ कर, उपहार और विरासत कर, Help to Buy, सिगरेट" },
       { date: "1 जनवरी 2027", what: "टैक्स बैंड और क्रेडिट, USC, कल्याण दरें, एग्ज़िट टैक्स" },
-      { date: "1 जुलाई 2027", what: "घोषित: नया Investment Account खुलेगा, Finance Bill के अधीन" },
+      { date: "1 जुलाई 2027", what: "योजना: नया Investment Account खुलेगा, जब वित्त मंत्री आदेश जारी करेंगे" },
     ],
     everything: "बजट 2027 में सब कुछ",
-    everythingLede: "परिवारों और छोटे कारोबारों के लिए बदलाव, क्षेत्र के अनुसार। टैक्स के ज़्यादातर बदलाव इस साल के अंत में Finance Act पास होने पर क़ानून बनते हैं, और उससे पहले बदल सकते हैं।",
+    everythingLede: "परिवारों और छोटे कारोबारों के लिए बदलाव, क्षेत्र के अनुसार। टैक्स के बदलाव अब Finance (No. 2) Act 2026 में क़ानून हैं, जिस पर 22 दिसंबर 2026 को हस्ताक्षर हुए, और साप्ताहिक कल्याण भुगतान की नई दरें Social Welfare Act 2026 में, जिस पर 23 दिसंबर 2026 को हस्ताक्षर हुए। हर बदलाव के साथ उसकी अपनी स्थिति दी गई है: कुछ घोषित हैं पर अभी क़ानून नहीं।",
     sources: "स्रोत और आँकड़ों की जाँच कैसे हुई",
     sourcesBody: "हर आँकड़ा {date} को इन आधिकारिक प्रकाशनों से मिलाया गया। जहाँ शुरुआत की तारीख़ अभी प्रकाशित नहीं हुई है, वहाँ पेज अंदाज़ा लगाने के बजाय यही बताता है।",
     pageDisclaimer: "केवल सामान्य जानकारी, वित्तीय, टैक्स या क़ानूनी सलाह नहीं। आँकड़े आयरलैंड गणराज्य के लिए अनुमान हैं। जो फ़ैसला आपकी अपनी स्थिति पर निर्भर करता है, उसके लिए किसी विनियमित सलाहकार से बात करें।",
 
     groups: { "Tax and pay": "टैक्स और वेतन", Home: "घर", Family: "परिवार", Support: "सहायता", Money: "पैसा", Spending: "ख़र्च", Business: "कारोबार" },
     statuses: {
-      "in-force": "अभी लागू, Finance Act के साथ अंतिम",
-      "awaiting-finance-act": "घोषित, Finance Act के साथ क़ानून बनेगा",
+      "in-force": "अब Finance (No. 2) Act 2026 में क़ानून, पहले से लागू",
+      "finance-act": "अब Finance (No. 2) Act 2026 में क़ानून",
+      "awaiting-order": "अब Finance (No. 2) Act 2026 में क़ानून, वित्त मंत्री के आदेश से शुरू होगा",
+      "welfare-act": "अब Social Welfare Act 2026 में क़ानून",
       announced: "घोषित",
       "already-law": "इस बजट से पहले ही क़ानून",
       "made-law": "अब क़ानून, मंत्री के आदेश से तय",
@@ -2121,7 +2135,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "न्यूनतम वेतन",
         summary: "79 सेंट बढ़कर €14.94 प्रति घंटा।",
         starts: "1 जनवरी 2027",
-        body: "{from} से {to} प्रति घंटा: हफ़्ते में {hours} घंटे पर {rise} ज़्यादा सकल वेतन, टैक्स के बाद दिखाया गया।",
+        body: "{from} से {to} प्रति घंटा: हफ़्ते में {hours} घंटे पर {rise} ज़्यादा सकल वेतन, टैक्स के बाद और किसी भी ऑटो-एनरोलमेंट पेंशन से पहले दिखाया गया।",
       },
       "rent-credit": {
         title: "Rent Tax Credit",
@@ -2150,7 +2164,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Rent-a-room राहत",
         summary: "कमरे की टैक्स-मुक्त आय €14,000 से बढ़कर €16,000, और कुछ गार्डन यूनिट भी शामिल।",
         starts: "1 जनवरी 2027; गार्डन यूनिट 27 जुलाई 2026 से",
-        body: "साल में €16,000 तक कमरे की आय 2027 से टैक्स-मुक्त है (पहले €14,000)। Finance Bill के तहत 27 जुलाई 2026 से कुछ गार्डन यूनिट के कमरे भी शामिल हैं, बशर्ते उनका प्लानिंग नोटिस दिया जा चुका हो।",
+        body: "साल में €16,000 तक कमरे की आय 2027 से टैक्स-मुक्त है (पहले €14,000)। 27 जुलाई 2026 से कुछ गार्डन यूनिट के कमरे भी शामिल हैं, बशर्ते उनका प्लानिंग नोटिस दिया जा चुका हो।",
       },
       solar: {
         title: "ग्रिड को सौर बिजली बेचना",
@@ -2162,13 +2176,13 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "Derelict Property Tax",
         summary: "जर्जर संपत्ति के मूल्य पर साल में 7% का नया टैक्स, 4,000 या उससे ज़्यादा आबादी वाले शहरों में शुरू; पहला भुगतान जून 2028।",
         starts: "प्रारंभिक रजिस्टर 1 सितंबर 2027; पहला भुगतान 23 जून 2028",
-        body: "स्थानीय प्राधिकरण जिन आवासीय और व्यावसायिक इमारतों को जर्जर दर्ज करता है, उनके स्व-आकलित मूल्य पर साल में 7% का नया टैक्स। यह 4,000 या उससे ज़्यादा आबादी वाले 107 शहरों में शुरू होगा, फिर 2,000 या उससे ज़्यादा वाले 171 शहरों में। मालिक 1 सितंबर से 30 नवंबर 2027 के बीच समीक्षा माँग सकते हैं; अंतिम रजिस्टर 1 मार्च 2028 को प्रकाशित होगा और पहला भुगतान 23 जून 2028 को देय है। संपत्ति ठीक करने, साफ़ करने या बेचने पर वह रजिस्टर से हट जाती है।",
+        body: "स्थानीय प्राधिकरण जिन आवासीय और व्यावसायिक इमारतों को जर्जर दर्ज करता है, उनके स्व-आकलित मूल्य पर साल में 7% का नया टैक्स। यह 4,000 या उससे ज़्यादा आबादी वाले 107 शहरों में शुरू होगा, फिर 2,000 या उससे ज़्यादा वाले 171 शहरों में। मालिक 31 अक्टूबर 2027 तक अपील कर सकते हैं; अंतिम रजिस्टर 28 फ़रवरी 2028 तक प्रकाशित होना है और पहला भुगतान 23 जून 2028 को देय है। संपत्ति ठीक करने या साफ़ करने पर वह रजिस्टर से हट जाती है; बिकने पर, 1 मार्च को जो मालिक हो वही उस साल का टैक्स देता है।",
       },
       "student-contribution": {
         title: "Student contribution",
         summary: "साल में €150 घटकर €2,350।",
-        starts: "अभी घोषित नहीं",
-        body: "हर छात्र के लिए साल में €150 कम (€2,500 से €2,350)। यह किस शैक्षणिक वर्ष से शुरू होगा, और पहले चुकाई फ़ीस की वापसी, अभी घोषित नहीं हुई है।",
+        starts: "2026/27 शैक्षणिक वर्ष",
+        body: "हर छात्र के लिए साल में €150 कम (€2,500 से €2,350), 2026/27 शैक्षणिक वर्ष से। अगर आप पूरी फ़ीस पहले ही चुका चुके हैं, तो वापसी के बारे में अपने कॉलेज से पूछें।",
       },
       "childcare-subsidy": {
         title: "चाइल्डकेयर सब्सिडी",
@@ -2223,8 +2237,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "cost-of-disability": {
         title: "Cost of Disability भुगतान",
         summary: "लंबी अवधि के विकलांगता भुगतान पाने वालों के लिए 2027 में एक बार €500।",
-        starts: "2027, तारीख घोषित नहीं",
-        body: "लंबी अवधि का विकलांगता भुगतान पाने वाले लगभग 240,000 लोगों के लिए एक बार €500: Blind Pension, Disability Allowance, Invalidity Pension या Partial Capacity Benefit। भुगतान की तारीख़ घोषित नहीं हुई है।",
+        starts: "फ़रवरी 2027",
+        body: "लंबी अवधि का विकलांगता भुगतान पाने वाले लगभग 240,000 लोगों के लिए एक बार €500: Blind Pension, Disability Allowance, Invalidity Pension या Partial Capacity Benefit। भुगतान के प्रकार के अनुसार, यह 17 या 18 फ़रवरी 2027 से शुरू होने वाले हफ़्ते के सामान्य भुगतान में जुड़ता है।",
       },
       "carers-allowance": {
         title: "Carer's Allowance आय सीमा",
@@ -2236,7 +2250,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "क्रिसमस बोनस",
         summary: "दिसंबर 2026 में 100% क्रिसमस बोनस।",
         starts: "दिसंबर 2026",
-        body: "लंबी अवधि के सामाजिक कल्याण भुगतान पाने वालों को दिसंबर 2026 में 100% क्रिसमस बोनस दिया जाता है।",
+        body: "लंबी अवधि के सामाजिक कल्याण भुगतान पाने वालों को दिसंबर 2026 में 100% क्रिसमस बोनस दिया गया।",
       },
       "medical-card-usc": {
         title: "मेडिकल कार्ड के साथ USC",
@@ -2264,8 +2278,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       },
       "investment-account": {
         title: "नया Investment Account",
-        summary: "1 जुलाई 2027 से नया अकाउंट: €50,000 से ऊपर के मूल्य पर साल में 1%, साल में अधिकतम €12,000 जमा, कोई डीम्ड डिस्पोज़ल नहीं।",
-        starts: "1 जुलाई 2027",
+        summary: "नया अकाउंट, 1 जुलाई 2027 की योजना: €50,000 से ऊपर के मूल्य पर साल में 1%, साल में अधिकतम €12,000 जमा, कोई डीम्ड डिस्पोज़ल नहीं।",
+        starts: "अभी शुरू नहीं हुआ; 1 जुलाई 2027 की योजना",
         body: "आयरलैंड के निवासी, 18 या उससे ज़्यादा उम्र के, PPS नंबर वाले लोगों के लिए: अकाउंट के औसत मूल्य के €50,000 से ऊपर के हिस्से पर साल में 1%, साल में अधिकतम €12,000 जमा, कोई डीम्ड डिस्पोज़ल नहीं, और टैक्स प्रदाता सँभालता है। केवल शेयर, बॉन्ड, UCITS फ़ंड (ज़्यादातर यूरोपीय ETF) और बीमा-आधारित निवेश प्रोडक्ट; क्रिप्टो या डेरिवेटिव नहीं।",
       },
       petrol: {
@@ -2326,7 +2340,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
         title: "कंपनी चलाना",
         summary: "नियोक्ता PRSI सीमा €600 प्रति हफ़्ता, स्टार्ट-अप राहत 2030 तक, R&D पहले साल का भुगतान €105,000, प्रिलिमिनरी टैक्स में छोटी कंपनी की सीमा €350,000।",
         starts: "अलग-अलग",
-        body: "1 जनवरी 2027 से नियोक्ता PRSI की निचली दर €600 प्रति हफ़्ते तक के वेतन पर लागू है (पहले €552)। स्टार्ट-अप राहत 2030 के अंत तक बढ़ाई गई है। प्रिलिमिनरी टैक्स के लिए \"छोटी कंपनी\" की सीमा €200,000 से बढ़कर €350,000। पहले साल में पूरा दिया जाने वाला R&D क्रेडिट €87,500 से बढ़कर €105,000, उन लेखा अवधियों के लिए जिनका रिटर्न 23 सितंबर 2028 या उसके बाद देय है।",
+        body: "Social Welfare Act 2026 के तहत 1 जनवरी 2027 से नियोक्ता PRSI की निचली दर €600 प्रति हफ़्ते तक के वेतन पर लागू है (पहले €552)। स्टार्ट-अप राहत 2030 के अंत तक बढ़ाई गई है। 1 जनवरी 2027 या उसके बाद शुरू होने वाली लेखा अवधियों में प्रिलिमिनरी टैक्स के लिए \"छोटी कंपनी\" की सीमा €200,000 से बढ़कर €350,000। पहले साल में पूरा दिया जाने वाला R&D क्रेडिट €87,500 से बढ़कर €105,000, उन लेखा अवधियों के लिए जिनका रिटर्न 23 सितंबर 2028 या उसके बाद देय है।",
       },
       farm: {
         title: "खेती",
@@ -2337,7 +2351,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
     },
 
     planner: {
-      loading: "ब्योरा लोड हो रहा है…",
+      loading: "कैलकुलेटर लोड हो रहा है…",
       steps: [
         { label: "आपकी स्थिति", title: "इनमें से क्या आप पर लागू होता है?", sub: "जितने चाहें चुनें। आप इन्हें बाद में बदल सकते हैं।" },
         { label: "आपके आँकड़े", title: "कुछ आँकड़े", sub: "केवल वही जो आपकी राशि निकालने के लिए ज़रूरी है। वैकल्पिक वाले 0 रह सकते हैं।" },
@@ -2388,8 +2402,8 @@ export const budgetMessages: Translations<BudgetMessages> = {
       nothing: "आपने जो चुना उसमें बजट 2027 से कुछ नहीं बदलता। वापस जाकर और जोड़ें, या इस पेज पर नीचे पूरी सूची पढ़ें।",
       moneyTitle: "आपका पैसा, {before} की तुलना में {after}",
       moneyNote: "प्रकाशित नियमों और आपके आँकड़ों से निकाला गया। कारण देखने के लिए कोई पंक्ति खोलें।",
-      hideBreakdown: "आयकर का पूरा ब्योरा छिपाएँ",
-      showBreakdown: "आयकर का पूरा ब्योरा दिखाएँ",
+      hideBreakdown: "पूरा आयकर कैलकुलेटर छिपाएँ",
+      showBreakdown: "पूरा आयकर कैलकुलेटर खोलें",
       usageTitle: "आप कितना इस्तेमाल करते हैं उस पर निर्भर",
       usageNote: "प्रति लीटर, पैकेट या घंटे पर आधिकारिक बदलाव। आपके कुल में नहीं जोड़ा गया।",
       infoTitle: "जानने लायक़",

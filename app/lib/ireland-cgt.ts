@@ -51,11 +51,11 @@
    - Deemed-occupation categories beyond the final 12 months (work abroad etc.).
    - Spouse/civil-partner no-gain/no-loss transfers; CAT interaction.
    - Non-resident / remittance-basis rules. Companies (gains via Corporation Tax
-     at an effective 33%, not this individual-CGT flow).
+     at an effective 31% since 7 October 2026, development land 33%, not this individual-CGT flow).
    ────────────────────────────────────────────────────────────────────────── */
 
 /** When the rates/multipliers below were last checked against Revenue. */
-export const CGT_LAST_REVIEWED = "November 2026";
+export const CGT_LAST_REVIEWED = "December 2026";
 export const CGT_SOURCE_URL =
   "https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx";
 

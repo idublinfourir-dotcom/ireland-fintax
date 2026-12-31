@@ -177,14 +177,14 @@ test("the earlier-period override keeps the other config fields", () => {
   assert.equal(cfg.tradingDeductionPercent, 12.5);
 });
 
-/* ---------- later periods: €105,000 first year (Finance (No. 2) Bill 2026 s.26) ---------- */
+/* ---------- later periods: €105,000 first year (Finance (No. 2) Act 2026 s.30) ---------- */
 
-test("Revenue's €150,000 example: €87,500 now, €105,000 under the Finance Bill", () => {
+test("Revenue's €150,000 example: €87,500 now, €105,000 for returns due from 23 September 2028", () => {
   // TDM 29-02-03: a €150,000 credit pays €87,500 in year one, leaving €62,500.
   const spend = 150_000 / 0.35;
   const now = computeRdCredit(spend, 0, rdConfigForPeriod(RD_CONFIG_DEFAULT, "current"));
   assert.deepEqual(now.instalments, { year1: 87_500, year2: 37_500, year3: 25_000 });
-  // Bill: greater of €105,000 or 50%; then 3/5 of the €45,000 balance.
+  // Later: greater of €105,000 or 50%; then 3/5 of the €45,000 balance.
   const later = computeRdCredit(spend, 0, rdConfigForPeriod(RD_CONFIG_DEFAULT, "later"));
   assert.equal(later.ratePercent, 35);
   assert.deepEqual(later.instalments, { year1: 105_000, year2: 27_000, year3: 18_000 });

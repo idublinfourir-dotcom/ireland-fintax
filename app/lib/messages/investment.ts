@@ -17,7 +17,7 @@ const en = {
   title: "Personal investment",
   lede: "Where €1 can go in Ireland, ranked by what is left after tax. Thirty-two options across the State-backed and private sectors, current at {date}.",
   ask: "Ask a question",
-  budgetNote: "Budget 2027 cuts exit tax to 35% from 1 January 2027 and announces a new Investment Account from 1 July 2027, which is in the Finance Bill and not yet law.",
+  budgetNote: "Budget 2027 cut exit tax to 35% from 1 January 2027, now law in the Finance (No. 2) Act 2026. The new Investment Account is also law, but not open yet: it starts when the Minister for Finance makes an order, and the Government plans 1 July 2027.",
   accountLink: "How the Investment Account works",
   wrapperTitle: "How you hold an investment decides its tax",
   wrapperBody: "Two people can hold the same index of shares and pay tax under different rules: one under capital gains tax, the other under the exit tax that applies to funds. The rate, the deadline, the form and how losses are treated all differ, so start by working out which rules apply.",
@@ -46,7 +46,7 @@ const en = {
     { label: "Mortgage calculator", body: "Compare repayments across Irish lenders before you commit capital to a home." },
   ],
   sourcesTitle: "Where these figures come from",
-  sourcesLede: "Every rate, limit and yield in the planner, with the source it was taken from. All checked at {date}.",
+  sourcesLede: "Every rate, limit and yield in the planner, with the source it was taken from. Last updated {date}.",
   pageDisclaimer: "General information only, current at the date of publication. Rates, thresholds and reliefs change with each Budget and Finance Act, and how they apply depends on your own circumstances. Take advice before you act on any of it.",
 
   planner: {
@@ -134,7 +134,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
     title: "Inversión personal",
     lede: "Adónde puede ir 1 € en Irlanda, ordenado por lo que queda después de impuestos. Treinta y dos opciones de los sectores público y privado, vigentes a {date}.",
     ask: "Haz una pregunta",
-    budgetNote: "El Presupuesto 2027 baja el impuesto de salida al 35 % desde el 1 de enero de 2027 y anuncia una nueva cuenta de inversión desde el 1 de julio de 2027, que está en el Proyecto de Ley de Finanzas y aún no es ley.",
+    budgetNote: "El Presupuesto 2027 bajó el impuesto de salida al 35 % desde el 1 de enero de 2027, y ya es ley en la Ley de Finanzas (n.º 2) de 2026. La nueva cuenta de inversión también es ley, pero aún no está abierta: empieza cuando el ministro de Finanzas dicte una orden, y el Gobierno prevé el 1 de julio de 2027.",
     accountLink: "Cómo funciona la cuenta de inversión",
     wrapperTitle: "Lo que decide el impuesto es el envoltorio, no el activo",
     wrapperBody: "Dos personas pueden tener el mismo índice de acciones y tributar con normas totalmente distintas: una por el impuesto sobre ganancias de capital y la otra por el régimen del impuesto de salida que se aplica a los fondos. El tipo, el plazo, el formulario y el tratamiento de las pérdidas cambian con ello, así que la primera pregunta siempre es qué normas se aplican.",
@@ -163,7 +163,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
       { label: "Calculadora de hipotecas", body: "Compara cuotas entre bancos irlandeses antes de comprometer capital en una vivienda." },
     ],
     sourcesTitle: "De dónde salen estas cifras",
-    sourcesLede: "Cada tipo, límite y rentabilidad del planificador, con la fuente de la que se tomó. Todo comprobado a {date}.",
+    sourcesLede: "Cada tipo, límite y rentabilidad del planificador, con la fuente de la que se tomó. Última actualización: {date}.",
     pageDisclaimer: "Solo información general, vigente en la fecha de publicación. Los tipos, umbrales y deducciones cambian con cada Presupuesto y Ley de Finanzas, y cómo se aplican depende de tus circunstancias. Pide asesoramiento antes de actuar en base a nada de esto.",
     planner: {
       riskTitle: "Riesgo {risk} de 5",
@@ -245,7 +245,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
     title: "Investimento pessoal",
     lede: "Para onde € 1 pode ir na Irlanda, em ordem do que sobra depois dos impostos. Trinta e duas opções dos setores público e privado, vigentes em {date}.",
     ask: "Faça uma pergunta",
-    budgetNote: "O Orçamento 2027 reduz o imposto de saída para 35% a partir de 1º de janeiro de 2027 e anuncia uma nova conta de investimento a partir de 1º de julho de 2027, que está no Projeto de Lei de Finanças e ainda não é lei.",
+    budgetNote: "O Orçamento 2027 reduziu o imposto de saída para 35% a partir de 1º de janeiro de 2027, o que já é lei pela Lei de Finanças (n.º 2) de 2026. A nova conta de investimento também é lei, mas ainda não está aberta: ela começa quando o ministro das Finanças emitir uma ordem, e o Governo planeja 1º de julho de 2027.",
     accountLink: "Como funciona a conta de investimento",
     wrapperTitle: "Quem decide o imposto é a estrutura, não o ativo",
     wrapperBody: "Duas pessoas podem ter o mesmo índice de ações e ser tributadas por regras totalmente diferentes: uma pelo imposto sobre ganho de capital, a outra pelo regime do imposto de saída que vale para fundos. A alíquota, o prazo, o formulário e o tratamento das perdas mudam junto, então a primeira pergunta é sempre qual conjunto de regras se aplica.",
@@ -274,7 +274,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
       { label: "Calculadora de financiamento", body: "Compare parcelas entre bancos irlandeses antes de comprometer capital num imóvel." },
     ],
     sourcesTitle: "De onde vêm estes números",
-    sourcesLede: "Cada alíquota, limite e rendimento do planejador, com a fonte de onde foi tirado. Tudo conferido em {date}.",
+    sourcesLede: "Cada alíquota, limite e rendimento do planejador, com a fonte de onde foi tirado. Última atualização: {date}.",
     pageDisclaimer: "Apenas informação geral, vigente na data de publicação. Alíquotas, limites e alívios mudam a cada Orçamento e Lei de Finanças, e a forma como se aplicam depende da sua situação. Busque aconselhamento antes de agir com base em qualquer coisa daqui.",
     planner: {
       riskTitle: "Risco {risk} de 5",
@@ -356,7 +356,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
     title: "Infheistíocht phearsanta",
     lede: "Cá háit ar féidir le €1 dul in Éirinn, rangaithe de réir a bhfuil fágtha tar éis cánach. Dhá rogha is tríocha thar an earnáil stáit agus an earnáil phríobháideach, reatha amhail {date}.",
     ask: "Cuir ceist",
-    budgetNote: "Gearrann Buiséad 2027 an cháin imeachta go 35% ó 1 Eanáir 2027 agus fógraíonn sé Cuntas Infheistíochta nua ó 1 Iúil 2027, atá sa Bhille Airgeadais agus nach dlí fós.",
+    budgetNote: "Ghearr Buiséad 2027 an cháin imeachta go 35% ó 1 Eanáir 2027, atá ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026. Tá an Cuntas Infheistíochta nua ina dhlí freisin, ach níl sé oscailte fós: tosóidh sé nuair a dhéanfaidh an tAire Airgeadais ordú, agus tá 1 Iúil 2027 beartaithe ag an Rialtas.",
     accountLink: "Conas a oibríonn an Cuntas Infheistíochta",
     wrapperTitle: "Is é an clúdach a shocraíonn an cháin, ní an tsócmhainn",
     wrapperBody: "Is féidir le beirt an t-innéacs scaireanna céanna a bheith acu agus cáin a íoc faoi rialacha go hiomlán difriúil: duine amháin faoi cháin ghnóchan caipitiúil, an duine eile faoi réimeas na cánach imeachta a bhaineann le cistí. Athraíonn an ráta, an spriocdháta, an fhoirm agus láimhseáil na gcaillteanas leis, mar sin is í an chéad cheist i gcónaí cé na rialacha atá i bhfeidhm.",
@@ -385,7 +385,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
       { label: "Áireamhán morgáiste", body: "Cuir aisíocaíochtaí i gcomparáid idir iasachtóirí Éireannacha sula ngeallann tú caipiteal ar theach." },
     ],
     sourcesTitle: "Cá as a dtagann na figiúirí seo",
-    sourcesLede: "Gach ráta, teorainn agus toradh sa phleanálaí, leis an bhfoinse as ar tógadh é. Seiceáilte ar fad amhail {date}.",
+    sourcesLede: "Gach ráta, teorainn agus toradh sa phleanálaí, leis an bhfoinse as ar tógadh é. Nuashonraithe go deireanach {date}.",
     pageDisclaimer: "Eolas ginearálta amháin, reatha ag dáta an fhoilsithe. Athraíonn rátaí, tairseacha agus faoisimh le gach Buiséad agus Acht Airgeadais, agus braitheann an tslí a mbaineann siad leat ar do chúinsí féin. Faigh comhairle sula ngníomhaíonn tú ar aon chuid de.",
     planner: {
       riskTitle: "Riosca {risk} as 5",
@@ -467,7 +467,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
     title: "الاستثمار الشخصي",
     lede: "أين يمكن أن يذهب اليورو في أيرلندا، مرتبًا حسب ما يتبقى بعد الضريبة. اثنان وثلاثون خيارًا في القطاعين المدعوم من الدولة والخاص، محدّثة حتى {date}.",
     ask: "اطرح سؤالًا",
-    budgetNote: "تخفّض ميزانية 2027 ضريبة الخروج إلى 35% اعتبارًا من 1 يناير 2027 ويعلن عن حساب استثمار جديد اعتبارًا من 1 يوليو 2027، وهو ضمن مشروع قانون المالية ولم يصبح قانونًا بعد.",
+    budgetNote: "خفّضت ميزانية 2027 ضريبة الخروج إلى 35% اعتبارًا من 1 يناير 2027، وأصبح ذلك قانونًا في قانون المالية (رقم 2) لعام 2026. وأصبح حساب الاستثمار الجديد قانونًا أيضًا، لكنه لم يُفتح بعد: يبدأ عندما يصدر وزير المالية أمرًا بذلك، وتخطط الحكومة لتاريخ 1 يوليو 2027.",
     accountLink: "كيف يعمل حساب الاستثمار",
     wrapperTitle: "طريقة حيازتك للاستثمار تحدد ضريبته",
     wrapperBody: "يمكن لشخصين أن يحوزا المؤشر نفسه من الأسهم ويدفعا الضريبة وفق قواعد مختلفة: أحدهما وفق ضريبة الأرباح الرأسمالية، والآخر وفق ضريبة الخروج التي تنطبق على الصناديق. المعدل والموعد والنموذج وطريقة معاملة الخسائر كلها تختلف، لذا ابدأ بمعرفة القواعد التي تنطبق.",
@@ -496,7 +496,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
       { label: "حاسبة الرهن العقاري", body: "قارن الأقساط بين المقرضين في أيرلندا قبل أن تلتزم برأس مال في منزل." },
     ],
     sourcesTitle: "من أين تأتي هذه الأرقام",
-    sourcesLede: "كل معدل وحد وعائد في المخطط، مع المصدر الذي أُخذ منه. جميعها مُتحقق منها حتى {date}.",
+    sourcesLede: "كل معدل وحد وعائد في المخطط، مع المصدر الذي أُخذ منه. آخر تحديث: {date}.",
     pageDisclaimer: "معلومات عامة فقط، محدّثة حتى تاريخ النشر. المعدلات والحدود والإعفاءات تتغير مع كل ميزانية وقانون مالية، وطريقة تطبيقها تعتمد على ظروفك الخاصة. احصل على المشورة قبل أن تتصرف بناءً على أي منها.",
 
     planner: {
@@ -579,7 +579,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
     title: "ব্যক্তিগত বিনিয়োগ",
     lede: "আয়ারল্যান্ডে €1 কোথায় বিনিয়োগ করা যায়, কর কাটার পর অবশিষ্ট অর্থের ভিত্তিতে সাজানো। সরকারি পৃষ্ঠপোষকতা ও বেসরকারি খাতের 32টি বিকল্প, {date} অনুযায়ী হালনাগাদ।",
     ask: "একটি প্রশ্ন করুন",
-    budgetNote: "বাজেট 2027-এ 1 জানুয়ারি 2027 থেকে এক্সিট ট্যাক্স কমিয়ে 35% করার এবং 1 জুলাই 2027 থেকে একটি নতুন Investment Account চালুর ঘোষণা দেওয়া হয়েছে, যা Finance Bill-এ রয়েছে এবং এখনও আইন হিসেবে পাস হয়নি।",
+    budgetNote: "বাজেট 2027 এক্সিট ট্যাক্স 1 জানুয়ারি 2027 থেকে কমিয়ে 35% করেছে, যা এখন Finance (No. 2) Act 2026-এ আইন। নতুন Investment Account-ও এখন আইন, তবে এখনও চালু হয়নি: অর্থমন্ত্রী আদেশ জারি করলে এটি শুরু হবে, আর সরকারের পরিকল্পনা 1 জুলাই 2027।",
     accountLink: "Investment Account কীভাবে কাজ করে",
     wrapperTitle: "বিনিয়োগের মাধ্যমই এর কর নির্ধারণ করে",
     wrapperBody: "দুজন ব্যক্তি শেয়ারের একই সূচকে বিনিয়োগ করে ভিন্ন নিয়মে কর দিতে পারেন: একজন মূলধনি লাভ করের অধীনে, অন্যজন ফান্ডের জন্য প্রযোজ্য এক্সিট ট্যাক্সের অধীনে। করহার, সময়সীমা, ফরম এবং লোকসান সমন্বয়ের নিয়ম সবকিছুই আলাদা; তাই প্রথমে জেনে নিন কোন নিয়মটি প্রযোজ্য।",
@@ -608,7 +608,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
       { label: "মর্টগেজ ক্যালকুলেটর", body: "বাড়ির জন্য মূলধন বিনিয়োগের আগে আইরিশ ঋণদাতা প্রতিষ্ঠানগুলোর কিস্তির তুলনা করুন।" },
     ],
     sourcesTitle: "এই সংখ্যাগুলোর উৎস কোথায়",
-    sourcesLede: "প্ল্যানারে ব্যবহৃত প্রতিটি হার, সীমা এবং রিটার্নের উৎস উল্লেখ রয়েছে। সব তথ্য {date} অনুযায়ী যাচাইকৃত।",
+    sourcesLede: "প্ল্যানারে ব্যবহৃত প্রতিটি হার, সীমা এবং রিটার্নের উৎস উল্লেখ রয়েছে। সর্বশেষ হালনাগাদ: {date}।",
     pageDisclaimer: "কেবলমাত্র সাধারণ তথ্য, প্রকাশের তারিখ অনুযায়ী হালনাগাদকৃত। প্রতিটি বাজেট ও Finance Act-এর সাথে করহার, সীমা এবং ছাড় পরিবর্তিত হয় এবং এগুলো কীভাবে প্রযোজ্য হবে তা আপনার নিজস্ব পরিস্থিতির ওপর নির্ভর করে। কোনো সিদ্ধান্ত নেওয়ার আগে পেশাদার পরামর্শ নিন।",
 
     planner: {
@@ -691,7 +691,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
     title: "निजी निवेश",
     lede: "आयरलैंड में €1 कहाँ-कहाँ जा सकता है, टैक्स के बाद जो बचता है उसके हिसाब से क्रम में। राज्य-समर्थित और निजी क्षेत्र में बत्तीस विकल्प, {date} तक के।",
     ask: "सवाल पूछें",
-    budgetNote: "बजट 2027, 1 जनवरी 2027 से एग्ज़िट टैक्स घटाकर 35% करता है और 1 जुलाई 2027 से नए Investment Account की घोषणा करता है, जो Finance Bill में है और अभी कानून नहीं बना।",
+    budgetNote: "बजट 2027 ने 1 जनवरी 2027 से एग्ज़िट टैक्स घटाकर 35% किया, जो अब Finance (No. 2) Act 2026 में कानून है। नया Investment Account भी अब कानून है, पर अभी शुरू नहीं हुआ: यह वित्त मंत्री के आदेश से शुरू होगा, और सरकार की योजना 1 जुलाई 2027 की है।",
     accountLink: "Investment Account कैसे काम करता है",
     wrapperTitle: "आप निवेश कैसे रखते हैं, यही उसका टैक्स तय करता है",
     wrapperBody: "दो लोग शेयरों का एक ही सूचकांक रखकर भी अलग नियमों के तहत टैक्स दे सकते हैं: एक पूंजीगत लाभ कर के तहत, दूसरा फ़ंड पर लागू एग्ज़िट टैक्स के तहत। दर, अंतिम तारीख़, फ़ॉर्म और घाटे का हिसाब, सब अलग होते हैं, इसलिए पहले यह पता करें कि कौन-से नियम लागू होते हैं।",
@@ -720,7 +720,7 @@ export const investmentMessages: Translations<InvestmentMessages> = {
       { label: "मॉर्टगेज कैलकुलेटर", body: "घर में पूंजी लगाने से पहले आयरलैंड के ऋणदाताओं की किस्तों की तुलना करें।" },
     ],
     sourcesTitle: "ये आँकड़े कहाँ से आते हैं",
-    sourcesLede: "प्लानर की हर दर, सीमा और यील्ड, उस स्रोत के साथ जहाँ से ली गई। सब {date} तक जाँचे गए।",
+    sourcesLede: "प्लानर की हर दर, सीमा और यील्ड, उस स्रोत के साथ जहाँ से ली गई। आख़िरी अपडेट: {date}।",
     pageDisclaimer: "केवल सामान्य जानकारी, प्रकाशन की तारीख़ तक की। दरें, सीमाएँ और राहतें हर बजट और Finance Act के साथ बदलती हैं, और वे कैसे लागू होंगी यह आपकी अपनी स्थिति पर निर्भर करता है। इनमें से किसी पर भी अमल करने से पहले सलाह लें।",
 
     planner: {

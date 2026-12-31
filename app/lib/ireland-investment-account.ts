@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────────────────────────────────────
-   The Irish Investment Account (Budget 2027; Finance (No. 2) Bill 2026 as amended 12 Nov 2026, s.27,
+   The Irish Investment Account (Budget 2027; Finance (No. 2) Act 2026, s.31,
    new Part 27A, ss.747H to 747AA of the TCA 1997). Pure: no React, no I/O.
 
    projectAccount() follows the account day by day, the way 747Q measures it:
@@ -9,17 +9,17 @@
    €12,000 limit for each calendar year. Nothing else is taxed: no exit tax,
    CGT or deemed disposal inside the account, and nothing on withdrawal.
 
-   Every rule here is "in the Finance Bill, not yet law". Update
+   These rules are law but start only by ministerial order (s.31(2)). Update
    ACCOUNT_DATA_AS_OF whenever a figure or rule below changes.
    ────────────────────────────────────────────────────────────────────────── */
 
-export const ACCOUNT_DATA_AS_OF = "16 November 2026";
+export const ACCOUNT_DATA_AS_OF = "31 December 2026";
 
 export const INVESTMENT_ACCOUNT = {
   /** Government plan date (Revenue, CCPC); the legal start is a ministerial order. */
   opensOn: "2027-07-01",
   minAge: 18,
-  /** Per calendar year, withdrawals ignored (747H, 747L(2)(d)). */
+  /** Per calendar year, withdrawals ignored (747H, 747L(2)(c)). */
   annualLimit: 12_000,
   /** B in 747Q(4). */
   taxFreeThreshold: 50_000,

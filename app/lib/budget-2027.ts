@@ -13,8 +13,8 @@
      info     changes that cost or save nothing until the visitor acts.
 
    Every figure was checked against an official source (docs/budget-2027-plan.md
-   section 6 has how). Anything no official source has published yet carries
-   `starts.label` "Not announced yet" and states no date as fact.
+   section 6 has how). A start date no official source has fixed yet is never
+   stated as fact: the Investment Account's is the Government's plan.
 
    Tax lines come from the income tax engine (compareYears 2027 vs 2026), so
    an admin edit to the stored rates flows through here too.
@@ -73,8 +73,8 @@ export const BUDGET_SOURCES = {
     url: "https://www.revenue.ie/en/property/help-to-buy-incentive/how-much-can-you-claim.aspx",
   },
   revenueRent: {
-    label: "Revenue, Rent Tax Credit",
-    url: "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-much-claim.aspx",
+    label: "Finance (No. 2) Act 2026, section 4 (Rent Tax Credit)",
+    url: "https://data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf#page=13",
   },
   revenueCat: {
     label: "Revenue eBrief 149/26, CAT group thresholds",
@@ -103,6 +103,26 @@ export const BUDGET_SOURCES = {
   financeAct2025: {
     label: "Finance Act 2025",
     url: "https://www.irishstatutebook.ie/eli/2025/act/18/enacted/en/print.html",
+  },
+  financeAct2026: {
+    label: "Finance (No. 2) Act 2026",
+    url: "https://data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf",
+  },
+  socialWelfareAct2026: {
+    label: "Social Welfare Act 2026",
+    url: "https://data.oireachtas.ie/ie/oireachtas/act/2026/49/eng/enacted/a4926.pdf",
+  },
+  costOfDisability: {
+    label: "S.I. No. 566 of 2026, Cost of Disability Payment Regulations 2026",
+    url: "https://www.irishstatutebook.ie/2026/en/si/0566.html",
+  },
+  christmasBonus: {
+    label: "S.I. No. 627 of 2026, Social Welfare (Temporary Provisions) Regulations 2026",
+    url: "https://www.irishstatutebook.ie/2026/en/si/0627.html",
+  },
+  studentGrant: {
+    label: "S.I. No. 650 of 2026, Student Grant (Amendment) Scheme 2026",
+    url: "https://www.irishstatutebook.ie/2026/en/si/0650.html",
   },
   roadmap: {
     label: "Department of Finance, Roadmap for the Taxation of Retail Investment",
@@ -250,11 +270,22 @@ export const EMPTY_PROFILE: BudgetProfile = {
 
 /* ---------- measures ---------- */
 
-type Status = "in-force" | "awaiting-finance-act" | "announced" | "already-law" | "made-law";
+type Status =
+  | "in-force"
+  | "finance-act"
+  | "awaiting-order"
+  | "welfare-act"
+  | "announced"
+  | "already-law"
+  | "made-law";
 
 const STATUS_LABEL: Record<Status, string> = {
-  "in-force": "In effect now, becomes final with the Finance Act",
-  "awaiting-finance-act": "Announced, becomes law with the Finance Act",
+  "in-force": "Now law in the Finance (No. 2) Act 2026, already in effect",
+  // The start date is beside it, so this stays true before and after that date.
+  "finance-act": "Now law in the Finance (No. 2) Act 2026",
+  // Act s.31(2) and s.83(24): nothing starts until the order is made.
+  "awaiting-order": "Now law in the Finance (No. 2) Act 2026, starts when the Minister for Finance makes an order",
+  "welfare-act": "Now law in the Social Welfare Act 2026",
   announced: "Announced",
   "already-law": "Already law before this Budget",
   "made-law": "Now law, set by ministerial order",
@@ -297,8 +328,6 @@ interface Starts {
   date?: string;
   label: string;
 }
-
-const NOT_ANNOUNCED: Starts = { label: "Not announced yet" };
 
 interface MeasureDef {
   id: string;
@@ -363,8 +392,9 @@ function taxInput(p: BudgetProfile, opts: { rent: boolean; employmentIncome?: nu
     maritalStatus: p.married ? "married" : "single",
     hasChildOnChildBenefit: kids,
     isPrincipalCarerOfDependentChild: !p.married && p.singleParent && kids,
-    // Only 65+ changes anything here (the age credit), and the planner does not
-    // ask for an exact age, so under 66 is left blank rather than invented.
+    // The planner does not ask for an exact age, so under 66 is left blank rather
+    // than invented. Age decides auto-enrolment (23 to 59) and the pension relief
+    // band, so the income tax calculator asks for it before it shows a result.
     age: p.age66Plus ? 66 : 0,
     employmentIncome: opts.employmentIncome ?? pos(p.employmentIncome),
     selfEmploymentOrOtherIncome: pos(p.selfEmploymentIncome),
@@ -427,8 +457,8 @@ const MEASURES: MeasureDef[] = [
     group: "Tax and pay",
     title: "Income tax and USC",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     appliesTo: hasIncome,
     impact: (p, { rates, tax }) => {
       const [a, b] = [tax(YEARS.before, false), tax(YEARS.after, false)];
@@ -501,7 +531,7 @@ const MEASURES: MeasureDef[] = [
         amount: after - before,
         period: "year",
         vars: { from: MINIMUM_WAGE.from, to: MINIMUM_WAGE.to, rise, hours: pos(p.minimumWageHours) },
-        detail: `€${MINIMUM_WAGE.from} to €${MINIMUM_WAGE.to} an hour: ${eur(rise)} more gross pay at ${pos(p.minimumWageHours)} hours a week, shown after tax.`,
+        detail: `€${MINIMUM_WAGE.from} to €${MINIMUM_WAGE.to} an hour: ${eur(rise)} more gross pay at ${pos(p.minimumWageHours)} hours a week, shown after tax and before any auto-enrolment pension.`,
       };
     },
   },
@@ -513,7 +543,7 @@ const MEASURES: MeasureDef[] = [
     group: "Home",
     title: "Rent Tax Credit",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "awaiting-finance-act",
+    status: "finance-act",
     source: "revenueRent",
     appliesTo: (p) => p.renting && pos(p.rentMonthly) > 0 && hasIncome(p),
     impact: (p, { rates, tax }) => {
@@ -586,12 +616,12 @@ const MEASURES: MeasureDef[] = [
     group: "Home",
     title: "Rent-a-room relief",
     starts: { date: "2027-01-01", label: "1 January 2027; garden units from 27 July 2026" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     appliesTo: (p) => p.lettingRoom,
     impact: () => ({
       kind: "info",
-      text: "Room income up to €16,000 a year is tax-free from 2027 (was €14,000). Under the Finance Bill it also covers rooms in certain garden units from 27 July 2026, once their planning notice has been given.",
+      text: "Room income up to €16,000 a year is tax-free from 2027 (was €14,000). It also covers rooms in certain garden units from 27 July 2026, once their planning notice has been given.",
     }),
   },
   {
@@ -600,8 +630,8 @@ const MEASURES: MeasureDef[] = [
     group: "Home",
     title: "Selling solar power to the grid",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     appliesTo: (p) => p.solarExport,
     impact: () => ({
       kind: "info",
@@ -615,12 +645,12 @@ const MEASURES: MeasureDef[] = [
     group: "Home",
     title: "Derelict Property Tax",
     starts: { date: "2027-09-01", label: "Preliminary registers 1 September 2027; first payment 23 June 2028" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "awaiting-order",
+    source: "financeAct2026",
     appliesTo: (p) => p.derelictProperty,
     impact: () => ({
       kind: "info",
-      text: "A new tax of 7% of the property's self-assessed value a year, on residential and commercial buildings the local authority records as derelict. It starts in 107 towns of 4,000 people or more, then 171 towns of 2,000 or more. Owners can ask for a review between 1 September and 30 November 2027; the final register is published on 1 March 2028 and the first payment is due on 23 June 2028. Fixing, clearing or selling the property takes it off the register.",
+      text: "A new tax of 7% of the property's self-assessed value a year, on residential and commercial buildings the local authority records as derelict. It starts in 107 towns of 4,000 people or more, then 171 towns of 2,000 or more. Owners can appeal until 31 October 2027; the final register is due by 28 February 2028 and the first payment is due on 23 June 2028. Fixing or clearing the property takes it off the register; if it is sold, whoever owns it on 1 March pays that year's tax.",
     }),
   },
 
@@ -630,15 +660,15 @@ const MEASURES: MeasureDef[] = [
     summary: "Cut by €150 to €2,350 a year.",
     group: "Family",
     title: "Student contribution",
-    starts: NOT_ANNOUNCED,
+    starts: { label: "2026/27 academic year" },
     status: "announced",
-    source: "expenditure",
+    source: "studentGrant",
     appliesTo: (p) => students(p) > 0,
     impact: (p) => ({
       kind: "exact",
       amount: 150 * students(p),
       period: "year",
-      detail: `€150 less a year for each student (€2,500 to €2,350). Which academic year it starts from, and refunds for fees already paid, have not been announced.`,
+      detail: `€150 less a year for each student (€2,500 to €2,350), from the 2026/27 academic year. If you have already paid in full, ask your college about a refund.`,
     }),
   },
   {
@@ -669,8 +699,8 @@ const MEASURES: MeasureDef[] = [
     group: "Family",
     title: "Home Carer Tax Credit",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     appliesTo: (p) => p.married && p.homeCarer,
     impact: () => ({
       kind: "info",
@@ -683,8 +713,8 @@ const MEASURES: MeasureDef[] = [
     group: "Family",
     title: "Childminding relief",
     starts: { date: "2027-01-01", label: "2027" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     appliesTo: (p) => p.childminder,
     impact: () => ({
       kind: "info",
@@ -699,8 +729,8 @@ const MEASURES: MeasureDef[] = [
     group: "Support",
     title: "Weekly social welfare payment",
     starts: { date: "2027-01-01", label: "January 2027" },
-    status: "announced",
-    source: "dsp",
+    status: "welfare-act",
+    source: "socialWelfareAct2026",
     appliesTo: (p) => p.welfarePayment,
     impact: () => ({
       kind: "exact",
@@ -715,8 +745,8 @@ const MEASURES: MeasureDef[] = [
     group: "Support",
     title: "Child Support Payment",
     starts: { date: "2027-01-01", label: "January 2027" },
-    status: "announced",
-    source: "expenditure",
+    status: "welfare-act",
+    source: "socialWelfareAct2026",
     appliesTo: (p) => p.welfarePayment && children(p) > 0,
     impact: (p) => ({
       kind: "exact",
@@ -731,8 +761,8 @@ const MEASURES: MeasureDef[] = [
     group: "Support",
     title: "Living Alone Increase",
     starts: { date: "2027-01-01", label: "January 2027" },
-    status: "announced",
-    source: "expenditure",
+    status: "welfare-act",
+    source: "socialWelfareAct2026",
     appliesTo: (p) => p.livingAlone,
     impact: () => ({
       kind: "exact",
@@ -763,8 +793,8 @@ const MEASURES: MeasureDef[] = [
     group: "Support",
     title: "Working Family Payment",
     starts: { date: "2027-01-01", label: "January 2027" },
-    status: "announced",
-    source: "expenditure",
+    status: "welfare-act",
+    source: "socialWelfareAct2026",
     appliesTo: (p) => p.workingFamilyPayment,
     impact: () => ({
       kind: "exact",
@@ -778,15 +808,15 @@ const MEASURES: MeasureDef[] = [
     summary: "A one-off €500 in 2027 for people on long-term disability payments.",
     group: "Support",
     title: "Cost of Disability payment",
-    starts: { date: "2027-01-01", label: "2027, date not announced" },
-    status: "announced",
-    source: "expenditure",
+    starts: { date: "2027-02-17", label: "February 2027" },
+    status: "made-law",
+    source: "costOfDisability",
     appliesTo: (p) => p.disabilityPayment,
     impact: () => ({
       kind: "exact",
       amount: 500,
       period: "once",
-      detail: "A one-off €500 for people getting a long-term disability payment, about 240,000 people: Blind Pension, Disability Allowance, Invalidity Pension or Partial Capacity Benefit. The payment date has not been announced.",
+      detail: "A one-off €500 for people getting a long-term disability payment, about 240,000 people: Blind Pension, Disability Allowance, Invalidity Pension or Partial Capacity Benefit. It is added to the normal payment in the week starting 17 or 18 February 2027, depending on the payment.",
     }),
   },
   {
@@ -809,12 +839,12 @@ const MEASURES: MeasureDef[] = [
     group: "Support",
     title: "Christmas bonus",
     starts: { date: "2026-12-01", label: "December 2026" },
-    status: "announced",
-    source: "dsp",
+    status: "made-law",
+    source: "christmasBonus",
     appliesTo: (p) => p.welfarePayment || p.disabilityPayment,
     impact: () => ({
       kind: "info",
-      text: "A 100% Christmas bonus is paid in December 2026 to people on long-term social welfare payments.",
+      text: "A 100% Christmas bonus was paid in December 2026 to people on long-term social welfare payments.",
     }),
   },
   {
@@ -869,8 +899,8 @@ const MEASURES: MeasureDef[] = [
     group: "Money",
     title: "Exit tax on funds, ETFs and life policies",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "awaiting-finance-act",
-    source: "speech",
+    status: "finance-act",
+    source: "financeAct2026",
     calculator: { href: "/personal/investment", label: "Investment planner" },
     appliesTo: (p) => p.funds,
     impact: () => ({
@@ -880,12 +910,12 @@ const MEASURES: MeasureDef[] = [
   },
   {
     id: "investment-account",
-    summary: "A new account from 1 July 2027: 1% a year on value above €50,000, up to €12,000 paid in a year, no deemed disposal.",
+    summary: "A new account, planned for 1 July 2027: 1% a year on value above €50,000, up to €12,000 paid in a year, no deemed disposal.",
     group: "Money",
     title: "New Investment Account",
-    starts: { date: "2027-07-01", label: "1 July 2027" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    starts: { date: "2027-07-01", label: "Not open yet; planned for 1 July 2027" },
+    status: "awaiting-order",
+    source: "financeAct2026",
     calculator: { href: "/investment-account", label: "Investment Account guide" },
     appliesTo: (p) => p.funds || p.mightSell,
     impact: () => ({
@@ -905,8 +935,8 @@ const MEASURES: MeasureDef[] = [
       group: "Spending",
       title: kind === "petrol" ? "Petrol" : "Diesel",
       starts: { date: "2027-02-28", label: "28 February to 30 June 2027" },
-      status: "announced",
-      source: "dofTax",
+      status: "finance-act",
+      source: "financeAct2026",
       appliesTo: (p) => p[kind],
       impact: (p) => {
         const f = FUEL[kind];
@@ -1007,8 +1037,8 @@ const MEASURES: MeasureDef[] = [
     group: "Spending",
     title: "Vapes",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     appliesTo: (p) => p.vaper,
     impact: () => ({
       kind: "perUnit",
@@ -1023,8 +1053,8 @@ const MEASURES: MeasureDef[] = [
     group: "Spending",
     title: "Buying a new car",
     starts: { date: "2027-01-01", label: "1 January 2027" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     appliesTo: (p) => p.buyingCar,
     impact: () => ({
       kind: "perUnit",
@@ -1041,13 +1071,13 @@ const MEASURES: MeasureDef[] = [
     group: "Business",
     title: "Running a company",
     starts: { date: "2027-01-01", label: "Various" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     calculator: { href: "/tools/ireland-corporation-tax", label: "Corporation tax calculator" },
     appliesTo: (p) => p.companyDirector,
     impact: () => ({
       kind: "info",
-      text: "Employer PRSI's lower rate applies up to €600 a week of pay (was €552) from 1 January 2027. Start-up relief is extended to the end of 2030. The \"small company\" limit for preliminary tax rises from €200,000 to €350,000. The R&D credit paid in full in year one rises from €87,500 to €105,000, for accounting periods whose return is due on or after 23 September 2028.",
+      text: "Employer PRSI's lower rate applies up to €600 a week of pay (was €552) from 1 January 2027, under the Social Welfare Act 2026. Start-up relief is extended to the end of 2030. The \"small company\" limit for preliminary tax rises from €200,000 to €350,000, for accounting periods starting on or after 1 January 2027. The R&D credit paid in full in year one rises from €87,500 to €105,000, for accounting periods whose return is due on or after 23 September 2028.",
     }),
   },
   {
@@ -1056,8 +1086,8 @@ const MEASURES: MeasureDef[] = [
     group: "Business",
     title: "Farming",
     starts: { date: "2027-01-01", label: "2027" },
-    status: "awaiting-finance-act",
-    source: "dofTax",
+    status: "finance-act",
+    source: "financeAct2026",
     calculator: { href: "/tools/ireland-capital-allowances", label: "Capital allowances calculator" },
     appliesTo: (p) => p.farmer,
     impact: () => ({

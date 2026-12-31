@@ -42,7 +42,7 @@
    ────────────────────────────────────────────────────────────────────────── */
 
 /** When the rate/threshold below were last checked against Revenue. */
-export const RD_LAST_REVIEWED = "November 2026";
+export const RD_LAST_REVIEWED = "December 2026";
 export const RD_SOURCE_URL =
   "https://www.revenue.ie/en/companies-and-charities/reliefs-and-exemptions/research-and-development-rd-tax-credit/index.aspx";
 
@@ -111,19 +111,19 @@ export function parseRdConfig(raw: unknown): RdConfig | null {
 export const RD_EARLIER_PERIOD = { ratePercent: 30, firstYearThresholdEur: 75_000 };
 
 /* A specified return date on or after 23 September 2028 (in general, periods
-   ending 31 December 2027 or later): €105,000 in year one. Finance (No. 2) Bill
-   2026 s.26(1)(b)(i) and (2)(a), as amended in Dáil committee on 12 November
-   2026, read 18 November 2026. NOT LAW YET: when the Act is signed, check the
-   figure and the date, and drop the "Finance Bill" wording in messages/rd.ts.
-   The same section raises the outsourcing limits (15% / €100,000 to 20% /
-   €200,000) for the same periods; outsourcing is not modelled here. */
+   ending 31 December 2027 or later): €105,000 in year one. Finance (No. 2) Act
+   2026 s.30(1)(b)(i) and (2)(a), read 31 December 2026:
+   data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf
+   For the same periods the section also raises the outsourcing limits (15% /
+   €100,000 to 20% / €200,000) and counts R&D staff pay at 105% where other
+   trade costs are at least 5% of that pay. Neither is modelled here. */
 export const RD_LATER_PERIOD = { firstYearThresholdEur: 105_000 };
 
 export type RdPeriod = "later" | "current" | "earlier";
 /** Newest first: the calculator opens on it. */
 export const RD_PERIODS: RdPeriod[] = ["later", "current", "earlier"];
 
-/** The config for a period: the current one, the Finance Bill's higher
+/** The config for a period: the current one, the higher
     first-year amount for a later period, or the old rate and first-year amount
     for an earlier one. */
 export function rdConfigForPeriod(config: RdConfig, period: RdPeriod): RdConfig {

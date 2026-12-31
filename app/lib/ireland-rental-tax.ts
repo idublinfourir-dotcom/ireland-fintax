@@ -13,8 +13,11 @@
      including meals and other services; a cent over and all of it is taxed;
      no income tax, USC or PRSI under the limit; a jointly assessed couple
      shares one limit. revenue.ie/.../land-and-property/rent-a-room-relief
-   - 2027: €16,000, Finance (No. 2) Bill 2026 s.16(1)(d) and (2), as amended
-     in Dáil committee on 12 November 2026. Not yet law.
+   - 2027 onward: €16,000, Finance (No. 2) Act 2026 s.18(1)(d) and (2), read
+     31 December 2026:
+     data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf
+   - Garden houses, 27 July 2026 to 31 December 2030: s.18(1)(a) to (c) of that
+     Act, for class 3A of the planning regulations (S.I. No. 340 of 2026).
    - Allowable expenses, mortgage interest (RTB registration) and wear and
      tear at 12.5% a year for 8 years: revenue.ie/en/property/rental-income/
      irish-rental-income/what-expenses-are-allowed.aspx
@@ -33,15 +36,13 @@ import {
   type YearRates,
 } from "./ireland-income-tax.ts";
 
-export const RENTAL_LAST_REVIEWED = "November 2026";
+export const RENTAL_LAST_REVIEWED = "December 2026";
 export const RENTAL_SOURCE_URL =
   "https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-a-room-relief/index.aspx";
 
 /** Rent-a-Room limit on gross room income, by tax year. The years listed are
     the years the calculator offers. */
 export const RENT_A_ROOM_LIMIT: Record<number, number> = { 2026: 14_000, 2027: 16_000 };
-/** Years whose limit is announced but not yet law. */
-export const RENT_A_ROOM_PENDING = [2027];
 /** RPRIR maximum by tax year: the relief ends after 2027. */
 export const RPRIR_MAX: Record<number, number> = { 2026: 1_000, 2027: 1_000 };
 export const RPRIR_RATE = 0.2;
@@ -112,11 +113,16 @@ export function computeRentalTax(
   const base = computeIrishTax(person, year, rates);
   const withRent = computeIrishTax({ ...person, unearnedIncome: profit }, year, rates);
 
-  const rprir =
+  // RPRIR is a credit, and marginal relief (s.188, age 65) allows no credits:
+  // take whichever of the two leaves less tax.
+  const { netTax, ageRelief } = withRent.incomeTax;
+  const taxAfterCredits = netTax + (ageRelief?.amount ?? 0);
+  const claim =
     input.letting === "property" && input.rprir
-      ? Math.min(RPRIR_MAX[year] ?? 0, profit * RPRIR_RATE, withRent.incomeTax.netTax)
+      ? Math.min(RPRIR_MAX[year] ?? 0, profit * RPRIR_RATE, taxAfterCredits)
       : 0;
-  const incomeTax = Math.max(0, withRent.incomeTax.netTax - rprir - base.incomeTax.netTax);
+  const rprir = taxAfterCredits - claim < netTax ? claim : 0;
+  const incomeTax = Math.max(0, (rprir > 0 ? taxAfterCredits - rprir : netTax) - base.incomeTax.netTax);
   const uscOnRent = usc(withRent) - usc(base);
   const prsiOnRent = prsi(withRent) - prsi(base);
 

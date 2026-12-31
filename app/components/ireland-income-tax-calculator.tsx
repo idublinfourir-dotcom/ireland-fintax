@@ -194,7 +194,9 @@ function NumberField({
         id={id}
         type="number"
         inputMode="decimal"
-        min={0}
+        // Without an age the engine cannot tell who is auto-enrolled.
+        required
+        min={1}
         max={120}
         step="any"
         placeholder="0"
@@ -222,6 +224,9 @@ interface RowDef {
   hideIfZero?: boolean;
 }
 
+const ageRelief = (kind: "exemption" | "marginal") => (r: IncomeTaxResult) =>
+  r.incomeTax.ageRelief?.kind === kind ? r.incomeTax.ageRelief.amount : 0;
+
 const buildRows = (
   rates: YearRates,
   t: IncomeTaxMessages["rows"],
@@ -242,6 +247,8 @@ const buildRows = (
     value: (r) => r.incomeTax.taxAtHigher,
   },
   { label: t.credits, value: (r) => r.incomeTax.totalCredits, deduct: true },
+  { label: t.ageExemption, value: ageRelief("exemption"), deduct: true, hideIfZero: true },
+  { label: t.marginalRelief, value: ageRelief("marginal"), deduct: true, hideIfZero: true },
   { label: t.netTax, value: (r) => r.incomeTax.netTax, deduct: true, variant: "emphasis" },
   { label: t.usc, value: (r) => r.usc.total + r.spouseUsc.total, deduct: true },
   {
@@ -386,8 +393,8 @@ export function IrelandIncomeTaxCalculator({
   /** The two tax years compared. Both must have rates in `ratesByYear`. */
   currentYear?: number;
   priorYear?: number;
-  /** Starts filled in and calculated with these figures (the Budget page
-      hands over the visitor's own). */
+  /** Starts filled in with these figures (the Budget page hands over the
+      visitor's own), and calculated too when they include an age. */
   initialInput?: IncomeTaxInput;
 }) {
   const t = useT(incomeTaxMessages);
@@ -395,20 +402,28 @@ export function IrelandIncomeTaxCalculator({
   const rateLabel = useRateLabel();
   const [form, setForm] = useState<IncomeTaxInput>(() => ({ ...DEFAULTS, ...initialInput }));
   const [result, setResult] = useState<YearComparison | null>(() =>
-    initialInput ? compareYears(form, currentYear, priorYear, ratesByYear) : null,
+    initialInput && initialInput.age > 0 ? compareYears(form, currentYear, priorYear, ratesByYear) : null,
   );
   const resultsRef = useRef<HTMLDivElement>(null);
 
+  // Set by Calculate only: results that arrive filled in must not take focus.
+  const focusResults = useRef(false);
+
   // After results render, bring the results section into view (not the page top).
   useEffect(() => {
+    if (!result) return;
+    // The submit button is gone with the form, so focus would fall to <body>.
+    if (focusResults.current) resultsRef.current?.focus({ preventScroll: true });
+    focusResults.current = false;
     // Smooth or instant follows globals.css, which honours reduced motion.
-    if (result) resultsRef.current?.scrollIntoView({ block: "start" });
+    resultsRef.current?.scrollIntoView({ block: "start" });
   }, [result]);
 
   const set = <K extends keyof IncomeTaxInput>(key: K, value: IncomeTaxInput[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
   const calculate = () => {
+    focusResults.current = true;
     setResult(compareYears(form, currentYear, priorYear, ratesByYear));
   };
 
@@ -419,7 +434,13 @@ export function IrelandIncomeTaxCalculator({
 
   if (result) {
     return (
-      <div ref={resultsRef} className="scroll-mt-24">
+      <div
+        ref={resultsRef}
+        tabIndex={-1}
+        role="group"
+        aria-label={t.difference.replace("{current}", String(currentYear)).replace("{prior}", String(priorYear))}
+        className="scroll-mt-24 outline-none"
+      >
         <ResultsTable
           comparison={result}
           rates={ratesByYear[currentYear]}

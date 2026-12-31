@@ -123,6 +123,10 @@ function VerdictCard({ pos }: { pos: VatPosition }) {
 
   return (
     <div className="border border-line bg-surface">
+      {/* The figure updates as you type: announce it alone, not the panel. */}
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {view.eyebrow}: {money(netVat)}
+      </p>
       <div className="border-b border-line px-5 py-5 sm:px-6">
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">

@@ -156,6 +156,45 @@ test("Aged 67: no PRSI on the rent", () => {
   assert.equal(r.standard.prsi, 0);
 });
 
+/* Age 65 exemption and marginal relief (s.188), aged 66, employee pension. */
+const at66 = (employmentIncome: number, grossRent: number, rprir = false) =>
+  computeRentalTax(
+    rental({ letting: "property", grossRent, rprir, person: person({ age: 66, employmentIncome }) }),
+    2026,
+  ).standard;
+
+test("Aged 66: rent alone up to €18,000 bears no income tax, and RPRIR has nothing to reduce", () => {
+  const s = at66(0, 18_000, true);
+  assert.equal(s.incomeTax, 0);
+  assert.equal(s.rprir, 0);
+  near(s.usc, 179.82); // 0.5% of €12,012 and 2% of €5,988: USC still applies
+});
+
+test("Aged 66: marginal relief on the rent, exemption without it", () => {
+  // No other income: normal tax is €4,000 - €2,245 = €1,755, 40% of €2,000 is €800.
+  near(at66(0, 20_000).incomeTax, 800);
+  // RPRIR gives €755, which beats marginal relief's €800, so it is the one used.
+  const r = at66(0, 20_000, true);
+  near(r.incomeTax, 755);
+  near(r.rprir, 1_000);
+  // At €19,000: €1,555 less €1,000 = €555, but marginal relief's €400 is lower and allows no credit.
+  const m = at66(0, 19_000, true);
+  near(m.incomeTax, 400);
+  assert.equal(m.rprir, 0);
+});
+
+test("Aged 66: tax on the rent never falls as the rent rises, nor goes above 40% of it", () => {
+  for (const pay of [0, 10_000, 17_000, 18_000, 24_000, 40_000])
+    for (const rprir of [false, true]) {
+      let last = 0;
+      for (let rent = 0; rent <= 40_000; rent += 250) {
+        const { incomeTax } = at66(pay, rent, rprir);
+        assert.ok(incomeTax >= last - 1e-6 && incomeTax <= 0.4 * rent + 1e-6, `pay ${pay}, rent ${rent}: ${incomeTax} after ${last}`);
+        last = incomeTax;
+      }
+    }
+});
+
 test("A year with no figures throws instead of guessing", () => {
   assert.throws(() => computeRentalTax(rental(), 2031));
 });

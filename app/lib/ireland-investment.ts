@@ -17,11 +17,11 @@
      RANGE, and real outcomes can be negative.
 
    Rates move (State Savings changed on 30 Aug 2026, exit tax fell to 38% on
-   1 Jan 2026 and falls to 35% on 1 Jan 2027, CGT fell to 31% on 7 Oct 2026).
+   1 Jan 2026 and to 35% on 1 Jan 2027, CGT fell to 31% on 7 Oct 2026).
    Update DATA_AS_OF whenever a figure below changes.
    ────────────────────────────────────────────────────────────────────────── */
 
-export const DATA_AS_OF = "16 November 2026";
+export const DATA_AS_OF = "31 December 2026";
 
 /* ---------- Irish tax constants (2026) ---------- */
 
@@ -29,9 +29,8 @@ export const TAX = {
   /** Deposit Interest Retention Tax: 33% since 1 January 2020 (Revenue). */
   dirt: 0.33,
   /** Exit tax on funds/ETFs/life policies: 41% → 38% on 1 Jan 2026 → 35% on
-      1 Jan 2027 (Budget 2027, DoF Tax Policy Changes 2.2; the Minister's
-      Budget statement gives the date). The planner projects forward, so it
-      uses the 2027 rate. The deemed disposal is unchanged. */
+      1 Jan 2027 (Finance (No. 2) Act 2026, s.34). The deemed disposal is
+      unchanged. */
   exit: 0.35,
   /** Capital gains tax. Cut from 33% for disposals on or after 7 Oct 2026
       (Budget 2027, Revenue eBrief No. 142/26). The workbook predates it. */
@@ -44,8 +43,8 @@ export const TAX = {
   angelRelief: 0.16,
   /** Dividend withholding tax, creditable against income tax. */
   dwt: 0.25,
-  /** Pension Standard Fund Threshold for 2026. */
-  standardFundThreshold: 2_200_000,
+  /** Pension Standard Fund Threshold for 2027 (€2.2m in 2026; Revenue Form 787S). */
+  standardFundThreshold: 2_400_000,
   /** Earnings cap for relief on your OWN pension contributions. */
   pensionEarningsCap: 115_000,
   /** Levy on money paid into Irish unit-linked life policies. */
@@ -374,8 +373,8 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     sector: "state",
     category: "government-bonds",
     risk: 2,
-    grossLow: 0.0352,
-    grossHigh: 0.0352,
+    grossLow: 0.0344,
+    grossHigh: 0.0344,
     taxTreatment: "Coupon at marginal rate; gains CGT-exempt",
     effectiveTax: "marginal",
     liquidity: "Daily, through a broker",
@@ -384,7 +383,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "Yielding 3.52% at 28 October 2026, 0.65 points higher than a year earlier. Gains on Irish government bonds are CGT-exempt, but the coupon is taxed at up to 52%, so a low-coupon bond bought below par is far more tax-efficient than a high-coupon one. The price falls if rates rise.",
+    note: "Yielding 3.44% at 31 December 2026, about 0.4 points higher than a year earlier. Gains on Irish government bonds are CGT-exempt, but the coupon is taxed at about 52%, so a low-coupon bond bought below par is far more tax-efficient than a high-coupon one. The price falls if rates rise.",
     link: {
       label: "NTMA: Irish government bonds",
       url: "https://www.ntma.ie/business-areas/funding-and-debt-management",
@@ -398,7 +397,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     risk: 2,
     grossLow: 0.025,
     grossHigh: 0.033,
-    taxTreatment: "Exit tax 38% (35% from 2027, in the Finance Bill) + 8-year deemed disposal",
+    taxTreatment: "Exit tax 35% (38% before 2027) + 8-year deemed disposal",
     effectiveTax: TAX.exit,
     liquidity: "Daily",
     lockYears: 0,
@@ -425,7 +424,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     liquidity: "Locked to age 50 to 60+",
     lockYears: 15,
     minimum: 0,
-    cap: "Standard Fund Threshold €2.2m (2026)",
+    cap: "Standard Fund Threshold €2.4m (2027)",
     capAmount: TAX.standardFundThreshold,
     guarantee: "none",
     lumpSum: true,
@@ -561,7 +560,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "€100,000 deposit guarantee per institution",
     guarantee: "dgs",
     lumpSum: true,
-    note: "Trade Republic 4.07% for new customers on up to €20,000 until 1 March 2027 (checked 16 November 2026); Bunq up to 3.11% (conditions apply) and Revolut 2.50% (2.75% on its Ultra plan), both checked 16 November 2026. The range here leaves out short new-customer offers. Interest is paid gross, so you must declare it and pay the 33% yourself. Check whether the cash is held as a deposit (guaranteed) or in a money market fund (not guaranteed, and taxed as a fund).",
+    note: "Trade Republic 4.07% for new customers on up to €20,000 until 1 March 2027 (checked 31 December 2026); Bunq up to 3.11% (conditions apply) and Revolut from 2.50% on its Standard plan to 3% on Ultra, both checked 31 December 2026. Revolut's page mentions a first €2,500 for the 2.50% on Standard and Plus, so check the rate on your own balance. The range here leaves out short new-customer offers. Interest is paid gross, so you must declare it and pay the 33% yourself. Check whether the cash is held as a deposit (guaranteed) or in a money market fund (not guaranteed, and taxed as a fund).",
     link: {
       label: "CCPC: compare savings accounts",
       url: "https://www.ccpc.ie/manage-your-money/saving-and-investments/compare-savings-accounts",
@@ -573,8 +572,8 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     sector: "private",
     category: "fixed-term",
     risk: 1,
-    grossLow: 0.032,
-    grossHigh: 0.0353,
+    grossLow: 0.0355,
+    grossHigh: 0.037,
     taxTreatment: "DIRT 33%, self-declared",
     effectiveTax: TAX.dirt,
     liquidity: "Locked for the term",
@@ -583,7 +582,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "€100,000 deposit guarantee per bank",
     guarantee: "dgs",
     lumpSum: true,
-    note: "Best 1-year 3.20% (BluOr, Latvia), 2-year 3.40% (Creditplus Bank, Germany), 3-year 3.42% (Achmea Bank, Netherlands), 5-year 3.53% (Achmea Bank, Netherlands), at 16 November 2026. Five years pays only 0.3 points more than one. Each bank carries its own national €100,000 guarantee. Net of DIRT, 3.20% becomes 2.14%, less than the tax-free 10-year Solidarity Bond.",
+    note: "Best 1-year 3.70% (Fjord Bank, Lithuania) and 2-year 3.65%, from Raisin's own page at 31 December 2026; 3-year 3.55% (Hamburg Commercial Bank, Germany) and 5-year 3.60% (Alisa Bank, Finland), from Ask About Wealth at 21 December 2026. Five years pays no more than one. Each bank carries its own national €100,000 guarantee. Net of DIRT, 3.70% becomes 2.48%, less than the tax-free 10-year Solidarity Bond.",
     link: {
       label: "CCPC: saving in other EU countries",
       url: "https://www.ccpc.ie/manage-your-money/saving-and-investments/saving-in-other-eu-countries",
@@ -619,7 +618,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     risk: 4,
     grossLow: 0.05,
     grossHigh: 0.08,
-    taxTreatment: "Exit tax 38% (35% from 2027, in the Finance Bill) + 8-year deemed disposal",
+    taxTreatment: "Exit tax 35% (38% before 2027) + 8-year deemed disposal",
     effectiveTax: TAX.exit,
     liquidity: "Daily",
     lockYears: 0,
@@ -627,7 +626,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "The cheapest, most diversified equity exposure there is, and the worst treated by Irish tax: 35% on gains (38% until the end of 2026), no annual exemption, no loss offset, no step-up on death, and a forced tax event every eight years. Excellent inside a pension or, from July 2027, the new Investment Account; painful outside them.",
+    note: "The cheapest, most diversified equity exposure there is, and the worst treated by Irish tax: 35% on gains (38% until the end of 2026), no annual exemption, no loss offset, no step-up on death, and a forced tax event every eight years. Excellent inside a pension or, once it opens, the new Investment Account; painful outside them.",
     link: {
       label: "How ETFs are taxed in Ireland",
       url: "https://etf.ie/tax/",
@@ -663,7 +662,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     risk: 3,
     grossLow: 0.04,
     grossHigh: 0.07,
-    taxTreatment: "Exit tax 38% (35% from 2027, in the Finance Bill) + 1% levy",
+    taxTreatment: "Exit tax 35% (38% before 2027) + 1% levy",
     effectiveTax: TAX.exit,
     liquidity: "Usually a 5-year exit penalty",
     lockYears: 5,
@@ -693,7 +692,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "A higher yield than sovereigns in exchange for credit risk. The coupon is taxed at up to 52%, which makes these poor value outside a pension and much better inside one.",
+    note: "A higher yield than sovereigns in exchange for credit risk. The coupon is taxed at about 52%, which makes these poor value outside a pension and much better inside one.",
     link: {
       label: "CCPC: investments",
       url: "https://www.ccpc.ie/manage-your-money/saving-and-investments/investments",
@@ -715,7 +714,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "The last listed Irish REIT and the country's largest private landlord, at roughly 3,600 units (3,611 at 30 June 2026). Property exposure with daily liquidity and no management, but REIT distributions are taxed as income at up to 52%, not at CGT rates. It has traded at a discount to net asset value and has been running buybacks.",
+    note: "The last listed Irish REIT and the country's largest private landlord, at roughly 3,600 units (3,611 at 30 June 2026). Property exposure with daily liquidity and no management, but REIT distributions are taxed as income at about 52%, not at CGT rates. It has traded at a discount to net asset value and has been running buybacks.",
     link: {
       label: "IRES REIT",
       url: "https://www.iresreit.ie/",
@@ -729,7 +728,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     risk: 4,
     grossLow: 0.04,
     grossHigh: 0.077,
-    taxTreatment: "Rent at marginal rate up to 52%; CGT 31% on sale",
+    taxTreatment: "Rent at marginal rate, about 52%; CGT 31% on sale",
     effectiveTax: 0.5,
     liquidity: "Months to sell",
     lockYears: 5,
@@ -756,7 +755,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     liquidity: "Locked to retirement",
     lockYears: 15,
     minimum: 200_000,
-    cap: "Standard Fund Threshold €2.2m",
+    cap: "Standard Fund Threshold €2.4m (2027)",
     capAmount: TAX.standardFundThreshold,
     guarantee: "none",
     lumpSum: true,
@@ -783,7 +782,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     capAmount: 1_000_000,
     guarantee: "none",
     lumpSum: true,
-    note: "Relief depends on the route and the company. Through a designated fund it is the same as investing directly: 50% for a company not yet operating in any market, 35% for one that is still young, 20% for expansion money. Through a qualifying investment fund it is 30%. It is claimed for the year of investment. Minimums run from €5,000 (Davy/BDO) to €25,000 (Cantor, Quintas), with fees around 3% upfront plus exit and performance fees. Funds typically open in October or November and close on 31 December. There is a real risk of total capital loss, and relief can be clawed back if the company fails to qualify.",
+    note: "Relief depends on the route and the company. Through a designated fund it is the same as investing directly: 50% for a company not yet operating in any market, 35% for one that is still young, 20% for expansion money. Through a qualifying investment fund it is 30%. It is claimed for the year of investment. Minimums run from €5,000 (Davy/BDO) to €25,000 (Cantor, Quintas), with fees around 3% upfront plus exit and performance fees. Funds typically open in October or November and close on 31 December. The relief runs to 30 June 2027 under the Finance (No. 2) Act 2026. The Minister for Finance can extend that by order, to 31 December 2027 at the latest, but only if new EU state aid rules allow it. There is a real risk of total capital loss, and relief can be clawed back if the company fails to qualify.",
     link: {
       label: "Revenue: EII scheme",
       // The manual, not the EII web page: that page still gives the old rates
@@ -807,7 +806,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "€10m lifetime relieved gain",
     guarantee: "none",
     lumpSum: true,
-    note: "16% CGT instead of the standard 31% on certified innovative companies under seven years old. Minimum €20,000, or €10,000 if you take 5% or more, and the relieved gain is capped at twice your investment. The investment must be made before 31 December 2026; Budget 2027 says the relief is intended to continue in its current form once new EU state aid rules apply from 1 January 2027. Most start-ups fail, so invest only what you can lose entirely.",
+    note: "16% CGT instead of the standard 31% on certified innovative companies under seven years old. Minimum €20,000, or €10,000 if you take 5% or more, and the relieved gain is capped at twice your investment. The shares must be issued by 30 June 2027, moved from 31 December 2026 by the Finance (No. 2) Act 2026. The Minister for Finance can extend that by order, to 31 December 2027 at the latest, but only if new EU state aid rules allow it. Most start-ups fail, so invest only what you can lose entirely.",
     link: {
       label: "Revenue: CGT and reliefs",
       url: "https://www.revenue.ie/en/gains-gifts-and-inheritance/index.aspx",
@@ -843,7 +842,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     risk: 4,
     grossLow: 0.07,
     grossHigh: 0.1,
-    taxTreatment: "Income at marginal rate up to 52%",
+    taxTreatment: "Income at marginal rate, about 52%",
     effectiveTax: "marginal",
     liquidity: "3 to 7 years, limited redemption",
     lockYears: 3,
@@ -851,7 +850,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "Higher headline yields than bonds, but the return arrives as income taxed at up to 52% outside a pension, which halves it. Credit losses rise sharply in a downturn.",
+    note: "Higher headline yields than bonds, but the return arrives as income taxed at about 52% outside a pension, which halves it. Credit losses rise sharply in a downturn.",
     link: {
       label: "CCPC: investments",
       url: "https://www.ccpc.ie/manage-your-money/saving-and-investments/investments",
@@ -865,7 +864,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     risk: 5,
     grossLow: 0.07,
     grossHigh: 0.09,
-    taxTreatment: "Income at marginal rate up to 52%",
+    taxTreatment: "Income at marginal rate, about 52%",
     effectiveTax: "marginal",
     liquidity: "6 to 24 months per loan",
     lockYears: 2,
@@ -873,7 +872,7 @@ export const INVESTMENT_OPTIONS: InvestmentOption[] = [
     cap: "None",
     guarantee: "none",
     lumpSum: true,
-    note: "Short-dated loans to Irish developers. The headline rates are attractive, but there is no deposit guarantee, no capital protection, borrower default is a real risk, and the interest is taxed as income at up to 52%. Small allocation only.",
+    note: "Short-dated loans to Irish developers. The headline rates are attractive, but there is no deposit guarantee, no capital protection, borrower default is a real risk, and the interest is taxed as income at about 52%. Small allocation only.",
     link: {
       label: "Property Bridges",
       url: "https://www.propertybridges.com/",
@@ -989,6 +988,8 @@ export const DEFAULT_INPUTS: PlannerInputs = {
   amount: 100_000,
   horizon: "medium",
   risk: 3,
+  /* Rounded: 40% + 8% USC + 4.35% PRSI is 52.35% from 1 October 2026, so the
+     copy says "about 52%". */
   marginalRate: 0.52,
   sector: "all",
   guaranteedOnly: false,
@@ -1220,12 +1221,12 @@ export const SOURCES: { topic: string; source: string; url: string }[] = [
     url: "https://www.statesavings.ie/help-support/help-articles/is-there-any-limit-on-my-overall-holding-of-state",
   },
   {
-    topic: "Fixed-term deposit rates, October 2026",
+    topic: "Fixed-term deposit rates, December 2026",
     source: "Ask About Wealth: best fixed-term deposits",
     url: "https://askaboutwealth.ie/best-fixed-term-deposits-ireland",
   },
   {
-    topic: "Instant-access savings rates, October 2026",
+    topic: "Instant-access savings rates, December 2026",
     source: "Ask About Wealth: best savings accounts",
     url: "https://askaboutwealth.ie/best-savings-accounts-ireland",
   },
@@ -1236,8 +1237,8 @@ export const SOURCES: { topic: string; source: string; url: string }[] = [
   },
   {
     topic: "Exit tax cut to 35% from 1 January 2027",
-    source: "Department of Finance, Budget 2027 Tax Policy Changes, section 2.2",
-    url: "https://assets.gov.ie/static/documents/c6792805/20261012_Budget_2027_Tax_Policy_Changes_Book.pdf",
+    source: "Finance (No. 2) Act 2026, section 34",
+    url: "https://data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf#page=130",
   },
   {
     topic: "Exit tax cut to 38%, deemed disposal",
@@ -1280,6 +1281,11 @@ export const SOURCES: { topic: string; source: string; url: string }[] = [
     url: "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-19/19-06A-02.pdf",
   },
   {
+    topic: "EIIS and Angel Investor Relief extended to 30 June 2027",
+    source: "Finance (No. 2) Act 2026, section 29",
+    url: "https://data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf#page=67",
+  },
+  {
     topic: "Rental yields Q2 2026",
     source: "PensionProperty.ie: Irish rental market report Q2 2026",
     url: "https://www.pensionproperty.ie/news/irish-rental-market-report-q2-2026-rents-yields-regional-trends",
@@ -1290,7 +1296,7 @@ export const SOURCES: { topic: string; source: string; url: string }[] = [
     url: "https://live.euronext.com/sites/default/files/documentation/index-fact-sheets/ISEQ_20_Index_Factsheet.pdf",
   },
   {
-    topic: "Investment Account (announced, in the Finance Bill, not yet law)",
+    topic: "Investment Account (now law, not open yet)",
     source: "CCPC, New Investment Account",
     url: "https://www.ccpc.ie/manage-your-money/saving-and-investments/new-investment-account",
   },

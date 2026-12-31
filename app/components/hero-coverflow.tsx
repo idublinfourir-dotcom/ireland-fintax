@@ -2,7 +2,6 @@
 
 import { animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { LATEST_BUDGET } from "../lib/budgets";
 import { plural, RTL_LOCALES } from "../lib/i18n";
 import { computeCapitalAllowance, type AssetKey, type CaConfig } from "../lib/ireland-capital-allowances";
 import { computeCat, type BenefitType, type CatConfig, type Relationship } from "../lib/ireland-cat";
@@ -12,7 +11,7 @@ import { computeCryptoCgt, LAST_TAX_YEAR } from "../lib/ireland-crypto-cgt";
 import { computeIrishTax, type YearRates } from "../lib/ireland-income-tax";
 import { monthlyPayment } from "../lib/ireland-mortgage";
 import { computeRdCredit, rdConfigForPeriod, RD_EARLIER_PERIOD, RD_PERIODS, type RdConfig } from "../lib/ireland-rd-tax-credit";
-import { computeRentalTax, RENT_A_ROOM_LIMIT, RENT_A_ROOM_PENDING, type Letting } from "../lib/ireland-rental-tax";
+import { computeRentalTax, RENT_A_ROOM_LIMIT, type Letting } from "../lib/ireland-rental-tax";
 import { computeStampDuty, NON_RESIDENTIAL_RATE, RESIDENTIAL_BANDS, type HomeVat } from "../lib/ireland-stamp-duty";
 import { addVat, getVatRate, removeVat, type VatConfig, type VatRateKey } from "../lib/ireland-vat";
 import { heroCardMessages } from "../lib/messages/hero-cards";
@@ -334,8 +333,8 @@ function Shell(props: {
   result: string;
   big: string;
   sub: string;
-  /** The card shows announced Budget figures that are not law yet. */
-  budget?: boolean;
+  /** A caveat on the figure, under it. */
+  note?: string;
   viz: ReactNode;
   children: ReactNode;
 }) {
@@ -364,7 +363,7 @@ function Shell(props: {
         <span>{props.result}</span>
         <output className="hf-big">{props.big}</output>
         <span>{props.sub}</span>
-        {props.budget && <span>{t.budget.replace("{budget}", names[LATEST_BUDGET.href]?.label ?? LATEST_BUDGET.label)}</span>}
+        {props.note && <span>{props.note}</span>}
       </div>
       <div className="hf-viz">{props.viz}</div>
       <form className="hf-ctrls" onSubmit={(ev) => ev.preventDefault()}>
@@ -568,7 +567,7 @@ function IncomeCard({ d, n }: CardProps) {
       eyebrow={t.eyebrow.replace("{year}", String(d.year))}
       result={t.result}
       big={f.eur0(r.netIncome)}
-      budget={d.year >= LATEST_BUDGET.year}
+      note={t.beforeAe}
       sub={t.sub.replace("{monthly}", f.eur0(r.monthlyNetIncome)).replace("{rate}", f.pct1(r.effectiveRate))}
       viz={
         <Donut
@@ -664,7 +663,6 @@ function RdCard({ d, n }: CardProps) {
       eyebrow={t.eyebrow.replace("{rate}", f.rate(d.rd.ratePercent))}
       result={t.result}
       big={f.eur0(r.credit)}
-      budget
       sub={t.sub.replace("{amount}", f.eur0(r.instalments.year1)).replace("{earlier}", f.rate(RD_EARLIER_PERIOD.ratePercent))}
       viz={<Columns items={years.map((v, i) => ({ label: t.year.replace("{n}", f.num(i + 1)), value: v, text: f.k(v), tone: i === 0 ? 1 : 2 }))} />}
     >
@@ -879,7 +877,6 @@ function RentalCard({ d, n }: CardProps) {
       eyebrow={t.eyebrow.replace("{limit}", f.eur0(r.limit))}
       result={t.result}
       big={f.eur0(tax)}
-      budget={RENT_A_ROOM_PENDING.includes(year) || year >= LATEST_BUDGET.year}
       sub={
         r.room && free
           ? t.subFree.replace("{headroom}", f.eur0(r.room.headroom))
