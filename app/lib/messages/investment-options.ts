@@ -116,7 +116,7 @@ export const investmentData: Translations<InvestmentData> = {
       "EIIS y Angel Investor Relief, ampliados hasta el 30 de junio de 2027",
       "Rentabilidad del alquiler, 2.º trimestre de 2026",
       "Rentabilidad, dividendo y componentes del ISEQ 20",
-      "Cuenta de inversión (ya es ley, aún no abierta)",
+      "Cuenta de inversión (todavía no se puede abrir)",
     ]),
   },
 
@@ -188,7 +188,7 @@ export const investmentData: Translations<InvestmentData> = {
       "EIIS e Angel Investor Relief, prorrogados até 30 de junho de 2027",
       "Rendimento de aluguel, 2º trimestre de 2026",
       "Retornos, dividend yield e componentes do ISEQ 20",
-      "Conta de investimento (já é lei, ainda não aberta)",
+      "Conta de investimento (ainda não pode abrir uma)",
     ]),
   },
 
@@ -260,7 +260,7 @@ export const investmentData: Translations<InvestmentData> = {
       "EIIS agus Faoiseamh Infheisteoirí Aingil, sínte go 30 Meitheamh 2027",
       "Torthaí cíosa R2 2026",
       "Torthaí, toradh díbhinne agus comhpháirteanna ISEQ 20",
-      "Cuntas Infheistíochta (ina dhlí anois, gan oscailt fós)",
+      "Cuntas Infheistíochta (ní féidir ceann a oscailt fós)",
     ]),
   },
 
@@ -332,7 +332,7 @@ export const investmentData: Translations<InvestmentData> = {
       "تمديد EIIS وAngel Investor Relief حتى 30 يونيو 2027",
       "عائد الإيجار، الربع الثاني من 2026",
       "عوائد ISEQ 20 وعائد التوزيعات ومكوناته",
-      "حساب الاستثمار (أصبح قانونًا، ولم يُفتح بعد)",
+      "حساب الاستثمار (لا يمكنك فتح حساب بعد)",
     ]),
   },
 
@@ -404,7 +404,7 @@ export const investmentData: Translations<InvestmentData> = {
       "30 জুন 2027 পর্যন্ত বাড়ানো EIIS ও Angel Investor Relief",
       "ভাড়া থেকে আয়ের হার (ইল্ড) Q2 2026",
       "ISEQ 20 রিটার্ন, ইল্ড ও অন্তর্ভুক্ত কোম্পানি",
-      "Investment Account (এখন আইন, তবে এখনও চালু হয়নি)",
+      "Investment Account (এখনও খোলা যায় না)",
     ]),
   },
 
@@ -476,7 +476,7 @@ export const investmentData: Translations<InvestmentData> = {
       "EIIS और Angel Investor Relief, 30 जून 2027 तक बढ़ाई गईं",
       "किराये की यील्ड, 2026 की दूसरी तिमाही",
       "ISEQ 20 के रिटर्न, यील्ड और घटक",
-      "Investment Account (अब कानून है, अभी शुरू नहीं)",
+      "Investment Account (अभी नहीं खोल सकते)",
     ]),
   },
 };

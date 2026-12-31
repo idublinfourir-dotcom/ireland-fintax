@@ -14,7 +14,7 @@ const en = {
   crumb: "Rental income tax",
   title: "Rental income tax calculator",
   lede: "Work out the income tax, USC and PRSI on rent from a room in your home or a separate property, and see whether Rent-a-Room Relief or the normal rules leave less tax to pay.",
-  budgetNote: "Budget 2027 raises the Rent-a-Room limit from {limit} to {nextLimit} from 1 January 2027. This is now law in the Finance (No. 2) Act 2026.",
+  budgetNote: "The Rent-a-Room limit is {nextLimit} from 1 January 2027 (it was {limit}), under the Finance (No. 2) Act 2026.",
   notes: [
     { title: "Rent-a-Room Relief", body: "Rent from a room in your own home, up to {limit} a year ({nextLimit} from 2027), carries no income tax, USC or PRSI. Go over the limit, even slightly, and all of it is taxed." },
     { title: "Rent taxed as income", body: "Rent less allowable costs and wear and tear is added to your other income and taxed at your own rates: 20% or 40% income tax, plus USC and PRSI. The calculator shows the extra tax the rent causes." },
@@ -90,7 +90,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     crumb: "Cáin ar ioncam cíosa",
     title: "Áireamhán cánach ar ioncam cíosa",
     lede: "Oibrigh amach an cháin ioncaim, MSU agus ÁSPC ar chíos ó sheomra i do theach féin nó ó réadmhaoin ar leith, agus féach an fágann faoiseamh seomra ar cíos nó na gnáthrialacha níos lú cánach le híoc.",
-    budgetNote: "Ardaíonn Buiséad 2027 teorainn an fhaoisimh seomra ar cíos ó {limit} go {nextLimit} ón 1 Eanáir 2027. Tá sé seo ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026.",
+    budgetNote: "Is é {nextLimit} teorainn an fhaoisimh seomra ar cíos ón 1 Eanáir 2027 ({limit} roimhe sin), faoin Acht Airgeadais (Uimh. 2) 2026.",
     notes: [
       { title: "Faoiseamh seomra ar cíos", body: "Níl cáin ioncaim, MSU ná ÁSPC ar chíos ó sheomra i do theach féin, suas le {limit} sa bhliain ({nextLimit} ó 2027). Téigh thar an teorainn, fiú beagán, agus cuirtear cáin ar an iomlán." },
       { title: "Cíos faoi cháin mar ioncam", body: "Cuirtear an cíos, lúide costais incheadaithe agus caitheamh agus cuimilt, le d’ioncam eile agus gearrtar cáin air de réir do rátaí féin: cáin ioncaim 20% nó 40%, chomh maith le MSU agus ÁSPC. Taispeánann an t-áireamhán an cháin bhreise a eascraíonn as an gcíos." },
@@ -161,7 +161,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     crumb: "Impuesto sobre el alquiler",
     title: "Calculadora del impuesto sobre ingresos por alquiler",
     lede: "Calcula el impuesto sobre la renta, el USC y el PRSI del alquiler de una habitación de tu casa o de otra vivienda, y mira si la exención por alquilar una habitación o las reglas normales te dejan menos impuesto a pagar.",
-    budgetNote: "El Presupuesto 2027 sube el límite de la exención por alquilar una habitación de {limit} a {nextLimit} desde el 1 de enero de 2027. Ya es ley en la Ley de Finanzas (n.º 2) de 2026.",
+    budgetNote: "El límite de la exención por alquilar una habitación es de {nextLimit} desde el 1 de enero de 2027 (antes, {limit}), según la Ley de Finanzas (n.º 2) de 2026.",
     notes: [
       { title: "Exención por alquilar una habitación (Rent-a-Room Relief)", body: "El alquiler de una habitación de tu propia casa, hasta {limit} al año ({nextLimit} desde 2027), no paga impuesto sobre la renta, USC ni PRSI. Si pasas del límite, aunque sea poco, tributa todo." },
       { title: "Alquiler que tributa como ingreso", body: "El alquiler menos los gastos deducibles y la amortización se suma a tus demás ingresos y tributa a tus propios tipos: impuesto sobre la renta al 20% o al 40%, más USC y PRSI. La calculadora muestra el impuesto adicional que causa el alquiler." },
@@ -232,7 +232,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     crumb: "Imposto sobre aluguel",
     title: "Calculadora do imposto sobre renda de aluguel",
     lede: "Calcule o imposto de renda, o USC e o PRSI sobre o aluguel de um quarto da sua casa ou de outro imóvel, e veja se a isenção por alugar um quarto ou as regras normais deixam menos imposto a pagar.",
-    budgetNote: "O Orçamento 2027 sobe o limite da isenção por alugar um quarto de {limit} para {nextLimit} a partir de 1º de janeiro de 2027. Já é lei na Lei de Finanças (n.º 2) de 2026.",
+    budgetNote: "O limite da isenção por alugar um quarto é de {nextLimit} desde 1º de janeiro de 2027 (antes, {limit}), pela Lei de Finanças (n.º 2) de 2026.",
     notes: [
       { title: "Isenção por alugar um quarto (Rent-a-Room Relief)", body: "O aluguel de um quarto da sua própria casa, até {limit} por ano ({nextLimit} a partir de 2027), não paga imposto de renda, USC nem PRSI. Passe do limite, mesmo que pouco, e tudo é tributado." },
       { title: "Aluguel tributado como renda", body: "O aluguel menos as despesas dedutíveis e a depreciação é somado à sua outra renda e tributado pelas suas próprias alíquotas: imposto de renda de 20% ou 40%, mais USC e PRSI. A calculadora mostra o imposto extra que o aluguel causa." },
@@ -303,7 +303,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     crumb: "ضريبة دخل الإيجار",
     title: "حاسبة ضريبة دخل الإيجار",
     lede: "احسب ضريبة الدخل وUSC وPRSI على إيجار غرفة في بيتك أو عقار منفصل، واعرف هل يترك لك إعفاء تأجير غرفة أم القواعد العادية ضريبة أقل.",
-    budgetNote: "ترفع ميزانية 2027 حد إعفاء تأجير غرفة من {limit} إلى {nextLimit} اعتبارًا من 1 يناير 2027. وقد أصبح ذلك قانونًا بموجب قانون المالية (رقم 2) لعام 2026.",
+    budgetNote: "حد إعفاء تأجير غرفة هو {nextLimit} اعتبارًا من 1 يناير 2027 ({limit} قبل ذلك)، بموجب قانون المالية (رقم 2) لعام 2026.",
     notes: [
       { title: "إعفاء تأجير غرفة (Rent-a-Room Relief)", body: "إيجار غرفة في بيتك، حتى {limit} سنويًا ({nextLimit} اعتبارًا من 2027)، لا تُفرض عليه ضريبة دخل ولا USC ولا PRSI. وإذا تجاوزت الحد ولو قليلًا، تُفرض الضريبة على المبلغ كله." },
       { title: "الإيجار كدخل خاضع للضريبة", body: "يُضاف الإيجار بعد خصم التكاليف المسموح بها وبدل الاستهلاك إلى دخلك الآخر، وتُفرض عليه الضريبة بمعدلاتك: ضريبة دخل 20% أو 40%، مع USC وPRSI. وتعرض الحاسبة الضريبة الإضافية التي يسببها الإيجار." },
@@ -374,7 +374,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     crumb: "ভাড়ার আয়ের কর",
     title: "ভাড়ার আয়ের কর ক্যালকুলেটর",
     lede: "আপনার বাড়ির একটা রুম বা আলাদা কোনো সম্পত্তির ভাড়ার ওপর আয়কর, USC ও PRSI হিসাব করুন, আর দেখুন Rent-a-Room কর ছাড় নাকি সাধারণ নিয়মে কম কর দিতে হয়।",
-    budgetNote: "বাজেট 2027 অনুযায়ী 1 জানুয়ারি 2027 থেকে Rent-a-Room সীমা {limit} থেকে বেড়ে {nextLimit} হচ্ছে। এটি এখন Finance (No. 2) Act 2026-এর অধীনে আইন।",
+    budgetNote: "Finance (No. 2) Act 2026 অনুযায়ী 1 জানুয়ারি 2027 থেকে Rent-a-Room সীমা {nextLimit} (আগে ছিল {limit})।",
     notes: [
       { title: "Rent-a-Room কর ছাড়", body: "নিজের বাড়ির একটা রুমের ভাড়া, বছরে {limit} পর্যন্ত (2027 থেকে {nextLimit}), এর ওপর আয়কর, USC বা PRSI লাগে না। সীমা একটু পার হলেও পুরো টাকার ওপর কর লাগে।" },
       { title: "আয় হিসেবে ভাড়ার ওপর কর", body: "ভাড়া থেকে অনুমোদিত খরচ আর ক্ষয়ক্ষতি ভাতা বাদ দিয়ে যা থাকে তা আপনার অন্য আয়ের সাথে যোগ হয়, আর আপনার নিজের হারে কর লাগে: 20% বা 40% আয়কর, সাথে USC ও PRSI। ক্যালকুলেটর দেখায় ভাড়ার কারণে কত বাড়তি কর লাগে।" },
@@ -445,7 +445,7 @@ export const rentalMessages: Translations<RentalMessages> = {
     crumb: "किराया आय टैक्स",
     title: "किराया आय टैक्स कैलकुलेटर",
     lede: "अपने घर के एक कमरे या किसी अलग प्रॉपर्टी के किराये पर आयकर, USC और PRSI निकालें, और देखें कि Rent-a-Room राहत या सामान्य नियमों में से किसमें कम टैक्स देना पड़ता है।",
-    budgetNote: "बजट 2027, 1 जनवरी 2027 से Rent-a-Room सीमा {limit} से बढ़ाकर {nextLimit} करता है। यह अब Finance (No. 2) Act 2026 के तहत कानून है।",
+    budgetNote: "Finance (No. 2) Act 2026 के तहत 1 जनवरी 2027 से Rent-a-Room सीमा {nextLimit} है (पहले {limit})।",
     notes: [
       { title: "Rent-a-Room राहत", body: "अपने घर के एक कमरे का किराया, साल में {limit} तक (2027 से {nextLimit}), पर आयकर, USC या PRSI नहीं लगता। सीमा ज़रा भी पार हुई तो पूरी रकम पर टैक्स लगता है।" },
       { title: "आय के रूप में किराये पर टैक्स", body: "किराये में से कटौती योग्य खर्च और टूट-फूट भत्ता घटाकर जो बचता है, वह आपकी बाकी आय में जुड़ता है और आपकी अपनी दरों पर टैक्स लगता है: 20% या 40% आयकर, साथ में USC और PRSI। कैलकुलेटर दिखाता है कि किराये की वजह से कितना अतिरिक्त टैक्स लगता है।" },

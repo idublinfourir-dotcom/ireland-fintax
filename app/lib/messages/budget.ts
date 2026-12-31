@@ -35,10 +35,11 @@ const en = {
     "in-force": "Now law in the Finance (No. 2) Act 2026, already in effect",
     "finance-act": "Now law in the Finance (No. 2) Act 2026",
     "awaiting-order": "Now law in the Finance (No. 2) Act 2026, starts when the Minister for Finance makes an order",
-    "welfare-act": "Now law in the Social Welfare Act 2026",
+    "welfare-act": "Now law in the Social Welfare Act 2026, already in effect",
     announced: "Announced",
     "already-law": "Already law before this Budget",
     "made-law": "Now law, set by ministerial order",
+    "made-law-in-force": "Now law, set by ministerial order, already in effect",
   } as M,
   calculators: {
     "CGT calculator": "CGT calculator",
@@ -213,7 +214,7 @@ const en = {
     "investment-account": {
       title: "New Investment Account",
       summary: "A new account, planned for 1 July 2027: 1% a year on value above €50,000, up to €12,000 paid in a year, no deemed disposal.",
-      starts: "Not open yet; planned for 1 July 2027",
+      starts: "You can't open one yet; planned for 1 July 2027",
       body: "For people resident in Ireland, aged 18 or over, with a PPS number: 1% a year on the account's average value above €50,000, up to €12,000 paid in a year, no deemed disposal, and the provider handles the tax. Shares, bonds, UCITS funds (most European ETFs) and insurance-based investment products only; no crypto or derivatives.",
     },
     petrol: {
@@ -384,10 +385,11 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "in-force": "Ya es ley en la Ley de Finanzas (n.º 2) de 2026, ya en vigor",
       "finance-act": "Ya es ley en la Ley de Finanzas (n.º 2) de 2026",
       "awaiting-order": "Ya es ley en la Ley de Finanzas (n.º 2) de 2026; empieza cuando el ministro de Finanzas dicte una orden",
-      "welfare-act": "Ya es ley en la Ley de Bienestar Social de 2026",
+      "welfare-act": "Ya es ley en la Ley de Bienestar Social de 2026, ya en vigor",
       announced: "Anunciado",
       "already-law": "Ya era ley antes de este Presupuesto",
       "made-law": "Ya es ley, fijado por orden ministerial",
+      "made-law-in-force": "Ya es ley, fijado por orden ministerial, ya en vigor",
     },
     calculators: {
       "CGT calculator": "Calculadora de CGT",
@@ -561,7 +563,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "investment-account": {
         title: "Nueva cuenta de inversión",
         summary: "Una nueva cuenta, prevista para el 1 de julio de 2027: 1 % anual sobre el valor por encima de 50.000 €, hasta 12.000 € de aportación al año, sin transmisión ficticia.",
-        starts: "Aún no está abierta; prevista para el 1 de julio de 2027",
+        starts: "Todavía no se puede abrir; prevista para el 1 de julio de 2027",
         body: "Para residentes en Irlanda de 18 años o más con número PPS: 1 % anual sobre el valor medio de la cuenta por encima de 50.000 €, hasta 12.000 € de aportación al año, sin transmisión ficticia, y el proveedor se encarga del impuesto. Solo acciones, bonos, fondos UCITS (la mayoría de los ETF europeos) y productos de inversión basados en seguros; ni criptoactivos ni derivados.",
       },
       petrol: {
@@ -726,10 +728,11 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "in-force": "Já é lei na Lei de Finanças (n.º 2) de 2026, já em vigor",
       "finance-act": "Já é lei na Lei de Finanças (n.º 2) de 2026",
       "awaiting-order": "Já é lei na Lei de Finanças (n.º 2) de 2026; começa quando o ministro das Finanças emitir uma ordem",
-      "welfare-act": "Já é lei na Lei de Bem-Estar Social de 2026",
+      "welfare-act": "Já é lei na Lei de Bem-Estar Social de 2026, já em vigor",
       announced: "Anunciado",
       "already-law": "Já era lei antes deste Orçamento",
       "made-law": "Já é lei, definido por ordem ministerial",
+      "made-law-in-force": "Já é lei, definido por ordem ministerial, já em vigor",
     },
     calculators: {
       "CGT calculator": "Calculadora de CGT",
@@ -903,7 +906,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "investment-account": {
         title: "Nova conta de investimento",
         summary: "Uma nova conta, prevista para 1º de julho de 2027: 1% ao ano sobre o valor acima de € 50.000, até € 12.000 de aporte por ano, sem alienação presumida.",
-        starts: "Ainda não está aberta; prevista para 1º de julho de 2027",
+        starts: "Ainda não pode abrir uma; prevista para 1º de julho de 2027",
         body: "Para residentes na Irlanda com 18 anos ou mais e número PPS: 1% ao ano sobre o valor médio da conta acima de € 50.000, até € 12.000 de aporte por ano, sem alienação presumida, e o fornecedor cuida do imposto. Só ações, títulos, fundos UCITS (a maioria dos ETFs europeus) e produtos de investimento de seguradoras; sem criptoativos nem derivativos.",
       },
       petrol: {
@@ -1068,10 +1071,11 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "in-force": "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026, i bhfeidhm cheana",
       "finance-act": "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026",
       "awaiting-order": "Ina dhlí anois san Acht Airgeadais (Uimh. 2) 2026; tosóidh sé nuair a dhéanfaidh an tAire Airgeadais ordú",
-      "welfare-act": "Ina dhlí anois san Acht Leasa Shóisialaigh 2026",
+      "welfare-act": "Ina dhlí anois san Acht Leasa Shóisialaigh 2026, i bhfeidhm cheana",
       announced: "Fógartha",
       "already-law": "Ina dhlí cheana roimh an mBuiséad seo",
       "made-law": "Ina dhlí anois, socraithe le hordú aireachta",
+      "made-law-in-force": "Ina dhlí anois, socraithe le hordú aireachta, i bhfeidhm cheana",
     },
     calculators: {
       "CGT calculator": "Áireamhán CGC",
@@ -1245,7 +1249,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "investment-account": {
         title: "Cuntas Infheistíochta Nua",
         summary: "Cuntas nua, beartaithe do 1 Iúil 2027: 1% sa bhliain ar luach os cionn €50,000, suas le €12,000 íoctha isteach sa bhliain, gan diúscairt mheasta.",
-        starts: "Níl sé oscailte fós; beartaithe do 1 Iúil 2027",
+        starts: "Ní féidir leat ceann a oscailt fós; beartaithe don 1 Iúil 2027",
         body: "Do chónaitheoirí Éireannacha 18 mbliana d’aois agus níos sine a bhfuil uimhir PSP acu: 1% sa bhliain ar mheánluach an chuntais os cionn €50,000, suas le €12,000 íoctha isteach sa bhliain, gan diúscairt mheasta, agus láimhseálann an soláthraí an cháin. Scaireanna, bannaí, cistí UCITS (formhór na ETFanna Eorpacha) agus táirgí infheistíochta árachais amháin; gan cripte ná díorthaigh.",
       },
       petrol: {
@@ -1411,10 +1415,11 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "in-force": "أصبح قانونًا الآن في قانون المالية (رقم 2) لعام 2026، وهو سارٍ بالفعل",
       "finance-act": "أصبح قانونًا الآن في قانون المالية (رقم 2) لعام 2026",
       "awaiting-order": "أصبح قانونًا الآن في قانون المالية (رقم 2) لعام 2026، ويبدأ عندما يصدر وزير المالية أمرًا بذلك",
-      "welfare-act": "أصبح قانونًا الآن في قانون الرعاية الاجتماعية لعام 2026",
+      "welfare-act": "أصبح قانونًا الآن في قانون الرعاية الاجتماعية لعام 2026، وهو سارٍ بالفعل",
       announced: "مُعلن",
       "already-law": "كان قانونًا قبل هذه الميزانية",
       "made-law": "أصبح قانونًا الآن، بأمر وزاري",
+      "made-law-in-force": "أصبح قانونًا الآن، بأمر وزاري، وهو سارٍ بالفعل",
     },
     calculators: {
       "CGT calculator": "حاسبة CGT",
@@ -1589,7 +1594,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "investment-account": {
         title: "حساب الاستثمار الجديد",
         summary: "حساب جديد، مخطط له في 1 يوليو 2027: 1% سنويًا على القيمة فوق 50,000 يورو، وحتى 12,000 يورو تُودع في السنة، دون تصرف افتراضي.",
-        starts: "لم يُفتح بعد؛ مخطط له في 1 يوليو 2027",
+        starts: "لا يمكنك فتح حساب بعد؛ مخطط له في 1 يوليو 2027",
         body: "للمقيمين في أيرلندا، البالغين 18 عامًا أو أكثر، ولديهم رقم PPS: ‏1% سنويًا على متوسط قيمة الحساب فوق 50,000 يورو، وحتى 12,000 يورو تُودع في السنة، دون تصرف افتراضي، ويتولى المزوّد الضريبة. الأسهم والسندات وصناديق UCITS (معظم صناديق ETF الأوروبية) ومنتجات الاستثمار القائمة على التأمين فقط؛ لا أصول مشفرة ولا مشتقات.",
       },
       petrol: {
@@ -1756,10 +1761,11 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "in-force": "Finance (No. 2) Act 2026-এ এখন আইন, ইতিমধ্যে কার্যকর",
       "finance-act": "Finance (No. 2) Act 2026-এ এখন আইন",
       "awaiting-order": "Finance (No. 2) Act 2026-এ এখন আইন, অর্থমন্ত্রী আদেশ জারি করলে শুরু হবে",
-      "welfare-act": "Social Welfare Act 2026-এ এখন আইন",
+      "welfare-act": "Social Welfare Act 2026-এ এখন আইন, ইতিমধ্যে কার্যকর",
       announced: "ঘোষিত",
       "already-law": "এই বাজেটের পূর্বেই পাসকৃত আইন",
       "made-law": "এখন আইন, মন্ত্রীর আদেশে নির্ধারিত",
+      "made-law-in-force": "এখন আইন, মন্ত্রীর আদেশে নির্ধারিত, ইতিমধ্যে কার্যকর",
     },
     calculators: {
       "CGT calculator": "CGT ক্যালকুলেটর",
@@ -1934,7 +1940,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "investment-account": {
         title: "নতুন Investment Account",
         summary: "একটি নতুন অ্যাকাউন্ট, 1 জুলাই 2027-এ চালুর পরিকল্পনা: €50,000-এর অতিরিক্ত মূল্যের ওপর বছরে 1%, বছরে সর্বোচ্চ €12,000 জমা, কোনো ডিমড ডিসপোজাল নেই।",
-        starts: "এখনও চালু হয়নি; 1 জুলাই 2027-এর পরিকল্পনা",
+        starts: "এখনও এই অ্যাকাউন্ট খোলা যায় না; 1 জুলাই 2027-এর পরিকল্পনা",
         body: "আয়ারল্যান্ডের কর বাসিন্দা, 18 বছর বা তদূর্ধ্ব এবং PPS নম্বরধারীদের জন্য: অ্যাকাউন্টের €50,000-এর অতিরিক্ত গড় মূল্যের ওপর বছরে 1%, বছরে সর্বোচ্চ €12,000 জমা, কোনো ডিমড ডিসপোজাল নেই এবং সেবাদাতা কর পরিচালনা করবে। কেবল শেয়ার, বন্ড, UCITS ফান্ড (ইউরোপের বেশিরভাগ ETF) এবং বীমাভিত্তিক বিনিয়োগ প্রোডাক্ট; কোনো ক্রিপ্টো বা ডেরিভেটিভস নয়।",
       },
       petrol: {
@@ -2101,10 +2107,11 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "in-force": "अब Finance (No. 2) Act 2026 में क़ानून, पहले से लागू",
       "finance-act": "अब Finance (No. 2) Act 2026 में क़ानून",
       "awaiting-order": "अब Finance (No. 2) Act 2026 में क़ानून, वित्त मंत्री के आदेश से शुरू होगा",
-      "welfare-act": "अब Social Welfare Act 2026 में क़ानून",
+      "welfare-act": "अब Social Welfare Act 2026 में क़ानून, पहले से लागू",
       announced: "घोषित",
       "already-law": "इस बजट से पहले ही क़ानून",
       "made-law": "अब क़ानून, मंत्री के आदेश से तय",
+      "made-law-in-force": "अब क़ानून, मंत्री के आदेश से तय, पहले से लागू",
     },
     calculators: {
       "CGT calculator": "CGT कैलकुलेटर",
@@ -2279,7 +2286,7 @@ export const budgetMessages: Translations<BudgetMessages> = {
       "investment-account": {
         title: "नया Investment Account",
         summary: "नया अकाउंट, 1 जुलाई 2027 की योजना: €50,000 से ऊपर के मूल्य पर साल में 1%, साल में अधिकतम €12,000 जमा, कोई डीम्ड डिस्पोज़ल नहीं।",
-        starts: "अभी शुरू नहीं हुआ; 1 जुलाई 2027 की योजना",
+        starts: "अभी नहीं खोल सकते; 1 जुलाई 2027 की योजना",
         body: "आयरलैंड के निवासी, 18 या उससे ज़्यादा उम्र के, PPS नंबर वाले लोगों के लिए: अकाउंट के औसत मूल्य के €50,000 से ऊपर के हिस्से पर साल में 1%, साल में अधिकतम €12,000 जमा, कोई डीम्ड डिस्पोज़ल नहीं, और टैक्स प्रदाता सँभालता है। केवल शेयर, बॉन्ड, UCITS फ़ंड (ज़्यादातर यूरोपीय ETF) और बीमा-आधारित निवेश प्रोडक्ट; क्रिप्टो या डेरिवेटिव नहीं।",
       },
       petrol: {
