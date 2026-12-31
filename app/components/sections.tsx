@@ -158,7 +158,7 @@ export async function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/85 via-navy-900/45 to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/85 via-navy-900/45 to-transparent rtl:bg-gradient-to-l"
       />
       <div
         aria-hidden="true"

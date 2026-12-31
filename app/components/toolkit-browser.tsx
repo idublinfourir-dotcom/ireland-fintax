@@ -9,10 +9,12 @@
    in toolkit-content.ts and links to the request form, and a team member emails
    the file over by hand. */
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "./locale-link";
 import {
   TOOLKIT_CATEGORIES,
+  TOOLKIT_CATEGORY_PARAM,
+  toolkitCategoryFrom,
   toolkitSlug,
   type ToolkitCategory,
 } from "../lib/toolkit-types";
@@ -113,9 +115,16 @@ export function ToolkitBrowser() {
   const categories = TOOLKIT_CATEGORIES.filter((c) =>
     STARTER_RESOURCES.some((r) => r.category === c.value),
   );
-  const [active, setActive] = useState<ToolkitCategory>(
-    categories[0]?.value ?? "memo",
+  const active = toolkitCategoryFrom(
+    useSearchParams().get(TOOLKIT_CATEGORY_PARAM),
+    categories.map((c) => c.value),
   );
+  /* replaceState, which Next's router follows: no reload, no history entry. */
+  const select = (category: ToolkitCategory) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set(TOOLKIT_CATEGORY_PARAM, category);
+    window.history.replaceState(null, "", `?${params}`);
+  };
 
   const items = STARTER_RESOURCES.filter((r) => r.category === active);
 
@@ -134,7 +143,7 @@ export function ToolkitBrowser() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActive(category.value)}
+                onClick={() => select(category.value)}
                 className="group relative inline-block cursor-pointer outline-none"
               >
                 <TabInner label={t.browser.tabs[category.value]} active={isActive} />

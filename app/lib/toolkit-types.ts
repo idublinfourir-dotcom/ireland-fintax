@@ -14,6 +14,31 @@ export const TOOLKIT_CATEGORIES = [
 
 export type ToolkitCategory = (typeof TOOLKIT_CATEGORIES)[number]["value"];
 
+/* The categories in the header menu, in the order of `founderResources` in
+   lib/messages: the menu pairs the two by position (test-enforced). */
+export const TOOLKIT_MENU_CATEGORIES: readonly ToolkitCategory[] = [
+  "memo",
+  "template",
+  "tax-form",
+  "vat-form",
+  "guide",
+];
+
+/* The open tab lives in the URL: /toolkits?category=vat-form. */
+export const TOOLKIT_CATEGORY_PARAM = "category";
+
+export function toolkitCategoryHref(category: ToolkitCategory): string {
+  return `/toolkits?${TOOLKIT_CATEGORY_PARAM}=${category}`;
+}
+
+/* The query is user input: only a known category passes. */
+export function toolkitCategoryFrom(
+  value: string | null,
+  known: readonly ToolkitCategory[],
+): ToolkitCategory {
+  return known.find((c) => c === value) ?? known[0] ?? "memo";
+}
+
 /* URL slug for a resource, derived from its title. The catalogue has no ids,
    so the title is what gives each entry a stable, readable request URL. */
 export function toolkitSlug(title: string): string {
